@@ -1,7 +1,7 @@
 {
-  "timestamp": "20261129T200059",
-  "iso_time": "2026-11-29T20:00:59.125852",
-  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/prime-forge/compliance",
+  "timestamp": "20261129T202154",
+  "iso_time": "2026-11-29T20:21:54.129706",
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/compliance",
   "toolchain": {
     "pinned_toolchain": "leanprover/lean4:v4.32.2",
     "clis": {
@@ -37,7 +37,7 @@
       "target": "cargo, lean, lake, lexlean, prismpm",
       "invariant": "INV-0039a",
       "status": "PASS",
-      "duration": 0.1855785910738632
+      "duration": 0.3274668329395354
     },
     {
       "id": "TS-02",
@@ -45,7 +45,7 @@
       "target": "lexlean lock --check (in app/)",
       "invariant": "INV-0039b",
       "status": "PASS",
-      "duration": 0.7920619760407135
+      "duration": 0.8563269469887018
     },
     {
       "id": "TS-03",
@@ -53,7 +53,7 @@
       "target": "lexlean check (in app/)",
       "invariant": "INV-0039c",
       "status": "PASS",
-      "duration": 0.7601455509429798
+      "duration": 0.9136849959613755
     },
     {
       "id": "TS-04",
@@ -77,7 +77,7 @@
       "target": "xtask check-model && xtask audit-limits",
       "invariant": "INV-0039f,g",
       "status": "PASS",
-      "duration": 0.040908772964030504
+      "duration": 0.04991548601537943
     },
     {
       "id": "TS-07",
@@ -85,7 +85,7 @@
       "target": "xtask audit-deferral && xtask audit-dependency-updates",
       "invariant": "INV-0039g",
       "status": "PASS",
-      "duration": 0.039832502021454275
+      "duration": 0.050668644020333886
     },
     {
       "id": "TS-08",
@@ -93,7 +93,7 @@
       "target": "cargo test --workspace",
       "invariant": "INV-0039h",
       "status": "PASS",
-      "duration": 0.04160217195749283
+      "duration": 0.060326824081130326
     },
     {
       "id": "TS-09",
@@ -101,7 +101,7 @@
       "target": "cargo test -p cargo-oscal -- test_d7",
       "invariant": "INV-0039i",
       "status": "PASS",
-      "duration": 0.041319438023492694
+      "duration": 0.057378155062906444
     }
   ],
   "summary": {

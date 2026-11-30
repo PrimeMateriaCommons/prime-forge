@@ -1,60 +1,13 @@
 $ cargo check --workspace --all-targets
 cargo clippy -p phase6-audit -p phase7-federation --all-targets -- -D warnings -A clippy::collapsible_if -A clippy::if_same_then_else
 exit_code: 0
-duration_seconds: 0.521
+duration_seconds: 12.895
 
 --- stdout ---
 
 
 --- stderr ---
-warning: field `modules_scanned` is never read
-  --> oscal-gen/src/main.rs:39:5
-   |
-38 | struct ScanReport {
-   |        ---------- field in this struct
-39 |     modules_scanned: usize,
-   |     ^^^^^^^^^^^^^^^
-   |
-   = note: `ScanReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: multiple fields are never read
-  --> oscal-gen/src/main.rs:47:5
-   |
-45 | struct GateScanModuleResult {
-   |        -------------------- fields in this struct
-46 |     module: String,
-47 |     lexlean_verdict: String,
-   |     ^^^^^^^^^^^^^^^
-48 |     scanner_verdict: String,
-49 |     observed_cone: Vec<String>,
-   |     ^^^^^^^^^^^^^
-50 |     declared_extensions: Vec<String>,
-   |     ^^^^^^^^^^^^^^^^^^^
-51 |     forbidden_matches: Vec<String>,
-   |     ^^^^^^^^^^^^^^^^^
-52 |     over_broad_declarations: Vec<String>,
-   |     ^^^^^^^^^^^^^^^^^^^^^^^
-53 |     over_declared: Vec<String>,
-   |     ^^^^^^^^^^^^^
-54 |     unknown_constants: Vec<String>,
-   |     ^^^^^^^^^^^^^^^^^
-55 |     minimal_declaration: bool,
-   |     ^^^^^^^^^^^^^^^^^^^
-   |
-   = note: `GateScanModuleResult` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
-
-warning: field `lexlean_fail` is never read
-  --> oscal-gen/src/main.rs:66:5
-   |
-60 | struct ScanSummary {
-   |        ----------- field in this struct
-...
-66 |     lexlean_fail: usize,
-   |     ^^^^^^^^^^^^
-   |
-   = note: `ScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
-
+    Checking oscal-engine v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/oscal-engine)
 warning: multiple fields are never read
   --> phase5-audit/bin/phase5-audit.rs:29:5
    |
@@ -115,9 +68,8 @@ warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `
    |
    = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
 
-warning: `oscal-gen` (bin "oscal-gen" test) generated 3 warnings
-warning: `oscal-gen` (bin "oscal-gen") generated 3 warnings (3 duplicates)
 warning: `phase5-audit` (bin "phase5-audit") generated 3 warnings
+warning: `phase5-audit` (bin "phase5-audit" test) generated 3 warnings (3 duplicates)
 warning: multiple fields are never read
   --> phase4-audit/bin/phase4-audit.rs:30:5
    |
@@ -176,7 +128,6 @@ warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `
    |
    = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
 
-warning: `phase5-audit` (bin "phase5-audit" test) generated 3 warnings (3 duplicates)
 warning: `phase4-audit` (bin "phase4-audit") generated 3 warnings
 warning: `phase4-audit` (bin "phase4-audit" test) generated 3 warnings (3 duplicates)
 warning: unused import: `num_rational::BigRational`
@@ -197,6 +148,60 @@ warning: unused import: `TrustChainDeclaration`
     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: `phase4-audit` (lib test) generated 1 warning (run `cargo fix --lib -p phase4-audit --tests` to apply 1 suggestion)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+    Checking oscal-gen v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/oscal-gen)
+    Checking cargo-oscal v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/cargo-oscal)
+warning: field `modules_scanned` is never read
+  --> oscal-gen/src/main.rs:39:5
+   |
+38 | struct ScanReport {
+   |        ---------- field in this struct
+39 |     modules_scanned: usize,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `ScanReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+warning: multiple fields are never read
+  --> oscal-gen/src/main.rs:47:5
+   |
+45 | struct GateScanModuleResult {
+   |        -------------------- fields in this struct
+46 |     module: String,
+47 |     lexlean_verdict: String,
+   |     ^^^^^^^^^^^^^^^
+48 |     scanner_verdict: String,
+49 |     observed_cone: Vec<String>,
+   |     ^^^^^^^^^^^^^
+50 |     declared_extensions: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^
+51 |     forbidden_matches: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+52 |     over_broad_declarations: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+53 |     over_declared: Vec<String>,
+   |     ^^^^^^^^^^^^^
+54 |     unknown_constants: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+55 |     minimal_declaration: bool,
+   |     ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `GateScanModuleResult` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: field `lexlean_fail` is never read
+  --> oscal-gen/src/main.rs:66:5
+   |
+60 | struct ScanSummary {
+   |        ----------- field in this struct
+...
+66 |     lexlean_fail: usize,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `ScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: `oscal-gen` (bin "oscal-gen" test) generated 3 warnings
+warning: `oscal-gen` (bin "oscal-gen") generated 3 warnings (3 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.09s
+
+    Checking phase6-audit v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/phase6-audit)
+    Checking phase7-federation v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/phase7-federation)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.57s

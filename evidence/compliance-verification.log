@@ -1,6 +1,6 @@
-$ python3 /run/media/multiplic/AGI/prismagi/mount/prime-forge/compliance/run_tests.py --profile fast
+$ python3 /run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/compliance/run_tests.py --profile fast
 exit_code: 0
-duration_seconds: 2.039
+duration_seconds: 2.496
 
 --- stdout ---
 [1m[96m======================================================================[0m
@@ -43,8 +43,8 @@ duration_seconds: 2.039
 [1m[96m======================================================================[0m
 
 [1mGenerated Reports:[0m
-  JSON:     /run/media/multiplic/AGI/prismagi/mount/prime-forge/compliance/reports/test_report_latest.json
-  Markdown: /run/media/multiplic/AGI/prismagi/mount/prime-forge/compliance/reports/TEST_REPORT_LATEST.md
+  JSON:     /run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/compliance/reports/test_report_latest.json
+  Markdown: /run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/compliance/reports/TEST_REPORT_LATEST.md
 
 
 --- stderr ---
