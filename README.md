@@ -3,18 +3,52 @@
 Single source-of-truth repository for the PRIME toolchain and autonomous application generator fleet, governed by
 [ADR-0020](../GOVERNANCE/00_ADR/03_accepted/ADR-0020-prime-toolchain-consolidation.md), ADR-0010, and ADR-0011.
 
+## Executive Summary
+
+PRIME combines its core toolchain, formal verification assets, and application fleet in one repository. The Rust integration now has L1 citation tooling (`#[lean_certified]` and `prime-cite-verify`) and L2 cone-sealing tooling (`prime-cone-seal`). These record and check claims; they do not prove that Rust implementations refine the cited Lean theorems.
+
+The latest fast harness run, recorded on 2026-11-29, is **PASS WITH SKIPS**: 8 of 10 gate suites passed, none failed, and Kani proofs and Criterion performance checks were skipped by the fast profile. The current-chain verdict remains `NOT_EVALUATED`, and machine usability remains `NOT_ESTABLISHED`. See the [latest detailed harness report](reports/TEST_REPORT_LATEST.md) and its [JSON data](reports/test_report_latest.json).
+
+## Current State
+
+| Area | State |
+|---|---|
+| L1 — Citation surface | Attribute macro and binary verifier are implemented. The citation is a machine-readable claim, not proof of Rust-to-Lean refinement. |
+| L2 — Cone-carrying | Cone-sealing tooling and an admitted-cone configuration are present. The latest fast report does not include a dedicated end-to-end citation/cone gate result. |
+| L3 — Codegen contractivity | Planned; depends on validated MIR lowering and the Sentinel Gate integration. |
+| L4 — Unified backend | Deferred until L1–L3 are stable. |
+| Application fleet | The latest fast report records 9/9 applications bound to the template policy. |
+| Assurance boundary | This run does not establish generation-level diverse double-compilation, receipt soundness, consumer-verifier correctness, license legality, or governance approval. |
+
+### Latest Fast Test Results
+
+Report timestamp: `2026-11-29T22:07:27-05:00`. Overall status: **PASS WITH SKIPS** (8 passed, 0 failed, 2 skipped).
+
+| Gate | Result | Summary |
+|---|---|---|
+| HG-01 — Cargo check and Clippy | PASS | Workspace check and Clippy completed successfully. |
+| HG-02 — Harness tests | PASS | 98 tests passed across 14 targets. |
+| HG-03 — Kani proofs | SKIPPED | Not run by the fast profile. |
+| HG-04 — Criterion performance | SKIPPED | Not run by the fast profile. |
+| HG-05 — Replay identity | PASS | 90 sampled cases; all seven codes covered; zero statement divergence. |
+| HG-06 — Documentation | PASS | Drift, executable samples, and relative-link checks passed. |
+| HG-07 — Gate self-tests | PASS | 8/8 self-test modules passed. |
+| HG-08 — CI topology | PASS | Six required checks validated. |
+| HG-09 — Template and app fleet | PASS | Template verification passed; 9/9 apps bound. |
+| HG-10 — Compliance and authorization | PASS | Runner exited successfully; 7/9 compliance suites reported passed. |
+
 ## Architecture & Layout
 
 ```
 PRIME/
 ├── .cargo/               # Cargo configuration & global xtask alias
-├── .githooks/            # Pre-commit hook enforcing HG-01 through HG-09 local gates
+├── .githooks/            # Pre-commit hook enforcing HG-01 through HG-10 local gates
 ├── Justfile              # Root developer task entrypoints (test, template, app factory)
 ├── toolchain/
 │   ├── lexlean/          # LexLean compiler
 │   ├── lexlean-mcp/      # LexLean MCP server source
 │   └── prismpm/          # PrismPM compiler & SDK
-├── crates/               # Core Rust crates (oscal-*, pirtm, phase6, phase7)
+├── crates/               # Core Rust crates, including PRIME citation and cone tooling
 ├── template/             # Canonical cone-carrier template distribution & compliance verification
 │   ├── compliance-verification/
 │   │   └── xtask/        # App factory & repo verification runner (cargo xtask)
@@ -30,7 +64,7 @@ PRIME/
 │   └── phase7-federation/# Phase 7 federation boundary projection
 ├── reports/              # Unified test harness, pre-commit & fleet release manifests
 │   └── FLEET-RELEASE-MANIFEST.json
-└── run_tests.py          # Local normative test harness pipeline (HG-01 through HG-09)
+└── run_tests.py          # Local normative test harness pipeline (HG-01 through HG-10)
 ```
 
 ## The Application Fleet & Template Cone Mandate
@@ -59,7 +93,7 @@ Commands can be invoked directly from anywhere in the monorepo via `cargo xtask 
 
 | Task | Cargo Command | Just Recipe | Description |
 |---|---|---|---|
-| **Fast Test** | `python3 run_tests.py --profile fast` | `just test-fast` | Runs local harness gates HG-01..HG-09 (required by pre-commit hook) |
+| **Fast Test** | `python3 run_tests.py --profile fast` | `just test-fast` | Runs local harness gates HG-01..HG-10 (required by pre-commit hook) |
 | **Full Test** | `python3 run_tests.py --profile full` | `just test-full` | Runs full test harness including Kani proofs & benchmarks |
 | **New App** | `cargo xtask new-app <name>` | `just new-app <name>` | Scaffolds a new compliant application under `apps/<name>` |
 | **Sync Apps** | `cargo xtask sync-apps` | `just sync-apps` | Harmonizes policy files, locks, and cone sections across `apps/*` |
@@ -81,4 +115,5 @@ Pre-commit hooks enforce local harness gates prior to commit acceptance:
 - **`[HG-06]`** Documentation drift and link integrity.
 - **`[HG-07]`** Gate self-test validation.
 - **`[HG-08]`** CI topology simulation.
-- **`[HG-09]`** Template enforcement & app fleet conformance (`cargo xtask verify-template` and 6/6 apps bound in `apps/`).
+- **`[HG-09]`** Template enforcement & app fleet conformance (`cargo xtask verify-template`; latest fast run bound 9/9 apps).
+- **`[HG-10]`** Compliance verification & continuous authorization.
