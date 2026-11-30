@@ -1,6 +1,6 @@
 $ python3 /run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/scripts/check_ci_topology.py
 exit_code: 0
-duration_seconds: 0.077
+duration_seconds: 0.097
 
 --- stdout ---
 ci topology: pass — 6 required checks, report is sole PR writer

@@ -22,7 +22,7 @@
 use std::{
     collections::BTreeSet,
     fs,
-    path::PathBuf,
+    path::{Path, PathBuf},
 };
 
 use clap::Parser;
@@ -113,7 +113,7 @@ struct CitationVerdict {
 // Section reader
 // ---------------------------------------------------------------------------
 
-fn read_section(binary: &PathBuf, section_name: &str) -> anyhow::Result<Option<Vec<u8>>> {
+fn read_section(binary: &Path, section_name: &str) -> anyhow::Result<Option<Vec<u8>>> {
     use object::{Object, ObjectSection};
     let data = fs::read(binary)?;
     let obj = object::File::parse(&*data)?;
@@ -149,7 +149,7 @@ fn parse_citations(raw: &[u8]) -> Vec<CitationRecord> {
 // Attestation store lookup
 // ---------------------------------------------------------------------------
 
-fn lookup_attestation(store: &PathBuf, attestation: &str) -> bool {
+fn lookup_attestation(store: &Path, attestation: &str) -> bool {
     // attestation is e.g. "blake3:abc123…"
     let hash = attestation.trim_start_matches("blake3:");
     let path = store.join(format!("{}.json", hash));

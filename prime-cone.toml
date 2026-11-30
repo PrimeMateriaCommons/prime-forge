@@ -1,0 +1,6 @@
+[cone]
+admitted = [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+]

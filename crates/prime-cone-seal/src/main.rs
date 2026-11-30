@@ -19,7 +19,7 @@
 use std::{
     collections::BTreeSet,
     fs,
-    path::PathBuf,
+    path::{Path, PathBuf},
 };
 
 use blake3::Hasher;
@@ -103,7 +103,7 @@ struct ConeSealReport {
 // Binary section reader
 // ---------------------------------------------------------------------------
 
-fn extract_citations_from_binary(binary: &PathBuf) -> anyhow::Result<Vec<CitationRecord>> {
+fn extract_citations_from_binary(binary: &Path) -> anyhow::Result<Vec<CitationRecord>> {
     use object::{Object, ObjectSection};
 
     let data = fs::read(binary)?;

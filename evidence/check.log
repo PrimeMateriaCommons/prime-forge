@@ -1,156 +1,12 @@
 $ cargo check --workspace --all-targets
 cargo clippy -p phase6-audit -p phase7-federation --all-targets -- -D warnings -A clippy::collapsible_if -A clippy::if_same_then_else
 exit_code: 0
-duration_seconds: 11.110
+duration_seconds: 2.588
 
 --- stdout ---
 
 
 --- stderr ---
-    Checking clap_builder v4.6.7
-    Checking bitflags v2.13.2
-    Checking static_assertions v1.1.0
-    Checking adler2 v2.0.1
-    Checking simd-adler32 v0.3.10
-    Checking crc32fast v1.5.6
-    Checking foldhash v0.1.5
-    Checking constant_time_eq v0.6.2
-    Checking twox-hash v1.6.3
-    Checking cpufeatures v0.3.1
-    Checking arrayvec v0.7.9
-    Checking serde_core v1.0.229
-    Checking hashbrown v0.15.5
-    Checking miniz_oxide v0.9.1
-    Checking tower-http v0.6.11
-    Checking nix v0.31.4
-    Checking ruzstd v0.7.3
-    Checking blake3 v1.8.8
-    Checking os_info v3.15.0
-    Checking flate2 v1.1.11
-    Checking linux-raw-sys v0.12.1
-    Checking reqwest v0.12.28
-    Checking memchr v2.8.3
-    Checking fastrand v2.5.0
-    Checking kani-verifier v0.68.0
-    Checking object v0.36.7
-    Checking rustix v1.1.6
-    Checking jsonschema v0.28.3
-    Checking clap v4.6.7
-    Checking criterion v0.5.1
-    Checking gate-scanner v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/gate-scanner)
-    Checking phase7-federation v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/phase7-federation)
-    Checking phase6-audit v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/phase6-audit)
-    Checking prime-cert-checker v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/prime-cert-checker)
-    Checking serde v1.0.229
-    Checking serde_json v1.0.154
-    Checking phase4-audit v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/phase4-audit)
-    Checking pirtm v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/pirtm)
-    Checking tempfile v3.27.0
-    Checking oscal-engine v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/oscal-engine)
-    Checking prime-cite-attr v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/prime-cite-attr)
-    Checking phase5-audit v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/phase5-audit)
-warning: multiple fields are never read
-  --> phase4-audit/bin/phase4-audit.rs:30:5
-   |
-28 | struct GateScanModuleResult {
-   |        -------------------- fields in this struct
-29 |     module: String,
-30 |     lexlean_verdict: String,
-   |     ^^^^^^^^^^^^^^^
-...
-33 |     declared_extensions: Vec<String>,
-   |     ^^^^^^^^^^^^^^^^^^^
-34 |     forbidden_matches: Vec<String>,
-   |     ^^^^^^^^^^^^^^^^^
-35 |     unknown_constants: Vec<String>,
-   |     ^^^^^^^^^^^^^^^^^
-36 |     over_broad_declarations: Vec<String>,
-   |     ^^^^^^^^^^^^^^^^^^^^^^^
-37 |     over_declared: Vec<String>,
-   |     ^^^^^^^^^^^^^
-38 |     minimal_declaration: bool,
-   |     ^^^^^^^^^^^^^^^^^^^
-39 |     witness: String,
-   |     ^^^^^^^
-   |
-   = note: `GateScanModuleResult` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: field `summary` is never read
-  --> phase4-audit/bin/phase4-audit.rs:45:5
-   |
-43 | struct GateScanReport {
-   |        -------------- field in this struct
-44 |     results: Vec<GateScanModuleResult>,
-45 |     summary: GateScanSummary,
-   |     ^^^^^^^
-   |
-   = note: `GateScanReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
-
-warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `lexlean_ok`, and `lexlean_fail` are never read
-  --> phase4-audit/bin/phase4-audit.rs:50:5
-   |
-49 | struct GateScanSummary {
-   |        --------------- fields in this struct
-50 |     certified: usize,
-   |     ^^^^^^^^^
-51 |     gate3_partial: usize,
-   |     ^^^^^^^^^^^^^
-52 |     rejected: usize,
-   |     ^^^^^^^^
-53 |     unknown_escalated: usize,
-   |     ^^^^^^^^^^^^^^^^^
-54 |     lexlean_ok: usize,
-   |     ^^^^^^^^^^
-55 |     lexlean_fail: usize,
-   |     ^^^^^^^^^^^^
-   |
-   = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
-
-warning: `phase4-audit` (bin "phase4-audit" test) generated 3 warnings
-warning: `phase4-audit` (bin "phase4-audit") generated 3 warnings (3 duplicates)
-    Checking prime-cite-verify v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/prime-cite-verify)
-warning: fields `path` and `cone` are never read
-  --> prime-cite-verify/src/main.rs:65:5
-   |
-61 | struct CitationRecord {
-   |        -------------- fields in this struct
-...
-65 |     path: String,
-   |     ^^^^
-...
-71 |     cone: Vec<String>,
-   |     ^^^^
-   |
-   = note: `CitationRecord` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: field `provisional_citations` is never read
-  --> prime-cite-verify/src/main.rs:87:5
-   |
-79 | struct ConeSealReport {
-   |        -------------- field in this struct
-...
-87 |     provisional_citations: usize,
-   |     ^^^^^^^^^^^^^^^^^^^^^
-   |
-   = note: `ConeSealReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
-
-warning: `prime-cite-verify` (bin "prime-cite-verify") generated 2 warnings
-    Checking prime-cone-seal v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/prime-cone-seal)
-warning: field `path` is never read
-  --> prime-cite-verify/src/main.rs:65:5
-   |
-61 | struct CitationRecord {
-   |        -------------- field in this struct
-...
-65 |     path: String,
-   |     ^^^^
-   |
-   = note: `CitationRecord` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: `prime-cite-verify` (bin "prime-cite-verify" test) generated 2 warnings (1 duplicate)
 warning: multiple fields are never read
   --> phase5-audit/bin/phase5-audit.rs:29:5
    |
@@ -213,14 +69,6 @@ warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `
 
 warning: `phase5-audit` (bin "phase5-audit" test) generated 3 warnings
 warning: `phase5-audit` (bin "phase5-audit") generated 3 warnings (3 duplicates)
-warning: unused import: `TrustChainDeclaration`
-   --> phase4-audit/src/preservation_package.rs:191:63
-    |
-191 | ...ust_chain_declaration, TrustChainDeclaration};
-    |                           ^^^^^^^^^^^^^^^^^^^^^
-    |
-    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
 warning: unused import: `num_rational::BigRational`
   --> pirtm/src/envelope.rs:57:9
    |
@@ -229,10 +77,46 @@ warning: unused import: `num_rational::BigRational`
    |
    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
+warning: fields `path` and `cone` are never read
+  --> prime-cite-verify/src/main.rs:65:5
+   |
+61 | struct CitationRecord {
+   |        -------------- fields in this struct
+...
+65 |     path: String,
+   |     ^^^^
+...
+71 |     cone: Vec<String>,
+   |     ^^^^
+   |
+   = note: `CitationRecord` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `provisional_citations` is never read
+  --> prime-cite-verify/src/main.rs:87:5
+   |
+79 | struct ConeSealReport {
+   |        -------------- field in this struct
+...
+87 |     provisional_citations: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `ConeSealReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
 warning: `pirtm` (lib test) generated 1 warning (run `cargo fix --lib -p pirtm --tests` to apply 1 suggestion)
-warning: `phase4-audit` (lib test) generated 1 warning (run `cargo fix --lib -p phase4-audit --tests` to apply 1 suggestion)
-    Checking oscal-gen v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/oscal-gen)
-    Checking cargo-oscal v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/cargo-oscal)
+warning: `prime-cite-verify` (bin "prime-cite-verify") generated 2 warnings
+warning: field `path` is never read
+  --> prime-cite-verify/src/main.rs:65:5
+   |
+61 | struct CitationRecord {
+   |        -------------- field in this struct
+...
+65 |     path: String,
+   |     ^^^^
+   |
+   = note: `CitationRecord` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
 warning: field `modules_scanned` is never read
   --> oscal-gen/src/main.rs:39:5
    |
@@ -281,10 +165,78 @@ warning: field `lexlean_fail` is never read
    |
    = note: `ScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
 
+warning: `prime-cite-verify` (bin "prime-cite-verify" test) generated 2 warnings (1 duplicate)
 warning: `oscal-gen` (bin "oscal-gen") generated 3 warnings
-warning: `oscal-gen` (bin "oscal-gen" test) generated 3 warnings (3 duplicates)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.39s
+warning: multiple fields are never read
+  --> phase4-audit/bin/phase4-audit.rs:30:5
+   |
+28 | struct GateScanModuleResult {
+   |        -------------------- fields in this struct
+29 |     module: String,
+30 |     lexlean_verdict: String,
+   |     ^^^^^^^^^^^^^^^
+...
+33 |     declared_extensions: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^
+34 |     forbidden_matches: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+35 |     unknown_constants: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+36 |     over_broad_declarations: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+37 |     over_declared: Vec<String>,
+   |     ^^^^^^^^^^^^^
+38 |     minimal_declaration: bool,
+   |     ^^^^^^^^^^^^^^^^^^^
+39 |     witness: String,
+   |     ^^^^^^^
+   |
+   = note: `GateScanModuleResult` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
-    Checking phase6-audit v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/phase6-audit)
-    Checking phase7-federation v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/phase7-federation)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.56s
+warning: field `summary` is never read
+  --> phase4-audit/bin/phase4-audit.rs:45:5
+   |
+43 | struct GateScanReport {
+   |        -------------- field in this struct
+44 |     results: Vec<GateScanModuleResult>,
+45 |     summary: GateScanSummary,
+   |     ^^^^^^^
+   |
+   = note: `GateScanReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `lexlean_ok`, and `lexlean_fail` are never read
+  --> phase4-audit/bin/phase4-audit.rs:50:5
+   |
+49 | struct GateScanSummary {
+   |        --------------- fields in this struct
+50 |     certified: usize,
+   |     ^^^^^^^^^
+51 |     gate3_partial: usize,
+   |     ^^^^^^^^^^^^^
+52 |     rejected: usize,
+   |     ^^^^^^^^
+53 |     unknown_escalated: usize,
+   |     ^^^^^^^^^^^^^^^^^
+54 |     lexlean_ok: usize,
+   |     ^^^^^^^^^^
+55 |     lexlean_fail: usize,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: `oscal-gen` (bin "oscal-gen" test) generated 3 warnings (3 duplicates)
+warning: `phase4-audit` (bin "phase4-audit" test) generated 3 warnings
+warning: `phase4-audit` (bin "phase4-audit") generated 3 warnings (3 duplicates)
+warning: unused import: `TrustChainDeclaration`
+   --> phase4-audit/src/preservation_package.rs:191:63
+    |
+191 | ...ust_chain_declaration, TrustChainDeclaration};
+    |                           ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `phase4-audit` (lib test) generated 1 warning (run `cargo fix --lib -p phase4-audit --tests` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.05s
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s
