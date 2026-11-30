@@ -1,18 +1,18 @@
 {
   "git": {
     "branch": "main",
-    "head": "f1becbc8",
+    "head": "bb0671bb",
     "hooks_path": ".githooks",
     "remotes": [
-      "origin"
+      "prime-forge"
     ]
   },
-  "iso_time": "2026-11-29T20:20:09-05:00",
+  "iso_time": "2026-11-29T20:53:14-05:00",
   "profile": "fast",
   "suites": [
     {
       "detail": "cargo check exit 0; clippy exit 0; two named style lints allowed",
-      "duration": 12.895,
+      "duration": 1.22,
       "id": "HG-01",
       "name": "cargo check + clippy",
       "status": "PASS",
@@ -20,7 +20,7 @@
     },
     {
       "detail": "98 tests passed across 14 targets",
-      "duration": 2.902,
+      "duration": 1.892,
       "id": "HG-02",
       "name": "Harness tests",
       "status": "PASS",
@@ -44,7 +44,7 @@
     },
     {
       "detail": "pass: scope=90 sampled cases, all seven codes covered statement_divergence=0",
-      "duration": 1.729,
+      "duration": 1.235,
       "id": "HG-05",
       "name": "Replay identity",
       "status": "PASS",
@@ -52,7 +52,7 @@
     },
     {
       "detail": "pass: drift clean; executable samples and relative links pass",
-      "duration": 0.474,
+      "duration": 0.389,
       "id": "HG-06",
       "name": "Documentation gate",
       "status": "PASS",
@@ -60,7 +60,7 @@
     },
     {
       "detail": "8/8 self-test modules passed",
-      "duration": 7.112,
+      "duration": 4.437,
       "id": "HG-07",
       "name": "Gate self-tests",
       "status": "PASS",
@@ -68,7 +68,7 @@
     },
     {
       "detail": "ci topology: pass \u2014 6 required checks, report is sole PR writer",
-      "duration": 0.138,
+      "duration": 0.072,
       "id": "HG-08",
       "name": "CI topology",
       "status": "PASS",
@@ -76,7 +76,7 @@
     },
     {
       "detail": "template verify exit 0; 9/9 apps bound in apps/",
-      "duration": 79.397,
+      "duration": 45.536,
       "id": "HG-09",
       "name": "Template enforcement & fleet conformance",
       "status": "PASS",
@@ -84,7 +84,7 @@
     },
     {
       "detail": "compliance runner exit 0; 7/9 suites passed",
-      "duration": 2.496,
+      "duration": 1.781,
       "id": "HG-10",
       "name": "Compliance verification & authorization",
       "status": "PASS",
@@ -92,7 +92,7 @@
     }
   ],
   "target_directory": "/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge",
-  "timestamp": "20261129T202009",
+  "timestamp": "20261129T205314",
   "toolchain": {
     "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
     "kani": "Kani Rust Verifier 0.68.0 (cargo plugin)",
