@@ -1,0 +1,15 @@
+This LexLean has no declare command; the model is lowered here from its semantic snapshot.
+Took the model's semantic snapshot with LexLean as WebAssembly, in 107 ms.
+Asking Lean's kernel, in this process, to check every theorem of the model.
+This LexLean has no declare command; the model is lowered here from its semantic snapshot.
+Took the model's semantic snapshot with LexLean as WebAssembly, in 80 ms.
+Asking Lean's kernel, in this process, to check every theorem of the model.
+Writing the app's holo: the evaluator guest with the model's program. Nothing is compiled.
+ok       build, in 47189 ms
+  model      3 modules; 23 of 23 theorems proved by Lean's kernel in this process
+  contract   16 IDs, 16 scenarios, 0 authorities, 0 claims; 0 violations
+  artifact   app/.prism/build/phase-7-federation-boundary.holo (blake3:f51a12e15db25857eda36453d5f87a51fea1e3128ade5e00ad8795c68bdaae41)
+  vectors    8 of 8 acceptance vectors pass
+  holospace  open https://hologram-technologies.github.io/holospace-shell/space.html#app=blake3:f51a12e15db25857eda36453d5f87a51fea1e3128ade5e00ad8795c68bdaae41
+             and choose app/.prism/build/phase-7-federation-boundary.holo: the app runs there, in its own holospace, in your browser
+  carries    snapshot yes, sources yes, proof record yes

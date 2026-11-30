@@ -1,0 +1,14 @@
+[package]
+name = "pirtm-multiplicity-controls"
+version = "0.1.0"
+edition = "2021"
+description = "Empirical falsification controls: null models, arbitrary/prime relabeling (M7 / ADR-0172)"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+pirtm-multiplicity-resonance = { path = "../pirtm-multiplicity-resonance" }
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

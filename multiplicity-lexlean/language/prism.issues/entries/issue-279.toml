@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-279"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue279"
+
+[[form]]
+id = "issue-279"
+channel = "text"
+surface = "Capability sets, deny by default"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/holo-format", "label:stability/experimental"]
+
+[metadata]
+number = 279
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/279"
+created_at = "2026-10-23T12:38:34Z"
+updated_at = "2026-10-26T13:23:02Z"
+closed_at = "2026-10-26T13:22:44Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/holo-format", "stability/experimental"]
+body = "Data files granting a holo access to outbound hosts, stores and variables. Nothing is accessible until a permission allows it. A `default` set per holo; `allow-*` / `deny-*` entries.\n\n**Done when:** `prism run` with no capability file grants nothing; a denied import raises `CapabilityDeniedError`.\n**Precedent:** Tauri `permissions/` (\"commands are inaccessible until a permission allows them\"); Spin `allowed_outbound_hosts`, `key_value_stores`, `variables`.\n**Depends on:** WIT world as the holo's contract."

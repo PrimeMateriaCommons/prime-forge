@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-483"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue483"
+
+[[form]]
+id = "issue-483"
+channel = "text"
+surface = "docs: align v0.4 tag sequence with the implemented release branch"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 483
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/483"
+created_at = "2026-11-02T21:59:32Z"
+updated_at = "2026-11-02T22:45:25Z"
+closed_at = "2026-11-02T22:45:25Z"
+body = "The v0.4 runbook still instructs tagging main and treating the main-only development candidate as a release prerequisite. Merged #425 explicitly records the Oct 30 decision that v0.4.0 ships from release/v0.4, accepts release dispatch only on that branch, and states that the release path does not use sdk-candidate publication. #464 raised the conflicting instructions.\n\nAlign the runbook with that existing decision: freeze an exact release/v0.4 commit after focused fixes, qualify that commit using the actual release pipeline, preserve all source/installed/native/reproducibility evidence, and have Ilya (humuhumu33) tag the qualified SHA. Distinguish development candidates from release acceptance and rehearsal from publication. Do not merge newer main product scope into v0.4 or change any environment/protection policy. Record remaining publication prerequisites honestly.\n\nAcceptance: a reviewed documentation PR reconciles the operational sequence with #425 and current workflows, preserves Ilya's ownership, and does not claim the running diagnostic or previous-head evidence qualifies the final release. Related #194, #464."

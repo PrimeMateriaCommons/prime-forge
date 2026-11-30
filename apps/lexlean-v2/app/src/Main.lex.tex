@@ -1,0 +1,28 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{TargetSyntax}
+\importmodule{TargetSemantics}
+\importmodule{TargetOracle}
+\importmodule{ReasoningOracle}
+\importmodule{GradeOracle}
+\importmodule{BudgetOracle}
+\importmodule{PlannerOracle}
+\importmodule{ScreeningOracle}
+\importmodule{TargetFixtures}
+\importmodule{ReasoningFixtures}
+\importmodule{RustSyntax}
+\importmodule{RustSemantics}
+\importmodule{Gnaf}
+\importmodule{GnafFixtures}
+\importmodule{Certification}
+\importmodule{GnafCertificates}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: emptyProgram,
+  parameters: [],
+  result: TargetSyntax::Program,
+  body: (record TargetSyntax::Program {adts := (nil TargetSyntax::Adt), functions := (nil TargetSyntax::Function)})
+}
+\end{semanticmodule}
+\end{lexlean}

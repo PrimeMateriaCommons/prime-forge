@@ -1,0 +1,45 @@
+{
+  "app_count": 6,
+  "bundles": [
+    {
+      "app": "phase6-verdict",
+      "digest": "blake3:b1619276595e29e11f76fe1f8881e3105df19fa068d73fe34fece051112aab7f",
+      "holo_path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/phase6-verdict/dist/phase6-verdict.holo",
+      "size_bytes": 355951
+    },
+    {
+      "app": "phase-mirror",
+      "digest": "blake3:ceff09ca65007bbf50bf2a30b215f3ee6d847be4d8ad6e27296ac768367a676e",
+      "holo_path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/phase-mirror/dist/phase-mirror.holo",
+      "size_bytes": 3179342502
+    },
+    {
+      "app": "phase7-federation",
+      "digest": "blake3:ca0a6fdf92224982399b730e607909a97a2a3c5c78b47ce7ff972f4ea9ae4799",
+      "holo_path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/phase7-federation/dist/phase7-federation.holo",
+      "size_bytes": 330368
+    },
+    {
+      "app": "mnist",
+      "digest": "blake3:64f879ee68b515c77452029d3879d0d46a7f096be9bb8837f912f8cda32d6c67",
+      "holo_path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/mnist/dist/mnist.holo",
+      "size_bytes": 1762107
+    },
+    {
+      "app": "dataflow-policy",
+      "digest": "blake3:2d1d49b9d13b8165cd26cdeda85dfe93a8a0c4a111905adbe1d9ea4886ce5b13",
+      "holo_path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/dataflow-policy/dist/dataflow-policy.holo",
+      "size_bytes": 264004
+    },
+    {
+      "app": "advisory-bridge",
+      "digest": "blake3:942957f831b0c3a675dddd429de8b3f70b20fea353bc96606d16f3fc9e08a85a",
+      "holo_path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/advisory-bridge/dist/advisory-bridge.holo",
+      "size_bytes": 10971
+    }
+  ],
+  "governing_adr": "ADR-0010/ADR-0011",
+  "spec": "uor/fleet-release-manifest/v1",
+  "status": "RELEASE_QUALIFIED",
+  "timestamp": "2026-11-28T21:29:23.174584736+00:00"
+}

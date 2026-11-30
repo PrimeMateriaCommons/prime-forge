@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-631"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue631"
+
+[[form]]
+id = "issue-631"
+channel = "text"
+surface = "Design proposal: host effects for guests by replay, ranged fetch and key-value storage"
+canonical_source = true
+features = ["open", "label:kind/api-change", "label:priority/important-soon", "label:area/holo-format", "label:area/verify", "label:area/runtime-js", "label:stability/experimental"]
+
+[metadata]
+number = 631
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/631"
+created_at = "2026-11-12T10:51:20Z"
+updated_at = "2026-11-12T10:51:20Z"
+labels = ["kind/api-change", "priority/important-soon", "area/holo-format", "area/verify", "area/runtime-js", "stability/experimental"]
+body = "## Summary\n\nGive a holo's guest the two host effects an inference engine needs, a ranged fetch from an outbound host and key-value storage, without giving the guest imports. The guest uses the protocol the `Server` profile already has, `prismpm/host-effects/1` (SPEC 12.15): the pure root answers a turn with either `done` or `perform` an effect, the host performs it and calls again with the outcome. Each effect is granted through the existing capability set (`outbound-hosts`, `key-value-stores`), denied by default, and each outcome is recorded in the history, so a run replays without the network or the store.\n\nProposal file: `docs/proposals/<this issue>-guest-host-effects.md` in the pull request that implements it.\n\n## Motivation\n\nCapability grants in `prism.toml` are inert for holos: `core-wasm@1` imports nothing, and proposal 279 left open which interfaces a guest would import. Effects by replay need no import and no continuation state, and they already have a specified codec, budget and transcript format on main.\n\n### Goals\n\n1. `net.fetch-range` and `kv.get`/`kv.put` as declared effects of a holo, with request and result bounds in the model.\n2. Deny by default through `prism/capabilities/1`; a refusal is a typed error and is itself recorded.\n3. Histories that carry every effect outcome, so `replay` needs no host.\n\n### Non-goals\n\nGuest imports, the WASI interfaces of 279's unresolved question 1, streaming bodies.\n\n## Acceptance test\n\nA generated fixture holo that fetches a byte range from an allowed host and stores it, refused with a typed error when the host is not granted, and replayable from a recorded history.\n"

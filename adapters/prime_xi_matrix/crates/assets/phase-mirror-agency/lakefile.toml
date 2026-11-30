@@ -1,0 +1,8 @@
+name = "phase_mirror_agency_host"
+version = "0.1.0"
+defaultTargets = ["PhaseMirrorAgency"]
+
+[[lean_lib]]
+name = "PhaseMirrorAgency"
+srcDir = ".lexlean/build/2e84c353ebdeac89f11d9eb3a2b319243a963a42bcdafbdc97f41963c1919b00/modules"
+

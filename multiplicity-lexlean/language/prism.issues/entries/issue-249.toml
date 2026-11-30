@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-249"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue249"
+
+[[form]]
+id = "issue-249"
+channel = "text"
+surface = "JavaScript runtime for PrismPM artifacts: sdk/npm/prism-code loads .holo archives and browser closures, dispatches th..."
+canonical_source = true
+features = ["closed", "label:enhancement", "label:prism-code"]
+
+[metadata]
+number = 249
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/249"
+created_at = "2026-10-23T10:53:26Z"
+updated_at = "2026-10-23T12:55:18Z"
+closed_at = "2026-10-23T12:55:16Z"
+labels = ["enhancement", "prism-code"]
+body = "## Problem\n\nPrismPM generates two consumable artifacts for every application: the Hologram v4 `.holo` archive (`SPEC.md` §3, encoded by `holo/archive.rs` through `Foundation.Holo.V1.Wire`) and the six-file browser closure (`browser_build.rs`, `export-browser`). Nothing outside the Rust SDK and the browser oracle can open either. A JavaScript consumer that wants to run a shipped application, replay its acceptance vectors or read its provenance has to reimplement the byte layout from the spec, and nothing in this repository would notice when that layout changes.\n\nThe format authority, the fixtures and `just vv` live here, so the reader belongs here too: a change to `Wire.lex.tex`, `archive.rs`, `browser_build.rs` or the model document should break the JavaScript reader in the same PR.\n\n## Work\n\nAdd `sdk/npm/prism-code/`, the source of the npm package `prism-code` (its release is a separate issue), as a dependency-free ESM runtime for Node 22+ and browsers:\n\n- `src/archive.mjs`: `.holo` v4 reader (magic, u16 LE version 4, section table of u64 LE kind/offset/length, kinds 15 AppManifest, 8 Metadata, 14 Extension x2, 16 ContentBlob x4, 32-byte BLAKE3 footer).\n- `src/view.mjs`: HOLOVIEW v1 decoder and encoder (hologram-live ADR 018, big-endian).\n- `src/core.mjs`: Core-Wasm runner (`SPEC.md` §7: `memory`, `holo_alloc`, `holo_run`, packed `offset << 32 | length`, one fresh instance per request), the same loop as `text_cli/acceptance.mjs`.\n- `src/closure.mjs`: six-file closure loader anchored on `provenance.json` (`prismpm/browser-provenance/1`), verifying `model_id` and `adapter_wasm_sha256` against the files it is given.\n- `src/blake3.mjs`: vendored BLAKE3 so the footer, the blob labels and the kappas are verified, not trusted.\n- `load(source)` returning `kind`, `model`, `profile`, `limits`, `vectors`, `provenance`, `directory`, `identities`, `evidence`, `view`, `dispatch(bytes)` and `acceptance()`; `prism-code/node` adds `serve()` (static view plus `POST /_hologram/intent`) and `fromFile()`.\n- `test/*.test.mjs` on `node --test`, listed in `xtask` `audit_all` so `just validate` runs them: header and eight sections, guest has no imports and exactly the three exports, every `acceptance_vectors` entry byte-identical through `holo_run`, footer and labels equal BLAKE3 of their content, HOLOVIEW decodes to `app.css`, `app.js`, `index.html` with entry `index.html` and re-encodes byte for byte, extension JSON round-trips through the canonical encoder.\n- A committed reference archive under `fixtures/` (the released `Calculator.holo`, 24,801 bytes) so the test runs without a build.\n\n## Definition of done\n\nA JavaScript program can load a PrismPM-built `.holo` or closure, verify its identities, dispatch bytes through the modeled guest and replay its acceptance vectors, and PrismPM's own gate fails when the artifact layout drifts from the reader.\n\n## Acceptance criteria\n\n- `node --test sdk/npm/prism-code/test` passes on the committed `Calculator.holo` (22 vectors) and on a freshly built `examples/Calculator` tree.\n- The HOLOVIEW encoder reproduces the archive's view blob byte for byte from the three decoded files.\n- Footer and every blob label verify with the vendored BLAKE3, which itself passes the official BLAKE3 test vectors.\n- The reader refuses an archive whose version, section count, footer or label does not match, with a named error.\n- Zero runtime dependencies; `npm pack --dry-run` under 150 KB.\n\nNot in scope: producing a `.holo` from JavaScript, checking proofs, or the eight-stage pipeline the marketing site once showed. Mounting a HOLOVIEW in a browser (a service worker answering `/_hologram/intent`) is deferred to a later release.\n\nRelated: the npm release issue filed alongside this one; UOR-Foundation/prism-code's rename to `dataflow-policy`; #211 (this is not v0.4 scope, it consumes v0.4's artifacts).\n"

@@ -1,0 +1,5 @@
+{
+  "verdict": "noise",
+  "detail": "kani skipped by runner profile fast; not executed locally",
+  "failing": []
+}

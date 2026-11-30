@@ -1,0 +1,13 @@
+[package]
+name = "pirtm-energy"
+version = "0.1.0"
+edition = "2021"
+description = "Period-0 energy ledger E = V_pair - V_nuc and ground-state commit guard (D3 / ADR-0171)"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

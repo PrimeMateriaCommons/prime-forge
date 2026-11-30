@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-605"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue605"
+
+[[form]]
+id = "issue-605"
+channel = "text"
+surface = "LexLean: `linear_arithmetic` cannot prove properties of a long first-match judge; add a reflection proof form"
+canonical_source = true
+features = ["open", "label:kind/bug", "label:area/verify"]
+
+[metadata]
+number = 605
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/605"
+created_at = "2026-11-11T13:36:27Z"
+updated_at = "2026-11-11T13:44:49Z"
+labels = ["kind/bug", "area/verify"]
+body = "The `prism-app` profile offers one proof form for a property, the fixed `linear_arithmetic` script (`vendor/lexlean/src/backend/semantic.rs:1441`): unfold, split every `if`, close each case with `omega`. It works on small apps and fails on real ones.\n\nReproduction, Verdant Resonance's canonical module (7 fields, 35 rules, 15 properties, 46,960 bytes), PrismPM `25b426be`, Lean 4.32.1:\n\n- LexLean `check` passes with 0 diagnostics.\n- LexLean `verify` fails after about 5 minutes. The reported diagnostic is at `inv015Holds` and prints the unsolved goal, the whole 35-rule judge chain.\n- Re-running the same script outside LexLean, generated exactly as `semantic.rs` emits it: all 15 theorems fail in 16 s, each with \"omega could not prove the goal\" on one branch of the split chain. These are not timeouts. After the split, the branch that decides no longer carries the negations of the earlier rules' guards in a form `omega` uses.\n- The properties are true. A checker proved sound in Lean (below) and brute force over all 3,131,000 in-bounds inputs both find no counterexample.\n- A small app in the same format proves with the same script, so the format is not at fault.\n\nA route that does work: reflection. Prove once, generically, that a checker is sound, then prove a model by evaluating the checker on it.\n\n- `check_sound`: if `check rules props d los his ss = none`, then for every property and every in-bounds request, `breaks rules d p x = false`. The cell starts `ss` are a certificate; `check` re-verifies them and refuses wrong ones. Standard axioms only.\n- `checkK_sound`: the same for a structurally recursive search that the kernel can reduce.\n- `delta_sound_check`: if the old rules `pre ++ A ++ suf` satisfied every property, and `check` passes on the new rules `pre ++ B ++ suf` inside boxes that cover every request some rule of `A` or `B` matches, every property holds on the new rules.\n- On Verdant, `check … = none := by native_decide` then `check_sound` proves all 15 properties in about 5 s. Kernel-only `decide` with `checkK` on the whole model did not finish in 25 minutes (about 1.4 GB). Kernel proofs need block-sized obligations, which `delta_sound_check` provides.\n\nProposed design:\n\n- A generic, versioned Lean library of decision-fragment checkers shipped with the toolchain: the kernel data types (`Rule`, `Property`, `Cond`), `judge`, `breaks`, `check`, `checkK` and the three theorems above. It is proved once and identified by its own digest.\n- A proof form, for example `by_checker`, valid on a property theorem whose model lies in the decision fragment. LexLean lowers the module's rules, properties and bounds to the checker's data (it already knows the fragment), emits a theorem that the lowered `judge` equals the module's `judge` on in-bounds requests, and closes the property with `check_sound` plus an evaluation step.\n- The evaluation step is kernel `decide` on `checkK`, per box when the obligation is a box. `native_decide` is refused by LexLean's own audit (`vendor/lexlean/src/backend/lean.rs:2683`), so a compiled-evaluation route, if offered at all, must be a separate, explicitly named trust level.\n- A delta form, `by_checker_delta parent`, that takes a parent proof and the changed rule run, and discharges `delta_sound_check`'s hypotheses (see UOR-Foundation/PrismPM#604, moving the box cover into the kernel).\n\nAcceptance criteria:\n\n- Verdant's canonical module verifies through `by_checker` with no per-property `linear_arithmetic`; the build log states the proof route and its axioms.\n- A planted defect (rule2's proximity limit changed from 20 to 60) is refused, naming the broken properties.\n- The equality between the lowered `judge` and the module's `judge` is a Lean theorem, not a tested translation.\n- Small apps can still use `linear_arithmetic`.\n\nRelated: the property-proof gap is behind the `prism-app` profile offering only `linear_arithmetic` (UOR-Foundation/PrismPM#228 lists earlier profile gaps). The proof predicate in UOR-Foundation/PrismPM#266 should name the checker library's digest in its TCB.\n\n"

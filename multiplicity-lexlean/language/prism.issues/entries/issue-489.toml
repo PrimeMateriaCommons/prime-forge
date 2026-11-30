@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-489"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue489"
+
+[[form]]
+id = "issue-489"
+channel = "text"
+surface = "ci: trigger full release rehearsal on release branch updates"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 489
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/489"
+created_at = "2026-11-03T04:31:32Z"
+updated_at = "2026-11-03T07:48:52Z"
+closed_at = "2026-11-03T07:48:52Z"
+body = "Final release qualification cannot be launched with currently available Actions dispatch access. Add an ordinary repository push trigger on release/v0.4 that runs the complete existing release workflow as a rehearsal. Branch pushes must force version0.4.0, rehearsal=true and publish-crates=false, keep every source/installed/native/image/reproducibility gate, and preserve exact signer source/ref/event bindings. Tag/explicit dispatch publication semantics remain unchanged. Document the new final merge SHA and qualification process. User explicitly requested adding a trigger. Related #464; tag ownership is not a gate."

@@ -1,0 +1,102 @@
+\input{adr-common}
+
+\title{ADR-TH-0009: Gate Self-Tests and Falsification Discipline}
+\date{2026-11-25}
+\author{PRIME Engineering Record}
+
+\begin{document}
+\maketitle
+
+\statusline
+\boundaryline
+\relatedline{ADR-TH-0003; ADR-TH-0004; ADR-TH-0005; ADR-TH-0006; ADR-TH-0008}
+
+\section{Context}
+
+A gate can be green for the wrong reason. It can be commented out, run with the
+wrong features, compare against a stale baseline, skip a case, or simply return
+zero. A gate that has never been shown to fail is indistinguishable from a gate
+that cannot fail.
+
+This ADR makes self-test evidence a precondition for making any gate required.
+
+\section{Decision drivers}
+
+\begin{enumerate}
+  \item Every gate must have a planted defect that it reliably rejects.
+  \item The fixed state must then pass the same gate.
+  \item Logs must name the failed property, benchmark, case, or file.
+  \item Self-test evidence must be stored in PRIME with the gate definition.
+  \item No advisory-only or commented-out gate may be counted as coverage.
+\end{enumerate}
+
+\section{Decision}
+
+\subsection{Self-test register}
+
+\begin{center}
+\begin{tabular}{p{3.2cm}p{5.0cm}p{5.5cm}}
+\toprule
+Gate & Planted defect & Required observation \\
+\midrule
+Kani & An \code{assert!} false for some symbolic input & Kani fails; harness name and failed property appear in log \\
+Criterion & A deliberate slowdown beyond threshold & Exit 1; benchmark named; 95\% CI reported \\
+Criterion config & Missing or invalid baseline & Exit 2; configuration item named; never reported as pass \\
+Replay & Selector precedence corrupted, for example impassable moved after witnessed & \code{divergenceCount} nonzero or coverage assertion fails \\
+Replay identity & Wrong holo \code{blake3} supplied & Digest comparison fails and names expected and observed values \\
+Documentation & Undocumented public symbol or stale generated copy & Drift job fails and names the drifted file \\
+Report & Synthetic regression on a later push & Existing comment is updated, not duplicated; failing section named \\
+CI topology & Required check temporarily removed & Branch protection simulation shows merge would be allowed; test must fail \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Rule}
+
+A gate is not required in branch protection until its self-test record exists in
+PRIME and shows both states:
+
+\begin{enumerate}
+  \item planted defect present: gate fails with the expected named item;
+  \item defect removed: same gate passes.
+\end{enumerate}
+
+The self-test record includes the command, exit code, relevant log excerpt,
+tool version, and a reference to the gate definition.
+
+\subsection{Prohibited patterns}
+
+\begin{itemize}
+  \item A commented-out CI job counted as coverage.
+  \item A gate whose only success evidence is a green badge.
+  \item A threshold or baseline changed until a known defect passes.
+  \item A replay that reports agreement without checking artifact identity.
+  \item A docs gate that is advisory while the branch is protected by other checks.
+\end{itemize}
+
+\section{Acceptance criteria}
+
+\begin{enumerate}
+  \item Each required gate has a corresponding planted-defect record inside PRIME.
+  \item Each record demonstrates fail-then-pass for the same gate definition.
+  \item Each failure log names the item that caused failure.
+  \item No prohibited pattern appears in the workflow or gate scripts.
+\end{enumerate}
+
+\section{Consequences}
+
+\begin{itemize}
+  \item A gate that passes for the wrong reason is caught before it blocks others.
+  \item Reviewers can distinguish real coverage from decorative coverage.
+  \item Gate changes require re-running the relevant planted defect.
+  \item Maintenance cost is higher, but the resulting signal is trustworthy.
+\end{itemize}
+
+\section{Relation to the planted Phase 7 controls}
+
+The Phase 7 record already contains planted defect classes for witness
+soundness, federation safety or refusal, selector precedence or refusal, and
+the Rust-to-Prism bridge. This ADR generalizes that discipline to the harness
+itself; it does not claim those defect classes establish generation-level DDC.
+
+\end{document}

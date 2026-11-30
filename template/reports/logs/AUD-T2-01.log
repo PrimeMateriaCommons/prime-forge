@@ -1,0 +1,21 @@
+[TEST] Testing deterministic cone root hash computation...
+  -> Deterministic computation PASSED: h(s) = sha256:d688fd59cce3ce53f47b24ac0ae4255360daea40995ae81ae9f1fd44186822c3
+[TEST] Testing emission under default empty-set admitted cone...
+  -> Pure module (empty cone) EMISSION PASSED.
+  -> Non-empty cone correctly REFUSED under default empty set: [T1-REFUSAL-CONE-VIOLATION] Module 'ClassicalMath' violates admitted cone. Admitted: set(), Found: {'Classical.choice'} (reason_class: semantic_violation)
+[TEST] Testing emission under custom admitted cone...
+  -> Admitted subset module EMISSION PASSED.
+  -> Unadmitted axiom module correctly REFUSED: [T1-REFUSAL-CONE-VIOLATION] Module 'ViolatingCore' violates admitted cone. Admitted: {'Prime.silence_default', 'Prime.neutrality'}, Found: {'Prime.silence_default', 'Classical.choice'} (reason_class: semantic_violation)
+[TEST] Testing T2 failure edges and emission atomicity...
+  -> Malformed TOML fail-closed refusal PASSED.
+  -> Missing admitted_root_hash fail-closed refusal PASSED.
+  -> Atomicity check PASSED: No partial output written on refusal.
+  -> Batch fault-isolation check PASSED: Sibling valid module emits with diagnostic refusal for invalid module.
+[TEST] Testing Class C parser guarantee (syntactic boundary for Option 2)...
+  -> Explicit theorem module accepted as in_class_c = True.
+  -> Wildcard open correctly rejected to scan_status: scanned.
+  -> Unsafe directive correctly rejected to scan_status: scanned.
+  -> Ambient instance correctly rejected to scan_status: scanned.
+  -> Transitive ambient instance in local import correctly rejected to scan_status: scanned.
+
+All Milestone T2 / M2 acceptance tests PASSED successfully.

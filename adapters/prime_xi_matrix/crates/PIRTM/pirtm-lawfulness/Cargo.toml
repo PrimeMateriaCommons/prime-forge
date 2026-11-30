@@ -1,0 +1,13 @@
+[package]
+name = "pirtm-lawfulness"
+version = "0.1.0"
+edition = "2021"
+description = "Multiplicity Substrate Lawfulness Architecture, QLM mod-24 filter, and residual drift suppression (ADR-0175)"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

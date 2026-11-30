@@ -1,0 +1,14 @@
+{
+  "name": "prime-advisory-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Loopback-only advisory model bridge for PRIME; model drafts never become verdicts.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

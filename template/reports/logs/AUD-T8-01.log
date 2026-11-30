@@ -1,0 +1,17 @@
+{
+  "release_tag": "v1.0.0-rc2",
+  "artifacts": {
+    "holo_archive": {
+      "digest": "sha256:97866a64deba7233f55fff8aefa78044665e88fbc19fbb54772fbccfea2c1ba6",
+      "file": "uor-prism-template-1.0.0.holo",
+      "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/dist/uor-prism-template-1.0.0.holo",
+      "size_bytes": 71494
+    },
+    "npm_tarball": {
+      "digest": "sha256:97866a64deba7233f55fff8aefa78044665e88fbc19fbb54772fbccfea2c1ba6",
+      "file": "uor-prism-template-1.0.0.tgz",
+      "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/dist/uor-prism-template-1.0.0.tgz",
+      "size_bytes": 71494
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"argv":["env","lean","audit/LexLeanExample.NatAddZero.lean"],"executable_sha256":"test-sha256-nat-add-zero","exit_code":0,"module":"LexLeanExample.NatAddZero","stderr":"","stderr_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"'NatAddZero.add_zero' does not depend on any axioms\n","stdout_sha256":"test-stdout-sha256","tool":"lean"}

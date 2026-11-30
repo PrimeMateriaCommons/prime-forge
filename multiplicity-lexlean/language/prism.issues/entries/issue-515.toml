@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-515"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue515"
+
+[[form]]
+id = "issue-515"
+channel = "text"
+surface = "Prism-code controller and threat fixtures bind a stale application digest"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 515
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/515"
+created_at = "2026-11-04T17:40:23Z"
+updated_at = "2026-11-04T17:40:23Z"
+body = "The CT-02 prism-code fixture and its threat-model counterpart fail before their intended checks on `codex/file-backed-workbench` at `e6119be0658fa964237d31db58deb4a8a9265c92`, and on the allocator branch layered above it.\n\nBoth `tests/fixtures/controller/ct-02-prism-code-model/project/src/System.lex.tex` and `tests/fixtures/threat-model/tm-01-prism-code/project/src/System.lex.tex` bind `sha256:03ee15000c55a13e3fe75311655eccc5c5d193b3ef04b4996402f900fc6aa2af` in the browser system profile and manifest. The current imported application projects to `sha256:49acd8c1eb95491b761ceaf36ee0f50a264b9ef8590094bba7f3f9d87fe4318a`. `prismpm --project <fixture>/project --json check` therefore correctly refuses both with PP2101, while their case contracts require success.\n\nThis also prevents the threat-model fixture from reaching its OSCAL byte comparison. The failure was reproduced locally with the pinned LexLean toolchain and the current SDK CLI, matching the inherited fixture failure reported in #508.\n\nUpdate the two authored bindings to the independently verified current application identity, preserve the exact system/manifest relationship, and verify that the existing OSCAL artifact bytes still match. PP2101, expected success, and artifact assertions should remain enforced. This is a fixture repair; no product feature or relaxed digest validation is needed."

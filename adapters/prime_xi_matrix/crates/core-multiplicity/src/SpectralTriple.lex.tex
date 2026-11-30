@@ -1,0 +1,96 @@
+\begin{lexlean}{SpectralTriple}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: MetricRealizabilityVerdict,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: realizable, fields: []},
+    {name: singularObstruction, fields: []}
+  ]
+}
+
+inductive{
+  name: MultiplicityTopology,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: unliftedC3, fields: []},
+    {name: liftedC6, fields: []}
+  ]
+}
+
+definition{
+  name: evaluateGramDeterminant,
+  parameters: [d12 : Nat, d13 : Nat, d23 : Nat],
+  result: Nat,
+  body: (let d12_sq : Nat := (prim multiply d12 d12 : Nat); (let d13_sq : Nat := (prim multiply d13 d13 : Nat); (let d23_sq : Nat := (prim multiply d23 d23 : Nat); (let sum_sq : Nat := (d12_sq + d13_sq); (let cross : Nat := (if (d23_sq <=? sum_sq) then (prim subtract sum_sq d23_sq : Nat) else 0); (let cross_sq : Nat := (prim multiply cross cross : Nat); (let prod_sq : Nat := (prim multiply d12_sq d13_sq : Nat); (let det_pos : Nat := (prim multiply 4 prod_sq : Nat); (if (cross_sq <=? det_pos) then (prim subtract det_pos cross_sq : Nat) else 0))))))))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateMultiplicityLiftedDistance,
+  parameters: [d12 : Nat, d23 : Nat],
+  result: Nat,
+  body: (d12 + d23),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateChannelDecoupling,
+  parameters: [cross_elements : Nat],
+  result: Bool,
+  body: (cross_elements =? 0),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateTriangleCheck,
+  parameters: [d12 : Nat, d13 : Nat, d23 : Nat],
+  result: Bool,
+  body: (let c1 : Bool := (d13 <=? (d12 + d23)); (let c2 : Bool := (d12 <=? (d13 + d23)); (let c3 : Bool := (d23 <=? (d12 + d13)); (c1 && (c2 && c3))))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: collinear_gram_determinant_is_zero,
+  parameters: [],
+  statement: ((evaluateGramDeterminant 3 7 4) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: euclidean_gram_determinant_is_positive,
+  parameters: [],
+  statement: ((evaluateGramDeterminant 3 5 4) = 576),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: multiplicity_lifted_distance_is_collinear,
+  parameters: [],
+  statement: ((evaluateMultiplicityLiftedDistance 3 4) = 7),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: c6_channel_cross_resolvent_is_isolated,
+  parameters: [],
+  statement: ((evaluateChannelDecoupling 0) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: metric_triangle_satisfied_c3,
+  parameters: [],
+  statement: ((evaluateTriangleCheck 3 5 4) = true),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

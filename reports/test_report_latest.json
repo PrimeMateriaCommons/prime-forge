@@ -1,0 +1,160 @@
+{
+  "boundary": {
+    "current_chain_verdict": "NOT_EVALUATED",
+    "holo_regenerated": "no",
+    "machine_usability": "NOT_ESTABLISHED"
+  },
+  "evidence_dir": "/run/media/multiplic/AGI/prismagi/mount/prime-forge/reports/evidence/20261129T200015",
+  "git": {
+    "branch": "unknown",
+    "head": "unknown",
+    "hooks_path": ".githooks",
+    "remotes": [
+      "origin"
+    ]
+  },
+  "iso_time": "2026-11-29T20:00:15-05:00",
+  "not_established": [
+    "generation-level diverse double-compilation",
+    "receipt soundness",
+    "consumer verifier correctness",
+    "license legality",
+    "governance approval",
+    "a real boundary crossing",
+    "an eighth VerdictKind"
+  ],
+  "profile": "fast",
+  "schema": "prime/local-harness-report/1",
+  "suites": [
+    {
+      "detail": "cargo check exit 0; clippy exit 0; two named style lints allowed",
+      "duration": 0.521,
+      "id": "HG-01",
+      "name": "cargo check + clippy",
+      "status": "PASS",
+      "target": "cd crates && cargo check --workspace --all-targets && cargo clippy ..."
+    },
+    {
+      "detail": "98 tests passed across 14 targets",
+      "duration": 1.419,
+      "id": "HG-02",
+      "name": "Harness tests",
+      "status": "PASS",
+      "target": "cd crates && cargo test -p phase6-audit -p phase7-federation"
+    },
+    {
+      "detail": "skipped by runner profile fast",
+      "duration": 0.0,
+      "id": "HG-03",
+      "name": "Kani proofs",
+      "status": "NOISE",
+      "target": "bash scripts/run-kani-gate.sh"
+    },
+    {
+      "detail": "skipped by runner profile fast",
+      "duration": 0.0,
+      "id": "HG-04",
+      "name": "Criterion performance gate",
+      "status": "NOISE",
+      "target": "bash scripts/run-performance-gate.sh"
+    },
+    {
+      "detail": "pass: scope=90 sampled cases, all seven codes covered statement_divergence=0",
+      "duration": 0.989,
+      "id": "HG-05",
+      "name": "Replay identity",
+      "status": "PASS",
+      "target": "bash scripts/run-replay-gate.sh"
+    },
+    {
+      "detail": "pass: drift clean; executable samples and relative links pass",
+      "duration": 0.305,
+      "id": "HG-06",
+      "name": "Documentation gate",
+      "status": "PASS",
+      "target": "bash scripts/run-docs-gate.sh"
+    },
+    {
+      "detail": "8/8 self-test modules passed",
+      "duration": 4.356,
+      "id": "HG-07",
+      "name": "Gate self-tests",
+      "status": "PASS",
+      "target": "python3 <self-test modules> -v"
+    },
+    {
+      "detail": "ci topology: pass \u2014 6 required checks, report is sole PR writer",
+      "duration": 0.082,
+      "id": "HG-08",
+      "name": "CI topology",
+      "status": "PASS",
+      "target": "python3 scripts/check_ci_topology.py"
+    },
+    {
+      "detail": "template verify exit 0; 9/9 apps bound in apps/",
+      "duration": 35.662,
+      "id": "HG-09",
+      "name": "Template enforcement & fleet conformance",
+      "status": "PASS",
+      "target": "cargo xtask verify-template && scan apps/*"
+    },
+    {
+      "detail": "compliance runner exit 0; 7/9 suites passed",
+      "duration": 2.039,
+      "id": "HG-10",
+      "name": "Compliance verification & authorization",
+      "status": "PASS",
+      "target": "python3 compliance/run_tests.py"
+    }
+  ],
+  "summary": {
+    "failed": 0,
+    "passed": 8,
+    "skipped": 2,
+    "status": "PASS_WITH_SKIPS",
+    "total": 10
+  },
+  "surfaces": [
+    {
+      "detail": "kani skipped by runner profile fast; not executed locally",
+      "evidence_file": "kani.json",
+      "failing": [],
+      "section": "Verification",
+      "status": "NOISE",
+      "verdict": "noise"
+    },
+    {
+      "detail": "performance skipped by runner profile fast; not executed locally",
+      "evidence_file": "performance.json",
+      "failing": [],
+      "section": "Performance",
+      "status": "NOISE",
+      "verdict": "noise"
+    },
+    {
+      "detail": "scope=90 sampled cases, all seven codes covered statement_divergence=0",
+      "evidence_file": "replay.json",
+      "failing": [],
+      "section": "Agreement",
+      "status": "PASS",
+      "verdict": "pass"
+    },
+    {
+      "detail": "drift clean; executable samples and relative links pass",
+      "evidence_file": "docs.json",
+      "failing": [],
+      "section": "Documentation",
+      "status": "PASS",
+      "verdict": "pass"
+    }
+  ],
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/prime-forge",
+  "timestamp": "20261129T200015",
+  "toolchain": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "kani": "Kani Rust Verifier 0.68.0 (cargo plugin)",
+    "node": "v26.3.1",
+    "python": "Python 3.15.2",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  }
+}

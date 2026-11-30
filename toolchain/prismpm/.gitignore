@@ -1,0 +1,48 @@
+# Build and target output
+/target/
+**/target/
+
+# Prism and LexLean build roots
+.prism/
+**/.prism/
+.lexlean/
+**/.lexlean/
+
+# Lake build artifacts
+.lake/
+**/.lake/
+
+# Release assembly
+/release/
+/.sdk-gate-evidence/
+/.native-equivalence/
+
+# Compiler and generator output is confined to the build roots above. Do not
+# ignore by extension: immutable upstream conformance corpora may legitimately
+# contain C, IR, generated Rust, Lean object, or `.out` fixture files, and a
+# fresh clone must preserve their byte-complete trees.
+
+# The sole reviewed generated-output exception. Its manifest binds every
+# generated Lean file to source, compiler semantics, and exact hashes.
+!/tests/golden/stdlib/
+!/tests/golden/stdlib/**
+
+# Editor and OS
+/sdk/oracles/node_modules/
+/sdk/npm/*/node_modules/
+/scripts/release-please-dry-run/node_modules/
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+.claude/
+
+# These directories are immutable upstream source, not local editor state.
+!/standards/oracles/openid-conformance-suite-3e09b13b/.claude/
+!/standards/oracles/openid-conformance-suite-3e09b13b/.claude/**
+!/standards/oracles/openid-conformance-suite-3e09b13b/.idea/
+!/standards/oracles/openid-conformance-suite-3e09b13b/.idea/**
+
+# Output of sdk/docs/generate.mjs (the docs site). Never committed.
+/build/

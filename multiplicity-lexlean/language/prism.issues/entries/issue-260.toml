@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-260"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue260"
+
+[[form]]
+id = "issue-260"
+channel = "text"
+surface = "Vocabulary page: Prism nouns mapped to Docker's"
+canonical_source = true
+features = ["closed", "label:kind/documentation", "label:priority/important-soon", "label:area/docs"]
+
+[metadata]
+number = 260
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/260"
+created_at = "2026-10-23T12:37:05Z"
+updated_at = "2026-10-23T21:09:02Z"
+closed_at = "2026-10-23T20:12:35Z"
+labels = ["kind/documentation", "priority/important-soon", "area/docs"]
+body = "One page mapping Prism nouns to the Docker nouns developers know: model = Dockerfile, holo = image, section fingerprint = digest, prismpm.lock = pinned base, prism-code = runtime, registry = registry. Also fixes the vocabulary for everything below.\n\n**Done when:** page published; every later issue links it; the Lovable site hero uses the same nouns.\n**Precedent:** Docker overview's five nouns and five verbs.\n**Depends on:** none."

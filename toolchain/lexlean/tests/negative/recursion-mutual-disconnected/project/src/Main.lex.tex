@@ -1,0 +1,45 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: first,
+  parameters: [number : Nat],
+  result: Nat,
+  body: (match number
+    | Nat.zero => 0
+    | Nat.succ previous => call{arguments: [previous], function: second}),
+  mutual: Pairs,
+  recursive_argument: number
+}
+
+definition{
+  name: second,
+  parameters: [number : Nat],
+  result: Nat,
+  body: (match number
+    | Nat.zero => 0
+    | Nat.succ previous => call{arguments: [previous], function: first}),
+  mutual: Pairs,
+  recursive_argument: number
+}
+
+definition{
+  name: third,
+  parameters: [number : Nat],
+  result: Nat,
+  body: (match number | Nat.zero => 0 | Nat.succ previous => (fourth previous)),
+  mutual: Pairs,
+  recursive_argument: number
+}
+
+definition{
+  name: fourth,
+  parameters: [number : Nat],
+  result: Nat,
+  body: (match number | Nat.zero => 0 | Nat.succ previous => (third previous)),
+  mutual: Pairs,
+  recursive_argument: number
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,110 @@
+\begin{lexlean}{AI}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{pt.titles@1.0.0}
+\importmodule{Core}
+\title{Post Trauma Physics}
+\begin{semanticmodule}
+inductive{
+  name: Witness,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: none, fields: []},
+    {name: lean, fields: [Nat]},
+    {name: kani, fields: [Nat]},
+    {name: zkpcc, fields: [Nat]},
+    {name: human, fields: [Nat]}
+  ]
+}
+
+definition{
+  name: witnessValid,
+  parameters: [w : Witness],
+  result: Bool,
+  body: (match w
+    | Witness.none => false
+    | Witness.lean witness_id => true
+    | Witness.kani witness_id => true
+    | Witness.zkpcc witness_id => true
+    | Witness.human witness_id => true),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: submit,
+  parameters: [w : Witness],
+  result: Bool,
+  body: (witnessValid w),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: jsrBreaker,
+  parameters: [rho : Nat],
+  result: Bool,
+  body: (950000 <=? rho),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: pauseAI,
+  parameters: [e : Nat],
+  result: Bool,
+  body: (e <? 300000),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: ai_action_requires_witness,
+  parameters: [],
+  statement: ((submit (ctor Witness.none)) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: lean_witness_accepted,
+  parameters: [],
+  statement: ((submit (ctor Witness.lean 1)) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: kani_witness_accepted,
+  parameters: [],
+  statement: ((submit (ctor Witness.kani 2)) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: jsr_breaker_trips_at_threshold,
+  parameters: [],
+  statement: ((jsrBreaker 950000) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: jsr_breaker_below_threshold,
+  parameters: [],
+  statement: ((jsrBreaker 949999) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: low_capacity_pauses_ai,
+  parameters: [],
+  statement: ((pauseAI 299999) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: capacity_floor_does_not_pause_ai,
+  parameters: [],
+  statement: ((pauseAI 300000) = false),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

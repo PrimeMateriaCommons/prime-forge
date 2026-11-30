@@ -1,0 +1,44 @@
+# Rust build outputs
+target/
+**/target/
+Cargo.lock
+
+# Node dependencies and build artifacts
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Formal verification caches
+.lake/
+**/.lake/
+.lexlean/
+**/.lexlean/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.log
+
+# Large packaging archives
+*.zip
+*.tar.gz
+*.iso
+*.bin

@@ -1,0 +1,41 @@
+spec = "lexlean/project/1"
+name = "pirtm"
+language = "1.2"
+module_prefix = "PIRTM"
+source_roots = ["lean"]
+entrypoints = [
+  "lean/PIRTM/Core/Types.lean",
+  "lean/PIRTM/Core/Expr.lean",
+  "lean/PIRTM/Core/Registry.lean",
+  "lean/PIRTM/Core/CRMF.lean",
+  "lean/PIRTM/Invariants/WitnessBijection.lean",
+  "lean/PIRTM/Invariants/EnvelopeIntegrity.lean",
+  "lean/PIRTM/Invariants/SignatureValidity.lean",
+  "lean/PIRTM/Invariants/ContractivityBound.lean",
+  "lean/PIRTM/Tests/Invariants.lean",
+]
+build_root = ".lexlean"
+lockfile = "lexlean.lock"
+lean_workspace = "."
+lean_toolchain = "leanprover/lean4:v4.14.0-rc2"
+
+[[lexicon_source]]
+package = "lexlean.std.nat"
+kind = "builtin"
+
+[[lexicon_source]]
+package = "lexlean.std.bool"
+kind = "builtin"
+
+[limits]
+max_file_bytes = 4194304
+max_total_source_bytes = 67108864
+max_primitive_atoms = 2000000
+max_token_lattice_edges = 4000000
+max_parse_states = 4000000
+max_ir_nodes = 2000000
+max_scope_depth = 1024
+max_import_depth = 128
+max_diagnostics = 256
+max_child_output_bytes = 16777216
+child_timeout_ms = 300000

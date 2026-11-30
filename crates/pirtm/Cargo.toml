@@ -1,0 +1,53 @@
+[package]
+name = "pirtm"
+version.workspace = true
+edition = "2021"
+authors.workspace = true
+license.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[dependencies]
+thiserror = "1.0"
+num-rational = { version = "0.4", features = ["serde"] }
+num-bigint = { version = "0.4", features = ["serde"] }
+num-traits = "0.2"
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+sha2 = "0.10"
+clap = { workspace = true }
+
+[dev-dependencies]
+kani-verifier = "0.68"
+
+[features]
+default = []
+kani = []
+
+[package.metadata.oscal]
+component_title = "PIRTM LaTeX Mathematical Frontend & AST Lowering"
+
+[[package.metadata.oscal.controls]]
+id = "PRIME-MATH-01"
+required_tier = "test"
+evidence = ["cargo_test"]
+
+[[package.metadata.oscal.controls]]
+id = "PRIME-MATH-02"
+required_tier = "symbolic"
+evidence = ["cargo_test", "kani"]
+
+[[package.metadata.oscal.controls]]
+id = "PRIME-MATH-03"
+required_tier = "formal_kernel"
+evidence = ["lean", "lake_build"]
+
+[[bin]]
+name = "pirtm"
+path = "bin/pirtm.rs"
+
+[[test]]
+name = "kani_harnesses"
+path = "tests/kani/harnesses.rs"
+required-features = ["kani"]

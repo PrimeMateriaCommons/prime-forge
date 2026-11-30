@@ -1,0 +1,60 @@
+\begin{lexlean}{Deficit}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{pt.titles@1.0.0}
+\importmodule{Core}
+\title{Post Trauma Physics}
+\begin{semanticmodule}
+definition{
+  name: deficit,
+  parameters: [load : Nat, capacity : Nat, drift : Nat],
+  result: Nat,
+  body: (if (load <=? capacity) then drift else ((prim subtract load capacity : Nat) + drift)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: drift2,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (a + b),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: deficit_within_capacity_is_drift,
+  parameters: [],
+  statement: ((deficit 100 100 7) = 7),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: deficit_above_capacity_adds_excess,
+  parameters: [],
+  statement: ((deficit 120 100 5) = 25),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: deficit_below_capacity_ignores_excess,
+  parameters: [],
+  statement: ((deficit 80 100 7) = 7),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: drift_zero,
+  parameters: [],
+  statement: ((drift2 0 0) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: drift_additive,
+  parameters: [],
+  statement: ((drift2 3 4) = 7),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-630"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue630"
+
+[[form]]
+id = "issue-630"
+channel = "text"
+surface = "Design proposal: binary application profile with inputs referenced by digest"
+canonical_source = true
+features = ["open", "label:kind/api-change", "label:priority/important-soon", "label:area/holo-format", "label:area/runtime-js", "label:area/spec", "label:stability/experimental"]
+
+[metadata]
+number = 630
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/630"
+created_at = "2026-11-12T10:51:18Z"
+updated_at = "2026-11-12T10:51:18Z"
+labels = ["kind/api-change", "priority/important-soon", "area/holo-format", "area/runtime-js", "area/spec", "stability/experimental"]
+body = "## Summary\n\nA profile beside `prismpm/text-application/1` for binary requests and responses: `prismpm/binary-application/1`. Large inputs are named in the request by content address (BLAKE3 and SHA-256, as everywhere in Prism); the host resolves the bytes and the guest sees them only after both digests match. Memory limits (pages, stack, request, response, resolved-input total) are declared in the model. Acceptance vectors keep the same discipline, with the referenced inputs carried by digest beside them. The profile declares either guest world, `core-wasm@1` (stateless) or `core-wasm@2` (sessions, see #629).\n\nProposal file: `docs/proposals/<this issue>-binary-application.md` in the pull request that implements it.\n\n## Motivation\n\nThe text profiles carry one bounded UTF-8 line each way. A model runner needs binary tensors in and out, and inputs (weights, tokenizers) far larger than any request, named by digest so a history stays small and replayable.\n\n### Goals\n\n1. Binary requests and responses with model-declared bounds; no UTF-8 rule.\n2. Inputs by content address, resolved and checked by the host before the guest runs; a mismatch is a typed error and the guest never runs.\n3. Declared memory limits checked at build and at load.\n4. Acceptance vectors and histories that name inputs by digest.\n\n### Non-goals\n\nFetching inputs from the network (host effects, separate proposal), a browser View for binary data.\n\n## Acceptance test\n\nA generated fixture holo that takes two byte tensors by digest and returns their int8 dot product, with a vector that fails when one input byte is flipped.\n"

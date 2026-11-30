@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-521"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue521"
+
+[[form]]
+id = "issue-521"
+channel = "text"
+surface = "Remove repeated SDK construction and serial v0.4 release gates"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 521
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/521"
+created_at = "2026-11-04T20:20:44Z"
+updated_at = "2026-11-04T20:20:44Z"
+body = "## Observed failure and target\n\nThe v0.4 rehearsal [41872713783](https://github.com/UOR-Foundation/PrismPM/actions/runs/41872713783) completed with failure at source `c30276799786c1c9093d4740f41d6376180b8567`. Seven source shards failed while independently constructing the SDK because pinned Debian snapshot packages returned HTTP 503. The conformance source shard succeeded. The ho-oc focus qualification was never reached, and all downstream acceptance/publication stages were skipped. This is not evidence of a repeated focus assertion failure.\n\nImplement the release-strategy correction on `release/v0.4` before another complete rehearsal. Preserve original evidence, pins, acceptance owners and final publication requirements. Refs #194, #211 and #464; this issue does not close those release/consumer obligations.\n\n## Desired release graph\n\n1. Run cheap closed policy/input-contract checks, then construct the same-source SDK supply once per native architecture. Authenticate one private input closure per owned build set, retain before/after custody checks, and reuse common construction stages only within that owned set. Keep all six product identities and the native CLI archive.\n2. Make the exact immutable SDK index/platform/config/signature available to the original source owners in their actual execution daemon. A construction receipt is not acceptance. Never substitute an unverified mutable tag or cached test result.\n3. Fan out independent source, installed, product, browser/library, native and reproducibility owners as soon as their actual inputs exist, under a measured combined runner/disk budget. Preserve every original source part, installed part and semantic negative. Remove dependency edges that merely serialize independent owners, not substantive gates.\n4. Keep a fail-closed final fan-in for all original logical gates and publication prerequisites. Rehearsals still suppress final release assets, discovery aliases and Cargo publication. No cross-run rehearsal-to-tag acceptance reuse in this change.\n\n## Acquisition and reproducibility requirements\n\n- Add bounded status-aware retry for genuinely transient HTTP acquisition failures, preserving exact pinned HTTPS URLs, byte/time/attempt limits and archive/member digests. Do not retry all curl exit 22 failures, integrity failures, authentication failures or permanent missing objects. Failed partial downloads must never become accepted input.\n- Reproducibility retains two independently owned cold roots/builders per architecture, with no production or cross-root cache import. Common stages may be shared only inside each independent root. Preserve all six products/twelve product-platform comparisons and existing raw-layer/custody mutants.\n- Prefer fresh singleton OCI directories per product pair to avoid duplicate tar/layout storage, but first verify equivalence with the actual pinned exporter. Retain both original A/B layouts through the existing verifier's final custody sweep; persist the result before disposing only of that owned pair. If measured disk/time limits do not support batching, retain smaller repro shards rather than weaken independence or deadlines.\n- Preserve valid same-run earlier-attempt evidence only through exact source/image/platform/owner/run/attempt identity. Do not overwrite immutable artifacts or import unrelated successful records.\n\n## Acceptance\n\n- Independent design and code review of the complete graph, trust boundaries, resource budgets and failure propagation.\n- Tests prove one authenticated acquisition per build set, exact target/output closure, drift/tamper/failure refusal, actual verified SDK handoff, complete owner inventories, independent roots, directory exporter equivalence, raw-byte/final-custody mutations, immutable retry selection and fail-closed publication.\n- Measure bounded native execution before admitting an expensive complete rehearsal. Retain exact source and original logs/artifacts; no guessed speedup or physical storage bound.\n- Deliver issue-closing draft PR(s), preferably one reviewed integration onto the release branch so incomplete slices do not trigger repeated full rehearsals. Release-head owner signoff and final exact-source qualification remain required. Forward-port relevant fixes to main separately, preserving its newer product scope."

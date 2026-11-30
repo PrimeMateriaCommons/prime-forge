@@ -1,0 +1,45 @@
+name: PRIME Toolchain Certification Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  certify-legacy-crates:
+    name: Certify Rust Crates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v3
+
+      - name: Setup Lean 4 Toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          lean-version: "leanprover/lean4:v4.6.0"
+
+      - name: Setup Rust Toolchain
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          override: true
+
+      - name: Install Kani Bounded Model Checker
+        run: |
+          cargo install --locked kani-verifier || true
+          cargo kani setup || true
+
+      - name: Install Node.js Dependencies (Prism SDK)
+        run: |
+          if [ -d "legacy/prism-code-package" ]; then
+            cd legacy/prism-code-package && npm install || true
+          fi
+
+      - name: Make Certification Script Executable
+        run: chmod +x scripts/certify-crate.sh
+
+      - name: Pass 1-4: Run Certification Pipeline on Legacy Crates
+        run: |
+          ./scripts/certify-crate.sh legacy/prime-core

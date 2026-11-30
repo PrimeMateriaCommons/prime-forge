@@ -1,0 +1,7 @@
+name = "MultiplicityHost"
+version = "0.1.0"
+defaultTargets = ["MultiplicityHost"]
+
+[[lean_lib]]
+name = "MultiplicityHost"
+srcDir = "."

@@ -1,0 +1,23 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: Even,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: zero, fields: []}, {name: next, fields: [Odd]}],
+  mutual: Parity
+}
+
+inductive{name: Other, type_parameters: [], parameters: [], constructors: [{name: one, fields: []}]}
+
+inductive{
+  name: Odd,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: next, fields: [Even]}],
+  mutual: Parity
+}
+\end{semanticmodule}
+\end{lexlean}

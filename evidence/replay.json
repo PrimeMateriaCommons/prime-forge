@@ -1,0 +1,5 @@
+{
+  "verdict": "pass",
+  "detail": "scope=90 sampled cases, all seven codes covered statement_divergence=0",
+  "failing": []
+}

@@ -1,0 +1,26 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: Tree,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: leaf, fields: []}, {name: node, fields: [Tree, Tree]}]
+}
+
+inductive{
+  name: Color,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: red, fields: []}, {name: green, fields: []}]
+}
+
+definition{
+  name: shade,
+  parameters: [tree : Tree],
+  result: Nat,
+  body: (match tree | Color.red => 0 | Color.green => 1)
+}
+\end{semanticmodule}
+\end{lexlean}

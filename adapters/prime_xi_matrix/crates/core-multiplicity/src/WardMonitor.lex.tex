@@ -1,0 +1,175 @@
+\begin{lexlean}{WardMonitor}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: MonitorState,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: nominal, fields: []}, {name: sigGovKill, fields: [Nat]}]
+}
+
+definition{
+  name: sotCompositionEC,
+  parameters: [e_mask : Nat, csl_mask : Nat, state : Nat],
+  result: Nat,
+  body: (prim multiply e_mask (prim multiply csl_mask state : Nat) : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: sotCompositionCE,
+  parameters: [e_mask : Nat, csl_mask : Nat, state : Nat],
+  result: Nat,
+  body: (prim multiply csl_mask (prim multiply e_mask state : Nat) : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: commutationDefect,
+  parameters: [e_mask : Nat, csl_mask : Nat, state : Nat],
+  result: Nat,
+  body: (if ((sotCompositionEC e_mask csl_mask state) <=? (sotCompositionCE e_mask csl_mask state)) then (prim subtract (sotCompositionCE e_mask csl_mask state) (sotCompositionEC e_mask csl_mask state) : Nat) else (prim subtract (sotCompositionEC e_mask csl_mask state) (sotCompositionCE e_mask csl_mask state) : Nat)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkContractivity,
+  parameters: [gamma_milli : Nat],
+  result: Bool,
+  body: (gamma_milli <? 1000),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkEnergyFloor,
+  parameters: [energy_offset : Nat, floor_offset : Nat],
+  result: Bool,
+  body: (floor_offset <=? energy_offset),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkPrimeCertification,
+  parameters: [uncertified_count : Nat],
+  result: Bool,
+  body: (uncertified_count =? 0),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkCommutationDefect,
+  parameters: [defect : Nat],
+  result: Bool,
+  body: (defect =? 0),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: killFires,
+  parameters: [
+    gamma_milli : Nat,
+    energy_offset : Nat,
+    floor_offset : Nat,
+    uncertified : Nat,
+    defect : Nat
+  ],
+  result: Bool,
+  body: ((not (checkContractivity gamma_milli)) || ((not (checkEnergyFloor energy_offset floor_offset)) || ((not (checkPrimeCertification uncertified)) || (not (checkCommutationDefect defect))))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateWardMonitor,
+  parameters: [
+    gamma_milli : Nat,
+    energy_offset : Nat,
+    floor_offset : Nat,
+    uncertified : Nat,
+    defect : Nat
+  ],
+  result: MonitorState,
+  body: (if (not (checkContractivity gamma_milli)) then (ctor MonitorState.sigGovKill 1) else (if (not (checkEnergyFloor energy_offset floor_offset)) then (ctor MonitorState.sigGovKill 2) else (if (not (checkPrimeCertification uncertified)) then (ctor MonitorState.sigGovKill 3) else (if (not (checkCommutationDefect defect)) then (ctor MonitorState.sigGovKill 4) else (ctor MonitorState.nominal))))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: monitor_nominal_on_safe_telemetry,
+  parameters: [],
+  statement: ((evaluateWardMonitor 800 1000 700 0 0) = (ctor MonitorState.nominal)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: monitor_kill_on_contractivity_loss,
+  parameters: [],
+  statement: ((evaluateWardMonitor 1000 1000 700 0 0) = (ctor MonitorState.sigGovKill 1)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: monitor_kill_on_contractivity_breach,
+  parameters: [],
+  statement: ((evaluateWardMonitor 1050 1000 700 0 0) = (ctor MonitorState.sigGovKill 1)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: monitor_kill_on_energy_floor_breach,
+  parameters: [],
+  statement: ((evaluateWardMonitor 800 650 700 0 0) = (ctor MonitorState.sigGovKill 2)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: monitor_kill_on_uncertified_prime,
+  parameters: [],
+  statement: ((evaluateWardMonitor 800 1000 700 1 0) = (ctor MonitorState.sigGovKill 3)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: monitor_kill_on_commutation_breach,
+  parameters: [],
+  statement: ((evaluateWardMonitor 800 1000 700 0 5) = (ctor MonitorState.sigGovKill 4)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: sot_commutation_evaluates_zero,
+  parameters: [],
+  statement: ((commutationDefect 1 1 500) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: sot_commutation_concrete_two_three,
+  parameters: [],
+  statement: ((sotCompositionEC 2 3 7) = (sotCompositionCE 2 3 7)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: sot_projection_idempotent,
+  parameters: [],
+  statement: ((sotCompositionEC 1 1 42) = 42),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: sot_joint_meet_idempotent,
+  parameters: [],
+  statement: ((sotCompositionEC 1 1 (sotCompositionEC 1 1 42)) = (sotCompositionEC 1 1 42)),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

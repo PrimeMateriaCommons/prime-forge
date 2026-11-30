@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-69"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue69"
+
+[[form]]
+id = "issue-69"
+channel = "text"
+surface = "Reuse authenticated SDK exporter artifacts without weakening fresh verification"
+canonical_source = true
+features = ["open", "label:module/images"]
+
+[metadata]
+number = 69
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/69"
+created_at = "2026-10-02T15:42:39Z"
+updated_at = "2026-11-01T19:15:39Z"
+labels = ["module/images"]
+body = "Required for afflom/hologram-live#58/#71 and full qualification of #67. Retained run36959228339 spent7439.49s in the181-case conformance binary. Repeated fresh prod-export compiler construction is an identified cost; no speedup is accepted yet.\n\n## Implementation boundary\n- Share a generic internal acquisition path across library_build.rs, browser_build.rs, application_build.rs and verification.rs.\n- Build the exporter seed in the SDK from registered lean.tar with pinned native Lean/Lake/toolchain inputs. Seed only each fresh exporter package .lake, never generated application workspaces.\n- Bind compiler revision, archive digest, native platform, build configuration, complete source/runtime closure and every relative file mode/length/hash in a closed manifest. Authenticate that manifest through an independently checked immutable SDK inventory; a self-recomputed manifest or existence check is insufficient.\n- Current inventory lean4-prod row measures a Rust crate, not prod-export. Current ProcessRecord records Lake, not its child exporter. Add truthful executable/seed provenance to closed evidence schemas and readers; avoid circular inventory/image bindings.\n- Verify actual fixed SDK-owned bytes before copying. Reject caller-selected caches, aliases, hard links, unexpected files, overwrites and changed tool/source/platform identities. Missing/tampered advertised seeds fail closed. Genuine seed-free bootstrap retains full fresh compiler construction.\n- Preserve actual lake build prod-export, lake exe prod-export, generated-module/kernel builds, axiom checks, independent exports/two-root builds, native/Wasm execution and every external oracle. Record actual cold/warm process output without normalization that invents compilation.\n\n## Acceptance criteria\n- Cold/seeded exact IR, roots, coverage, generated artifact and execution equivalence on both native platforms and two distinct absolute roots.\n- Negative cases reject modified executable, olean, configuration, trace, source, manifest, platform/toolchain, missing/extra files, coherent rehashes, aliases/hard links and concurrent replacement before execution.\n- Concurrent invocations leave immutable seed unchanged; interrupted/oversized copies cannot publish partial state.\n- Measure whether copied Lake traces remain reusable after relocation. No trace rewriting, larger deadlines, omitted tests or cached acceptance.\n- Register the capability/conformance coverage; update SPEC, SDK build/inventory and verification/release readers together.\n\n## Definition of done\nBoth unchanged consecutive full VV passes succeed with complete matching test inventories and negative outcomes; independent clean/native qualification passes; source-bound immutable SDK adoption and real Hologram consumption pass. Independent adversarial review and measured resource/timing evidence are required. Existing browser-view existence-only exporter cache must not become the trust path. Neither an unaccepted candidate image nor a faster partial run establishes completion."

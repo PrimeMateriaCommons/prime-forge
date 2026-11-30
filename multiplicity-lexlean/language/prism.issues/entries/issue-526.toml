@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-526"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue526"
+
+[[form]]
+id = "issue-526"
+channel = "text"
+surface = "Bind release SDK runtime audits to pinned compiler policy"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 526
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/526"
+created_at = "2026-11-04T20:46:53Z"
+updated_at = "2026-11-04T20:46:53Z"
+body = "## Demonstrated predicate defect\n\nAt frozen release source `c30276799786c1c9093d4740f41d6376180b8567`, `scripts/library-sdk-check.mjs:308-314` classifies any `LexLeanRuntime.`-prefixed declaration as a runtime audit, then checks only `result === ok`, `policy.kind === exact`, and equality of observed axioms with that same row's supplied policy. It does not establish complete declaration membership or the compiler-owned policy in that isolated predicate.\n\nAn execution of the unchanged frozen predicate (captured block SHA-256 `52cdf69b4f89cdcf4952bb3b059973ffd64b03f6b833341c6db61e18c8e92c2e`) retained four genuine project rows and accepted both omission of every runtime row and an additional invented `LexLeanRuntime.NotDeclaredByPinnedCompiler` row with observed/policy axioms `[sorryAx]`. The existing project-axiom negative still failed.\n\nThis demonstrates the predicate's policy/closure gap. Whole-reader exploitability and the complete frozen-release DK-17 owner have not been executed. Do not describe this as an established artifact or release bypass. It is distinct from main's 164-versus-four compatibility rejection in #520.\n\n## Required correction and acceptance\n\n- Derive the exact applicable runtime declaration/import closure and policies from the pinned compiler authority and bound source, not a namespace prefix, hand-maintained table, or self-consistent artifact assertion.\n- Preserve every project declaration and empty-axiom requirement, original source/artifact/custody check, and existing authentic-output negative.\n- Exercise the real frozen-release reader on genuine compiler output, then omission, invented declaration, duplicate, policy, observed-axiom and import-closure mutations, including coherent resealing where applicable. Distinguish earlier independent rejection from the owning predicate's rejection.\n- Retain a valid positive baseline and pass the genuine DK-17 owner plus directly affected tests. No relaxed check, copied expected audit or skip counts as repair.\n- Deliver a separate reviewed issue-closing draft fix from the release source, coordinated with #521 so the final release integration does not trigger repeated incomplete rehearsals. No whole-main merge, new compiler pin or final release acceptance claim.\n\nRefs #194, #464, #520 and #521."

@@ -1,0 +1,1 @@
+{"argv":["env","lean","audit/TS08.bad_theorem.lean"],"executable_sha256":"test-sha256-ts08","exit_code":0,"module":"TS08.bad_theorem","stderr":"","stderr_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"'TS08.bad_theorem' depends on: [\"foo.native_decide.ax_1_2\"]\n","stdout_sha256":"test-stdout-sha256","tool":"lean"}

@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-16"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue16"
+
+[[form]]
+id = "issue-16"
+channel = "text"
+surface = "Task 4: Extend production-system model and prism-stdlib with formal closure and projections"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 16
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/16"
+created_at = "2026-09-20T23:39:59Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nImplement current/tasks.md Task 4: extend production-system model and prism-stdlib (with LexLean generic change only when proven necessary).\n\n## Source of truth\n- current/tasks.md, Task 4\n\n## Required work\n1. Author complete production-system concepts in versioned .lex.tex packages under prism-stdlib.\n2. Define exact ownership and acyclic dependencies across reused architecture/security/quality facets.\n3. Add checked closure/compatibility/capability/evidence/release-completeness validators and theorem coverage.\n4. Generate deterministic standard projections (OpenAPI/AsyncAPI/CloudEvents/SPDX/OpenTelemetry/Compose/Kubernetes inputs).\n5. Preserve existing application foundation, Holo/1 codec, and runtime contracts as regressions.\n6. Route any missing generic language requirement through LexLean native process; prohibit Prism-specific parser/escape paths.\n7. Package prism-stdlib 0.2.0 with provenance, compatibility tests, docs/licenses/SBOM, and downstream clean-consumer proof.\n\n## Acceptance Criteria\n- System model concepts are complete and formally validated.\n- Projection artifacts pass scoped authoritative oracles.\n- Existing Holo/Calculator compatibility remains intact.\n- prism-stdlib packaging is reproducible and consumable in clean locked/offline downstream.\n\n## Definition of Done\n- Task 4 is complete with model/theorem/projection/package evidence and compatibility proof.\n"

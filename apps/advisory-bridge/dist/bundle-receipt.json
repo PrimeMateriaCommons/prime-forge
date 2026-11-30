@@ -1,0 +1,14 @@
+{
+  "app_name": "advisory-bridge",
+  "artifact": {
+    "digest": "blake3:942957f831b0c3a675dddd429de8b3f70b20fea353bc96606d16f3fc9e08a85a",
+    "file": "advisory-bridge.holo",
+    "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/advisory-bridge/dist/advisory-bridge.holo",
+    "size_bytes": 10971
+  },
+  "cone_specification": "uor/template-cone/v1",
+  "lock_schema": "uor/template-lock/2",
+  "spec": "uor/app-bundle-receipt/v1",
+  "status": "QUALIFIED",
+  "timestamp": "2026-11-28T21:29:23.174372908+00:00"
+}

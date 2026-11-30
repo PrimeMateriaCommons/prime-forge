@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-297"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue297"
+
+[[form]]
+id = "issue-297"
+channel = "text"
+surface = "Streaming dispatch on WASI 0.3 streams"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-soon", "label:area/runtime-js", "label:stability/beta"]
+
+[metadata]
+number = 297
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/297"
+created_at = "2026-10-23T12:39:59Z"
+updated_at = "2026-10-23T12:40:02Z"
+labels = ["kind/feature", "priority/important-soon", "area/runtime-js", "stability/beta"]
+body = "`instance.dispatch(input)` returns an async iterable of events; maps onto WASI 0.3 `stream<T>` / `future<T>` (Wasmtime 46 and later by default). Raw-response escape hatch kept.\n\n**Done when:** both reference archives stream; non-stream `dispatch` remains for v0.2 users with a migration note.\n**Precedent:** SSE as async iterables in OpenAI/Stripe SDKs; Azure rule against collecting pages into arrays; WASI p3.\n**Depends on:** `holo.verify()` and typed errors in `prism-code`, WIT world as the holo's contract."

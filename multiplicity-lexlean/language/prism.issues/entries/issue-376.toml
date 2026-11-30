@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-376"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue376"
+
+[[form]]
+id = "issue-376"
+channel = "text"
+surface = "[test] feature intake workflow check (ignore)"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 376
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/376"
+created_at = "2026-10-26T21:42:06Z"
+updated_at = "2026-10-26T21:44:52Z"
+closed_at = "2026-10-26T21:44:52Z"
+body = "### Submitted by\r\n\r\nAI agent\r\n\r\n### Component\r\n\r\nruntime-js\r\n\r\n### Problem\r\n\r\n[test] Live test of the feature-intake workflow from PR #375. Not a real request; it is closed and removed after the test.\r\n\r\n### Proposed API or behavior\r\n\r\n```text\r\nnone\r\n```\r\n\r\n### Acceptance test\r\n\r\n```text\r\nassert(true)\r\n```\r\n\r\n### Current workaround\r\n\r\n_No response_\r\n\r\n### Searched existing requests\r\n\r\n- [X] I searched /docs/requests.md and the open issues, and no existing request covers this.\r\n"

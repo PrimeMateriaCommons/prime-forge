@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-314"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue314"
+
+[[form]]
+id = "issue-314"
+channel = "text"
+surface = "Runnable OCI image export (`prism export --oci`)"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-soon", "label:area/cli", "label:stability/beta"]
+
+[metadata]
+number = 314
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/314"
+created_at = "2026-10-23T12:41:20Z"
+updated_at = "2026-10-23T12:41:22Z"
+labels = ["kind/feature", "priority/important-soon", "area/cli", "stability/beta"]
+body = "Docker compatibility: wrap a holo as an OCI image so `docker run` serves it and any OCI registry stores it, with the attestation bundle attached as referrers. A holo stays the canonical artifact; the OCI image is a projection of it.\n\n**Done when:** `docker run` on the exported image serves the browser closure; `cosign verify-attestation` passes on the same reference; the image digest is recorded in the holo's provenance.\n**Precedent:** OCI image and distribution specs 1.1 (referrers); BuildKit attestation manifests.\n**Depends on:** `prism push` / `prism pull`, dual digests."

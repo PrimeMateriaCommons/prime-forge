@@ -1,0 +1,53 @@
+{
+    "git.ignoreLimitWarning": true,
+    "python.analysis.exclude": [
+        "**/node_modules",
+        "**/__pycache__",
+        "**/.git",
+        "**/target",
+        "**/.lake",
+        "**/.lexlean",
+        "**/.prism",
+        "**/dist",
+        "**/build",
+        "**/reports",
+        "packages/**",
+        "evidence/**",
+        "benches/**"
+    ],
+    "python.analysis.ignore": [
+        "**/node_modules",
+        "**/__pycache__",
+        "**/.git",
+        "**/target",
+        "**/.lake",
+        "**/.lexlean",
+        "**/.prism",
+        "**/dist",
+        "**/build",
+        "**/reports",
+        "packages/**",
+        "evidence/**",
+        "benches/**"
+    ],
+    "files.watcherExclude": {
+        "**/target/**": true,
+        "**/.lake/**": true,
+        "**/.lexlean/**": true,
+        "**/.prism/**": true,
+        "**/dist/**": true,
+        "**/packages/**": true,
+        "**/evidence/**": true,
+        "**/reports/**": true,
+        "**/.git/**": true,
+        "**/node_modules/**": true,
+        "**/__pycache__/**": true
+    },
+    "files.exclude": {
+        "**/.git": true,
+        "**/.lake": true,
+        "**/.lexlean": true,
+        "**/.prism/cache": true,
+        "**/target": true
+    }
+}

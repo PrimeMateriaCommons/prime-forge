@@ -1,0 +1,50 @@
+$ python3 /run/media/multiplic/AGI/prismagi/mount/prime-forge/compliance/run_tests.py --profile fast
+exit_code: 0
+duration_seconds: 2.039
+
+--- stdout ---
+[1m[96m======================================================================[0m
+[1m[96m  Compliance Verification (PRIMAL) Formal Verification & Test Runner  [0m
+[1m[96m======================================================================[0m
+
+[94m[TS-01] Validating Toolchain Pin & Runtime Environment...[0m
+  [92mFound cargo: /home/multiplic/.cargo/bin/cargo[0m
+  [92mFound lean: /home/multiplic/.elan/bin/lean[0m
+  [92mFound lake: /home/multiplic/.elan/bin/lake[0m
+  [92mFound lexlean: /home/multiplic/.local/bin/lexlean[0m
+  [92mFound prismpm: /home/multiplic/.local/bin/prismpm[0m
+
+[94m[TS-02] Verifying LexLean Lock Parity (app/lexlean.lock)...[0m
+  [92mLexLean lockfile is cryptographically current.[0m
+
+[94m[TS-03] Checking Semantic IR AST & Module Types (lexlean check)...[0m
+  [92mChecked 3 modules (source 4d237c4f..., semantic 56a7e9fa...)[0m
+
+[94m[TS-04] Executing Lean 4 Kernel Formal Verification (lexlean verify)...[0m
+  [93mSkipped in fast profile (recorded as NOISE)[0m
+
+[94m[TS-05] Compiling Production Holo via PrismPM (prismpm build)...[0m
+  [93mSkipped in fast profile (recorded as NOISE)[0m
+
+[94m[TS-06] Auditing Model Conformance & Limits (xtask check-model, audit-limits)...[0m
+  [92mModel is consistent and limits adhere to specifications.[0m
+
+[94m[TS-07] Auditing Zero Deferral & Dependency Maintenance...[0m
+  [92mZero deferrals confirmed; SDK dependency ownership preserved.[0m
+
+[94m[TS-08] Running Rust Workspace Test Suites (cargo test --workspace)...[0m
+  [92mAll workspace tests passed (0 tests).[0m
+
+[94m[TS-09] Verifying Active Mutant Falsification Gate...[0m
+  [92mActive falsification mutant successfully rejected by Lean compiler.[0m
+
+[1m[96m======================================================================[0m
+[1m[92m  SUMMARY: 7/9 Suites Passed (PASS)[0m
+[1m[96m======================================================================[0m
+
+[1mGenerated Reports:[0m
+  JSON:     /run/media/multiplic/AGI/prismagi/mount/prime-forge/compliance/reports/test_report_latest.json
+  Markdown: /run/media/multiplic/AGI/prismagi/mount/prime-forge/compliance/reports/TEST_REPORT_LATEST.md
+
+
+--- stderr ---

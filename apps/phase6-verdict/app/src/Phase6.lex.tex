@@ -1,0 +1,656 @@
+\begin{lexlean}{Phase6}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Bytes}
+\importmodule{Foundation.View.Text.V1.Model}
+\title{Text application model}
+\begin{semanticmodule}
+
+
+structure{
+  name: Evidence,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: iterations, type: Nat},
+    {name: crossTool, type: Nat},
+    {name: manifest, type: Nat},
+    {name: thompson, type: Nat},
+    {name: outsideScope, type: Nat}
+  ]
+}
+
+structure{
+  name: Package,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: evidence, type: Evidence},
+    {name: stable, type: Nat},
+    {name: clean, type: Nat},
+    {name: crossConsistent, type: Nat},
+    {name: undeclaredCone, type: Nat},
+    {name: behaviorDrift, type: Nat},
+    {name: byteClaim, type: Nat},
+    {name: byteDiff, type: Nat},
+    {name: ddcMode, type: Nat},
+    {name: ddcWitnessed, type: Nat},
+    {name: nonInjectionClaimed, type: Nat},
+    {name: budgetExhausted, type: Nat},
+    {name: terminationRecorded, type: Nat},
+    {name: phase5Closed, type: Nat},
+    {name: hostDeclared, type: Nat},
+    {name: witnessedClaimed, type: Nat},
+    {name: readable, type: Nat},
+    {name: malformed, type: Nat}
+  ]
+}
+
+structure{
+  name: TaggedPackage,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: package, type: Package},
+    {name: producerTag, type: Nat}
+  ]
+}
+
+definition{
+  name: absent,
+  parameters: [status : Nat],
+  result: Bool,
+  body: (status =? 0)
+}
+
+definition{
+  name: witnessed,
+  parameters: [status : Nat],
+  result: Bool,
+  body: (status =? 2)
+}
+
+definition{
+  name: evidenceAbsent,
+  parameters: [evidence : Evidence],
+  result: Bool,
+  body: ((absent (project evidence iterations)) || ((absent (project evidence crossTool)) || ((absent (project evidence manifest)) || ((absent (project evidence thompson)) || (absent (project evidence outsideScope))))))
+}
+
+definition{
+  name: allWitnessed,
+  parameters: [evidence : Evidence],
+  result: Bool,
+  body: ((witnessed (project evidence iterations)) && ((witnessed (project evidence crossTool)) && ((witnessed (project evidence manifest)) && ((witnessed (project evidence thompson)) && (witnessed (project evidence outsideScope))))))
+}
+
+definition{
+  name: cannotRead,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package readable) =? 1))
+}
+
+definition{
+  name: isMalformed,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package malformed) =? 1)
+}
+
+definition{
+  name: badPhase5,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package phase5Closed) =? 1))
+}
+
+definition{
+  name: badHost,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package hostDeclared) =? 1))
+}
+
+definition{
+  name: badCross,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package crossConsistent) =? 1))
+}
+
+definition{
+  name: badCone,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package undeclaredCone) =? 1)
+}
+
+definition{
+  name: badBehavior,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package behaviorDrift) =? 1)
+}
+
+definition{
+  name: badByteClaim,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package byteClaim) =? 1) && ((project package byteDiff) =? 1))
+}
+
+definition{
+  name: badDdc,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package ddcMode) =? 1) && (not ((project package ddcWitnessed) =? 1)))
+}
+
+definition{
+  name: badNonInjectionClaim,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package ddcMode) =? 0) && ((project package nonInjectionClaimed) =? 1))
+}
+
+definition{
+  name: badBudget,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package stable) =? 1) && ((project package budgetExhausted) =? 1))
+}
+
+definition{
+  name: badTermination,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package stable) =? 0) && (not ((project package terminationRecorded) =? 1)))
+}
+
+definition{
+  name: badWitnessClaim,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package witnessedClaimed) =? 1) && (not (allWitnessed (project package evidence))))
+}
+
+definition{
+  name: badClean,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package clean) =? 0) && ((project package stable) =? 1))
+}
+
+definition{
+  name: falsified,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((badWitnessClaim package) || ((evidenceAbsent (project package evidence)) || (badPhase5 package))) || ((badHost package) || ((badCross package) || (badCone package)))) || (((badBehavior package) || ((badByteClaim package) || (badDdc package))) || (((badNonInjectionClaim package) || (badBudget package)) || ((badTermination package) || (badClean package)))))
+}
+
+definition{
+  name: nonInjectionEstablished,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package ddcMode) =? 1) && ((project package ddcWitnessed) =? 1)) && (witnessed (project (project package evidence) thompson)))
+}
+
+definition{
+  name: witnessedCore,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package stable) =? 1) && (nonInjectionEstablished package)) && (allWitnessed (project package evidence)))
+}
+
+
+definition{
+  name: asNat,
+  parameters: [value : Bool],
+  result: Nat,
+  body: (if value then 1 else 0)
+}
+
+definition{
+  name: verdictCode,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  result: Nat,
+  body: (if (unreadableFlag =? 1) then 0 else (if (malformedFlag =? 1) then 5 else (if (absentFlag =? 1) then 6 else (if (failedFlag =? 1) then 1 else (if (nonConvergentFlag =? 1) then 2 else (if (witnessedFlag =? 1) then 4 else 3))))))
+}
+
+definition{
+  name: verdict,
+  parameters: [package : Package],
+  result: Nat,
+  body: (verdictCode (asNat (cannotRead package)) (asNat (isMalformed package)) (asNat (evidenceAbsent (project package evidence))) (asNat (falsified package)) (asNat ((project package stable) =? 0)) (asNat (witnessedCore package)))
+}
+
+definition{
+  name: verdictText,
+  parameters: [code : Nat],
+  result: Bytes,
+  body: (if (code =? 0) then (prim utf8_encode "phase6 unreadable" : Bytes) else (if (code =? 1) then (prim utf8_encode "phase6 failed" : Bytes) else (if (code =? 2) then (prim utf8_encode "phase6 non-convergent" : Bytes) else (if (code =? 3) then (prim utf8_encode "closed claimed" : Bytes) else (if (code =? 4) then (prim utf8_encode "closed witnessed" : Bytes) else (if (code =? 5) then (prim utf8_encode "phase6 malformed" : Bytes) else (if (code =? 6) then (prim utf8_encode "phase6 absent" : Bytes) else (prim utf8_encode "invalid request" : Bytes))))))))
+}
+
+definition{
+  name: digitAt,
+  parameters: [value : Bytes, offset : Nat],
+  result: Nat,
+  body: (match (prim index value offset : (Option UInt8))
+    | Option.none => 9
+    | Option.some byte => (if (prim equal byte (48 : UInt8) : Bool) then 0 else (if (prim equal byte (49 : UInt8) : Bool) then 1 else (if (prim equal byte (50 : UInt8) : Bool) then 2 else 9))))
+}
+
+definition{
+  name: validDigits,
+  parameters: [value : Bytes, offset : Nat, remaining : Nat],
+  result: Bool,
+  body: (match remaining
+    | Nat.zero => true
+    | Nat.succ rest => (((digitAt value offset) <=? 2) && (validDigits value (offset + 1) rest))),
+  recursive_argument: remaining
+}
+
+definition{
+  name: acceptsLength,
+  parameters: [length : Nat],
+  result: Bool,
+  body: (length =? 22)
+}
+
+definition{
+  name: accepts,
+  parameters: [value : Bytes],
+  result: Bool,
+  body: ((acceptsLength (Foundation.Bytes::byteLength value)) && (validDigits value 0 22))
+}
+
+definition{
+  name: parsePackage,
+  parameters: [value : Bytes],
+  result: Package,
+  body: (record Package {
+    evidence := (record Evidence {
+      iterations := (digitAt value 0),
+      crossTool := (digitAt value 1),
+      manifest := (digitAt value 2),
+      thompson := (digitAt value 3),
+      outsideScope := (digitAt value 4)
+    }),
+    stable := (digitAt value 5),
+    clean := (digitAt value 6),
+    crossConsistent := (digitAt value 7),
+    undeclaredCone := (digitAt value 8),
+    behaviorDrift := (digitAt value 9),
+    byteClaim := (digitAt value 10),
+    byteDiff := (digitAt value 11),
+    ddcMode := (digitAt value 12),
+    ddcWitnessed := (digitAt value 13),
+    nonInjectionClaimed := (digitAt value 14),
+    budgetExhausted := (digitAt value 15),
+    terminationRecorded := (digitAt value 16),
+    phase5Closed := (digitAt value 17),
+    hostDeclared := (digitAt value 18),
+    witnessedClaimed := (digitAt value 19),
+    readable := (digitAt value 20),
+    malformed := (digitAt value 21)
+  })
+}
+
+definition{
+  name: dispatch,
+  parameters: [value : Bytes],
+  result: Bytes,
+  body: (if (accepts value) then (verdictText (verdict (parsePackage value))) else (prim utf8_encode "invalid request" : Bytes))
+}
+
+definition{
+  name: federatedVerdict,
+  parameters: [tagged : TaggedPackage],
+  result: Nat,
+  body: (verdict (project tagged package))
+}
+
+definition{
+  name: breaksAbsent,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((evidenceAbsent (project package evidence)) && (not (falsified package)))
+}
+
+theorem{
+  name: absentEvidenceIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksAbsent package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksAbsent, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUndeclaredCone,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package undeclaredCone) =? 1) && (not (falsified package)))
+}
+
+theorem{
+  name: undeclaredConeIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksUndeclaredCone package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksUndeclaredCone, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksByteOverclaim,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package byteClaim) =? 1) && ((project package byteDiff) =? 1)) && (not (falsified package)))
+}
+
+theorem{
+  name: byteOverclaimIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksByteOverclaim package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksByteOverclaim, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksHiddenThompson,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((absent (project (project package evidence) thompson)) && (not (falsified package)))
+}
+
+theorem{
+  name: hiddenThompsonIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksHiddenThompson package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksHiddenThompson, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksNonInjectionOverclaim,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package ddcMode) =? 0) && ((project package nonInjectionClaimed) =? 1)) && (not (falsified package)))
+}
+
+theorem{
+  name: nonInjectionOverclaimIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksNonInjectionOverclaim package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksNonInjectionOverclaim, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksCrossTool,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((not ((project package crossConsistent) =? 1)) && (not (falsified package)))
+}
+
+theorem{
+  name: crossToolInconsistencyIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksCrossTool package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksCrossTool, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksWitnessedClaim,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package witnessedClaimed) =? 1) && (not (allWitnessed (project package evidence)))) && (not (falsified package)))
+}
+
+theorem{
+  name: witnessedClaimNeedsAllWitnessed,
+  parameters: [package : Package],
+  statement: ((breaksWitnessedClaim package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksWitnessedClaim, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksBudget,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package stable) =? 1) && ((project package budgetExhausted) =? 1)) && (not (falsified package)))
+}
+
+theorem{
+  name: exhaustedBudgetIsNotFixedPoint,
+  parameters: [package : Package],
+  statement: ((breaksBudget package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksBudget, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksDdc,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package ddcMode) =? 1) && (not ((project package ddcWitnessed) =? 1))) && (not (falsified package)))
+}
+
+theorem{
+  name: ddcNeedsIndependentWitness,
+  parameters: [package : Package],
+  statement: ((breaksDdc package) = false),
+  proof: simplify{
+    definitions: [absent, allWitnessed, badBehavior, badBudget, badByteClaim, badClean, badCone, badCross, badDdc, badHost, badNonInjectionClaim, badPhase5, badTermination, badWitnessClaim, breaksDdc, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksWitnessedSoundness,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((witnessedCore package) && (not (nonInjectionEstablished package)))
+}
+
+theorem{
+  name: witnessedVerdictIsSound,
+  parameters: [package : Package],
+  statement: ((breaksWitnessedSoundness package) = false),
+  proof: simplify{
+    definitions: [breaksWitnessedSoundness, witnessedCore]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksWitnessedAllWitnessed,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((witnessedCore package) && (not (allWitnessed (project package evidence))))
+}
+
+theorem{
+  name: witnessedVerdictNeedsAllWitnessed,
+  parameters: [package : Package],
+  statement: ((breaksWitnessedAllWitnessed package) = false),
+  proof: simplify{
+    definitions: [allWitnessed, breaksWitnessedAllWitnessed, witnessed, witnessedCore]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksExhaustive,
+  parameters: [package : Package],
+  result: Bool,
+  body: (6 <? (verdict package))
+}
+
+theorem{
+  name: verdictUsesSelector,
+  parameters: [package : Package],
+  statement: ((verdict package) = (verdictCode (asNat (cannotRead package)) (asNat (isMalformed package)) (asNat (evidenceAbsent (project package evidence))) (asNat (falsified package)) (asNat ((project package stable) =? 0)) (asNat (witnessedCore package)))),
+  proof: reflexivity{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: verdictCodesAreExhaustive,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  statement: (((verdictCode unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) <=? 6) = true),
+  proof: linear_arithmetic{definitions: [verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: verdictIsDeterministic,
+  parameters: [package : Package],
+  statement: ((verdict package) = (verdict package)),
+  proof: reflexivity{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: federationIsSafe,
+  parameters: [package : Package, tag : Nat],
+  statement: ((federatedVerdict (record TaggedPackage {package := package, producerTag := tag})) = (verdict package)),
+  proof: simplify{
+    definitions: [federatedVerdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUnreadableVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: ((unreadableFlag =? 1) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) =? 0)))
+}
+
+theorem{
+  name: unreadableIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksUnreadableVerdict unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksUnreadableVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksMalformedVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: (((not (unreadableFlag =? 1)) && (malformedFlag =? 1)) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) =? 5)))
+}
+
+theorem{
+  name: malformedIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksMalformedVerdict unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksMalformedVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksAbsentVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: ((((not (unreadableFlag =? 1)) && (not (malformedFlag =? 1))) && (absentFlag =? 1)) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) =? 6)))
+}
+
+theorem{
+  name: absentIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksAbsentVerdict unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksAbsentVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksFailureVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: (((((not (unreadableFlag =? 1)) && (not (malformedFlag =? 1))) && (not (absentFlag =? 1))) && (failedFlag =? 1)) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) =? 1)))
+}
+
+theorem{
+  name: falsifiedIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksFailureVerdict unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksFailureVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksNonConvergenceVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: ((((((not (unreadableFlag =? 1)) && (not (malformedFlag =? 1))) && (not (absentFlag =? 1))) && (not (failedFlag =? 1))) && (nonConvergentFlag =? 1)) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) =? 2)))
+}
+
+theorem{
+  name: nonConvergenceIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, nonConvergentFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksNonConvergenceVerdict unreadableFlag malformedFlag absentFlag failedFlag nonConvergentFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksNonConvergenceVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: acceptsExactlyTwentyTwoBytes,
+  parameters: [length : Nat],
+  statement: (((acceptsLength length) = true) <-> (length = 22)),
+  proof: simplify{
+    definitions: [Nat.beq_eq, acceptsLength]
+  },
+  axioms: [propext]
+}
+
+definition{
+  name: application,
+  parameters: [],
+  result: Foundation.View.Text.V1.Model::TextApplication,
+  body: (record Foundation.View.Text.V1.Model::TextApplication {
+    profile := "prismpm/text-application/1",
+    name := "Phase 6 fixed point verdict",
+    cargoName := "phase6-verdict",
+    cargoVersion := "0.1.0",
+    cargoDescription := "Judges a Phase 6 fixed-point package projection; it never regenerates the chain.",
+    cargoRepository := "https://github.com/UOR-Foundation/template",
+    cargoHomepage := "https://github.com/UOR-Foundation/template",
+    libraryRoots := (cons "Phase6Verdict.Phase6.dispatch" (nil String)),
+    acceptanceVectors := (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "1111111100100000111010" : Bytes), response := (prim utf8_encode "closed claimed" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "2222211100101110111110" : Bytes), response := (prim utf8_encode "closed witnessed" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "1111100110110000111010" : Bytes), response := (prim utf8_encode "phase6 failed" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "1110111100100000111010" : Bytes), response := (prim utf8_encode "phase6 absent" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "1111111100100000111000" : Bytes), response := (prim utf8_encode "phase6 unreadable" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "1111111100100000111011" : Bytes), response := (prim utf8_encode "phase6 malformed" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "1111101100010000111010" : Bytes), response := (prim utf8_encode "phase6 non-convergent" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "11111" : Bytes), response := (prim utf8_encode "invalid request" : Bytes)}) (nil Foundation.View.Text.V1.Model::AcceptanceVector))))))))),
+    entryRoot := "Phase6Verdict.Phase6.dispatch",
+    coreContract := "hologram:guest/core-wasm@1",
+    requestMaximum := (4096 : UInt32),
+    responseMaximum := (16384 : UInt32),
+    guestAllocationMaximum := (4097 : UInt32),
+    capabilitiesEmpty := true,
+    fatArchive := true,
+    primaryLayer := (0 : UInt8),
+    viewLayer := (1 : UInt8),
+    view := (record Foundation.View.Text.V1.Model::TextView {title := "Phase 6 fixed point verdict", heading := "Phase 6 fixed point verdict", inputLabel := "Package vector (22 digits)", submitLabel := "Judge", outputLabel := "Verdict", inputError := "Enter exactly twenty-two digits in the range 0 to 2.", responseError := "The verdict could not be displayed."})
+  })
+}
+
+\end{semanticmodule}
+\end{lexlean}

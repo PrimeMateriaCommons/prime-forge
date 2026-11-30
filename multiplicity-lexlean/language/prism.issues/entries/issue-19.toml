@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-19"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue19"
+
+[[form]]
+id = "issue-19"
+channel = "text"
+surface = "Publication Bootstrap: Complete first-party crates.io identity bootstrap and trusted publishing readiness"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 19
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/19"
+created_at = "2026-09-21T00:18:50Z"
+updated_at = "2026-09-24T04:07:00Z"
+closed_at = "2026-09-24T04:07:00Z"
+body = "## Scope\nComplete first-party crates.io identity bootstrap and trusted-publishing readiness required by PrismPM release closure.\n\n## Source of truth\n- PrismPM/RELEASE-STATUS.md section: first-party names not yet registered and owner-controlled first upload requirement\n- current/tasks.md Task 12 publication requirements\n\n## Required work\n1. Perform owner-controlled first uploads for required first-party names (`lexlean`, `prod-ir`, `prod-codegen`, `prism-stdlib`, `prismpm`) in policy-compliant order.\n2. Verify exact package bytes/checksums against accepted source/release evidence.\n3. Configure trusted publishing only after successful bootstrap verification; prohibit unaided OIDC bootstrap shortcut.\n4. Bind publication receipts and checksums into release-evidence chain and downstream lock consumption.\n\n## Acceptance Criteria\n- Required first-party crates are publicly registered with verified package identity receipts.\n- Trusted publishing configuration is enabled only after owner bootstrap validation.\n- Downstream consumers can verify package identity from immutable public records.\n\n## Definition of Done\n- First-party package publication bootstrap dependency is fully closed for PrismPM v0.3.0 completion.\n"

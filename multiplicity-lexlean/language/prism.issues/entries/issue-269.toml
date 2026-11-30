@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-269"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue269"
+
+[[form]]
+id = "issue-269"
+channel = "text"
+surface = "Assurance levels P0 to P3"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/important-soon", "label:area/verify", "label:stability/experimental", "label:module/verify"]
+
+[metadata]
+number = 269
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/269"
+created_at = "2026-10-23T12:37:47Z"
+updated_at = "2026-11-01T19:15:53Z"
+closed_at = "2026-10-24T08:28:18Z"
+labels = ["kind/api-change", "priority/important-soon", "area/verify", "stability/experimental", "module/verify"]
+body = "Define `verifiedLevels`: P0 unverified, P1 provenance only, P2 proof checked, P3 proof + replay + declared world within policy. Levels appear in `prism check` output and in the VSA-shaped verdict.\n\n**Done when:** level table in docs and `@prism/spec`; default policy is \"P2 or above\".\n**Precedent:** SLSA Build Track L0-L3 (\"level\" is the one widely recognised graded-assurance noun).\n**Depends on:** Proof predicate `prism/proof/v1` with a named TCB."

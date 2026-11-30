@@ -1,0 +1,31 @@
+\begin{lexlean}{Fixture}
+\useglossary{lexlean.std.bool@1.2.0}
+\importmodule{Foundation.Browser.Application.V1.OperationJournalWire}
+\importmodule{Foundation.Browser.Application.V1.SessionJournalRetentionWire}
+\title{Boolean}
+\begin{semanticmodule}
+definition{
+  name: payloadJournalBytes,
+  parameters: [input : Bytes],
+  result: Bytes,
+  body: (Foundation.Browser.Application.V1.OperationJournalWire::journalWireBytes input),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: payloadPartitionBytes,
+  parameters: [input : Bytes],
+  result: Bytes,
+  body: (Foundation.Browser.Application.V1.OperationJournalWire::journalPartitionBytes input),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: payloadRetentionBytes,
+  parameters: [input : Bytes],
+  result: Bytes,
+  body: (Foundation.Browser.Application.V1.SessionJournalRetentionWire::sessionRetentionWireBytes input),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

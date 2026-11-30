@@ -1,0 +1,15 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: count,
+  type_parameters: [Item],
+  parameters: [],
+  result: Nat,
+  body: (prim length (nil 'Item) : Nat),
+  executable: true,
+  production: {effects: [allocation], targets: [rust-std]}
+}
+\end{semanticmodule}
+\end{lexlean}

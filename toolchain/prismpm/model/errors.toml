@@ -1,0 +1,897 @@
+spec = "prismpm/errors/1"
+
+[[error]]
+code = "PP1001"
+title = "Unknown configuration field"
+class = "configuration"
+exit = 2
+statement = "The project configuration contains an unrecognized key."
+
+[[error]]
+code = "PP1002"
+title = "Missing required configuration field"
+class = "configuration"
+exit = 2
+statement = "A required project configuration field is absent."
+
+[[error]]
+code = "PP1003"
+title = "Invalid project limits"
+class = "configuration"
+exit = 2
+statement = "A configured resource limit is non-positive or exceeds maximum allowable threshold."
+
+[[error]]
+code = "PP2001"
+title = "Unresolved document reference"
+class = "semantic"
+exit = 1
+statement = "A model references a declaration or component that is not defined."
+
+[[error]]
+code = "PP2002"
+title = "Ambiguous facet term"
+class = "semantic"
+exit = 1
+statement = "A term is defined across multiple facet packages without explicit namespace qualification."
+
+[[error]]
+code = "PP2003"
+title = "Duplicate component identifier"
+class = "semantic"
+exit = 1
+statement = "Multiple components share the same qualified identifier."
+
+[[error]]
+code = "PP2004"
+title = "Dangling component edge"
+class = "semantic"
+exit = 1
+statement = "An edge endpoint references a non-existent component."
+
+[[error]]
+code = "PP2005"
+title = "Unresolved risk link"
+class = "semantic"
+exit = 1
+statement = "A risk definition references an undefined asset or threat."
+
+[[error]]
+code = "PP2006"
+title = "Unsatisfied security control"
+class = "semantic"
+exit = 1
+statement = "A required security control is not satisfied by the target architecture."
+
+[[error]]
+code = "PP2007"
+title = "Invalid quality requirement mapping"
+class = "semantic"
+exit = 1
+statement = "A quality requirement references an undefined ISO 25010 characteristic or measure."
+
+[[error]]
+code = "PP2008"
+title = "Cyclic lexicon import"
+class = "semantic"
+exit = 1
+statement = "A circular dependency was detected in facet lexicon package imports."
+
+[[error]]
+code = "PP2009"
+title = "Invalid text application profile"
+class = "semantic"
+exit = 1
+statement = "A text application violates its closed profile, metadata, byte bounds, exported roots, View, or acceptance-vector contract."
+
+[[error]]
+code = "PP2010"
+title = "Invalid browser application declaration"
+class = "semantic"
+exit = 1
+statement = "A browser application violates its closed source-owned profile, resource requests, recovery or presentation declaration."
+
+[[error]]
+code = "PP2011"
+title = "Browser application runtime unavailable"
+class = "semantic"
+exit = 1
+statement = "The browser application profile cannot build or publish before its generated runtime, effective-grant admission, credential custody and durable recovery implementation are available."
+
+[[error]]
+code = "PP2012"
+title = "Invalid design view"
+class = "semantic"
+exit = 1
+statement = "An OPM or UML design view names a component, edge, process, state or viewpoint the system model does not declare, or violates the structure its notation allows."
+
+[[error]]
+code = "PP2013"
+title = "Invalid server application declaration"
+class = "semantic"
+exit = 1
+statement = "A server application violates its closed source-owned profile, host effect declaration, effect bounds, exit codes or acceptance transcripts."
+
+[[error]]
+code = "PP2014"
+title = "Feature without a call"
+class = "semantic"
+exit = 1
+statement = "A feature is realized by no interface call."
+
+[[error]]
+code = "PP2015"
+title = "Feature without acceptance"
+class = "semantic"
+exit = 1
+statement = "A feature is accepted by no acceptance row."
+
+[[error]]
+code = "PP2016"
+title = "Journey step names an undeclared feature"
+class = "semantic"
+exit = 1
+statement = "A step of a user journey names a declaration that is not a declared feature."
+
+[[error]]
+code = "PP2017"
+title = "Journey actor is not a stakeholder"
+class = "semantic"
+exit = 1
+statement = "The actor of a user journey is not a declared stakeholder."
+
+[[error]]
+code = "PP2018"
+title = "Invalid feature or journey declaration"
+class = "semantic"
+exit = 1
+statement = "A feature or journey is not a closed literal record, a feature statement is out of bounds, or a call or acceptance row of a feature names no declaration."
+
+[[error]]
+code = "PP2019"
+title = "Threat without a control or an accepted risk"
+class = "semantic"
+exit = 1
+statement = "A threat of a threat model has no mapped control and no accepted risk."
+
+[[error]]
+code = "PP2020"
+title = "Control without evidence"
+class = "semantic"
+exit = 1
+statement = "A control of a threat model names no evidence that realizes it."
+
+[[error]]
+code = "PP2021"
+title = "Threat without a STRIDE category"
+class = "semantic"
+exit = 1
+statement = "A threat of a threat model has no modeled threat row, so it has no STRIDE category."
+
+[[error]]
+code = "PP2022"
+title = "Invalid threat model declaration"
+class = "semantic"
+exit = 1
+statement = "A threat model row is not a closed literal record, is repeated, is blank or out of bounds, names no record of the model document, or the model does not declare exactly one control set with a valid time, or an asset has no row."
+
+[[error]]
+code = "PP2024"
+title = "Invalid serving declaration"
+class = "semantic"
+exit = 1
+statement = "A server application's serving declaration names an address other than 127.0.0.1, a bound outside its closed range, an origin or media type that is not a valid value, a frame section that does not come from exactly one declared source, or a request frame that can exceed the exchange request maximum."
+
+[[error]]
+code = "PP2025"
+title = "Server core build refused"
+class = "semantic"
+exit = 1
+statement = "The LexLean compiler refuses to export the declared core of a server application: the root is not a production root of the project, the project does not verify or changed while it was exported, or the exported package exhibits an effect the host adapter gives no bound for."
+
+[[error]]
+code = "PP2026"
+title = "Server effect not exercised"
+class = "semantic"
+exit = 1
+statement = "The acceptance of a server application observes a declared host effect that no vector reaches: a core effect that no replayed transcript step requests, or an effect that fills the request frame and no served exchange reaches."
+
+[[error]]
+code = "PP3001"
+title = "Malformed Hologram archive header or version"
+class = "holo"
+exit = 1
+statement = "A .holo file is not a binary Hologram v4 archive with the exact HOLO header."
+
+[[error]]
+code = "PP3002"
+title = "Malformed Hologram section table"
+class = "holo"
+exit = 1
+statement = "A Hologram section table has invalid offsets, lengths, alignment, ordering, or bounds."
+
+[[error]]
+code = "PP3003"
+title = "Invalid Hologram section closure"
+class = "holo"
+exit = 1
+statement = "A Holo/1 archive has a missing, duplicate, unknown, or noncanonically ordered section."
+
+[[error]]
+code = "PP3004"
+title = "Hologram archive footer mismatch"
+class = "holo"
+exit = 1
+statement = "The BLAKE3 footer does not authenticate the exact archive prefix."
+
+[[error]]
+code = "PP3005"
+title = "Application manifest disagreement"
+class = "holo"
+exit = 1
+statement = "The canonical AppManifest is malformed or disagrees with the modeled topology."
+
+[[error]]
+code = "PP3006"
+title = "Capability request disagreement"
+class = "holo"
+exit = 1
+statement = "The canonical capability request or child delegation disagrees with the model."
+
+[[error]]
+code = "PP3007"
+title = "Hologram identity disagreement"
+class = "holo"
+exit = 1
+statement = "A content, application, footer, or archive identity does not match its canonical preimage."
+
+[[error]]
+code = "PP3008"
+title = "Content blob disagreement"
+class = "holo"
+exit = 1
+statement = "A content blob is duplicated, mislabeled, malformed, or does not match its content kappa."
+
+[[error]]
+code = "PP3009"
+title = "Incomplete fat archive"
+class = "holo"
+exit = 1
+statement = "A fat archive omits a content or capability object required by its manifest."
+
+[[error]]
+code = "PP3010"
+title = "Invalid modeled application layer"
+class = "holo"
+exit = 1
+statement = "A modeled guest, View, or embedded model layer is malformed or unsupported."
+
+[[error]]
+code = "PP3011"
+title = "Holo application projection disagreement"
+class = "holo"
+exit = 1
+statement = "The projected Hologram application differs from the authoritative Prism application value."
+
+[[error]]
+code = "PP3012"
+title = "Application directory disagreement"
+class = "holo"
+exit = 1
+statement = "The application-directory extension does not exactly derive from the manifest and content closure."
+
+[[error]]
+code = "PP3013"
+title = "Extension disagreement"
+class = "holo"
+exit = 1
+statement = "A required extension is missing, duplicated, malformed, unknown, or noncanonical."
+
+[[error]]
+code = "PP3014"
+title = "Source manifest disagreement"
+class = "holo"
+exit = 1
+statement = "The derived source manifest or Metadata section disagrees with generated application artifacts."
+
+[[error]]
+code = "PP3015"
+title = "Prism provenance disagreement"
+class = "holo"
+exit = 1
+statement = "The closed Prism model-provenance extension is malformed or disagrees with embedded evidence."
+
+[[error]]
+code = "PP3016"
+title = "Attestation section disagreement"
+class = "holo"
+exit = 1
+statement = "The attestation section of a Holo archive holds no bundle, an empty or unterminated line, or a bundle that is already present."
+
+[[error]]
+code = "PP3017"
+title = "Attestation bundle disagreement"
+class = "holo"
+exit = 1
+statement = "An attestation bundle is not a Sigstore bundle v0.3 with a DSSE envelope over an in-toto Statement v1 whose subjects carry exactly sha256 and blake3, or it names the OCI manifest."
+
+[[error]]
+code = "PP3018"
+title = "Build provenance refused"
+class = "holo"
+exit = 1
+statement = "prismpm build could not make the provenance statement of the holo it built: prismpm.lock is absent or not /2 or /3, pins no image by digest, or does not describe this archive, or the archive already carries a statement."
+
+[[error]]
+code = "PP3101"
+title = "Attestation signing failure"
+class = "attestation"
+exit = 3
+statement = "An attestation could not be signed: the key, the predicate, its type or a subject cannot be used."
+
+[[error]]
+code = "PP3102"
+title = "Attestation signature invalid"
+class = "attestation"
+exit = 1
+statement = "The DSSE signature of an attestation bundle does not verify under the signing certificate or the given key, or the certificate does not chain to the pinned root at a signed time with a verified signed certificate timestamp."
+
+[[error]]
+code = "PP3103"
+title = "Attestation identity mismatch"
+class = "attestation"
+exit = 1
+statement = "The signer of an attestation is not the certificate identity or OIDC issuer the policy names; identities are compared exactly."
+
+[[error]]
+code = "PP3104"
+title = "Attestation transparency failure"
+class = "attestation"
+exit = 1
+statement = "A log entry or timestamp of an attestation bundle is missing, is not about this bundle, or does not verify against the pinned trusted root."
+
+[[error]]
+code = "PP3105"
+title = "Attestation subject mismatch"
+class = "attestation"
+exit = 1
+statement = "A statement subject names a blob that is not in the holo, or its digests are not the blob's."
+
+[[error]]
+code = "PP3106"
+title = "Attestation not found"
+class = "attestation"
+exit = 1
+statement = "The holo has no attestation section, or none of its attestations has the requested predicate type."
+
+[[error]]
+code = "PP3107"
+title = "Trusted root invalid"
+class = "attestation"
+exit = 1
+statement = "The Sigstore trusted root cannot be read, is not pinned, or pins none of what the policy relies on."
+
+[[error]]
+code = "PP3201"
+title = "Bindings generation refused"
+class = "holo"
+exit = 1
+statement = "generate cannot bind the holo: its world is not one generate knows or its guest does not conform to it, the vendored WIT world differs from the world the holo names or leaves the subset generate reads, or the model document names no application or operation generate can bind."
+
+[[error]]
+code = "PP3202"
+title = "Bindings output refused"
+class = "artifact"
+exit = 1
+statement = "generate cannot write the bindings: the output directory holds a file generate did not write where a generated file belongs, or a file cannot be written."
+
+[[error]]
+code = "PP4001"
+title = "Artifact checksum mismatch"
+class = "artifact"
+exit = 1
+statement = "An artifact does not match its manifest digest."
+
+[[error]]
+code = "PP4002"
+title = "Missing published artifact"
+class = "artifact"
+exit = 1
+statement = "An expected artifact was not produced by the build pipeline."
+
+[[error]]
+code = "PP4003"
+title = "Emitter inputs digest drift"
+class = "artifact"
+exit = 1
+statement = "The emitter-semantics ID does not match the digest of the declared emitter inputs."
+
+[[error]]
+code = "PP4004"
+title = "Invalid manifest structure"
+class = "artifact"
+exit = 1
+statement = "A build or verification manifest fails schema validation."
+
+[[error]]
+code = "PP4101"
+title = "Generated stdlib runtime mismatch"
+class = "artifact"
+exit = 1
+statement = "The generated prism-stdlib runtime differs from its authoritative LexLean, Lean, LCNF, or fixed-point evidence."
+
+[[error]]
+code = "PP4102"
+title = "Generated application code mismatch"
+class = "artifact"
+exit = 1
+statement = "Generated application code contains unbound, handwritten, duplicated, or stale application behavior."
+
+[[error]]
+code = "PP4103"
+title = "Cargo package publication failure"
+class = "artifact"
+exit = 1
+statement = "A generated Cargo package cannot be packaged, consumed, reproduced, or published under its declared exact identity."
+
+[[error]]
+code = "PP4104"
+title = "Archive publication failure"
+class = "artifact"
+exit = 1
+statement = "A release archive or its bound checksum/provenance could not be atomically staged or published."
+
+[[error]]
+code = "PP4105"
+title = "Browser publication failure"
+class = "artifact"
+exit = 1
+statement = "The generated browser application differs from its acceptance evidence or could not be published at the registered URL."
+
+[[error]]
+code = "PP5001"
+title = "Lean elaboration failure"
+class = "oracle"
+exit = 1
+statement = "Generated Lean declarations failed formal elaboration."
+
+[[error]]
+code = "PP5002"
+title = "leanchecker replay failure"
+class = "oracle"
+exit = 1
+statement = "leanchecker kernel replay rejected a compiled module environment."
+
+[[error]]
+code = "PP5003"
+title = "Unaudited Lean axiom"
+class = "oracle"
+exit = 1
+statement = "A PrismPM-owned theorem depends on unapproved external axioms."
+
+[[error]]
+code = "PP5004"
+title = "lean4-prod export failure"
+class = "oracle"
+exit = 1
+statement = "lean4-prod failed to export LCNF for registered runtime roots."
+
+[[error]]
+code = "PP5005"
+title = "Rust validator compilation error"
+class = "oracle"
+exit = 1
+statement = "Generated Rust code failed to compile under the pinned toolchain."
+
+[[error]]
+code = "PP5006"
+title = "Validator execution mismatch or panic"
+class = "oracle"
+exit = 1
+statement = "A generated Rust validator panicked or produced an inconsistent result during property testing."
+
+[[error]]
+code = "PP5007"
+title = "Child process resource limit exceeded"
+class = "oracle"
+exit = 1
+statement = "A verification child process exceeded its fixed timeout or captured-output limit."
+
+[[error]]
+code = "PP5008"
+title = "Required verification executable unavailable"
+class = "oracle"
+exit = 1
+statement = "A pinned verification executable or source package is missing or unreadable."
+
+[[error]]
+code = "PP5101"
+title = "Guest ABI disagreement"
+class = "oracle"
+exit = 1
+statement = "A generated Hologram guest does not implement the exact core-wasm@1 pointer/length ABI."
+
+[[error]]
+code = "PP5102"
+title = "Forbidden guest import"
+class = "oracle"
+exit = 1
+statement = "A generated Core-Wasm guest has a nonempty import table."
+
+[[error]]
+code = "PP5103"
+title = "Guest export disagreement"
+class = "oracle"
+exit = 1
+statement = "A generated Core-Wasm guest is missing or has the wrong type for memory, holo_alloc, or holo_run."
+
+[[error]]
+code = "PP5104"
+title = "Guest memory contract failure"
+class = "oracle"
+exit = 1
+statement = "A guest allocation, pointer, length, cap, overlap, growth, trap, or reset behavior violates core-wasm@1."
+
+[[error]]
+code = "PP5201"
+title = "Portable View bundle disagreement"
+class = "oracle"
+exit = 1
+statement = "A HOLOVIEW bundle has invalid magic, version, entry, path order, limits, framing, or trailing bytes."
+
+[[error]]
+code = "PP5202"
+title = "View model disagreement"
+class = "oracle"
+exit = 1
+statement = "An evaluated View value does not match the typed View model in the authoritative application."
+
+[[error]]
+code = "PP5203"
+title = "View projection disagreement"
+class = "oracle"
+exit = 1
+statement = "A Hologram or browser View projection differs from its canonical modeled projection."
+
+[[error]]
+code = "PP5204"
+title = "View intent disagreement"
+class = "oracle"
+exit = 1
+statement = "A View action, validation, result, error, focus, or live-region trace differs from the modeled intent."
+
+[[error]]
+code = "PP5205"
+title = "View surface disagreement"
+class = "oracle"
+exit = 1
+statement = "A runtime surface is missing, unsupported, or attached with a contract different from the manifest."
+
+[[error]]
+code = "PP5301"
+title = "Upstream Hologram oracle disagreement"
+class = "oracle"
+exit = 1
+statement = "The pinned independent Hologram loader, planner, executor, or View encoder disagrees with Prism evidence."
+
+[[error]]
+code = "PP5501"
+title = "Proof statement signature failure"
+class = "acceptance"
+exit = 1
+statement = "The DSSE signature of a proof statement does not verify against the trust root, or no trust root is available to verify it."
+
+[[error]]
+code = "PP5502"
+title = "Proof statement shape failure"
+class = "acceptance"
+exit = 1
+statement = "A proof statement is not an in-toto Statement v1 with one subject and a prism/proof/v1 predicate whose verifiedLevels is exactly P2."
+
+[[error]]
+code = "PP5503"
+title = "Proof subject disagreement"
+class = "acceptance"
+exit = 1
+statement = "The subject of a proof statement is not the guest blob of the holo it travels in."
+
+[[error]]
+code = "PP5504"
+title = "Proof model disagreement"
+class = "acceptance"
+exit = 1
+statement = "The model a proof statement describes is not the model document and provenance of the holo."
+
+[[error]]
+code = "PP5505"
+title = "Proof verifier disagreement"
+class = "acceptance"
+exit = 1
+statement = "The verifier pins of a proof statement differ from the pins of the project lock."
+
+[[error]]
+code = "PP5506"
+title = "Proof verdict failure"
+class = "acceptance"
+exit = 1
+statement = "A proof statement reports a failed verification result, a failed theorem, or a theorem whose observed axioms are outside its policy."
+
+[[error]]
+code = "PP5507"
+title = "Proof TCB incomplete"
+class = "acceptance"
+exit = 1
+statement = "The named trusted computing base of a proof statement lacks one of its seven components."
+
+[[error]]
+code = "PP5601"
+title = "Assurance level below the policy minimum"
+class = "acceptance"
+exit = 1
+statement = "The level computed from the evidence in the holo is below the minimum the policy requires."
+
+[[error]]
+code = "PP5602"
+title = "Declared world exceeds the granted capabilities"
+class = "acceptance"
+exit = 1
+statement = "The world the holo declares imports a capability kind the granted capability set grants nothing of."
+
+[[error]]
+code = "PP5603"
+title = "No verdict reached"
+class = "acceptance"
+exit = 2
+statement = "check could not judge the holo: the file is not a readable archive, its layout matches no format revision, or the policy file is unreadable or invalid."
+
+[[error]]
+code = "PP6001"
+title = "Reference model identity drift"
+class = "acceptance"
+exit = 1
+statement = "The reference repository model or lock is not byte-identical to the authoritative PrismPM getting-started source closure."
+
+[[error]]
+code = "PP5701"
+title = "Replay diverged from its history"
+class = "acceptance"
+exit = 1
+statement = "Re-executing a recorded history against this build produced an outcome that differs from the recording, or a replay statement records a divergence (replay.divergence, DeterminismViolationError)."
+
+[[error]]
+code = "PP5702"
+title = "Replay statement signature invalid"
+class = "acceptance"
+exit = 1
+statement = "A prism/replay/v1 statement is not signed by a key or identity the trust root accepts (replay.envelope)."
+
+[[error]]
+code = "PP5703"
+title = "Replay statement absent or malformed"
+class = "acceptance"
+exit = 1
+statement = "A holo carries no prism/replay/v1 statement, or its statement has the wrong shape or a divergence count its histories do not sum to (replay.statement)."
+
+[[error]]
+code = "PP5704"
+title = "Replay statement names another guest"
+class = "acceptance"
+exit = 1
+statement = "The subject of a prism/replay/v1 statement is not the guest blob of this holo, by either digest (replay.subject)."
+
+[[error]]
+code = "PP5705"
+title = "Replay statement names another model"
+class = "acceptance"
+exit = 1
+statement = "The model of a prism/replay/v1 statement is not the model blob of this holo, by either digest (replay.model)."
+
+[[error]]
+code = "PP5706"
+title = "Replay could not be carried out"
+class = "configuration"
+exit = 2
+statement = "A history is not prism/history/1, is repeated or cannot be read, or the holo cannot be read or fails its own integrity checks, so nothing was compared."
+
+[[error]]
+code = "PP6002"
+title = "Incomplete application acceptance"
+class = "acceptance"
+exit = 1
+statement = "A required application acceptance gate is missing, skipped, stale, conditional, failed, or not bound to current artifacts."
+
+[[error]]
+code = "PP6003"
+title = "Application execution disagreement"
+class = "acceptance"
+exit = 1
+statement = "Generated Rust, Wasm, Hologram, browser, or command-line execution differs over the authoritative acceptance corpus."
+
+[[error]]
+code = "PP6004"
+title = "Ecosystem release incomplete"
+class = "acceptance"
+exit = 1
+statement = "PrismPM completion was requested before all registry, archive, reference repository, Pages, CI, and release identities were verified."
+
+[[error]]
+code = "PP8001"
+title = "Unsafe filesystem access rejected"
+class = "security"
+exit = 1
+statement = "An operation selected an unsafe path, filesystem object, existing destination, or ownership boundary, or attempted to escape the project root."
+
+[[error]]
+code = "PP8002"
+title = "Disallowed network access"
+class = "security"
+exit = 1
+statement = "A network operation was attempted during an offline verification stage."
+
+[[error]]
+code = "PP1101"
+title = "Missing or invalid immutable lock"
+class = "configuration"
+exit = 2
+statement = "A required standards, SDK, dependency, adapter, or deployment lock is missing, noncanonical, incomplete, or mutable."
+
+[[error]]
+code = "PP2101"
+title = "Invalid production system closure"
+class = "model"
+exit = 3
+statement = "The production-system graph has an absent, duplicate, dangling, cyclic, incompatible, unsatisfied, or incomplete modeled value."
+
+[[error]]
+code = "PP2102"
+title = "Invalid environment or secret binding"
+class = "model"
+exit = 3
+statement = "An environment value is undeclared or ill-typed, changes immutable behavior, or a secret value entered a model or artifact."
+
+[[error]]
+code = "PP2103"
+title = "Unsafe migration or lifecycle transition"
+class = "model"
+exit = 3
+statement = "A migration, rollback, recovery, drift, retirement, or compatibility transition is absent, unordered, unsafe, or unauthorized."
+
+[[error]]
+code = "PP5401"
+title = "Authority resolution failure"
+class = "authority"
+exit = 4
+statement = "An authority source, edition, immutable identity, license, signature, supersession rule, or lawful acquisition binding could not be resolved."
+
+[[error]]
+code = "PP5402"
+title = "Authority bytes or signature mismatch"
+class = "authority"
+exit = 4
+statement = "Acquired authority or oracle bytes disagree with their locked digest or published signature."
+
+[[error]]
+code = "PP5403"
+title = "Oracle invocation failure"
+class = "authority"
+exit = 4
+statement = "A digest-bound oracle was missing, escaped isolation, exceeded a bound, returned an unknown exit, or validated a different subject."
+
+[[error]]
+code = "PP5404"
+title = "Insufficient standards coverage"
+class = "authority"
+exit = 4
+statement = "A standards claim exceeds the exact requirements covered by its authoritative schema, corpus, conformance tool, or reference implementation."
+
+[[error]]
+code = "PP5405"
+title = "Stale authority or oracle evidence"
+class = "authority"
+exit = 4
+statement = "Authority, oracle, vulnerability, license, or target evidence is stale for the declared policy or uses a different edition."
+
+[[error]]
+code = "PP6101"
+title = "Unverified product release"
+class = "artifact"
+exit = 5
+statement = "A build, publication, promotion, run, or deployment selected a release without complete verification bound to its root digest."
+
+[[error]]
+code = "PP6201"
+title = "Registry operation failure"
+class = "registry"
+exit = 6
+statement = "An OCI registry authentication, upload, download, discovery, referrer, concurrency, or remote-byte verification operation failed."
+
+[[error]]
+code = "PP6301"
+title = "Invalid OCI release graph"
+class = "artifact"
+exit = 5
+statement = "An OCI descriptor graph has a digest, size, media type, subject, role, closure, duplication, dangling edge, or cycle disagreement."
+
+[[error]]
+code = "PP6401"
+title = "Supply-chain policy rejection"
+class = "policy"
+exit = 7
+statement = "A signature, signer, builder, provenance, SBOM, vulnerability, license, freshness, promotion, or trust-policy requirement was not met."
+
+[[error]]
+code = "PP7001"
+title = "Target capability mismatch"
+class = "target"
+exit = 8
+statement = "The selected target or adapter cannot satisfy the model, API version, capability, identity, storage, isolation, or policy contract."
+
+[[error]]
+code = "PP7101"
+title = "Deployment plan invalid or stale"
+class = "deployment"
+exit = 9
+statement = "A deployment plan is incomplete, noncanonical, expired, destructive without policy, or bound to a different observed target state."
+
+[[error]]
+code = "PP7901"
+title = "Backup or recovery failure"
+class = "recovery"
+exit = 9
+statement = "A modeled backup, integrity check, clean-target restore, acceptance replay, or RPO/RTO bound failed or lacks digest-bound evidence."
+
+[[error]]
+code = "PP7201"
+title = "Deployment health or SLO failure"
+class = "health"
+exit = 10
+statement = "Startup, readiness, liveness, contract, telemetry, acceptance, or bounded SLO evaluation failed for the deployed digest."
+
+[[error]]
+code = "PP7301"
+title = "Deployment drift detected"
+class = "drift"
+exit = 11
+statement = "Observed target state differs from both the desired and last-applied identities or contains unmanaged behavior."
+
+[[error]]
+code = "PP7401"
+title = "Rollback safety failure"
+class = "rollback"
+exit = 12
+statement = "The requested prior release or data state is unavailable, unaccepted, incompatible, or unsafe to restore without a forward recovery."
+
+[[error]]
+code = "PP7501"
+title = "Operation authorization failure"
+class = "authorization"
+exit = 13
+statement = "Publication, deployment, rollback, secret access, migration, or destruction lacks the exact modeled identity and environment authorization."
+
+[[error]]
+code = "PP7601"
+title = "Operation timeout or resource exhaustion"
+class = "resource"
+exit = 14
+statement = "A controller, adapter, oracle, registry, runtime, or recovery operation exceeded its modeled time, output, memory, storage, or concurrency bound."
+
+[[error]]
+code = "PP7701"
+title = "Retirement or destruction refused"
+class = "authorization"
+exit = 13
+statement = "Retirement or destruction is not separately requested, retention-safe, state-bound, and authorized for the selected environment."
+
+[[error]]
+code = "PP7801"
+title = "Secret material detected"
+class = "policy"
+exit = 7
+statement = "A source, lock, plan, artifact, OCI blob, BOM, attestation, log, or evidence value contains prohibited secret material."
+
+[[error]]
+code = "PP9001"
+title = "Internal invariant failure"
+class = "internal"
+exit = 101
+statement = "An internal compiler or runtime invariant was violated."

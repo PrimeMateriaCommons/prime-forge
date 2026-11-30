@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-531"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue531"
+
+[[form]]
+id = "issue-531"
+channel = "text"
+surface = "File-session portable oracle erases the failing journey and vector on timeout"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 531
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/531"
+created_at = "2026-11-04T23:30:11Z"
+updated_at = "2026-11-04T23:30:11Z"
+body = "PrismLegal's full pinned-SDK deployment verification failed with `PP5301: portable View oracle session: timeout` in [run 41906788868](https://github.com/afflom/prism-legal/actions/runs/41906788868), after its native, Core-Wasm and generated-browser checks passed. The pinned browser is Chromium 157.0.8099.0.\n\nThe file-session branch uses an unguarded `step` helper and its outer catch reports only `session`, discarding the journey and submission phase. Unlike ordinary workbench submission, it emits no safe vector/phase diagnostics. This prevents distinguishing input dispatch, actual upstream response, body retrieval, rendering and file download failures.\n\nPreserve journey names and emit bounded metadata (vector index, phase, request/response counts and failure category) without logging source inputs, journals, response text or raw browser errors. Keep every modeled assertion, request correlation, file comparison, timeout and source pin enforced. This diagnosis must not be treated as successful application verification. Investigate the actual timeout and carry any congruent correction downstream until upstream review.\n\nRelated: #67. A separate local benchmark is comparing debug and release oracle host builds; no performance improvement or cause is established yet."

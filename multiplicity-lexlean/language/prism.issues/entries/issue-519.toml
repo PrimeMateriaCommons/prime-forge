@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-519"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue519"
+
+[[form]]
+id = "issue-519"
+channel = "text"
+surface = "Implement versioned persistent resource ownership for source-generated streaming adapters"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 519
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/519"
+created_at = "2026-11-04T18:58:52Z"
+updated_at = "2026-11-13T00:29:54Z"
+closed_at = "2026-11-13T00:29:53Z"
+body = "Persistent source-owned streaming needs module-owned typed state rather than serializing the entire state through Bytes on every call. Keep BinaryProgram raw-file-cli/1 and Core-Wasm/1 unchanged.\n\nBounded first slice: independently review and implement a private versioned browser resource ownership component, exercised with a real source-generated typed-state Wasm probe. The generated backend retains State; host tokens enforce instance identity, terminal ownership release, stale/double-release refusal, serialized calls and copied byte buffers. Preserve modeled errors, generated ComputeError, adapter refusal, and fatal/trapped unknown outcomes separately. Traps poison the instance; caught adapter allocation errors do not establish universal OOM recovery.\n\nAcceptance controls include all byte values, cross-instance collisions, identity reuse/wrap, reentrancy/concurrency, cancellation during output, EOF/demand sequencing, copied buffers across memory growth, resource refusal, release failure and instance-wide retirement. Stub tests alone do not qualify generated Wasm.\n\nFollow-up gates remain explicit: source-side ResourceAdapter projection with nominal root/type validation, separate exporter custody/replay, native typed-state adapter and staged no-replace publication, a new import-free Core resource ABI with reclaimable buffers, real browser file/worker/download flows, dual-native and source-free installed acceptance. Source application behavior and final verification remain in modeled roots. NativeLibrary acceptance must not imply Wasm acceptance. Existing pure byte interfaces and release/v0.4 remain unchanged.\n\nThis issue is separate from legacy BinaryProgram current-main integration #516 and does not close #62, #186, #194, or the broader compression roadmap."

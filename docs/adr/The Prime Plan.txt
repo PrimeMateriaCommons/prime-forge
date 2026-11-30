@@ -1,0 +1,75 @@
+The Prime Plan
+
+The kernel closed the measurement instrument. The bigger mission is generation: use the instrument to derive tools from proved specifications. Those are different phases, and the sequencing matters because generation is only meaningful once measurement is closed on the fragment you intend to generate from.
+
+What the kernel proved
+You can now, for any module:
+
+Measure its trust base (#print axioms, pattern-matched against the empirical forbidden set).
+
+Distinguish consistency (LexLean ok) from soundness (Gate 3 verdict).
+
+Reject a module for the right reason, with the reason attached.
+
+Isolate domain fixtures so application theory doesn't pollute the guard.
+
+That is the instrument working. It is not yet the mission working.
+
+Phase A — Close measurement on the fragment you care about
+Four runs, in order, each moving one step further from PA:
+
+Elementary C1 over ℚ — the pending case. Constructive witness (u = -t), no linear-algebra machinery. If its cone is cleaner than xRC1's, that attributes xRC1's classical cone to the spectral machinery, not to ℚ. If it matches, ℚ itself is the source. Either is a finding; the run resolves which.
+
+C1-zmod5 — first PA-encodable case. Expected to pass with an empty non-PA extension, which would be the first (a)-pass data point on a non-trivial domain.
+
+C1-S₃ — non-commutative, so the two-sidedness of "equal and opposite" becomes substantive rather than collapsing under commutativity. This is the policy-content probe the earlier drafts kept deferring.
+
+C3 (composition closure) — the property that actually matters for backend generation. A generated compiler inherits composition; if the policy isn't compositional, the generator can't chain.
+
+Output: the trust-base staircase, per condition — what each requires, which are PA-clean, which are declared extensions. This is the last measurement phase before generation becomes meaningful.
+
+Phase B — The self-hosting pivot
+Write the admissibility core in LexLean and compile it through PrismPM. Not all of the runtime — the contractivity condition and the conservation law as policy modules. This is the first time you generate a checker rather than measure an existing one.
+
+Success criterion: the generated checker's axiom set matches the declared primes exactly. A delta is a finding about either the encoding or the generator.
+
+This is also where the encoding gap becomes visible. Phase A measured the trust base of three specific theorems. Phase B tests whether the general admissibility condition — not one instance — can be encoded. If it can't, the coverage report (§7 from the manifest) tells you exactly which operations fall outside the fragment.
+
+Phase C — Operationalize the witness
+Add the prime-signature field to the reject witness. The sieve that inspects the arithmetic structure of failed dependency cones only works if the witness carries the signature. Without it, rejects are forensic — they tell you something failed, not what structural assumption was violated.
+
+Validate against synthetic rejects: a deliberately non-contractive matrix, a composition of two contractive operators that should close, a case where the encoding is partial. Each should produce a witness with a populated delta or reject_no_extractable_signature, never an empty delta with extraction_method ≠ "none".
+
+Phase D — Generate the first backend
+Pick the smallest target — a tensor expression language, or a finite-state contract language — and generate a compiler from the verified core. The generated compiler inherits the core's trust base. Audit the generated artifact's cone and compare to the core's:
+
+Match: the generator is trust-preserving.
+
+Delta: the generator introduced something the core didn't require, and that's a defect in the generator.
+
+This is the first artifact that is neither a measurement nor a policy module. It is the mission's actual product.
+
+Phase E — Establish the federation boundary
+Option B (federation) was declared in Phase 0 but never given an interface. Once a generated artifact exists, define how it is consumed:
+
+The consumption constraint: no artifact is consumed by a differently-pinned component without re-check at the boundary.
+
+The re-check protocol: what is re-checked, under which pin, and what the resulting attestation covers.
+
+The licensing boundary: the Prime Materia / Ξ-License vs MIT/Apache split has to be resolved before generated artifacts are distributed, not after.
+
+The decision that gates everything downstream
+What is the foundational ceiling?
+
+The kernel's story is clean because PA is a weak, well-understood foundation. But the runtime's actual mathematics — reals, Banach spaces, spectral norms, the contractivity condition ||G||₁ < 1 − ε — cannot live in PA. Every step past elementary C1 is a step up the trust-base staircase, and the staircase has a top you have to name.
+
+Two options, and they change the architecture:
+
+(a) PA as the policy layer, extensions declared per domain. Each domain module declares its extension; the policy layer stays PA-clean; the application layer carries the extensions. This preserves the PA story at the cost of fragmenting the trust base across layers.
+
+(b) Move the whole trust base to a stronger foundation and lose the PA story. Cleaner in one sense (one foundation, one declaration), but you no longer get to say "the policy layer is PA-encodable," which was a meaningful claim.
+
+This decision is upstream of Phase D. A generated compiler for a tensor language will not be PA-clean, and whether that is a declared extension (option a) or a re-baselining (option b) determines what the generator's success criterion even is.
+
+What I would do first
+Elementary C1. It is small, it is the last open empirical item from the original experiment, and it resolves the xRC1 ambiguity (is ℚ the source of the classical cone, or the spectral machinery?). It is a ten-minute run, and its result determines whether Phase A's remaining steps are three runs or whether the staircase starts higher than expected.

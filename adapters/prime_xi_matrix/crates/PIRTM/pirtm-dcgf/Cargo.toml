@@ -1,0 +1,13 @@
+[package]
+name = "pirtm-dcgf"
+version = "0.1.0"
+edition = "2021"
+description = "DCGF C01-C11 constraint taxonomy and Gate S status-lattice importer (D7 / ADR-0171)"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

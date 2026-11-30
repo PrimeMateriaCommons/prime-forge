@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{DignityState}}
+\noindent Kind: \texttt{structure}.\par
+\noindent Field \texttt{score}: \texttt{Nat}.\par
+\noindent Field \texttt{threshold}: \texttt{Nat}.\par
+\noindent Field \texttt{nonErasureActive}: \texttt{Bool}.\par
+\noindent Field \texttt{lawfulSubspacePreserved}: \texttt{Bool}.\par
+\subsection*{\texttt{TransitionResult}}
+\noindent Kind: \texttt{structure}.\par
+\noindent Field \texttt{nextScore}: \texttt{Nat}.\par
+\noindent Field \texttt{isStationary}: \texttt{Bool}.\par
+\noindent Field \texttt{isAdmissible}: \texttt{Bool}.\par
+\subsection*{\texttt{checkDignityHardConstraint}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(score : Nat) (threshold : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble (threshold) (score))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{checkNonErasurePredicate}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(energyBefore : Nat) (energyAfter : Nat) (tauNE : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{overflow}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble ((LexLeanRuntime.multiply (energyAfter) (10000) : Nat)) ((LexLeanRuntime.multiply (tauNE) (energyBefore) : Nat)))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{evaluateStateTransition}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(state : DignityState) (delta : Nat) (isForward : Bool)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{overflow}.\par
+\noindent Type: \texttt{TransitionResult}.\par
+\noindent Definition: \texttt{(if checkDignityHardConstraint ((state).score) ((state).threshold) then (\{ nextScore := (if isForward then ((state).score + delta) else (LexLeanRuntime.subtract ((state).score) (delta) : Nat)), isStationary := (Nat.beq (delta) (0)), isAdmissible := (state).lawfulSubspacePreserved \} : TransitionResult) else (\{ nextScore := (state).score, isStationary := false, isAdmissible := false \} : TransitionResult))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{dignity\_threshold\_satisfied\_base}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(checkDignityHardConstraint (100) (80) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{dignity\_threshold\_fails\_below}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(checkDignityHardConstraint (70) (80) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{stationary\_delta\_zero\_iff}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((evaluateStateTransition ((\{ score := 100, threshold := 80, nonErasureActive := true, lawfulSubspacePreserved := true \} : DignityState)) (0) (true)).isStationary = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{non\_stationary\_delta\_nonzero}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((evaluateStateTransition ((\{ score := 100, threshold := 80, nonErasureActive := true, lawfulSubspacePreserved := true \} : DignityState)) (5) (true)).isStationary = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{non\_admissible\_when\_dignity\_breached}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((evaluateStateTransition ((\{ score := 60, threshold := 80, nonErasureActive := true, lawfulSubspacePreserved := true \} : DignityState)) (0) (true)).isAdmissible = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

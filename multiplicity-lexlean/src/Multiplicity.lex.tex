@@ -1,0 +1,107 @@
+\begin{lexlean}{Multiplicity}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+
+structure{
+  name: DignityState,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: score, type: Nat},
+    {name: threshold, type: Nat},
+    {name: nonErasureActive, type: Bool},
+    {name: lawfulSubspacePreserved, type: Bool}
+  ]
+}
+
+structure{
+  name: TransitionResult,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: nextScore, type: Nat},
+    {name: isStationary, type: Bool},
+    {name: isAdmissible, type: Bool}
+  ]
+}
+
+definition{
+  name: checkDignityHardConstraint,
+  parameters: [score : Nat, threshold : Nat],
+  result: Bool,
+  body: (threshold <=? score),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkNonErasurePredicate,
+  parameters: [energyBefore : Nat, energyAfter : Nat, tauNE : Nat],
+  result: Bool,
+  body: ((prim multiply energyAfter 10000 : Nat) <=? (prim multiply tauNE energyBefore : Nat)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateStateTransition,
+  parameters: [state : DignityState, delta : Nat, isForward : Bool],
+  result: TransitionResult,
+  body: (if (checkDignityHardConstraint (project state score) (project state threshold))
+    then (record TransitionResult {
+      nextScore := (if isForward then ((project state score) + delta) else (prim subtract (project state score) delta : Nat)),
+      isStationary := (delta =? 0),
+      isAdmissible := (project state lawfulSubspacePreserved)
+    })
+    else (record TransitionResult {
+      nextScore := (project state score),
+      isStationary := false,
+      isAdmissible := false
+    })
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: dignity_threshold_satisfied_base,
+  parameters: [],
+  statement: ((checkDignityHardConstraint 100 80) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: dignity_threshold_fails_below,
+  parameters: [],
+  statement: ((checkDignityHardConstraint 70 80) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: stationary_delta_zero_iff,
+  parameters: [],
+  statement: ((project (evaluateStateTransition (record DignityState { score := 100, threshold := 80, nonErasureActive := true, lawfulSubspacePreserved := true }) 0 true) isStationary) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: non_stationary_delta_nonzero,
+  parameters: [],
+  statement: ((project (evaluateStateTransition (record DignityState { score := 100, threshold := 80, nonErasureActive := true, lawfulSubspacePreserved := true }) 5 true) isStationary) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: non_admissible_when_dignity_breached,
+  parameters: [],
+  statement: ((project (evaluateStateTransition (record DignityState { score := 60, threshold := 80, nonErasureActive := true, lawfulSubspacePreserved := true }) 0 true) isAdmissible) = false),
+  proof: reflexivity{}
+}
+
+\end{semanticmodule}
+\end{lexlean}

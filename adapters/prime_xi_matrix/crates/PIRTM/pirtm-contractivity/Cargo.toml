@@ -1,0 +1,13 @@
+[package]
+name = "pirtm-contractivity"
+version = "0.1.0"
+edition = "2021"
+description = "Exact-rational spectral contractivity gate and Weyl fast-path certificate (D1 / ADR-0171)"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

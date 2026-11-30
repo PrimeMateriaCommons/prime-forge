@@ -1,0 +1,27 @@
+[package]
+name = "repo-conformance"
+description = "The independently executable BDD, conformance, and diagnostic honesty runner shipped by the PrismPM SDK."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+camino = { workspace = true }
+clap = { workspace = true }
+jsonschema = { workspace = true }
+lexlean = { workspace = true }
+prismpm = { workspace = true }
+prod-codegen = { workspace = true }
+prod-ir = { workspace = true }
+repo-model = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tempfile = { workspace = true }
+toml = { workspace = true }
+walkdir = { workspace = true }
+
+[lints]
+workspace = true

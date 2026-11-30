@@ -1,0 +1,23 @@
+{
+  "adr_id": "ADR-PT-009",
+  "attestation_id": "dac7dcdcb5d336f2165305fd29dcccb81c3084274fe38e389c95d086f73237fb",
+  "axioms": [],
+  "build_id": "3fda880bdd43ad8317b91fde4148c0e36d5e2faabd8c8a86023bf158213d9c21",
+  "build_manifest_sha256": "40a3e372e5aadc4c5cf3830d0b0b9a87d40a5ce286dae9ba7ad44e8b2a882d4b",
+  "declaration_count": 9,
+  "module": "PostTrauma.Main",
+  "olean_sha256": "231bb5211166c69afa3b19a8f8870b8509c19bb74a209888da00135d54dd8e79",
+  "receipt_id": "e80f6899e926e5b73be00d147ff3887763ff187982f28de86e7b93cce5dd0fd6",
+  "signer": "PhaseMirror-FormalMethods-Engine",
+  "source_file": "src/Main.lex.tex",
+  "source_sha256": "adc1b4ac210fbc3b7cb9c0f12b2f354c18b3d8baabb3b09abf7a71d6813ef354",
+  "status": "Verified",
+  "title": "Evidence, Receipts, and Operational Acceptance",
+  "toolchain": {
+    "kani": "0.67.0",
+    "lean": "Lean (version 4.32.1, x86_64-unknown-linux-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
+    "lexlean": "0.3.0",
+    "lexlean_compiler_semantics": "974c98b59fc09a23c87bba2bd495f516ffbb7ae78085ea62b7e2580f6d01a290",
+    "rustc": "1.98.0"
+  }
+}

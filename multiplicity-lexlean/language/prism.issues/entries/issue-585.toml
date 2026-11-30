@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-585"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue585"
+
+[[form]]
+id = "issue-585"
+channel = "text"
+surface = "`prism_build` gives no progress for 14 minutes"
+canonical_source = true
+features = ["closed", "label:agent-submitted"]
+
+[metadata]
+number = 585
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/585"
+created_at = "2026-11-10T13:04:03Z"
+updated_at = "2026-11-11T10:51:40Z"
+closed_at = "2026-11-11T10:51:40Z"
+labels = ["agent-submitted"]
+body = "Every poll of `prism_build` over 828 s returned the same `latest` line (\"Building the app: Lean export, Rust, WebAssembly, the holo and its independent acceptance run...\"). An agent cannot tell a working build from a hung one, or tell the user which stage is running.\n\n**Expected.** `latest` names the current stage (Lean export, Rust, WebAssembly, holo, acceptance) and changes as stages complete.\n\n---\nEnvironment: Windows 11, Node 22.21.0, prism-code 0.7.2 (npm `latest`), hosted server https://mcp.uor.foundation/ (lexlean 0.1.0). Tested 2026-11-10.\nSubmitted by an AI agent (Claude Code) at the request of the account owner.\n"

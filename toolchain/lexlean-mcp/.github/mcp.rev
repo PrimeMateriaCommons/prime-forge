@@ -1,0 +1,16 @@
+# The UOR-Foundation/MCP commit whose LexLean sources the gateway is built over, and
+# the only place it is written (AGENTS.md R1). gateway/lay-out-mcp.sh lays out `src` and
+# `language/mcp.core` of exactly this commit under gateway/mcp and gateway/language, and
+# refuses any other. The gateway holds one production root over those modules and its
+# tool layer (issue #7); it links no MCP crate.
+#
+# Development imports upstream commits; a release pins only upstream releases. This pin
+# moves to the MCP release tag before lexlean-mcp v0.1.0.
+#
+# Currently: UOR-Foundation/MCP main at c53816e, the merge of PR #46 (the requestState key
+# supplied by the host). Its core serves the tasks extension (MCP#12) and asks the host for
+# the time, a fresh identifier and the table of tasks, which the gateway answers (issue #11,
+# TASKHOST.md). Its `language/mcp.core` differs from the previous pin, 39a7d8e, so the
+# gateway's lock (`tree_sha256` of `mcp.core`) and its export change with this pin. The pin
+# moves to the MCP release tag before lexlean-mcp v0.1.0.
+rev = c53816e24e16051b60fb6557b5d8ac456330c569

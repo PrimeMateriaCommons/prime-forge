@@ -1,0 +1,14 @@
+\begin{lexlean}{Helper}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Deep}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: relay,
+  parameters: [limit : Nat],
+  result: Nat,
+  body: (Deep::count limit),
+  executable: true
+}
+\end{semanticmodule}
+\end{lexlean}

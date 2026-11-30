@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "spec": "uor/multiplicity-tcb-manifest/v1",
+  "name": "Multiplicity Corpus Invariant Trusted Computing Base",
+  "date": "2026-11-28",
+  "governing_adr": "ADR-0009",
+  "governing_document": "docs/The Multiplicity Corpus.md",
+  "tcb_components": [
+    {
+      "component": "Lean 4 Kernel",
+      "version": "4.36.0",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "architecture": "x86_64-unknown-linux-gnu",
+      "assumption": "Soundness of Lean 4 kernel; zero sorry; empty axiom dependency set for core conservation theorems",
+      "verified_axioms": []
+    },
+    {
+      "component": "Rust Compiler",
+      "version": "rustc 1.100.0 (3acc79c0c 2026-11-05)",
+      "assumption": "Deterministic translation of bounded integer arithmetic; strict bounds checking"
+    },
+    {
+      "component": "Kani Rust Verifier",
+      "version": "0.68.0",
+      "cbmc_version": "6.11.0",
+      "sat_solver": "CaDiCaL 3.0.0",
+      "assumption": "Exhaustive bounded model checking under unwind bound N=5 to N=16; bit-precise verification of non-erasure"
+    },
+    {
+      "component": "Cryptographic Primitives",
+      "algorithms": ["BLAKE3", "SHA-256"],
+      "empty_set_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assumption": "Collision resistance of BLAKE3 and SHA-256 for policy locks and canonical cone hashes"
+    }
+  ],
+  "forbidden_axioms_ratchet": {
+    "count": 0,
+    "forbidden_set": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice",
+      "sorryAx",
+      "*.native_decide.ax_*"
+    ]
+  },
+  "tcb_boundary_exclusions": [
+    "compliance-verification/",
+    "sedona-spine/",
+    "materia_commons/",
+    "intermediate audit logs"
+  ]
+}

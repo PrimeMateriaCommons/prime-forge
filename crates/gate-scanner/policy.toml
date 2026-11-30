@@ -1,0 +1,27 @@
+# §4 / §4b Policy Manifest for Gate 3 Scanner
+# Phase 0 anchor: the frozen forbidden set and extension mechanism
+
+[forbidden]
+# Always forbidden regardless of regime — these are hard failures
+always_forbidden = ["sorryAx"]
+
+# Pattern-matched forbidden constants (glob-style)
+# Matches Lean native_decide axiom constants like `foo.native_decide.ax_1_2`
+pattern_rules = ["*.native_decide.ax_*"]
+
+# Forbidden only under \\noaxioms regime — allowed under §4b declaration
+regime_forbidden = ["Classical.choice", "propext", "Quot.sound"]
+
+# §4b declared extensions with classifications
+# These are the minimal, audited extensions that modules may declare
+[[declared_extensions]]
+name = "Classical.choice"
+classification = "necessary"
+
+[[declared_extensions]]
+name = "propext"
+classification = "necessary"
+
+[[declared_extensions]]
+name = "Quot.sound"
+classification = "necessary"

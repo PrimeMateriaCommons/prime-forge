@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-257"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue257"
+
+[[form]]
+id = "issue-257"
+channel = "text"
+surface = "M5 Hardening · Overview"
+canonical_source = true
+features = ["open", "label:tracking", "label:kind/feature", "label:priority/critical-urgent", "label:area/process"]
+
+[metadata]
+number = 257
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/257"
+created_at = "2026-10-23T12:36:50Z"
+updated_at = "2026-10-27T01:55:42Z"
+labels = ["tracking", "kind/feature", "priority/critical-urgent", "area/process"]
+body = "**Purpose:** prove stability before 1.0. No new features.\n\n**Ships:** release candidates rc.1 (7 Nov), rc.2 (8 Nov), rc.3 (9 Nov); the counter resets on any breaking change.\n\n**Done when:** coverage at or above 80%, conformance green on JS and Rust, zero known critical bugs, no flakes in the 7 to 9 Nov window (the two-flake-free-weeks soak is cut under the 10 Nov v1.0 target and continues through M6 and M7).\n\n**Window:** 7 to 9 Nov 2026 · version v1.0-rc"

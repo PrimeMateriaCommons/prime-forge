@@ -1,0 +1,6 @@
+doc drift: clean
+sample pass: docs/harness/EXECUTABLE-SAMPLES.md#block-1
+sample pass: docs/harness/EXECUTABLE-SAMPLES.md#block-2
+sample pass: docs/harness/EXECUTABLE-SAMPLES.md#block-3
+doc samples: 3 executed, 0 failed
+doc links: 6 relative links checked, 0 broken

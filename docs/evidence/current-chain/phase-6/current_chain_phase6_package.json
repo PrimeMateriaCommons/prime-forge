@@ -1,0 +1,329 @@
+{
+  "format": "phase6/package/1",
+  "content_digest": "5fb1ebeab59e3bbb0392194c2b60d915c901ee4304e75db25c5a8f80c706b125",
+  "body": {
+    "anchors": {
+      "phase0_anchor": "977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "phase1_parent_register": "2568aaa204dd2d1b66f7f2f7887bc0bc727974a348d18ecbb77354aa74a93968",
+      "phase2_package": "b48ab14c941506c9e1ba8a0bdedf7292ef390fc9d8a2c3744621ec33afda0289",
+      "phase4_package": "bc4ae8d5e7f6d2e7ed8bb665f72dd85f023e1e461f91b5b48cc13f2d31f2200c",
+      "phase5_package": "831ba1539741c80d71800180f423e15b5875114030f92c7e2f81bf45e0c73ccd",
+      "pin_set": [
+        {
+          "name": "pirtm",
+          "commit_sha": "0000000000000000000000000000000000000001"
+        }
+      ]
+    },
+    "scope": {
+      "claimed_notion": "byte",
+      "convergence_budget": 4,
+      "declared_host_class": "host-class-test",
+      "manifest_version": "4.1",
+      "second_pipeline": null,
+      "phase5_externally_closed": true
+    },
+    "baseline": {
+      "pirtm": {
+        "attestation_hash": "d2266dd7b26794b999b8e944443bad6f454e92aba01260314945d0666d975101",
+        "cone_map": [
+          "Quot.sound",
+          "propext",
+          "Classical.choice"
+        ],
+        "corpus_results": [
+          {
+            "input_id": "accepted_module",
+            "output_hash": "c893779901f1b0424db2c31aa733bdf062a89ca9672f1d7a7e641fc2bad32caa"
+          }
+        ],
+        "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+      },
+      "lexlean": {
+        "attestation_hash": "7e747c7675d643f357b1dee1c5bf5742717f41af775702a67169a213c037e2b0",
+        "cone_map": [
+          "Quot.sound",
+          "propext",
+          "Classical.choice"
+        ],
+        "corpus_results": [
+          {
+            "input_id": "accepted_module",
+            "output_hash": "c2945f5f50c61c672b828803c0f59a7b25399c479b9da482de8345e74505d7fe"
+          }
+        ],
+        "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+      },
+      "pmc_psi": {
+        "attestation_hash": "b2004dca0df89273f7875330065c1949c23a04f4ef2b22a7614d86065899f9a5",
+        "cone_map": [
+          "Quot.sound",
+          "propext",
+          "Classical.choice"
+        ],
+        "corpus_results": [
+          {
+            "input_id": "accepted_module",
+            "output_hash": "b80b1c7a9c5d46bfc38de16c4db1870a476933c0d44795c275d9e5f9966a9e6e"
+          }
+        ],
+        "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+      }
+    },
+    "iterations": {
+      "status": "claimed",
+      "provenance": {
+        "producer_id": "chain-pipeline",
+        "independent": false,
+        "signature": null,
+        "host_class": "host-class-test"
+      },
+      "value": [
+        {
+          "round": 1,
+          "pirtm": {
+            "attestation_hash": "d2266dd7b26794b999b8e944443bad6f454e92aba01260314945d0666d975101",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "c893779901f1b0424db2c31aa733bdf062a89ca9672f1d7a7e641fc2bad32caa"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "lexlean": {
+            "attestation_hash": "7e747c7675d643f357b1dee1c5bf5742717f41af775702a67169a213c037e2b0",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "c2945f5f50c61c672b828803c0f59a7b25399c479b9da482de8345e74505d7fe"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "pmc_psi": {
+            "attestation_hash": "b2004dca0df89273f7875330065c1949c23a04f4ef2b22a7614d86065899f9a5",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "b80b1c7a9c5d46bfc38de16c4db1870a476933c0d44795c275d9e5f9966a9e6e"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "normalization_witness": null
+        },
+        {
+          "round": 2,
+          "pirtm": {
+            "attestation_hash": "d2266dd7b26794b999b8e944443bad6f454e92aba01260314945d0666d975101",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "c893779901f1b0424db2c31aa733bdf062a89ca9672f1d7a7e641fc2bad32caa"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "lexlean": {
+            "attestation_hash": "7e747c7675d643f357b1dee1c5bf5742717f41af775702a67169a213c037e2b0",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "c2945f5f50c61c672b828803c0f59a7b25399c479b9da482de8345e74505d7fe"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "pmc_psi": {
+            "attestation_hash": "b2004dca0df89273f7875330065c1949c23a04f4ef2b22a7614d86065899f9a5",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "b80b1c7a9c5d46bfc38de16c4db1870a476933c0d44795c275d9e5f9966a9e6e"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "normalization_witness": null
+        },
+        {
+          "round": 3,
+          "pirtm": {
+            "attestation_hash": "d2266dd7b26794b999b8e944443bad6f454e92aba01260314945d0666d975101",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "c893779901f1b0424db2c31aa733bdf062a89ca9672f1d7a7e641fc2bad32caa"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "lexlean": {
+            "attestation_hash": "7e747c7675d643f357b1dee1c5bf5742717f41af775702a67169a213c037e2b0",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "c2945f5f50c61c672b828803c0f59a7b25399c479b9da482de8345e74505d7fe"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "pmc_psi": {
+            "attestation_hash": "b2004dca0df89273f7875330065c1949c23a04f4ef2b22a7614d86065899f9a5",
+            "cone_map": [
+              "Quot.sound",
+              "propext",
+              "Classical.choice"
+            ],
+            "corpus_results": [
+              {
+                "input_id": "accepted_module",
+                "output_hash": "b80b1c7a9c5d46bfc38de16c4db1870a476933c0d44795c275d9e5f9966a9e6e"
+              }
+            ],
+            "parent_cone_digest": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869"
+          },
+          "normalization_witness": null
+        }
+      ],
+      "digest": "30a4ba11775006e875b59925980d1a14e34013ec7a15fa951f5d8e3b37b884e7"
+    },
+    "difference_classifications": [],
+    "cross_tool": {
+      "status": "claimed",
+      "provenance": {
+        "producer_id": "chain-pipeline",
+        "independent": false,
+        "signature": null,
+        "host_class": "host-class-test"
+      },
+      "value": {
+        "lexlean_from_pirtm_hash": "17c14ba6b0d5705f8324a4013895a54319a10069a2ab56f59af540b6c975b3e4",
+        "lexlean_from_lexlean_hash": "17c14ba6b0d5705f8324a4013895a54319a10069a2ab56f59af540b6c975b3e4",
+        "pmc_from_pirtm_hash": "cb5f30bfa0f11e1f6fb848ae4478e511c3f550e7860091777a140384754c0a12",
+        "pmc_from_pmc_hash": "cb5f30bfa0f11e1f6fb848ae4478e511c3f550e7860091777a140384754c0a12",
+        "classified_differences": []
+      },
+      "digest": "b83e6df58f8030004158b241f06a571b4b29ed0ddcd628ffbfa8567a4308c84c"
+    },
+    "manifest": {
+      "status": "claimed",
+      "provenance": {
+        "producer_id": "chain-pipeline",
+        "independent": false,
+        "signature": null,
+        "host_class": "host-class-test"
+      },
+      "value": {
+        "gate3_verdict": "certified",
+        "manifest_version": "4.1",
+        "manifest": {
+          "section4": [
+            "Quot.sound",
+            "propext"
+          ],
+          "section4b": [
+            {
+              "name": "Classical.choice",
+              "justification": "necessary"
+            }
+          ]
+        },
+        "observed_cone": [
+          "Quot.sound",
+          "propext",
+          "Classical.choice"
+        ],
+        "over_declared": []
+      },
+      "digest": "833d1d5310ac9c526033c5d13d8416e1336d95cb0fa631b905cc3cb813714099"
+    },
+    "thompson": {
+      "status": "claimed",
+      "provenance": {
+        "producer_id": "chain-pipeline",
+        "independent": false,
+        "signature": null,
+        "host_class": "host-class-test"
+      },
+      "value": {
+        "mode": "declared_residual",
+        "pipeline_id": null,
+        "independence_evidence": [],
+        "residual_text": "the chain is at a manifest-conforming fixed point; non-injection is assumed, not established",
+        "second_party_signature": null
+      },
+      "digest": "6a41d28a2a8aae5521f86112d85a28b4eaa0a6fece2fccbc77e58b24ebcef205"
+    },
+    "outside_scope": {
+      "status": "claimed",
+      "provenance": {
+        "producer_id": "chain-pipeline",
+        "independent": false,
+        "signature": null,
+        "host_class": "host-class-test"
+      },
+      "value": {
+        "digest": "31207a2065f46a5b948fce6fe5c13e85abaf5631e2f894b47dcd4fce14f6c57b",
+        "entry_count": 2
+      },
+      "digest": "4dfd18ed86dfc14a435e5b4bf00f7e4de63387184a8686a7af7a554d69fb276a"
+    },
+    "termination": {
+      "declared_classification": "fixed_point",
+      "iteration_count": 3,
+      "budget_exhausted": false,
+      "termination_recorded": true
+    },
+    "claim": {
+      "stability_claimed": true,
+      "cleanliness_claimed": true,
+      "non_injection_claimed": false,
+      "witnessed_claimed": false,
+      "byte_fixed_point_claimed": true,
+      "host_class": "host-class-test",
+      "pin_set_digest": "2b541d24a82e14fd3204bd5061fd0666613f9688911b71f737e1028c845daec5"
+    }
+  }
+}

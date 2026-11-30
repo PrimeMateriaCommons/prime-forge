@@ -1,0 +1,403 @@
+{
+  "format": "phase7/package/1",
+  "body": {
+    "phase6": {
+      "attestation_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "birth_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "Closed"
+    },
+    "boundary_rows": [
+      {
+        "artifact_id": "PIRTM*",
+        "birth_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "allowed_pins": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "cccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "recheck_id": "R"
+      },
+      {
+        "artifact_id": "LexLean*",
+        "birth_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "allowed_pins": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "cccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "recheck_id": "R"
+      },
+      {
+        "artifact_id": "PMC|Xi*",
+        "birth_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "allowed_pins": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "cccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "recheck_id": "R"
+      }
+    ],
+    "protocol": {
+      "id": "R",
+      "anchor_pin": "dddddddddddddddddddddddddddddddddddddddd",
+      "wrapper_pin": "dddddddddddddddddddddddddddddddddddddddd",
+      "reestablishes": [
+        "cone",
+        "behavior",
+        "receipt",
+        "anchor"
+      ],
+      "witness_id": "W",
+      "executable": true,
+      "accepts_producer_receipt_without_recheck": false,
+      "blind_recheck": false,
+      "stale_pin_used": false
+    },
+    "consumer_environments": [
+      {
+        "consumer_id": "C2",
+        "pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "verifier_id": "verifier-b",
+        "producer_verifier_id": "verifier-a",
+        "anchor_pin": "dddddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+        "consumer_id": "C3",
+        "pin": "cccccccccccccccccccccccccccccccccccccccc",
+        "verifier_id": "verifier-c",
+        "producer_verifier_id": "verifier-a",
+        "anchor_pin": "dddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "witness_format": {
+      "id": "W",
+      "distinct_from_receipt": true,
+      "consumer_attested": true,
+      "names_anchor": true,
+      "names_recheck": true,
+      "residual_trust": "ZK soundness assumed, not verified under the consumer pin"
+    },
+    "receipt_types": [
+      {
+        "receipt_type": "Poseidon2Zk",
+        "assumption": "Poseidon2 soundness is assumed, not kernel-checked",
+        "evidence_status": "Assumed",
+        "verifier_identity": "verifier-a",
+        "replay_resistant": true,
+        "treated_as_kernel_proof": false
+      },
+      {
+        "receipt_type": "Sha256Contractivity",
+        "assumption": "SHA-256 collision resistance is assumed, not kernel-checked",
+        "evidence_status": "Assumed",
+        "verifier_identity": "verifier-a",
+        "replay_resistant": true,
+        "treated_as_kernel_proof": false
+      }
+    ],
+    "license_declaration": {
+      "generator_license": "Prime Materia Commons License and Ξ-License v1.0 (PMC/Ξ)",
+      "source_license": "MIT OR Apache-2.0 (legacy, pending relicensing to PMC/Ξ)",
+      "artifact_license": "Prime Materia Commons License and Ξ-License v1.0 (PMC/Ξ)",
+      "relicensing_status": "hybrid"
+    },
+    "license_records": [
+      {
+        "artifact_id": "PIRTM*",
+        "license": "MIT OR Apache-2.0",
+        "redistribution_right": "Public",
+        "impassable": false,
+        "impassable_declared": false
+      },
+      {
+        "artifact_id": "LexLean*",
+        "license": "MIT OR Apache-2.0",
+        "redistribution_right": "Public",
+        "impassable": false,
+        "impassable_declared": false
+      },
+      {
+        "artifact_id": "PMC|Xi*",
+        "license": "MIT OR Apache-2.0",
+        "redistribution_right": "Public",
+        "impassable": false,
+        "impassable_declared": false
+      }
+    ],
+    "revocation": {
+      "authority_pin": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "cross_pin_propagation": true,
+      "residual_declared": false,
+      "freshness_bound": "timestamp bound 24h"
+    },
+    "transparency": {
+      "log": "ct-log-v1",
+      "inclusion_proof": "inclusion-proof-format-v1",
+      "absent_declared": false
+    },
+    "cross_pin_results": [
+      {
+        "consumer_id": "C2",
+        "pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "verifier_id": "verifier-b",
+        "verdict": "closed claimed",
+        "explanation": "DeclaredExtension",
+        "pin_drift": false
+      },
+      {
+        "consumer_id": "C3",
+        "pin": "cccccccccccccccccccccccccccccccccccccccc",
+        "verifier_id": "verifier-c",
+        "verdict": "closed claimed",
+        "explanation": "DeclaredExtension",
+        "pin_drift": false
+      }
+    ],
+    "attestation": {
+      "phase6_attestation_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "consumer_anchors": [
+        "dddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "reproducible": true
+    },
+    "claim": {
+      "crossing_claimed": true,
+      "witnessed_claimed": false
+    }
+  },
+  "body_digest": "5ec6b0b00b2186dbcbfed628915a1704f76ded53b861c6d13ab240a5adc92ecf",
+  "evidence": {
+    "cross_pin_results": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": [
+        {
+          "consumer_id": "C2",
+          "explanation": "DeclaredExtension",
+          "pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "pin_drift": false,
+          "verdict": "closed claimed",
+          "verifier_id": "verifier-b"
+        },
+        {
+          "consumer_id": "C3",
+          "explanation": "DeclaredExtension",
+          "pin": "cccccccccccccccccccccccccccccccccccccccc",
+          "pin_drift": false,
+          "verdict": "closed claimed",
+          "verifier_id": "verifier-c"
+        }
+      ],
+      "digest": "7f8677d0b810324c40b963e966841925cc22022a5107edb70632a404401adbcd"
+    },
+    "federation_attestation": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": {
+        "consumer_anchors": [
+          "dddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "phase6_attestation_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "reproducible": true
+      },
+      "digest": "e618981164847420122765e88056150c98b7576a8dbf28d7c183afea1f0c44d1"
+    },
+    "license_boundary": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": [
+        {
+          "artifact_license": "Prime Materia Commons License and Ξ-License v1.0 (PMC/Ξ)",
+          "generator_license": "Prime Materia Commons License and Ξ-License v1.0 (PMC/Ξ)",
+          "relicensing_status": "hybrid",
+          "source_license": "MIT OR Apache-2.0 (legacy, pending relicensing to PMC/Ξ)"
+        },
+        [
+          {
+            "artifact_id": "PIRTM*",
+            "impassable": false,
+            "impassable_declared": false,
+            "license": "MIT OR Apache-2.0",
+            "redistribution_right": "Public"
+          },
+          {
+            "artifact_id": "LexLean*",
+            "impassable": false,
+            "impassable_declared": false,
+            "license": "MIT OR Apache-2.0",
+            "redistribution_right": "Public"
+          },
+          {
+            "artifact_id": "PMC|Xi*",
+            "impassable": false,
+            "impassable_declared": false,
+            "license": "MIT OR Apache-2.0",
+            "redistribution_right": "Public"
+          }
+        ]
+      ],
+      "digest": "deb1e56ddfe47dcbf9e7e4a17a174b37ed37d30833bc6fff1881fddb358f068f"
+    },
+    "pin_map": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": [
+        {
+          "allowed_pins": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "cccccccccccccccccccccccccccccccccccccccc"
+          ],
+          "artifact_id": "PIRTM*",
+          "birth_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "recheck_id": "R"
+        },
+        {
+          "allowed_pins": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "cccccccccccccccccccccccccccccccccccccccc"
+          ],
+          "artifact_id": "LexLean*",
+          "birth_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "recheck_id": "R"
+        },
+        {
+          "allowed_pins": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "cccccccccccccccccccccccccccccccccccccccc"
+          ],
+          "artifact_id": "PMC|Xi*",
+          "birth_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "recheck_id": "R"
+        }
+      ],
+      "digest": "1523bc83ac714f742979c5d0feca438c41592096f160da323912a23e5333dfd4"
+    },
+    "receipt_trust": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": [
+        {
+          "assumption": "Poseidon2 soundness is assumed, not kernel-checked",
+          "evidence_status": "Assumed",
+          "receipt_type": "Poseidon2Zk",
+          "replay_resistant": true,
+          "treated_as_kernel_proof": false,
+          "verifier_identity": "verifier-a"
+        },
+        {
+          "assumption": "SHA-256 collision resistance is assumed, not kernel-checked",
+          "evidence_status": "Assumed",
+          "receipt_type": "Sha256Contractivity",
+          "replay_resistant": true,
+          "treated_as_kernel_proof": false,
+          "verifier_identity": "verifier-a"
+        }
+      ],
+      "digest": "ce985e2ad86e3078644db370ab304636ce278ac59c5c52e00091ba12306bb837"
+    },
+    "recheck_protocol": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": {
+        "accepts_producer_receipt_without_recheck": false,
+        "anchor_pin": "dddddddddddddddddddddddddddddddddddddddd",
+        "blind_recheck": false,
+        "executable": true,
+        "id": "R",
+        "reestablishes": [
+          "cone",
+          "behavior",
+          "receipt",
+          "anchor"
+        ],
+        "stale_pin_used": false,
+        "witness_id": "W",
+        "wrapper_pin": "dddddddddddddddddddddddddddddddddddddddd"
+      },
+      "digest": "e45f4f54e099492a8d71c9311b98b8ac3816914c27703017e486d5b7926d685a"
+    },
+    "revocation_plan": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": {
+        "authority_pin": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "cross_pin_propagation": true,
+        "freshness_bound": "timestamp bound 24h",
+        "residual_declared": false
+      },
+      "digest": "e291bf7dd62d09fa577b8164313365fca4eb3a7969d232b42360b39a42b99cc0"
+    },
+    "transparency_status": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": {
+        "absent_declared": false,
+        "inclusion_proof": "inclusion-proof-format-v1",
+        "log": "ct-log-v1"
+      },
+      "digest": "0575afd46a0aa86dfd57ccae16d73c4600f87359beb84686757506e063a08fea"
+    },
+    "witness_format": {
+      "status": "Claimed",
+      "provenance": {
+        "producer_id": "chain",
+        "host_class": "host-class-test",
+        "independent": false,
+        "signature": null
+      },
+      "value": {
+        "consumer_attested": true,
+        "distinct_from_receipt": true,
+        "id": "W",
+        "names_anchor": true,
+        "names_recheck": true,
+        "residual_trust": "ZK soundness assumed, not verified under the consumer pin"
+      },
+      "digest": "73d59f068d8f588f5fa46e7ed11ec7a8d40215b845ab09f4d5c920a8b133873f"
+    }
+  }
+}

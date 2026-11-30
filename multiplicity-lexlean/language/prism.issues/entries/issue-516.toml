@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-516"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue516"
+
+[[form]]
+id = "issue-516"
+channel = "text"
+surface = "Integrate existing BinaryProgram source with current main contracts and owners"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 516
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/516"
+created_at = "2026-11-04T17:42:09Z"
+updated_at = "2026-11-04T17:42:09Z"
+body = "BinaryProgram draft #186 targets the formerly stacked #184 branch and predates current main’s bounded text contracts, shared raw-input adapter, and exporter custody changes. A current-main source integration is required for compression and MNIST consumers.\n\nScope:\n- Preserve #186’s commit history and reuse its authored models, exporter implementation, contracts, mutants and original acceptance owners.\n- Preserve existing model-document/5 and /6; register BinaryProgram distinctly as model-document/7 and retain DK-36.\n- Integrate the current shared raw-input adapter and charge its bytes in generator identity.\n- Reconcile current test/source custody helpers and produce normal-writer metadata and fixture locks; keep generated proofs/native baselines subject to their owning regeneration and review.\n- Preserve raw-file-cli/1’s existing transport bounds, typed adapter failures, no-replace creation and honest OutputWrite:Unknown behavior.\n\nAcceptance: reviewable current-main source branch, focused compilation/model/contract/CLI/boundary checks with exact-source evidence, and explicit remaining generated/runtime/installed-SDK qualification. This issue covers source integration, not completion of #62, #194, #186’s original full qualification, a release, or downstream acceptance. New streaming and modeled-response CLI profiles are separate versioned work."

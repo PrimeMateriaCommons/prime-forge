@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-255"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue255"
+
+[[form]]
+id = "issue-255"
+channel = "text"
+surface = "M3 Replay, capabilities, conformance · Overview"
+canonical_source = true
+features = ["open", "label:tracking", "label:kind/feature", "label:priority/critical-urgent", "label:area/process"]
+
+[metadata]
+number = 255
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/255"
+created_at = "2026-10-23T12:36:40Z"
+updated_at = "2026-10-27T01:55:38Z"
+labels = ["tracking", "kind/feature", "priority/critical-urgent", "area/process"]
+body = "**Purpose:** gate execution. A holo runs only after it checks out, only with the capabilities it declared, and its behaviour replays deterministically.\n\n**Ships**\n- WIT world as the holo's contract; deny-by-default capability sets; `prism.toml` manifest\n- `prism init` / `npm create prism-code`; `prism run` gated on `check`; `prism dev` with a local studio\n- Authoring front door (#325): examples, intent and types in; agent-written LexLean via `lexlean-mcp`; proof and replay as the gate; four progressive levels\n- Histories and `prism replay` with `prism/replay/v1`; policy file for `check`; static world-within-policy check\n- `@prism-code/testing`; `@prism-code/conformance` and `COMPLIANCE.md`\n- `prism generate` (bindings from the world); `prism export`\n\n**Done when:** an unchecked or over-privileged holo is refused; replay fails on divergence; the JS runtime passes conformance.\n\n**Stage:** Verification API Feature freeze · **Window:** 1 to 3 Nov 2026 · version v0.6\n"

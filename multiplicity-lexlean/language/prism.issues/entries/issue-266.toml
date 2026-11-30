@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-266"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue266"
+
+[[form]]
+id = "issue-266"
+channel = "text"
+surface = "Proof predicate `prism/proof/v1` with a named TCB"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/verify", "label:stability/experimental", "label:module/verify"]
+
+[metadata]
+number = 266
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/266"
+created_at = "2026-10-23T12:37:32Z"
+updated_at = "2026-11-01T19:15:50Z"
+closed_at = "2026-10-24T11:05:34Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/verify", "stability/experimental", "module/verify"]
+body = "Define the proof predicate: verifier id (`lean4` + version), model digest, theorem names, verdict, and the trusted computing base named explicitly (the Lean kernel; never call leanchecker independent). Subject = the wasm blob digest.\n\n**Done when:** proposal final per the MCP rule (reference implementation + conformance scenario + traceability file); predicate type registered in `@prism/spec`.\n**Precedent:** SLSA Verification Summary Attestation shape (`verifier.id`, `policy`, `verificationResult`, `verifiedLevels`); in-toto test-result predicate; Lean `.olean` as the re-checkable proof object.\n**Depends on:** @prism-code/spec. Blocks Provenance on by default at `prism build`, @prism-code/verify."

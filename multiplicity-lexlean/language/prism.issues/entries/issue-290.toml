@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-290"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue290"
+
+[[form]]
+id = "issue-290"
+channel = "text"
+surface = "`prism export`"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/important-soon", "label:area/cli"]
+
+[metadata]
+number = 290
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/290"
+created_at = "2026-10-23T12:39:25Z"
+updated_at = "2026-10-31T15:49:42Z"
+closed_at = "2026-10-31T15:49:33Z"
+labels = ["kind/feature", "priority/important-soon", "area/cli"]
+body = "Writes the six-file browser export or a tarball, with the attestation JSON alongside.\n\n**Done when:** export byte-matches the build manifest rows; Pages closure check reuses it.\n**Precedent:** buildx `local` and `tar` exporters writing attestation files beside the output.\n**Depends on:** Attestation bundle inside the `.holo`."

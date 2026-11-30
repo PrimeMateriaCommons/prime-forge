@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-714"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue714"
+
+[[form]]
+id = "issue-714"
+channel = "text"
+surface = "prismpm verify exits 0 after PP5001 (registered exit 1)"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 714
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/714"
+created_at = "2026-11-17T09:36:56Z"
+updated_at = "2026-11-19T01:39:06Z"
+body = "`prismpm verify` exits 0 after `PP5001: LexLean verification failed`. `model/errors.toml` registers `PP5001` as class `oracle`, exit 1.\n\n## Reproduction\n\nIn the SDK image `ghcr.io/uor-foundation/prismpm-sdk-candidate@sha256:cd3b47d7a370c4a26b8285f5e9c3bb15e639973c55505c3809ddbe55352fea58`, on `Hologram-Technologies/prism-hologram-ai` at `0c52c1f` (unmodified `main` of 2026-11-16), on a host where leanchecker's replay is killed:\n\n```sh\nprismpm --project app verify > /tmp/pv.log 2>&1; echo \"exit=$?\"\n# exit=0\ngrep -E 'PP5001|LLV7003' /tmp/pv.log\n# LEXLEAN ERROR: LexLean verification failed: ... code: DiagnosticCode(\"LLV7003\"), message: \"leanchecker replay of `HologramAi.Kernel` exited 143: \" ...\n# PP5001: LexLean verification failed\n```\n\nExpected: exit 1. No `verified attestation:` line is printed, so the verdict is right; only the status is wrong.\n\n## Why it matters\n\nTemplate repositories' `app` recipe survives this only because it greps the attestation out of the log and runs `test -s` on it. Any caller that trusts the status, as `set -e` and CI steps do, passes a failed verification.\n\nRelated: `lexlean verify` exits 0 on `LLV7002` (UOR-Foundation/lexlean#562), so `prismpm` may be inheriting the status from it.\n"

@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-603"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue603"
+
+[[form]]
+id = "issue-603"
+channel = "text"
+surface = "LexLean: content address per declaration, not only per project"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:triage/needs-information", "label:area/spec"]
+
+[metadata]
+number = 603
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/603"
+created_at = "2026-11-11T13:36:18Z"
+updated_at = "2026-11-11T13:44:52Z"
+labels = ["kind/feature", "triage/needs-information", "area/spec"]
+body = "LexLean identifies a project by two digests, `source_id` (§21.3) and `semantic_id` (§21.4), in `SourceBinding` (`vendor/lexlean/src/api/production.rs:461`). Nothing smaller has an identity. A tool that wants to reuse work at the level of one rule, one property or one structure has to re-derive its own key from the text, and two tools will derive different keys.\n\nThis blocks caching proofs below the project. A Prism app's canonical module is a list of declarations: answer codes, `structure Request`, `inBounds`, `rule1…ruleN`, `judge`, and one `breaks…` definition plus its `…Holds` theorem per property. Editing one threshold in `rule2` changes the project's `semantic_id`, so every cached result keyed on it is lost, although 14 of 15 properties and 34 of 35 rules are unchanged. Measured on Verdant Resonance (35 rules, 15 properties, 46,960-byte module): re-checking only the boxes of the changed rules takes 1.1 ms median against 26.5 ms for a full check, with 0 disagreements over 120 random edits. That reuse needs a stable name for \"this rule\" and \"this property on these rules\", which only the compiler can give consistently.\n\nProposed design:\n\n- Each declaration gets `decl_id`: a digest of its semantic content (the same normalization `semantic_id` uses: no prose, no layout, no source positions) together with the `decl_id` of every declaration it names. Names resolve through the module, so the ids form a Merkle DAG: changing `rule2` changes `rule2`, `judge` and the theorems that unfold `judge`, and nothing else.\n- `semantic_id` stays as is. A per-module `decl_root` (the digest of the ordered `decl_id` list) can be added beside it so a reader can check the list is complete.\n- `check` and `verify` report the ids, for example `declarations: [{name, kind, decl_id, depends_on: [decl_id]}]`, and `verify` reports each theorem's result against its `decl_id`.\n- Digest algorithm: follow the dual-digest decision in UOR-Foundation/PrismPM#274. The Prism registry tags artifacts `blake3-<hex>`, so a BLAKE3 form is needed for registry lookups.\n\nAcceptance criteria:\n\n- Re-ordering, re-wording prose, or reformatting a module changes no `decl_id`.\n- Changing one literal in one rule changes exactly that rule's id and the ids that transitively name it; a test asserts the changed set on a small module.\n- Two projects that contain a byte-different but semantically equal declaration with equal dependencies report the same `decl_id`.\n- `decl_id`s are stable across platforms and across two absolute roots, like `semantic_id` today.\n- Specified in the LexLean spec next to §21.4.\n\nRelated: UOR-Foundation/PrismPM#274 (digest choice). Found while building live Prism projection from the canonical LexLean module; reproduced at PrismPM `25b426be`.\n\n"

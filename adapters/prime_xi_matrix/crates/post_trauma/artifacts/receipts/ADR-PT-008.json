@@ -1,0 +1,23 @@
+{
+  "adr_id": "ADR-PT-008",
+  "attestation_id": "dac7dcdcb5d336f2165305fd29dcccb81c3084274fe38e389c95d086f73237fb",
+  "axioms": [],
+  "build_id": "3fda880bdd43ad8317b91fde4148c0e36d5e2faabd8c8a86023bf158213d9c21",
+  "build_manifest_sha256": "40a3e372e5aadc4c5cf3830d0b0b9a87d40a5ce286dae9ba7ad44e8b2a882d4b",
+  "declaration_count": 12,
+  "module": "PostTrauma.AI",
+  "olean_sha256": "681334dfe4e7f449a3450d3d2124c8054311e30d18b5271f6c8cc59887cd5b93",
+  "receipt_id": "ae357f8793f5b939c416015963b26bba87d6c3524f4fc8b24d8b9c631f110ee3",
+  "signer": "PhaseMirror-FormalMethods-Engine",
+  "source_file": "src/AI.lex.tex",
+  "source_sha256": "2ab9e6fc67d235e0e5d0077c0e3bc8f4b420f7f12a3da65d7df71feb99750ab7",
+  "status": "Verified",
+  "title": "Biosemantic AI and Multi-Agent Interlock",
+  "toolchain": {
+    "kani": "0.67.0",
+    "lean": "Lean (version 4.32.1, x86_64-unknown-linux-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
+    "lexlean": "0.3.0",
+    "lexlean_compiler_semantics": "974c98b59fc09a23c87bba2bd495f516ffbb7ae78085ea62b7e2580f6d01a290",
+    "rustc": "1.98.0"
+  }
+}

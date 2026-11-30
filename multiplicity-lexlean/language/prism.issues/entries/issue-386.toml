@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-386"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue386"
+
+[[form]]
+id = "issue-386"
+channel = "text"
+surface = "prismpm verify: record browser-view timing per acceptance vector in application-acceptance.json"
+canonical_source = true
+features = ["closed", "label:prism-code", "label:kind/feature", "label:triage/needs-information", "label:area/verify"]
+
+[metadata]
+number = 386
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/386"
+created_at = "2026-10-27T09:17:53Z"
+updated_at = "2026-10-28T09:27:28Z"
+closed_at = "2026-10-28T09:27:20Z"
+labels = ["prism-code", "kind/feature", "triage/needs-information", "area/verify"]
+body = "## Problem\n\n`prismpm verify` runs every acceptance vector in Core-Wasm and in the portable browser view, but records no timing. `crates/prismpm/src/verification.rs` normalizes durations out of child output (`stable_success_output` replaces `in <N>s` with `<DURATION>`), and `application-acceptance.json` has no time field.\n\nA downstream application with a browser latency budget therefore cannot measure it without building its own browser harness. Downstream templates forbid that harness: prism-code's #16 and #23 say \"prism-code adds no browser harness of its own\".\n\nSeen in prism-code (dataflow-policy): `src/Quality.lex.tex` measure 2, *Browser check latency* (\"checking vector 12, the largest request, in the browser takes under 50 ms\"), is the only performance budget still at `Basis.Placeholder`. Guest size, closure size and CLI latency are now measured and gated (prism-code#60, #63).\n\n## Work\n\n- During the browser-view execution that `prismpm verify` already performs, time each vector's dispatch in the page (from submit to the report rendered, or to the worker reply), using `performance.now()` in the harness.\n- Record the result in `application-acceptance.json`, reproducibility-safe: either per vector index, a `browser_timing` block with median and maximum over N repetitions plus the engine and version, or one block for an application-declared vector. Mark it as a measurement so it is excluded from byte-identical regeneration and attestation identity, the same way durations are excluded today.\n- Do not enforce budgets in the SDK. The application compares the value against its own `prism.qual` measure, as prism-code does for the CLI.\n\n## Acceptance criteria\n\n- `application-acceptance.json` carries browser timing for every vector (or for a declared one), with the repetition count and the engine.\n- Two `prismpm verify` runs on the same inputs keep byte-identical regeneration and identical attestation identities: the timing does not leak into identities.\n- prism-code can read it in a `QB-04` test and move measure 2 off `Placeholder`.\n"

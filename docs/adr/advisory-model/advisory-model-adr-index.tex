@@ -1,0 +1,59 @@
+\input{adr-common}
+
+\title{Advisory Model ADR Series}
+\date{2026-11-26}
+\author{PRIME Engineering Record}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This series records the engineering decision for a local, advisory-only model
+capability in PRIME: Qwen2.5-Coder 3B plus \code{nomic-embed-text}, reached
+through \code{phase-mirror-MCP} and a read-only GitHub MCP. It does not make the
+model part of the trust base. \code{prime-kernel}, LexLean, the gates, the phase
+audits, and the Phase 7 judge keep the last word.
+\end{abstract}
+
+\section{Decision register}
+
+\begin{center}
+\begin{tabular}{lllp{5.4cm}}
+\toprule
+ID & Title & Source & Decision in one line \\
+\midrule
+ADR-AM-0001 & Advisory-only local model boundary & PIRTM translator role and host constraints & Drafts only; pinned loopback models; read-only MCP; deterministic gates decide. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Reading rule}
+
+Each ADR in this directory is a standalone \code{.tex} document that inputs
+\code{adr-common.tex}. Compile an individual record with:
+
+\begin{verbatim}
+pdflatex ADR-AM-0001-advisory-model-boundary.tex
+\end{verbatim}
+
+Generated \code{.aux}, \code{.log}, \code{.out}, and \code{.pdf} files are not
+production records. The \code{.tex} decision records are canonical.
+
+\section{Honest boundary}
+
+The advisory model does not produce chain evidence by itself. It can help
+prepare evidence, but the evidence becomes real only when a deterministic gate
+and a human reviewer accept it. The Phase 7 statement is unchanged:
+
+\begin{verbatim}
+Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
+\end{verbatim}
+
+\advisoryline
+\authorityline
+\boundaryline
+\relatedline{\code{docs/adr/test-harness/test-harness-adr-index.tex};
+\code{apps/phase7-federation/PHASE7-SUPPLEMENT.md};
+\code{docs/CURRENT-CHAIN-VERIFICATION-INSTRUCTIONS.md}}
+
+\end{document}

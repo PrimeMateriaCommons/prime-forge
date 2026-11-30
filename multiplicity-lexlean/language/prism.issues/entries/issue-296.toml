@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-296"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue296"
+
+[[form]]
+id = "issue-296"
+channel = "text"
+surface = "Prism SDK MCP server: Docker-verb tools on the UOR MCP core"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/critical-urgent", "label:area/runtime-js", "label:area/site", "label:stability/beta"]
+
+[metadata]
+number = 296
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/296"
+created_at = "2026-10-23T12:39:53Z"
+updated_at = "2026-10-24T15:37:51Z"
+labels = ["kind/feature", "priority/critical-urgent", "area/runtime-js", "area/site", "stability/beta"]
+body = "Agents use Prism the way people use the Docker CLI, through MCP. This server is a Prism tool layer (a `Provider`) on the [UOR-Foundation/MCP](https://github.com/UOR-Foundation/MCP) protocol core, linked unchanged by digest, the same way [lexlean-mcp](https://github.com/UOR-Foundation/lexlean-mcp) links it. Tool names, arguments and output shapes are Docker's, per the developer view (#346, #347).\n\n| Tool | Docker equivalent | Remote endpoint (first) | Local stdio (later) |\n|---|---|---|---|\n| `search` | `docker search` | yes | yes |\n| `inspect` | `docker inspect` | yes | yes |\n| `verify` | `docker trust inspect` | yes | yes |\n| `pull` | `docker pull` | no | yes |\n| `build` | `docker build` | no | yes |\n| `run` | `docker run` | no | yes |\n| `push` | `docker push` | no | yes |\n\nThe docs pages and `llms.txt` are served as MCP resources on both.\n\n**Order:**\n1. Remote read-only endpoint first: Streamable HTTP, served with the Prism site. No sign-in, never runs submitted code, stores nothing. It stays read-only because resource-server authorization has no conformance oracle yet (MCP#15).\n2. Local stdio, started with `npx prism-code mcp`, with all seven tools, once MCP#15 locks a stdio oracle. Until then no conformance claim is made for stdio.\n\n**Done when:**\n- [ ] The remote endpoint answers `search`, `inspect` and `verify` over Streamable HTTP, with a deterministic `tools/list` order, and passes the MCP conformance scenarios the core claims (MCP#13).\n- [ ] Every tool result states the holo's verified assurance level; nothing is reported higher than `verify` proves.\n- [ ] An agent with only Docker knowledge finds, inspects and verifies a holo through the endpoint (the familiarity test of #347).\n- [ ] Follow-up, when MCP#15 allows: `npx prism-code mcp` serves all seven tools over stdio.\n\n**Precedent:** Docker's MCP server and Docker Hub MCP server; lexlean-mcp, a tool layer on the same core; MCP SDK tiers.\n**Depends on:** UOR-Foundation/MCP v0.1.0 (MCP#16); host effects #216 and MCP#39; `holo.verify()` #276; `prism inspect` #271. Local tools also need #268 (`build`), #282 (`run`), #292 (`push`/`pull`).\n**Moved out:** the Vercel AI SDK `asTool(holo)` bridge, the previous scope of this issue (kept in the comment below).\n"

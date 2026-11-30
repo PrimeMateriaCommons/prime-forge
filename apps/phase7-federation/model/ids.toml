@@ -1,0 +1,148 @@
+# model/ids.toml --- the Phase 7 federation conformance ID register.
+#
+# Every ID this repository claims, in one place, so that nothing is referenced
+# without being defined. `CONFORMANCE.md` is generated from this file by
+# `prism-code build`; `prism-code check` refuses one that is not that generation
+# byte for byte (R1).
+#
+# Levels (R2): `build` is constructed here and proved by Lean's kernel,
+# `some-true` is reproduced from an authority, and `open` is measured without
+# being asserted as proof.
+#
+# Every build row names the theorems of `app/src/Phase7.lex.tex` that prove it,
+# as `Module.name`. Every row has a scenario in `features/suites/contract.feature`
+# tagged with its ID and level (R3). Refusal rows declare the exact response the
+# application answers and point at the build row that proves the condition (R5).
+#
+# AC7.0--AC7.8 are the acceptance criteria of "Phase 7 Federation Boundary.md".
+# The Rust crate judges concrete, versioned, content-addressed federation
+# packages; this Prism app judges their 35-digit, pure verdict projection. The
+# two verdict functions are tied together by the Rust differential generator and
+# replay harness recorded in PHASE7-VERIFICATION.md. No row here claims that a
+# real artifact crossed a real pin boundary.
+
+spec = "template/2"
+
+[[id]]
+id = "AC7-00"
+level = "build"
+suite = "contract"
+statement = "Every artifact has a pin-boundary row and no artifact is portable without a named re-check"
+theorems = ["Phase7.verdictUsesSelector", "Phase7.verdictCodesAreExhaustive", "Phase7.pinDriftIsNotPortability"]
+
+[[id]]
+id = "AC7-01"
+level = "build"
+suite = "contract"
+statement = "A re-check must be executable by a second party and silently transferred receipts are refused"
+theorems = ["Phase7.silentTrustTransferIsFalsified", "Phase7.blindRecheckIsFalsified"]
+
+[[id]]
+id = "AC7-02"
+level = "build"
+suite = "contract"
+statement = "A consumer witness is distinct from a receipt and a witnessed crossing requires all evidence witnessed"
+theorems = ["Phase7.witnessedClaimNeedsAllWitnessed", "Phase7.witnessedVerdictNeedsAllWitnessed"]
+
+[[id]]
+id = "AC7-03"
+level = "build"
+suite = "contract"
+statement = "Every receipt type has a declared trust assumption and a receipt is never cited as a kernel theorem"
+theorems = ["Phase7.receiptAsProofIsFalsified", "Phase7.absentEvidenceIsFalsified"]
+
+[[id]]
+id = "AC7-04"
+level = "build"
+suite = "contract"
+statement = "The license boundary is mapped and an impassable step is declared, never assumed"
+theorems = ["Phase7.licenseImpassableUndeclaredIsFalsified", "Phase7.impassableIsRefused"]
+
+[[id]]
+id = "AC7-05"
+level = "build"
+suite = "contract"
+statement = "Revocation is cross-pin or declares its residual, and the replay window is bounded"
+theorems = ["Phase7.revocationIslandIsFalsified", "Phase7.replayWindowIsBounded"]
+
+[[id]]
+id = "AC7-06"
+level = "build"
+suite = "contract"
+statement = "Transparency-log presence or absence is explicit, and hidden absence is falsified"
+theorems = ["Phase7.hiddenTransparencyAbsenceIsFalsified"]
+
+[[id]]
+id = "AC7-07"
+level = "build"
+suite = "contract"
+statement = "Two distinct cross-pin re-checks are recorded and explained by the pin map"
+theorems = ["Phase7.prematureFederationIsFalsified", "Phase7.witnessedVerdictIsSound"]
+
+[[id]]
+id = "AC7-08"
+level = "build"
+suite = "contract"
+statement = "The attestation is linked and the verdict does not depend on the consumer tag"
+theorems = ["Phase7.verdictIsDeterministic", "Phase7.federationIsSafe"]
+
+[[id]]
+id = "P7-FORMAT"
+level = "build"
+suite = "contract"
+statement = "The verdict app accepts exactly thirty-five symbols in the range zero to two"
+theorems = ["Phase7.acceptsExactlyThirtyFiveBytes"]
+
+[[id]]
+id = "P7-R-UNREADABLE"
+level = "build"
+suite = "contract"
+statement = "An unreadable package projection is refused with phase7 unreadable"
+theorems = ["Phase7.unreadableIsRefused"]
+failure = "phase7 unreadable"
+negative = "AC7-00"
+
+[[id]]
+id = "P7-R-MALFORMED"
+level = "build"
+suite = "contract"
+statement = "A package with a corrupt digest or evidence body is refused with phase7 malformed"
+theorems = ["Phase7.malformedIsRefused"]
+failure = "phase7 malformed"
+negative = "AC7-08"
+
+[[id]]
+id = "P7-R-ABSENT"
+level = "build"
+suite = "contract"
+statement = "A package with missing required evidence is refused with phase7 absent"
+theorems = ["Phase7.absentIsRefused"]
+failure = "phase7 absent"
+negative = "AC7-03"
+
+[[id]]
+id = "P7-R-FAILED"
+level = "build"
+suite = "contract"
+statement = "A package with a falsified federation condition is refused with phase7 failed"
+theorems = ["Phase7.failedIsRefused"]
+failure = "phase7 failed"
+negative = "AC7-01"
+
+[[id]]
+id = "P7-R-IMPASSE"
+level = "build"
+suite = "contract"
+statement = "A declared impassable license boundary is answered license impassable, not crossed"
+theorems = ["Phase7.impassableIsRefused"]
+failure = "license impassable"
+negative = "AC7-04"
+
+[[id]]
+id = "P7-R-INVALID"
+level = "build"
+suite = "contract"
+statement = "A request that is not exactly thirty-five digits in the range zero to two is refused with invalid request"
+theorems = ["Phase7.acceptsExactlyThirtyFiveBytes"]
+failure = "invalid request"
+negative = "P7-FORMAT"

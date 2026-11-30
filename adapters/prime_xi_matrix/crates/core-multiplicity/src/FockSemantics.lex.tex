@@ -1,0 +1,85 @@
+\begin{lexlean}{FockSemantics}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: FockVerdict,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: lawful, fields: []}, {name: sigGovKill, fields: [Nat]}]
+}
+
+definition{
+  name: totalParticlesThree,
+  parameters: [k1 : Nat, k2 : Nat, k3 : Nat],
+  result: Nat,
+  body: ((k1 + k2) + k3),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkSmallGainBound,
+  parameters: [lambda_milli : Nat, beta_milli : Nat],
+  result: Bool,
+  body: (lambda_milli <=? beta_milli),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkEnergyDissipation,
+  parameters: [e_in : Nat, e_out : Nat],
+  result: Bool,
+  body: (e_out <=? e_in),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateFockSemantics,
+  parameters: [
+    k1 : Nat,
+    k2 : Nat,
+    k3 : Nat,
+    max_n : Nat,
+    lambda_m : Nat,
+    beta : Nat,
+    e_in : Nat,
+    e_out : Nat
+  ],
+  result: FockVerdict,
+  body: (if (max_n <? (totalParticlesThree k1 k2 k3)) then (ctor FockVerdict.sigGovKill 1) else (if (not (checkSmallGainBound lambda_m beta)) then (ctor FockVerdict.sigGovKill 2) else (if (not (checkEnergyDissipation e_in e_out)) then (ctor FockVerdict.sigGovKill 3) else (ctor FockVerdict.lawful)))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: fock_semantics_nominal_is_lawful,
+  parameters: [],
+  statement: ((evaluateFockSemantics 1 2 1 10 750 800 1000 950) = (ctor FockVerdict.lawful)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: fock_particle_overflow_kills,
+  parameters: [],
+  statement: ((evaluateFockSemantics 5 4 3 10 750 800 1000 950) = (ctor FockVerdict.sigGovKill 1)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: fock_small_gain_breach_kills,
+  parameters: [],
+  statement: ((evaluateFockSemantics 1 2 1 10 850 800 1000 950) = (ctor FockVerdict.sigGovKill 2)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: fock_energy_ascent_kills,
+  parameters: [],
+  statement: ((evaluateFockSemantics 1 2 1 10 750 800 1000 1050) = (ctor FockVerdict.sigGovKill 3)),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

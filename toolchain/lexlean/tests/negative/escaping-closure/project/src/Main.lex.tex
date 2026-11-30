@@ -1,0 +1,13 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: adder,
+  parameters: [offset : Nat],
+  result: (Fn (Nat) Nat),
+  body: (fun [offset] (value : Nat) => (value + offset)),
+  executable: true
+}
+\end{semanticmodule}
+\end{lexlean}

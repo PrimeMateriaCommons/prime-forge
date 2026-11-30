@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-207"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue207"
+
+[[form]]
+id = "issue-207"
+channel = "text"
+surface = "Text application workbench view (Text V3) for production text apps"
+canonical_source = true
+features = ["closed", "label:v0.4", "label:prism-code"]
+
+[metadata]
+number = 207
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/207"
+created_at = "2026-10-21T16:18:38Z"
+updated_at = "2026-10-26T14:55:05Z"
+closed_at = "2026-10-26T14:55:05Z"
+labels = ["v0.4", "prism-code"]
+body = "## Problem\n\nprism-code's page is a `Foundation.View.Text.V1.Model.TextView`: one input, one submit button, one output, two fixed error strings. A usable checker page also needs source-owned guidance, worked examples with expected responses, typed field errors, recovery, live status and cancellation of stale work. #200 adds exactly that as `Foundation.View.Text.V3.Model.TextApplication` (model-document/6), keeping the six-file browser export and the Text/1 and Text/2 contracts.\n\n## Work\n\n- Land #200 on `main` (retarget from the #198 stack once the action fixes land).\n- Keep #201 (Text/4 research workbench, 64 MiB documents, file exchange) out of v0.4; prism-code does not need it.\n- Make sure the Text V3 view is reachable from the generated CLI's `--help` text (same purpose/guidance strings) so web and CLI stay in step.\n\n## Definition of done\n\nA text application can declare a Text V3 workbench in LexLean and get the generated browser and Hologram views from the v0.4 SDK.\n\n## Acceptance criteria\n\n- A Text/1 application still builds the same six-file closure as before.\n- A Text V3 application's examples execute in the browser and produce the modeled expected responses.\n- Keyboard-only operation and status announcements work in Chromium, Firefox and WebKit (one run each).\n\nLinked PRs: #200 (in scope), #201 (deferred past v0.4)."

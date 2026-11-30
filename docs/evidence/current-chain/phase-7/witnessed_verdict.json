@@ -1,0 +1,29 @@
+{
+  "kind": "Witnessed",
+  "findings": [],
+  "evidence_statuses": {
+    "cross_pin_results": "witnessed",
+    "federation_attestation": "witnessed",
+    "license_boundary": "witnessed",
+    "pin_map": "witnessed",
+    "receipt_trust": "witnessed",
+    "recheck_protocol": "witnessed",
+    "revocation_plan": "witnessed",
+    "transparency_status": "witnessed",
+    "witness_format": "witnessed"
+  },
+  "assessment": {
+    "phase6": "witnessed",
+    "pin_map": "established",
+    "recheck": "established",
+    "consumer_witness": "established",
+    "receipt_trust": "established",
+    "license": "established",
+    "revocation": "established",
+    "transparency": "established",
+    "cross_pin": "established",
+    "attestation": "established",
+    "crossing": "crossing witnessed by a second party"
+  },
+  "sentence": "Artifacts LexLean*, PIRTM*, PMC|Xi*, born under pin aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, were re-checked under pins bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, cccccccccccccccccccccccccccccccccccccccc by consumers C2, C3 using protocol R. The verdicts were crossing witnessed, explained by the pin-boundary map. receipt types Poseidon2Zk [Poseidon2 soundness is assumed, not kernel-checked, assumed]; Sha256Contractivity [SHA-256 collision resistance is assumed, not kernel-checked, assumed] carry declared trust. The license boundary is resolved at the passable step; revocation propagates across pins. The Thompson residual from Phase 6 remains and is not addressed by the crossing."
+}

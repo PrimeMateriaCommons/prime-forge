@@ -1,0 +1,14 @@
+spec = "prismpm/test-case/1"
+command = "check"
+expected_exit = 1
+normalization = "canonical-json"
+capabilities = ["HO-11"]
+expected_artifacts = []
+
+[[expected_diagnostics]]
+code = "PP2009"
+message = "text/2 and text/3 require the exact source-owned Text.V2 or Text.V3 application type and profile"
+primary = "none"
+labels = []
+notes = []
+help = []

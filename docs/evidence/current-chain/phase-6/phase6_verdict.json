@@ -1,0 +1,25 @@
+{
+  "kind": "claimed",
+  "code": 3,
+  "findings": [],
+  "evidence_status": {
+    "cross_tool": "claimed",
+    "iterations": "claimed",
+    "manifest": "claimed",
+    "outside_scope": "claimed",
+    "thompson": "claimed"
+  },
+  "claims": {
+    "stability_established": true,
+    "cleanliness_established": true,
+    "non_injection_established": false,
+    "stability_basis": "mutual triple stable at the final round; all v2→v3 differences classified",
+    "cleanliness_basis": "Gate 3 certified the observed cone within §4 ∪ §4b",
+    "non_injection_basis": "residual declared; non-injection not established"
+  },
+  "computed_convergence": "fixedpoint",
+  "supported_notion": "byte",
+  "iteration_count": 3,
+  "package_digest": "5fb1ebeab59e3bbb0392194c2b60d915c901ee4304e75db25c5a8f80c706b125",
+  "delivery_sentence": "The chain is at a manifest-conforming fixed point under host class host-class-test and pin set 2b541d24a82e14fd3204bd5061fd0666613f9688911b71f737e1028c845daec5, within 3 iterations, with cross-tool consistency established. Non-injection is declared as a residual assumption."
+}

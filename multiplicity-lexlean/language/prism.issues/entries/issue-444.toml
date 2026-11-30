@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-444"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue444"
+
+[[form]]
+id = "issue-444"
+channel = "text"
+surface = "Module: prism.networks, contract and code ownership"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/engine", "label:area/runtime-js", "label:stability/experimental", "label:module/networks"]
+
+[metadata]
+number = 444
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/444"
+created_at = "2026-11-01T19:14:26Z"
+updated_at = "2026-11-02T17:28:11Z"
+closed_at = "2026-11-02T17:28:11Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/engine", "area/runtime-js", "stability/experimental", "module/networks"]
+body = "Part of the nine-module architecture in #440. This issue holds the contract and code ownership of `networks`. M2 defines the contract; the issues listed below own the implementation.\n\n**Purpose:** Named, deny-by-default grants of outbound hosts, under Docker's name. The capability file stays the canonical form.\n\n**Docker equivalent:** Networks\n\n**API surface:** `prism.networks.create`, `list`, `inspect`, `remove`, `connect`, `disconnect`\n\n**Prism difference:** A network is a named grant of outbound hosts, not a virtual network. It can't grant access outside the image's declared world and the active policy; any attempt is refused with a typed error and recorded on the container.\n\n**Code that moves here**\n\n- Rust (`crates/prismpm/src`): None today. `system/host_effect` is deployment topology and stays in `images`.\n- JavaScript (`sdk/npm/prism-code/src`): None today. `prism.networks` is a new, thin view over `capabilities`, which stays whole in `verify`.\n\nThis map follows the agreed design in [`docs/proposals/440-nine-modules.md`](https://github.com/UOR-Foundation/PrismPM/blob/main/docs/proposals/440-nine-modules.md), under Code ownership. A file that will split keeps its current owner until it does. Confirm each row when the code moves.\n\n**May depend on:** `errors`, `verify`\n\n**Implemented by:** #279 (capability sets), #283 (world within policy), #216 and #217 (host effects, needed for real traffic), #346 (glossary)\n\n**Done when:** Grants can be created, connected and inspected through the SDK and the CLI; widening access is refused, recorded and tested; until #216 and #217 land, calls that need host effects raise a typed error naming that dependency. Each public capability and diagnostic is registered in `model/*.toml` and covered by conformance fixtures.\n\n**Depends on:** #440.\n\nPart of the Prism SDK v1.0 roadmap: https://github.com/orgs/UOR-Foundation/projects/12\n"

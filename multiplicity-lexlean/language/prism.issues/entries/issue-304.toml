@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-304"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue304"
+
+[[form]]
+id = "issue-304"
+channel = "text"
+surface = "Public beta"
+canonical_source = true
+features = ["open", "label:kind/cleanup", "label:priority/critical-urgent", "label:area/process"]
+
+[metadata]
+number = 304
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/304"
+created_at = "2026-10-23T12:40:34Z"
+updated_at = "2026-10-23T12:40:38Z"
+labels = ["kind/cleanup", "priority/critical-urgent", "area/process"]
+body = "At least one month of public beta with external feedback collected on a pinned Discussion; zero known critical bugs at exit.\n\n**Done when:** three external projects have built and checked a holo; feedback triaged into v1.0 or v1.1.\n**Precedent:** Azure GA gate (one month beta, reference customers); Prisma Preview to GA.\n**Depends on:** all v1.0-beta.1 issues."

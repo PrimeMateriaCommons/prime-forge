@@ -1,0 +1,156 @@
+\begin{lexlean}{TropicalAdvanced}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: max2,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (if (a <=? b) then b else a),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: min2,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (if (a <=? b) then a else b),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: absDiff,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (if (a <=? b) then (prim subtract b a : Nat) else (prim subtract a b : Nat)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: inEnvelope,
+  parameters: [val : Nat, v_min : Nat, v_max : Nat],
+  result: Bool,
+  body: (if (v_min <=? val) then (val <=? v_max) else false),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: trimmedMax4F1,
+  parameters: [x1 : Nat, x2 : Nat, x3 : Nat, x4 : Nat],
+  result: Nat,
+  body: (let a1 : Nat := (min2 x1 x2); (let b1 : Nat := (max2 x1 x2); (let c1 : Nat := (min2 x3 x4); (let d1 : Nat := (max2 x3 x4); (let a2 : Nat := (min2 a1 c1); (let c2 : Nat := (max2 a1 c1); (let b2 : Nat := (min2 b1 d1); (let d2 : Nat := (max2 b1 d1); (max2 c2 b2))))))))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: asyncDelayUpdate,
+  parameters: [local_val : Nat, remote_val : Nat, weight : Nat],
+  result: Nat,
+  body: (max2 local_val (weight + remote_val)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: tieGap,
+  parameters: [t1 : Nat, t2 : Nat],
+  result: Nat,
+  body: (absDiff t1 t2),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: quiverFacetCrossed,
+  parameters: [gap : Nat, threshold : Nat],
+  result: Bool,
+  body: (gap <=? threshold),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: tropicalRationalEval,
+  parameters: [p_val : Nat, q_val : Nat],
+  result: Nat,
+  body: (if (q_val <=? p_val) then (prim subtract p_val q_val : Nat) else 0),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: trimmed_max4_discards_byzantine_high,
+  parameters: [],
+  statement: ((trimmedMax4F1 10 20 30 1000) = 30),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: trimmed_max4_discards_byzantine_low,
+  parameters: [],
+  statement: ((trimmedMax4F1 0 20 30 40) = 30),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: attestation_envelope_drops_outlier,
+  parameters: [],
+  statement: ((inEnvelope 1000 0 100) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: attestation_envelope_accepts_honest,
+  parameters: [],
+  statement: ((inEnvelope 30 0 100) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: async_delay_update_respects_local,
+  parameters: [],
+  statement: ((asyncDelayUpdate 20 15 3) = 20),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: async_delay_update_incorporates_remote,
+  parameters: [],
+  statement: ((asyncDelayUpdate 10 15 3) = 18),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: quiver_facet_detects_crossing,
+  parameters: [],
+  statement: ((quiverFacetCrossed 0 0) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: quiver_facet_stable_in_interior,
+  parameters: [],
+  statement: ((quiverFacetCrossed 5 0) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: tropical_rational_positive_activation,
+  parameters: [],
+  statement: ((tropicalRationalEval 50 10) = 40),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: tropical_rational_zero_clamped,
+  parameters: [],
+  statement: ((tropicalRationalEval 10 50) = 0),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

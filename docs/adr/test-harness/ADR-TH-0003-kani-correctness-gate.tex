@@ -1,0 +1,102 @@
+\input{adr-common}
+
+\title{ADR-TH-0003: Kani as the Correctness Gate}
+\date{2026-11-25}
+\author{PRIME Engineering Record}
+
+\begin{document}
+\maketitle
+
+\statusline
+\boundaryline
+\relatedline{ADR-TH-0002; ADR-TH-0009; \code{docs/Test Harness Template.md}, Phase 1}
+
+\section{Context}
+
+Kani provides bounded model checking for Rust properties. It is the right gate
+for no-panic obligations, verdict constructor behavior, and selected state
+invariants. It is not a proof of unbounded program correctness, and a proof
+harness can pass while asserting a property that is too weak.
+
+The dangerous operational pattern is a commented-out or advisory Kani job: it
+looks like coverage while providing none.
+
+\section{Decision drivers}
+
+\begin{enumerate}
+  \item A toolchain upgrade must be a deliberate, reviewable change.
+  \item CI must see exactly the feature set that local developers see.
+  \item A failed property must name the harness and the assertion.
+  \item A planted defect must fail the gate before the gate is trusted.
+\end{enumerate}
+
+\section{Decision}
+
+\subsection{Tooling}
+
+\begin{itemize}
+  \item Install Kani with a pinned version and run \code{cargo kani setup}.
+  \item The recorded version in the PRIME toolchain matrix is 0.68.0; it must be
+        re-verified before this gate is made required. A version change requires
+        a separate PR that records the new pin.
+  \item Run \code{cargo kani --workspace} with the repository's selected feature
+        flags. The CI workflow file is the source of truth for which features
+        Kani sees.
+  \item Use \code{model-checking/kani-github-action} rather than a hand-rolled
+        install job unless a custom runner requirement is documented.
+\end{itemize}
+
+\subsection{Harness form}
+
+Each proof is colocated with the code it exercises:
+
+\begin{verbatim}
+#[cfg(kani)]
+mod proofs {
+    #[kani::proof]
+    fn check_no_panic() {
+        let input = kani::any();
+        kani::assume(precondition(input));
+        assert!(property(input));
+    }
+}
+\end{verbatim}
+
+\code{kani::any()} supplies symbolic inputs, \code{kani::assume(...)} records
+preconditions, and \code{assert!(...)} states the property under check.
+
+\subsection{Gating rule}
+
+CI gates on Kani's exit code. A failing harness fails the PR. The job log must
+surface the harness name and the failed property. There is no advisory mode and
+no commented-out job.
+
+\section{Acceptance criteria}
+
+\begin{enumerate}
+  \item \textbf{AC1.1:} Kani runs on every PR touching \code{crates/**}.
+  \item \textbf{AC1.2:} The Kani version is pinned in the workflow, and an
+        upgrade requires a separate PR.
+  \item \textbf{AC1.3:} CI uses the same feature flags as the local pre-push
+        path; there are no CI-only flags.
+  \item \textbf{AC1.4:} A planted defect, such as an \code{assert!} that is false
+        for some input, is caught by Kani, and the job fails with the harness
+        name in the log.
+\end{enumerate}
+
+\section{Consequences}
+
+\begin{itemize}
+  \item Correctness regressions become merge blockers before performance data is trusted.
+  \item Version drift is visible in review because the pin is a file change.
+  \item Local reproduction is the same condition as CI reproduction.
+  \item Reviewers still need to inspect whether each asserted property is meaningful.
+\end{itemize}
+
+\section{Failure mode prevented}
+
+A Kani job that is installed but not run, or run with different features, gives
+the appearance of formal coverage without the signal. Exit-code gating and
+feature parity remove that ambiguity.
+
+\end{document}

@@ -1,0 +1,120 @@
+\input{adr-common}
+
+\title{ADR-TH-0004: Criterion Benchmarks with Statistical Gating}
+\date{2026-11-25}
+\author{PRIME Engineering Record}
+
+\begin{document}
+\maketitle
+
+\statusline
+\boundaryline
+\relatedline{ADR-TH-0002; ADR-TH-0007; ADR-TH-0009; \code{docs/Test Harness Template.md}, Phase 2}
+
+\section{Context}
+
+Shared CI runners are noisy. A point estimate can move 25--30\% on code whose
+performance path did not change. A gate on the point estimate therefore fires
+on runner heterogeneity, not on regressions.
+
+The failure sequence is predictable: the gate fires on noise, contributors lose
+trust, and the gate is disabled. A disabled benchmark gate is worse than no
+gate because it teaches that measurement is unreliable when the real defect is
+the threshold.
+
+\section{Decision drivers}
+
+\begin{enumerate}
+  \item The gate must distinguish a real slowdown from runner noise.
+  \item The PR gate must be fast enough to run on every relevant change.
+  \item Full-suite results are useful for dashboards, not for PR blocking.
+  \item Configuration errors must be distinct from measured regressions.
+  \item Reviewers need a per-benchmark comparison in the PR comment.
+\end{enumerate}
+
+\section{Decision}
+
+\subsection{Statistical rule}
+
+Gate on the 95\% CI lower bound of the median relative change, not on the point
+estimate. A benchmark is flagged only when the lower bound exceeds the
+threshold: we are then 95\% confident that the change is at least as slow as
+the threshold.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Runner class & Threshold & Rationale \\
+\midrule
+Shared hosted runner & 50\% & Noise envelope is wider than typical 10--20\% gates. \\
+Dedicated pinned runner & 10--20\% & Permitted only when the runner identity is pinned and recorded. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The threshold is a documented value in the PRIME configuration. It is not an
+implicit value inside a script.
+
+\subsection{PR gate versus full suite}
+
+The PR gate runs a focused subset: the hot path plus one other representative
+benchmark. The full suite runs on \code{main} and on manual dispatch, feeding a
+dashboard rather than a PR gate.
+
+\subsection{Exit codes}
+
+\code{check_regression.py} uses three outcomes:
+
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Code & Meaning & CI presentation \\
+\midrule
+0 & No regression & Performance section verdict \code{pass} \\
+1 & Measured regression & Performance section verdict \code{regress}, benchmark named \\
+2 & Configuration error & Performance section verdict \code{noise/config}, config named \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+CI must render these as three different outcomes. Code 2 is never reported as
+a clean pass.
+
+\subsection{Reporting}
+
+The performance section of the sticky PR comment reports, per benchmark: the
+baseline, the PR result, the 95\% CI, and the verdict \code{pass},
+\code{regress}, or \code{noise}. Raw Criterion estimate files and the checked-in
+baseline are retained inside PRIME.
+
+\section{Acceptance criteria}
+
+\begin{enumerate}
+  \item \textbf{AC2.1:} The PR gate runs a focused subset, not the full suite.
+  \item \textbf{AC2.2:} The gate uses the 95\% CI lower bound on median change
+        with a documented threshold: 50\% on shared runners, 10--20\% on pinned
+        dedicated runners.
+  \item \textbf{AC2.3:} The gate exits 0, 1, or 2, and CI distinguishes all three.
+  \item \textbf{AC2.4:} Every PR touching \code{benches/**}, \code{crates/**},
+        \code{Cargo.toml}, or \code{Cargo.lock} runs the gate.
+  \item \textbf{AC2.5:} A PR comment is posted with each benchmark, baseline, PR
+        result, 95\% CI, and verdict.
+\end{enumerate}
+
+\section{Consequences}
+
+\begin{itemize}
+  \item Large regressions are caught with a quantified confidence bound.
+  \item Small regressions below the threshold remain visible in the report but do not block.
+  \item Noise no longer masquerades as a code regression.
+  \item Sub-5\% hot-path changes may require dedicated runners or instruction-count gating.
+\end{itemize}
+
+\section{Limits}
+
+Statistical power on small changes is a hardware decision, not a harness
+decision. If a 5\% regression matters, use a dedicated pinned runner or an
+instruction-count gate; do not lower a shared-runner threshold until the gate
+fires on noise again.
+
+\end{document}

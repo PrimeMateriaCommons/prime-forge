@@ -1,0 +1,512 @@
+//! Import-free Hologram Core-Wasm v1 adapter package generation.
+
+use alloc::format;
+use alloc::string::{String, ToString};
+use sha2::{Digest, Sha256};
+
+use prod_ir::{Module, Type};
+use wasmparser::{ExternalKind, Operator, Parser, Payload, ValType, Validator};
+
+use crate::{
+    generate_module, last_component, signatures, Error, GeneratedPackage, PackageFile, Shape,
+};
+
+/// Closed generic ABI parameters. Application behavior remains in `entry`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CoreWasmSpec {
+    pub crate_name: String,
+    pub entry: String,
+    pub export_name: String,
+    pub input_allocation_cap: u32,
+    pub output_allocation_cap: u32,
+    pub maximum_pages: u32,
+    pub input_ir_sha256: String,
+}
+
+fn file(path: &str, text: String) -> PackageFile {
+    PackageFile {
+        path: path.to_string(),
+        bytes: text.into_bytes(),
+    }
+}
+
+fn sha256(bytes: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(bytes))
+}
+
+fn valid_ident(value: &str) -> bool {
+    !value.is_empty()
+        && value.len() <= 128
+        && value.bytes().enumerate().all(|(index, byte)| {
+            byte.is_ascii_alphabetic() || byte == b'_' || (index > 0 && byte.is_ascii_digit())
+        })
+}
+
+fn valid_crate(value: &str) -> bool {
+    !value.is_empty()
+        && value.len() <= 64
+        && value.bytes().all(|byte| {
+            byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-' || byte == b'_'
+        })
+        && value.as_bytes()[0].is_ascii_lowercase()
+}
+
+/// Generate the source package for an import-free Core-Wasm v1 guest. The
+/// selected function must have either the allocation-free byte-list signature
+/// that prod-codegen renders as `(&[u8], &mut [u8]) -> Result<usize, _>`, or
+/// the owned `Bytes -> Bytes` signature used by typed UTF-8 codecs.
+/// Checked computation failures trap at the ABI boundary, for either shape.
+pub fn generate_core_wasm_package(
+    module: &Module,
+    spec: &CoreWasmSpec,
+) -> Result<GeneratedPackage, Error> {
+    generate_package(module, spec, None)
+}
+
+/// Generate an explicitly bounded Core-Wasm v2 guest. The declared stack is
+/// the LLVM linear-memory stack, not the engine's independent call stack.
+/// The original API and v1 generation bytes retain their original defaults.
+pub fn generate_core_wasm_package_v2(
+    module: &Module,
+    spec: &CoreWasmSpec,
+    stack_bytes: u32,
+) -> Result<GeneratedPackage, Error> {
+    if stack_bytes == 0
+        || stack_bytes % 16 != 0
+        || u64::from(stack_bytes) >= u64::from(spec.maximum_pages) * 65_536
+        || u64::from(spec.input_allocation_cap) > u64::from(spec.maximum_pages) * 65_536
+        || u64::from(spec.output_allocation_cap) > u64::from(spec.maximum_pages) * 65_536
+    {
+        return Err(resource_error());
+    }
+    generate_package(module, spec, Some(stack_bytes))
+}
+
+fn generate_package(
+    module: &Module,
+    spec: &CoreWasmSpec,
+    stack_bytes: Option<u32>,
+) -> Result<GeneratedPackage, Error> {
+    if !valid_crate(&spec.crate_name)
+        || !valid_ident(&spec.entry)
+        || !valid_ident(&spec.export_name)
+        || spec.input_ir_sha256.len() != 64
+        || !spec
+            .input_ir_sha256
+            .bytes()
+            .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
+    {
+        return Err(Error::OpaqueType(
+            "invalid Core-Wasm target name".to_string(),
+        ));
+    }
+    if spec.input_allocation_cap == 0
+        || spec.output_allocation_cap == 0
+        || spec.maximum_pages == 0
+        || spec.maximum_pages > 32_767
+    {
+        return Err(Error::OpaqueType(
+            "invalid Core-Wasm resource bound".to_string(),
+        ));
+    }
+    let definition = module
+        .definitions
+        .iter()
+        .find(|definition| definition.name == spec.entry)
+        .ok_or_else(|| Error::UnresolvedCall(spec.entry.clone()))?;
+    let byte_list = Type::List(alloc::boxed::Box::new(Type::UInt8));
+    let list_entry = definition.params.len() == 1
+        && definition.params[0].1 == byte_list
+        && definition.ret == byte_list;
+    let bytes_entry = definition.params.len() == 1
+        && definition.params[0].1 == Type::Bytes
+        && definition.ret == Type::Bytes;
+    if !list_entry && !bytes_entry {
+        return Err(Error::UnsupportedList(
+            "Core-Wasm entry must be (List UInt8) -> List UInt8 or Bytes -> Bytes".to_string(),
+        ));
+    }
+    let generated = generate_module(module)?;
+    // Generated types and function calls retain their crate-root paths. Put
+    // only the ABI/allocator in a fresh module, so ordinary model names cannot
+    // capture runtime helpers or imports (Layout, Ordering, allocate, ...).
+    let mut runtime_module = "__prod_core_wasm_runtime".to_string();
+    for index in 0..=module.types.len() + module.definitions.len() {
+        if !module
+            .types
+            .iter()
+            .any(|ty| last_component(&ty.name) == runtime_module)
+            && !module
+                .definitions
+                .iter()
+                .any(|def| def.name == runtime_module)
+        {
+            break;
+        }
+        runtime_module = format!("__prod_core_wasm_runtime_{}", index + 1);
+    }
+    let maximum_memory = u64::from(spec.maximum_pages) * 65_536;
+    let cargo = format!(
+        "[package]\nname = \"{}\"\nversion = \"0.1.0\"\nedition = \"2021\"\npublish = false\n\n[lib]\ncrate-type = [\"cdylib\"]\npath = \"src/lib.rs\"\n\n[profile.release]\npanic = \"abort\"\nopt-level = \"s\"\nlto = true\ncodegen-units = 1\nstrip = \"symbols\"\n",
+        spec.crate_name
+    );
+    let lock = format!(
+        "# This file is automatically @generated by Cargo.\n# It is not intended for manual editing.\nversion = 4\n\n[[package]]\nname = \"{}\"\nversion = \"0.1.0\"\n",
+        spec.crate_name
+    );
+    let stack = stack_bytes.unwrap_or(65_536);
+    let stack_exports = if stack_bytes.is_some() {
+        ", \"-C\", \"link-arg=--export=__stack_low\", \"-C\", \"link-arg=--export=__stack_high\""
+    } else {
+        ""
+    };
+    let config = format!(
+        "[build]\ntarget = \"wasm32-unknown-unknown\"\n\n[target.wasm32-unknown-unknown]\nrustflags = [\"-C\", \"link-arg=--export-memory\", \"-C\", \"link-arg=--max-memory={maximum_memory}\", \"-C\", \"link-arg=-zstack-size={stack}\"{stack_exports}]\n"
+    );
+    let entry = format!("crate::{}", crate::rust_ident(&spec.entry));
+    let invoke_entry = if list_entry {
+        format!(
+            "let output_ptr = allocate(OUTPUT_CAP, 8);\n    let output_end = output_ptr.checked_add(OUTPUT_CAP).unwrap_or_else(|| trap());\n    if input_ptr < output_end && output_ptr < input_end {{ trap(); }}\n    let output = unsafe {{ core::slice::from_raw_parts_mut(output_ptr as *mut u8, OUTPUT_CAP as usize) }};\n    let output_len = {entry}(input, output).unwrap_or_else(|_| trap());\n    if output_len > OUTPUT_CAP as usize {{ trap(); }}",
+        )
+    } else {
+        // Use the same whole-module fixpoint as Rust generation: a Bytes
+        // entry may fail through a transitive callee, while unrelated checked
+        // operations must not change an infallible entry's calling convention.
+        let result_adapter =
+            if signatures(&module.definitions).get(spec.entry.as_str()) == Some(&Shape::Fallible) {
+                ".unwrap_or_else(|_| trap())"
+            } else {
+                ""
+            };
+        format!(
+            "let generated_output = {entry}(input.to_vec()){result_adapter};\n    if generated_output.len() > OUTPUT_CAP as usize {{ trap(); }}\n    let output_len = generated_output.len();\n    let output_ptr = allocate(u32::try_from(output_len).unwrap_or_else(|_| trap()), 8);\n    let output_end = output_ptr.checked_add(u32::try_from(output_len).unwrap_or_else(|_| trap())).unwrap_or_else(|| trap());\n    if input_ptr < output_end && output_ptr < input_end {{ trap(); }}\n    unsafe {{ core::ptr::copy_nonoverlapping(generated_output.as_ptr(), output_ptr as *mut u8, output_len); }}",
+        )
+    };
+    let source = format!(
+        r#"#![no_std]
+#![allow(dead_code, non_snake_case, unused_parens, unused_variables)]
+extern crate alloc;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ComputeError {{
+    AddOverflow,
+    MulOverflow,
+    ShiftExponentTooLarge,
+    ShiftOverflow,
+    PowExponentTooLarge,
+    PowOverflow,
+    OutputTooSmall,
+}}
+
+{generated}
+
+mod {runtime_module} {{
+use core::alloc::{{GlobalAlloc, Layout}};
+use core::sync::atomic::{{AtomicU32, Ordering}};
+
+const INPUT_CAP: u32 = {input_cap};
+const OUTPUT_CAP: u32 = {output_cap};
+const MAXIMUM_PAGES: u32 = {maximum_pages};
+static NEXT: AtomicU32 = AtomicU32::new(0);
+
+struct BumpAllocator;
+
+#[global_allocator]
+static GLOBAL_ALLOCATOR: BumpAllocator = BumpAllocator;
+
+extern "C" {{ static __heap_base: u8; }}
+
+#[inline(always)]
+fn trap() -> ! {{ core::arch::wasm32::unreachable() }}
+
+#[inline(always)]
+fn align_to(value: u32, alignment: u32) -> u32 {{
+    if alignment < 8 || !alignment.is_power_of_two() {{ trap(); }}
+    value.checked_add(alignment - 1)
+        .map(|aligned| aligned & !(alignment - 1))
+        .unwrap_or_else(|| trap())
+}}
+
+#[inline(always)]
+fn heap_base() -> u32 {{
+    align_to(core::ptr::addr_of!(__heap_base) as u32, 8)
+}}
+
+#[inline(always)]
+fn ensure_memory(required: u32) {{
+    let pages = core::arch::wasm32::memory_size::<0>() as u32;
+    if pages > MAXIMUM_PAGES {{ trap(); }}
+    let current = pages.checked_mul(65_536).unwrap_or_else(|| trap());
+    if required <= current {{ return; }}
+    let missing = required.checked_sub(current).unwrap_or_else(|| trap());
+    let grow = missing.checked_add(65_535).map(|value| value / 65_536).unwrap_or_else(|| trap());
+    let target = pages.checked_add(grow).unwrap_or_else(|| trap());
+    if target > MAXIMUM_PAGES {{ trap(); }}
+    if core::arch::wasm32::memory_grow::<0>(grow as usize) == usize::MAX {{ trap(); }}
+}}
+
+fn allocate(size: u32, alignment: u32) -> u32 {{
+    loop {{
+        let prior = NEXT.load(Ordering::Relaxed);
+        let start = align_to(prior.max(heap_base()), alignment.max(8));
+        let end = start.checked_add(size).unwrap_or_else(|| trap());
+        let required = if size == 0 {{ start.checked_add(1).unwrap_or_else(|| trap()) }} else {{ end }};
+        ensure_memory(required);
+        if NEXT.compare_exchange_weak(prior, end, Ordering::Relaxed, Ordering::Relaxed).is_ok() {{
+            return start;
+        }}
+    }}
+}}
+
+unsafe impl GlobalAlloc for BumpAllocator {{
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {{
+        let size = u32::try_from(layout.size()).unwrap_or_else(|_| trap());
+        let alignment = u32::try_from(layout.align()).unwrap_or_else(|_| trap());
+        allocate(size, alignment) as *mut u8
+    }}
+
+    unsafe fn dealloc(&self, _pointer: *mut u8, _layout: Layout) {{}}
+}}
+
+#[no_mangle]
+pub extern "C" fn holo_alloc(size: i32) -> i32 {{
+    if size < 0 {{ trap(); }}
+    let size = size as u32;
+    if size > INPUT_CAP {{ trap(); }}
+    let start = allocate(size, 8);
+    i32::try_from(start).unwrap_or_else(|_| trap())
+}}
+
+#[no_mangle]
+pub extern "C" fn {export_name}(input_ptr: i32, input_len: i32) -> i64 {{
+    if input_ptr < 0 || input_len < 0 {{ trap(); }}
+    let input_ptr = input_ptr as u32;
+    let input_len = input_len as u32;
+    if input_len > INPUT_CAP {{ trap(); }}
+    let input_end = input_ptr.checked_add(input_len).unwrap_or_else(|| trap());
+    let memory_bytes = (core::arch::wasm32::memory_size::<0>() as u32)
+        .checked_mul(65_536).unwrap_or_else(|| trap());
+    if input_end > memory_bytes {{ trap(); }}
+
+    let input = unsafe {{ core::slice::from_raw_parts(input_ptr as *const u8, input_len as usize) }};
+    {invoke_entry}
+    let packed = (u64::from(output_ptr) << 32) | u64::try_from(output_len).unwrap_or_else(|_| trap());
+    packed as i64
+}}
+
+#[panic_handler]
+fn panic(_: &core::panic::PanicInfo<'_>) -> ! {{ trap() }}
+}}
+"#,
+        generated = generated,
+        runtime_module = runtime_module,
+        input_cap = spec.input_allocation_cap,
+        output_cap = spec.output_allocation_cap,
+        maximum_pages = spec.maximum_pages,
+        export_name = spec.export_name,
+        invoke_entry = invoke_entry,
+    );
+    let mut files = alloc::vec![
+        file(".cargo/config.toml", config),
+        file("Cargo.lock", lock),
+        file("Cargo.toml", cargo),
+        file("src/lib.rs", source),
+    ];
+    let records = files
+        .iter()
+        .map(|item| {
+            format!(
+                "{{\"path\":\"{}\",\"sha256\":\"{}\"}}",
+                item.path,
+                sha256(&item.bytes)
+            )
+        })
+        .collect::<alloc::vec::Vec<_>>()
+        .join(",");
+    let (target_schema, stack_field) = match stack_bytes {
+        Some(bytes) => (
+            "lean4-prod/core-wasm-target/2",
+            format!(",\"stack_bytes\":{bytes}"),
+        ),
+        None => ("lean4-prod/core-wasm-target/1", String::new()),
+    };
+    let manifest = format!(
+        "{{\"entry\":\"{}\",\"export\":\"{}\",\"files\":[{}],\"input_allocation_cap\":{},\"input_ir_sha256\":\"{}\",\"maximum_pages\":{},\"output_allocation_cap\":{},\"schema\":\"{target_schema}\"{stack_field}}}\n",
+        spec.entry,
+        spec.export_name,
+        records,
+        spec.input_allocation_cap,
+        spec.input_ir_sha256,
+        spec.maximum_pages,
+        spec.output_allocation_cap,
+    );
+    files.push(file("generation-manifest.json", manifest));
+    files.sort_by(|left, right| left.path.as_bytes().cmp(right.path.as_bytes()));
+    Ok(GeneratedPackage { files })
+}
+
+fn resource_error() -> Error {
+    Error::OpaqueType(
+        "Core-Wasm binary disagrees with its declared resource bounds or closed ABI".into(),
+    )
+}
+
+/// Validate the actual import-free Core-Wasm binary against its model-owned
+/// memory maximum and (for v2) immutable linker stack boundaries. Metadata is
+/// not evidence of these properties; source-free verification uses this too.
+pub fn validate_core_wasm_resources(
+    wasm: &[u8],
+    maximum_pages: u32,
+    stack_bytes: Option<u32>,
+) -> Result<(), Error> {
+    if maximum_pages == 0
+        || maximum_pages > 32_767
+        || stack_bytes.is_some_and(|bytes| {
+            bytes == 0 || bytes % 16 != 0 || u64::from(bytes) >= u64::from(maximum_pages) * 65_536
+        })
+    {
+        return Err(resource_error());
+    }
+    Validator::new()
+        .validate_all(wasm)
+        .map_err(|_| resource_error())?;
+    let mut types = alloc::vec::Vec::new();
+    let mut functions = alloc::vec::Vec::new();
+    let mut globals = alloc::vec::Vec::new();
+    let mut mutable_globals = alloc::vec::Vec::new();
+    let mut memories = 0;
+    let mut initial_bytes = 0;
+    let mut exports = alloc::collections::BTreeSet::new();
+    let mut stack_low = None;
+    let mut stack_high = None;
+    for payload in Parser::new(0).parse_all(wasm) {
+        match payload.map_err(|_| resource_error())? {
+            Payload::Version { encoding, .. } if encoding != wasmparser::Encoding::Module => {
+                return Err(resource_error());
+            }
+            Payload::ImportSection(section) if section.count() != 0 => return Err(resource_error()),
+            Payload::StartSection { .. } => return Err(resource_error()),
+            Payload::TypeSection(section) => {
+                for item in section.into_iter_err_on_gc_types() {
+                    types.push(item.map_err(|_| resource_error())?);
+                }
+            }
+            Payload::FunctionSection(section) => {
+                for item in section {
+                    functions.push(item.map_err(|_| resource_error())?);
+                }
+            }
+            Payload::MemorySection(section) => {
+                for item in section {
+                    let memory = item.map_err(|_| resource_error())?;
+                    memories += 1;
+                    if memories != 1
+                        || memory.memory64
+                        || memory.shared
+                        || memory.page_size_log2.is_some()
+                        || memory.initial == 0
+                        || memory.initial > u64::from(maximum_pages)
+                        || memory.maximum != Some(u64::from(maximum_pages))
+                    {
+                        return Err(resource_error());
+                    }
+                    initial_bytes = memory.initial * 65_536;
+                }
+            }
+            Payload::GlobalSection(section) => {
+                for item in section {
+                    let global = item.map_err(|_| resource_error())?;
+                    let mut operators = global.init_expr.get_operators_reader();
+                    let value = match operators.read().map_err(|_| resource_error())? {
+                        Operator::I32Const { value } if global.ty.content_type == ValType::I32 => {
+                            Some(value as u32)
+                        }
+                        _ => None,
+                    };
+                    let exact = matches!(operators.read(), Ok(Operator::End)) && operators.eof();
+                    if global.ty.mutable {
+                        mutable_globals
+                            .push((globals.len() as u32, if exact { value } else { None }));
+                    }
+                    globals.push(if exact && !global.ty.mutable {
+                        value
+                    } else {
+                        None
+                    });
+                }
+            }
+            Payload::ExportSection(section) => {
+                for item in section {
+                    let export = item.map_err(|_| resource_error())?;
+                    match (export.name, export.kind) {
+                        ("memory", ExternalKind::Memory) if export.index == 0 => {
+                            exports.insert("memory");
+                        }
+                        ("holo_alloc" | "holo_run", ExternalKind::Func) => {
+                            let function = functions
+                                .get(export.index as usize)
+                                .ok_or_else(resource_error)?;
+                            let signature =
+                                types.get(*function as usize).ok_or_else(resource_error)?;
+                            let (parameters, results): (&[ValType], &[ValType]) =
+                                if export.name == "holo_alloc" {
+                                    (&[ValType::I32], &[ValType::I32])
+                                } else {
+                                    (&[ValType::I32, ValType::I32], &[ValType::I64])
+                                };
+                            if signature.params() != parameters || signature.results() != results {
+                                return Err(resource_error());
+                            }
+                            exports.insert(export.name);
+                        }
+                        ("__stack_low", ExternalKind::Global) => {
+                            stack_low = Some(
+                                *globals
+                                    .get(export.index as usize)
+                                    .ok_or_else(resource_error)?,
+                            );
+                        }
+                        ("__stack_high", ExternalKind::Global) => {
+                            stack_high = Some(
+                                *globals
+                                    .get(export.index as usize)
+                                    .ok_or_else(resource_error)?,
+                            );
+                        }
+                        ("__stack_low" | "__stack_high", _) => return Err(resource_error()),
+                        (_, ExternalKind::Global)
+                            if stack_bytes.is_some()
+                                && mutable_globals
+                                    .iter()
+                                    .any(|(index, _)| *index == export.index) =>
+                        {
+                            return Err(resource_error());
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    if memories != 1 || exports.len() != 3 {
+        return Err(resource_error());
+    }
+    if let Some(bytes) = stack_bytes {
+        let low = stack_low.flatten().ok_or_else(resource_error)?;
+        let high = stack_high.flatten().ok_or_else(resource_error)?;
+        // The closed Rust/LLVM guest has one unexported mutable global: its
+        // linear stack pointer. Immutable boundary labels alone cannot prove
+        // that the actual initialized stack uses the declared interval.
+        if high.checked_sub(low) != Some(bytes)
+            || low % 16 != 0
+            || high % 16 != 0
+            || u64::from(high) > initial_bytes
+            || mutable_globals.len() != 1
+            || mutable_globals[0].1 != Some(high)
+        {
+            return Err(resource_error());
+        }
+    }
+    Ok(())
+}

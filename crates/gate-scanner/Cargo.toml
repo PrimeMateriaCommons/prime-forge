@@ -1,0 +1,27 @@
+[package]
+name = "gate-scanner"
+version.workspace = true
+edition = "2021"
+authors.workspace = true
+license.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+toml = { workspace = true }
+sha2 = "0.10"
+thiserror = "1.0"
+clap = { workspace = true, features = ["derive"] }
+
+[dev-dependencies]
+
+[[bin]]
+name = "gate-scan"
+path = "bin/gate-scan.rs"
+
+[[bin]]
+name = "phase2-audit"
+path = "bin/phase2-audit.rs"

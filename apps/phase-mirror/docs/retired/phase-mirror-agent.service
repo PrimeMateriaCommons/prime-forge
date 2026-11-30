@@ -1,0 +1,30 @@
+[Unit]
+Description=Phase Mirror Governed Agent Service (ADR-008 / ADR-012 / ADR-014)
+Documentation=https://github.com/phase-mirror/phase-mirror-agent
+After=network.target deepseek-prime-inference.service
+Wants=deepseek-prime-inference.service
+RequiresMountsFor=/run/media/multiplic/966af583-5f3e-4edb-8a46-237a11167a07
+
+[Service]
+Type=simple
+Environment=RUST_LOG=info,phase_mirror_agent=debug
+Environment=RUST_BACKTRACE=1
+ExecStart=/home/multiplic/.local/bin/phase-mirror-agent --serve --bind 127.0.0.1 --port 8080 --wal-path /home/multiplic/.local/share/phase-mirror/wal.jsonl --mcp-bin /home/multiplic/.local/bin/phase-mirror-mcp --inference-endpoint 127.0.0.1:1234
+WorkingDirectory=/home/multiplic/.local/share/phase-mirror/packages
+
+# Graceful drain and shutdown
+KillSignal=SIGTERM
+TimeoutStopSec=15s
+SendSIGKILL=yes
+Restart=on-failure
+RestartSec=5s
+
+# Sandboxing and security hardening
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/multiplic/.local/share/phase-mirror /home/multiplic/.local/share/phase-mirror/packages/state
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

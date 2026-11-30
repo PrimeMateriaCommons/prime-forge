@@ -1,0 +1,115 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Types}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{name: double, parameters: [n : Nat], result: Nat, body: (n + n), executable: true}
+
+definition{
+  name: natOps,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (let q : Nat := (prim quotient a b 7 : Nat); (let r : Nat := (prim remainder a b 0 : Nat); (if ((q =? 0) && ((r <=? 3) || (not (a <? b)))) then ((prim subtract a b : Nat) + r) else (prim multiply q r : Nat)))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: intOps,
+  parameters: [a : Int, b : Int],
+  result: Int,
+  body: (prim subtract (prim multiply a (-3 : Int) : Int) (prim negate (prim remainder (prim quotient a b (1 : Int) : Int) b (0 : Int) : Int) : Int) : Int),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: shapes,
+  parameters: [w : Nat, h : Nat],
+  result: Nat,
+  body: ((Types::area (ctor Types::Shape.rect w h)) + ((Types::area (ctor Types::Shape.circle w)) + (Types::area (ctor Types::Shape.empty)))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: treeTotal,
+  parameters: [n : Nat],
+  result: Nat,
+  body: (Types::treeSum (ctor Types::Tree.node (ctor Types::Tree.leaf) n (ctor Types::Tree.node (ctor Types::Tree.leaf) 5 (ctor Types::Tree.leaf)))),
+  executable: true,
+  production: {effects: [allocation, overflow, recursion], targets: [rust-std]}
+}
+
+definition{
+  name: records,
+  parameters: [a : Nat, b : Nat],
+  result: (Nat * Nat),
+  body: (let p : Types::Point := (record Types::Point {x := a, y := b}); (((project p x) + (project instance_value{
+    arguments: [],
+    class: Types::Weights,
+    resolved: Types::defaultWeights
+  } scale)), (Types::unbox [Nat] (record Types::Box [Nat] {content := (project p y), count := 1})))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: options,
+  parameters: [v : (Option Nat), r : (Result Nat Bool)],
+  result: Nat,
+  body: ((match v
+    | Option.none => 0
+    | Option.some x => x) + (match r
+    | Result.ok y => y
+    | Result.error flag => (if flag then 1 else 2))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: builders,
+  parameters: [n : Nat],
+  result: ((Option Nat) * (Result Nat Unit)),
+  body: ((ctor Option.some [Nat] (ctor Nat.succ n)), (if (n <? 3) then (ctor Result.ok [Nat, Unit] (ctor Nat.zero)) else (ctor Result.error [Nat, Unit] ()))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: pairs,
+  parameters: [p : (Nat * Bool)],
+  result: (Bool * Nat),
+  body: ((second p), (first p)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: higher,
+  parameters: [base : Nat, offset : Nat],
+  result: Nat,
+  body: (let k : Nat := (base + 1); ((Types::twice (fun [k, offset] (x : Nat) => ((prim multiply x k : Nat) + offset)) base) + ((apply (fun [k] (y : Nat) => (prim subtract y k : Nat)) base) + (Types::twice (ref double) offset)))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: mapped,
+  parameters: [values : (List Nat)],
+  result: (List Bool),
+  body: (Types::mapList [Nat, Bool] (ref Types::isEven) values),
+  executable: true,
+  production: {effects: [allocation, recursion], targets: [rust-std]}
+}
+
+definition{
+  name: parity,
+  parameters: [n : Nat],
+  result: Bool,
+  body: (Types::isOdd n),
+  executable: true,
+  production: {effects: [recursion], targets: [rust-core, rust-std]}
+}
+\end{semanticmodule}
+\end{lexlean}

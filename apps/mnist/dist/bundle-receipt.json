@@ -1,0 +1,14 @@
+{
+  "app_name": "mnist",
+  "artifact": {
+    "digest": "blake3:64f879ee68b515c77452029d3879d0d46a7f096be9bb8837f912f8cda32d6c67",
+    "file": "mnist.holo",
+    "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/mnist/dist/mnist.holo",
+    "size_bytes": 1762107
+  },
+  "cone_specification": "uor/template-cone/v1",
+  "lock_schema": "uor/template-lock/2",
+  "spec": "uor/app-bundle-receipt/v1",
+  "status": "QUALIFIED",
+  "timestamp": "2026-11-28T21:29:23.113028659+00:00"
+}

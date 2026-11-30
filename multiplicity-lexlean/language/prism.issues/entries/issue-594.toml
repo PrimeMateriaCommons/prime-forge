@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-594"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue594"
+
+[[form]]
+id = "issue-594"
+channel = "text"
+surface = "Admit accepted native reconstruction compiler repair"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 594
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/594"
+created_at = "2026-11-11T05:13:50Z"
+updated_at = "2026-11-11T05:13:50Z"
+body = "Part of #194. This scoped issue owns source admission of the accepted LexLean native reconstruction repair needed by Stitch; it does not close SDK release or downstream acceptance.\n\n## Accepted upstream input\n\nLexLean PR #466 is merged as `bc71b33f9a4ce7f5582c337b5752a7ba9eb49706` on its release/v0.4 line. Tree `339f2df51b278e6dd740fdde67b3401d3be356c8` equals tested head `c89b69f6a16e8af02abf43cb76ac80509fa5b49b`. All 54 jobs in https://github.com/UOR-Foundation/LexLean/actions/runs/42946701043 and reproducibility https://github.com/UOR-Foundation/LexLean/actions/runs/42946701086 passed.\n\nPrismPM main `d9373f952cfc5ef1524b79791346085ef60f7a9d` still selects `e0b74b81e6f49c83596a957d232c8383a5db1a25`. Rebuilding that unchanged input does not include the repair.\n\n## Scope and single writer\n\nPrepare branch `fix/lexlean-466-sdk-admission` from that main commit. Reuse the existing `scripts/reconcile-lexlean.mjs` transaction and M0 preparation workflow. Update the authored exact authority pin in AGENTS.md, SPEC section 9 and the audit constant together, preserving the same four admitted dependency-owned Lean authority files and every package/archive/tree/VCS check. Generated package, dependency, source, lock and golden identities come only from their normal owners.\n\nUse one preparation run to retain an inert patch and original provenance for independent review. No separate compiler factory, diagnostic RT-03 rerun, SDK construction, release rehearsal, tag change or publication is part of this preparation. The active v0.4.0 publication remains untouched. Coordinate the resulting source and candidate handoff with @humuhumu33 on #194.\n\n## Acceptance\n\n- Exact clean selected LexLean revision is packaged reproducibly by its owning writer, with the complete registered archive/tree and matching package VCS provenance.\n- Authoritative pin, package/vendor, root and consumer locks, and affected generated records are coherent and independently reviewed; no handwritten generated identities.\n- The existing generated-evidence audit passes, or its exact remaining blockers are reported without an acceptance claim.\n- Re-run the six already-failing current-main workspace tests as a focused preflight after writer output, distinguishing baseline failures from repair regressions. Baseline run: https://github.com/UOR-Foundation/PrismPM/actions/runs/42947118857/job/130282463780 .\n- An issue-closing draft PR includes the preparation run, exact source identities, review evidence and explicit remaining source/native/installed SDK qualification and publication obligations.\n\nA corrected immutable qualified SDK and Stitch's unchanged native gate remain required under #194 and downstream tracking. The diagnostic compiler from `cc5561203` retains its original diagnostic identity and is not substituted into an SDK."

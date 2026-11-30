@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-315"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue315"
+
+[[form]]
+id = "issue-315"
+channel = "text"
+surface = "Audit output for security officers"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-soon", "label:area/verify", "label:stability/beta"]
+
+[metadata]
+number = 315
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/315"
+created_at = "2026-10-23T12:41:25Z"
+updated_at = "2026-10-23T12:41:27Z"
+labels = ["kind/feature", "priority/important-soon", "area/verify", "stability/beta"]
+body = "One holo serves three stakeholders: the user runs the app, the developer views and rebuilds the model and build tree, the security officer audits it. Add the third output: an audit view in `prism inspect --audit` and an exportable report (threats, controls, OSCAL) derived from the model's `prism.sec` records and the attestations.\n\n**Done when:** a security officer can produce the report from a holo without the SDK image; the report cites the proof and provenance statements by digest.\n**Precedent:** PrismPM #209 (prism.sec threats, controls, OSCAL); Docker Scout and SBOM exports.\n**Depends on:** PrismPM #209, attestation bundle inside the `.holo`."

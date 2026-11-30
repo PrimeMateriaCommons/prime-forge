@@ -1,0 +1,14 @@
+[package]
+name = "prime-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "PRIME core foundational AST, Certificate v0 serialization, and bot-stratum budget types"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+
+[dev-dependencies]

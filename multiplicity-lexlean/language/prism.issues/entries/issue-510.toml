@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-510"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue510"
+
+[[form]]
+id = "issue-510"
+channel = "text"
+surface = "Instrument V&V disk usage before runner exhaustion"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 510
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/510"
+created_at = "2026-11-04T15:17:58Z"
+updated_at = "2026-11-04T19:22:17Z"
+closed_at = "2026-11-04T19:22:17Z"
+body = "Diagnostic prerequisite for #501, not a fix for disk exhaustion. Two main V&V runners failed while flushing diagnostic logs, with no retained artifact and no established disk consumer.\n\nAdd bounded, privacy-safe component-size observations and a way to retain timely evidence before a runner can fill its disk. Preserve the complete existing gate and its exit semantics. Bound sampling work, elapsed time, output bytes, storage and upload attempts; report unavailable, partial, timed-out and failed-upload states honestly. Avoid exposing file names, environment values or paths beyond closed predefined component labels. Test hostile paths, time and byte limits, upload failure and pass/fail exit behavior. Verify workflow contracts without launching uncoordinated full qualification or disrupting #509.\n\nSuccess is validated instrumentation, not an identified cause or a remedy. #501 remains open until a targeted fix is supported and verified."

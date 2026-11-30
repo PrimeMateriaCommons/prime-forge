@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-284"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue284"
+
+[[form]]
+id = "issue-284"
+channel = "text"
+surface = "Histories and `prism replay`"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/verify", "label:stability/experimental"]
+
+[metadata]
+number = 284
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/284"
+created_at = "2026-10-23T12:38:58Z"
+updated_at = "2026-11-11T00:07:44Z"
+closed_at = "2026-11-11T00:07:44Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/verify", "stability/experimental"]
+body = "Record dispatch inputs and outputs as a history (today's acceptance vectors generalised). `prism replay <history>` re-executes against the current build and fails on divergence with `DeterminismViolationError`. Emit a `prism/replay/v1` statement: history digests replayed, divergence count, runtime version.\n\n**Done when:** both reference archives replay green in CI; a changed model fails replay before `check` can reach P3.\n**Precedent:** Temporal `Worker.runReplayHistory` and Event History; in-toto runtime-trace predicate; `crewai replay -t`.\n**Depends on:** Proof predicate `prism/proof/v1` with a named TCB, Static world-within-policy check."

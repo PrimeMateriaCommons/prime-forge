@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-491"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue491"
+
+[[form]]
+id = "issue-491"
+channel = "text"
+surface = "Source-owned file-backed workbench sessions for portable model workflows"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 491
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/491"
+created_at = "2026-11-03T05:17:21Z"
+updated_at = "2026-11-03T05:17:21Z"
+body = "Text/3 generates a useful stateless workbench, but a model-owned sequential workflow must currently expose its serialized state as an ordinary field and manually copy the next state between invocations. Selecting intake resources and saving/restoring a model document also require application-specific host code. This prevents applications such as PrismLegal from keeping the complete workflow in their LexLean definitions.\n\nProposed bounded addition: a separate, closed Text/4 profile using the existing pure byte guest and Text/3 view, with source-owned metadata declaring the state field, a restore operation, explicit file open/save labels, a bounded state artifact, and optional file-to-field inputs. A successful generated response advances the in-memory state; refusal, stale completion, malformed response, failed restore, and cancellation preserve the prior state. Restored bytes must pass the model's restore operation before promotion. Files are selected or downloaded by explicit user actions; this is not automatic durable storage, authentication, collaboration, or a replacement for the browser-application runtime.\n\nCompatibility requirements: Text/1–3 remain closed and unchanged; no PP2011 bypass, fabricated effect grant, or app-specific inference code. Model projection, schema, compiler, diagnostic/capability registration, and actual browser acceptance must cover the addition, including import races, invalid UTF-8, limits, refusal, and continued interaction after restore.\n\nI am implementing the corresponding change and will submit it as a draft PR, then use that reviewed source revision locally for the application while upstream review proceeds."

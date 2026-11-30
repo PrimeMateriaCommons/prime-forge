@@ -1,0 +1,6 @@
+#!/bin/bash
+set -e
+echo "Running pre-commit checks (Sedona Spine & Lean 4 Core)..."
+make build
+make test
+echo "All checks passed! Zero drift governed."

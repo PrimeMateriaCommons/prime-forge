@@ -1,0 +1,107 @@
+name: ΞNFORCEMENT / PRIME Production Audit, Benchmark & Verification Gate
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "prismagi/mount/PRIME/template/**"
+      - "prismagi/mount/PRIME/template/harness/**"
+      - "prismagi/mount/PRIME/template/materia_commons/**"
+      - "prismagi/mount/multiplicity-lexlean/**"
+      - ".github/workflows/production-audit-harness.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "prismagi/mount/PRIME/template/**"
+      - "prismagi/mount/PRIME/template/harness/**"
+      - "prismagi/mount/PRIME/template/materia_commons/**"
+      - "prismagi/mount/multiplicity-lexlean/**"
+      - ".github/workflows/production-audit-harness.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prime-production-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit-benchmark-gate:
+    name: Formal Verification, Boundary & Invariant Benchmark Gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: prismagi/mount/PRIME/template
+    steps:
+      - name: Checkout Monorepo
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          set -euo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v4.0.6/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        env:
+          ELAN_NO_SELF_UPDATE: "1"
+
+      - name: Run Full Production Audit Harness (Strict Gate)
+        run: |
+          python3 run_audit.py --strict
+
+      - name: Run Tier 4 Invariant Scaling & Contraction Benchmarks
+        run: |
+          python3 benchmark_scaling.py --export-reports
+
+      - name: Upload Comprehensive Audit & Benchmark Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prime-audit-and-benchmark-reports
+          path: |
+            prismagi/mount/PRIME/template/reports/AUDIT_REPORT_LATEST.md
+            prismagi/mount/PRIME/template/reports/BENCHMARK_REPORT_LATEST.md
+            prismagi/mount/PRIME/template/reports/T6-READINESS-GATE_LATEST.md
+            prismagi/mount/PRIME/template/reports/audit_report_latest.json
+            prismagi/mount/PRIME/template/reports/BENCHMARK_REPORT_LATEST.json
+            prismagi/mount/PRIME/template/reports/logs/**
+          if-no-files-found: warn
+
+      - name: Publish Integrated Human-Readable Report to GitHub Job Summary
+        if: always()
+        run: |
+          set -euo pipefail
+          audit_md="reports/AUDIT_REPORT_LATEST.md"
+          bench_md="reports/BENCHMARK_REPORT_LATEST.md"
+          gate_md="reports/T6-READINESS-GATE_LATEST.md"
+
+          {
+            echo "# ΞNFORCEMENT / PRIME Verification & Benchmark Gate"
+            echo
+            if [ -f "$gate_md" ]; then
+              cat "$gate_md"
+              echo
+              echo "---"
+              echo
+            fi
+            if [ -f "$audit_md" ]; then
+              cat "$audit_md"
+              echo
+              echo "---"
+              echo
+            fi
+            if [ -f "$bench_md" ]; then
+              cat "$bench_md"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

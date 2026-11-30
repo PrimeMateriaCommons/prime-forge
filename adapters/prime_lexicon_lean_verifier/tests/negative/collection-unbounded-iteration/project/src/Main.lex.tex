@@ -1,0 +1,12 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: forever,
+  parameters: [start : Nat],
+  result: (Nat * Bool),
+  body: (prim iterate_until (fun (value : Nat) => (ctor Option.some [Nat] (value + 1))) start : (Nat * Bool))
+}
+\end{semanticmodule}
+\end{lexlean}

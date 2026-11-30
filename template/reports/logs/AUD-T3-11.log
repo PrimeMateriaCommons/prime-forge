@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "cross_party_non_modification": {
+    "passed": true,
+    "file_unmodified": true,
+    "hash_diverged": true,
+    "base_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mutated_hash": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "gate3_dual_track": {
+    "passed": true,
+    "fast_path_ok": true,
+    "retained_scanner_ok": true,
+    "refusal_fail_closed_ok": true
+  },
+  "ledger_compatibility": {
+    "passed": true,
+    "ledger_exists": true,
+    "parse_failed_safely": true
+  },
+  "lexlean_invariants": {
+    "passed": true,
+    "targets": [
+      {
+        "target": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/materia_commons/target/lexlean",
+        "lock_exists": true,
+        "prism_toml_exists": true,
+        "src_count": 1,
+        "ok": true
+      },
+      {
+        "target": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/materia_commons/meta-theorem/target/lexlean",
+        "lock_exists": true,
+        "prism_toml_exists": true,
+        "src_count": 1,
+        "ok": true
+      },
+      {
+        "target": "/run/media/multiplic/AGI/prismagi/mount/multiplicity-lexlean",
+        "lock_exists": true,
+        "prism_toml_exists": true,
+        "src_count": 1,
+        "ok": true
+      }
+    ]
+  }
+}

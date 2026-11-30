@@ -1,0 +1,18 @@
+{
+  "benchmarks": [
+    {
+      "name": "phase6-selector/verdict_from_digits-22",
+      "baseline": "100 ns",
+      "pr": "112 ns",
+      "ci_lower_bound": 0.08,
+      "ci_upper_bound": 0.19
+    },
+    {
+      "name": "phase7-selector/verdict_from_digits-35",
+      "baseline": "120 ns",
+      "pr": "132 ns",
+      "ci_lower_bound": 0.06,
+      "ci_upper_bound": 0.16
+    }
+  ]
+}

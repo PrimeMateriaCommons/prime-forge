@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-302"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue302"
+
+[[form]]
+id = "issue-302"
+channel = "text"
+surface = "API review and final STABILITY.md"
+canonical_source = true
+features = ["open", "label:kind/api-change", "label:priority/critical-urgent", "label:area/process"]
+
+[metadata]
+number = 302
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/302"
+created_at = "2026-10-23T12:40:25Z"
+updated_at = "2026-10-23T12:40:28Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/process"]
+body = "Review every public item in `@prism/spec`, `prism-code`, `@prism/verify`, the CLI verbs and the `.holo` format revision. Name the stable surface and the experimental escape hatch. Breaking changes after this need explicit approval recorded on the issue.\n\n**Done when:** STABILITY.md lists each stable package and verb; every `experimental_` item has a graduation issue or a removal issue.\n**Precedent:** Azure SDK release policy (arch review, board exception for breaking changes); Deno 1.0 scoping (\"the CLI is the thing that is 1.0\").\n**Depends on:** Verification API."

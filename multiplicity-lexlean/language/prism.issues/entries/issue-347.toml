@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-347"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue347"
+
+[[form]]
+id = "issue-347"
+channel = "text"
+surface = "Developer view: Docker-aligned CLI, SDK and docs glossary with deprecated aliases"
+canonical_source = true
+features = ["open", "label:kind/api-change", "label:priority/critical-urgent", "label:area/cli", "label:area/runtime-js", "label:stability/experimental"]
+
+[metadata]
+number = 347
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/347"
+created_at = "2026-10-24T13:50:46Z"
+updated_at = "2026-10-24T14:43:07Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/cli", "area/runtime-js", "stability/experimental"]
+body = "Implements the developer view of #346 once it is agreed. Scope is the developer surface only: the `prism` CLI verbs and flags, the `prism-code` SDK export names and namespaces (`prism.images.*`, `prism.containers.*`), the developer docs and CLI help text, and every developer-facing data shape (the JSON printed by `--json` and `--format`, and the objects the SDK returns, for example `inspect` results and container states), all using the developer glossary from #346. On-disk formats and canonical schemas keep their terms; developer-facing shapes are versioned view schemas projected from them.\r\n\r\n**Not in scope:** canonical model terms, schema identifiers and versions, predicate URIs and error codes. They do not change.\r\n\r\n**Rules:** one coordinated PR, landed after the PRs in the merge queue at the time. Renamed CLI verbs and SDK exports keep deprecated aliases for one minor release, each printing one warning that names the new term. The developer glossary is declared once as data and the CLI help, SDK names and developer docs are checked against it. Migration table in `CHANGELOG.md`.\r\n\r\n**Done when:** the developer surface uses the developer glossary everywhere, including CLI JSON output and SDK return objects; a familiarity test passes: an agent given only Docker CLI and Docker SDK knowledge and no Prism docs completes the ten most common Docker tasks against Prism (build, run, inspect, tag, push, pull, list images, list containers, logs, remove) through both the CLI and the SDK, with the transcript committed as a conformance fixture and re-run in CI; each alias has tests with and without its warning, the published `prism-code` 0.2.0 examples still run through the aliases, and the check against the glossary declaration passes.\r\n\r\n**Depends on:** #346 agreed.\r\n\r\n"

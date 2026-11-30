@@ -1,0 +1,42 @@
+spec = "lexlean/project/1"
+name = "prismpm"
+language = "1.1"
+module_prefix = "PrismPM"
+source_roots = ["src", "stdlib/src"]
+entrypoints = ["src/ADR/ADR0225_ADR_0173_T0_derivation_receipt.lex.tex", "src/ADR/ADR0226_ADR_0173_Transposing_Core_Into_LexLean.lex.tex", "src/ADR/ADR0227_Master_Hologram_OS_Extension_Architecture_and_Frontend_Consolidation.lex.tex", "src/ADR/ADR0228_Governance_Operator_and_Laboratory_Frontends_Migration.lex.tex", "src/ADR/ADR0229_Domain_and_Agency_Web_Applications_Migration.lex.tex", "src/ADR/ADR0230_Cryptographic_Receipt_Sealing_Content_Addressed_Distribution_and_Desktop_Shell_Integration.lex.tex", "src/ADR/ADR0236_ADR_049b_Canonical_Poseidon2_Goldilocks_Parameters_and_Seal_Width_v1_0.lex.tex", "src/ADR/ADR0237_ADR_049c_CRMF_Seal_Packing_Width_Fork_v1_0.lex.tex", "src/ADR/ADR0238_ADR_0174_Multiplicity_Semantic_Governance_Unifying_Corpus.lex.tex", "src/ADR/ADR0239_ADR_0178_Gabriel_Bounded_Path_Algebras_and_Cyclic_Quiver_Contractivity.lex.tex", "src/ADR/ADR0240_AgentWorkflowGovernance.lex.tex", "src/ADR/ADR0241_ADR_PM_FORGE_001_Twelve_Card_Workbench_v1_0.lex.tex", "src/ADR/ADR0242_Aboriginal_Kinship_and_Songline_Topology.lex.tex", "src/ADR/Lifecycle.lex.tex", "src/Agency/GoldWorm.lex.tex", "src/Agency/TripleLock.lex.tex", "src/Foundations/Arithmetic.lex.tex", "src/Foundations/PrimeCascade.lex.tex", "src/Governance/CSL.lex.tex", "src/Governance/Constitution.lex.tex", "src/Governance/GateR.lex.tex", "src/Library/Projections.lex.tex", "src/Multiplicity.lex.tex", "src/Physics/HundianOccupancy.lex.tex", "src/Physics/PIRTM.lex.tex", "src/UOR/Addressing.lex.tex", "stdlib/src/Foundation/Application.lex.tex", "stdlib/src/Foundation/Arch.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/Budget.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/Custody.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/CustodyWire.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/Effects.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/EffectsCorpus.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/EffectsWire.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/Model.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/OperationJournal.lex.tex", "stdlib/src/Foundation/Browser/Application/V1/OperationJournalWire.lex.tex", "stdlib/src/Foundation/Browser/V1/Workspace.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceCommand.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceCommandCorpus.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceCorpus.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceEnvelope.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceEnvelopeCorpus.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceJournal.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceJournalCorpus.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceQuery.lex.tex", "stdlib/src/Foundation/Browser/V1/WorkspaceQueryCorpus.lex.tex", "stdlib/src/Foundation/Bytes.lex.tex", "stdlib/src/Foundation/Codec.lex.tex", "stdlib/src/Foundation/Codec/Cbor/V1/Primitive.lex.tex", "stdlib/src/Foundation/Codec/Cbor/V1/PrimitiveCorpus.lex.tex", "stdlib/src/Foundation/Core.lex.tex", "stdlib/src/Foundation/Holo.lex.tex", "stdlib/src/Foundation/Holo/V1/Archive.lex.tex", "stdlib/src/Foundation/Holo/V1/BrowserWire.lex.tex", "stdlib/src/Foundation/Holo/V1/Capability.lex.tex", "stdlib/src/Foundation/Holo/V1/CoreWasm.lex.tex", "stdlib/src/Foundation/Holo/V1/Directory.lex.tex", "stdlib/src/Foundation/Holo/V1/Format.lex.tex", "stdlib/src/Foundation/Holo/V1/Identity.lex.tex", "stdlib/src/Foundation/Holo/V1/Manifest.lex.tex", "stdlib/src/Foundation/Holo/V1/PrismExtension.lex.tex", "stdlib/src/Foundation/Holo/V1/SourceManifest.lex.tex", "stdlib/src/Foundation/Holo/V1/View.lex.tex", "stdlib/src/Foundation/Holo/V1/Wire.lex.tex", "stdlib/src/Foundation/Holo/V1/WireCorpus.lex.tex", "stdlib/src/Foundation/Integer.lex.tex", "stdlib/src/Foundation/Library/V1/Model.lex.tex", "stdlib/src/Foundation/Network/V1/BrowserBootstrap.lex.tex", "stdlib/src/Foundation/Network/V1/Corpus.lex.tex", "stdlib/src/Foundation/Organization/V1/Administration.lex.tex", "stdlib/src/Foundation/Organization/V1/Corpus.lex.tex", "stdlib/src/Foundation/Organization/V1/Lifecycle.lex.tex", "stdlib/src/Foundation/Organization/V1/LifecycleCorpus.lex.tex", "stdlib/src/Foundation/Qual.lex.tex", "stdlib/src/Foundation/Result.lex.tex", "stdlib/src/Foundation/Runtime.lex.tex", "stdlib/src/Foundation/Sec.lex.tex", "stdlib/src/Foundation/Sec/V1/MailboxAdmission.lex.tex", "stdlib/src/Foundation/Sec/V1/MailboxAdmissionCorpus.lex.tex", "stdlib/src/Foundation/Sec/V1/SavedRecovery.lex.tex", "stdlib/src/Foundation/Sec/V1/SavedRecoveryCorpus.lex.tex", "stdlib/src/Foundation/Utf8.lex.tex", "stdlib/src/Foundation/View/Browser/V1/Model.lex.tex", "stdlib/src/Foundation/View/Browser/V1/Wire.lex.tex", "stdlib/src/Foundation/View/Text/V1/Model.lex.tex", "stdlib/src/Foundation/View/V1/Interaction.lex.tex", "stdlib/src/Foundation/View/V1/Model.lex.tex", "stdlib/src/Foundation/View/V1/Projection.lex.tex", "stdlib/src/Foundation/View/Workspace/V1/Corpus.lex.tex", "stdlib/src/Foundation/View/Workspace/V1/Interaction.lex.tex", "stdlib/src/Production/BrowserSystem.lex.tex", "stdlib/src/Production/ControlCoverage.lex.tex", "stdlib/src/Production/ControlCoverageCorpus.lex.tex", "stdlib/src/Production/Core.lex.tex", "stdlib/src/Production/Interface.lex.tex", "stdlib/src/Production/Operations.lex.tex", "stdlib/src/Production/PublicationAdmission/V1.lex.tex", "stdlib/src/Production/PublicationAdmission/V1Wire.lex.tex", "stdlib/src/Production/Runtime.lex.tex", "stdlib/src/Production/System.lex.tex", "stdlib/src/Production/SystemValidation.lex.tex", "stdlib/src/Production/SystemValidationCorpus.lex.tex", "stdlib/src/Production/Validation.lex.tex", "stdlib/src/Runtime.lex.tex", "stdlib/src/System.lex.tex"]
+build_root = ".lexlean"
+lockfile = "lexlean.lock"
+lean_workspace = "."
+lean_toolchain = "leanprover/lean4:v4.32.1"
+
+[[lexicon_source]]
+package = "lexlean.std.nat"
+kind = "builtin"
+
+[[lexicon_source]]
+package = "prism.arch"
+kind = "path"
+path = "language/prism.arch"
+
+[[lexicon_source]]
+package = "prism.qual"
+kind = "path"
+path = "language/prism.qual"
+
+[[lexicon_source]]
+package = "prism.sec"
+kind = "path"
+path = "language/prism.sec"
+
+[limits]
+max_file_bytes = 4194304
+max_total_source_bytes = 67108864
+max_primitive_atoms = 2000000
+max_token_lattice_edges = 4000000
+max_parse_states = 4000000
+max_ir_nodes = 2000000
+max_scope_depth = 1024
+max_import_depth = 128
+max_diagnostics = 256
+max_child_output_bytes = 16777216
+child_timeout_ms = 300000

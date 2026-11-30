@@ -1,0 +1,72 @@
+\begin{lexlean}{Types}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: Tree,
+  type_parameters: [Item],
+  parameters: [],
+  constructors: [
+    {name: leaf, fields: []},
+    {name: node, fields: [(Tree 'Item), 'Item, (Tree 'Item)]}
+  ]
+}
+
+inductive{
+  name: Rose,
+  type_parameters: [Item],
+  parameters: [],
+  constructors: [{name: node, fields: ['Item, (List (Rose 'Item))]}]
+}
+
+inductive{
+  name: Expr,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: literal, fields: [Nat]},
+    {name: plus, fields: [Expr, Expr]},
+    {name: block, fields: [(List Stmt), Expr]}
+  ],
+  mutual: Syntax
+}
+
+inductive{
+  name: Stmt,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: assign, fields: [String, Expr]}, {name: sequence, fields: [Stmt, Stmt]}],
+  mutual: Syntax
+}
+
+inductive{
+  name: Node,
+  type_parameters: [Item],
+  parameters: [],
+  constructors: [{name: node, fields: ['Item, (Branches 'Item)]}],
+  mutual: Forest
+}
+
+inductive{
+  name: Branches,
+  type_parameters: [Item],
+  parameters: [],
+  constructors: [{name: none, fields: []}, {name: more, fields: [(Node 'Item), (Branches 'Item)]}],
+  mutual: Forest
+}
+
+inductive{
+  name: Outcome,
+  type_parameters: [Problem, Item],
+  parameters: [],
+  constructors: [{name: failure, fields: ['Problem]}, {name: success, fields: ['Item]}]
+}
+
+structure{
+  name: Located,
+  type_parameters: [Item],
+  parameters: [],
+  fields: [{name: value, type: 'Item}, {name: position, type: (Nat * Nat)}]
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,25 @@
+{
+  "name": "UOR PrismPM SDK (Codespaces)",
+  "image": "ghcr.io/uor-foundation/prismpm-sdk-candidate@sha256:0519fe6e2f1d731fc0d475c70ad21d00396d9089051f0c703d477e1ffe39a11c",
+  "containerUser": "root",
+  "remoteUser": "vscode",
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+  ],
+  "overrideCommand": false,
+  "runArgs": [
+    "--init"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "leanprover.lean4",
+        "rust-lang.rust-analyzer"
+      ]
+    }
+  },
+  "onCreateCommand": "npm exec --yes --no-audit --no-fund prism-code@0.2.0 -- --help > /dev/null",
+  "postCreateCommand": "prismpm template check && prismpm lock check"
+}

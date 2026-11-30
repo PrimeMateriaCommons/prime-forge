@@ -1,0 +1,5 @@
+{
+  "verdict": "pass",
+  "detail": "drift clean; executable samples and relative links pass",
+  "failing": []
+}

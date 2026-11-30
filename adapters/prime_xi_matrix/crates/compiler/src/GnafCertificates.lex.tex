@@ -1,0 +1,1321 @@
+\begin{lexlean}{GnafCertificates}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{TargetSyntax}
+\importmodule{TargetSemantics}
+\importmodule{Gnaf}
+\importmodule{Certification}
+\importmodule{GnafFixtures}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: bridgeAttainedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9d2b35f751d938c64b53b3223ad4716f40d3be4bfbf7fb80401df20e22cc24ba", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 1 (ctor Option.some [Certification::Bridge] (record Certification::Bridge {slope := 3, offset := 59}))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: bridgeAttainedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::bridgeStraightLineRequest) (bridgeAttainedCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.optimum (cons 1 (nil Nat)) 83))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: bridgeMissingCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9d2b35f751d938c64b53b3223ad4716f40d3be4bfbf7fb80401df20e22cc24ba", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 1 (ctor Option.none [Certification::Bridge])), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: bridgeMissingVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::bridgeStraightLineRequest) (bridgeMissingCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.bridgeMissing) (ctor Certification::Established.representationMinimal 1 8))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: bridgeNotMinimalCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9d2b35f751d938c64b53b3223ad4716f40d3be4bfbf7fb80401df20e22cc24ba", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 0 (ctor Option.some [Certification::Bridge] (record Certification::Bridge {slope := 3, offset := 59}))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: bridgeNotMinimalVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::bridgeStraightLineRequest) (bridgeNotMinimalCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.normalNotMinimal 1) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: bridgeOutOfRangeCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9d2b35f751d938c64b53b3223ad4716f40d3be4bfbf7fb80401df20e22cc24ba", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 4 (ctor Option.some [Certification::Bridge] (record Certification::Bridge {slope := 3, offset := 59}))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: bridgeOutOfRangeVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::bridgeStraightLineRequest) (bridgeOutOfRangeCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.normalOutOfRange) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: bridgeReducedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "3424967e1017c40a45e3024ed98a63f79ce6aca48c53a96bdd031933aa5038ff", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 0 (ctor Option.some [Certification::Bridge] (record Certification::Bridge {slope := 0, offset := 0}))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: bridgeReducedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::internalBestOnShortListsRequest) (bridgeReducedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.bridgeUnproved 2) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: bridgeReducedPreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::internalBestOnShortListsRequest) (bridgeReducedCertificate)) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: bridgeUnattainedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9d2b35f751d938c64b53b3223ad4716f40d3be4bfbf7fb80401df20e22cc24ba", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 1 (ctor Option.some [Certification::Bridge] (record Certification::Bridge {slope := 3, offset := 40}))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: bridgeUnattainedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::bridgeStraightLineRequest) (bridgeUnattainedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.boundUnattained) (ctor Certification::Established.correctOnly 1 83 8))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: bridgeUnprovenCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9d2b35f751d938c64b53b3223ad4716f40d3be4bfbf7fb80401df20e22cc24ba", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 1 (ctor Option.some [Certification::Bridge] (record Certification::Bridge {slope := 3, offset := 59}))), premises := (cons (ctor Certification::Premise.excluded 0) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: bridgeUnprovenVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::bridgeStraightLineRequest) (bridgeUnprovenCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.bridgeUnproved 0) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: bridgeUnresolvedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "0d79064ce43b84c654fca711763fafc12ba21c24feed113d880b0056d904adef", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 1 (ctor Option.some [Certification::Bridge] (record Certification::Bridge {slope := 0, offset := 0}))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: bridgeUnresolvedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::optimumOverUnresolvedRequest) (bridgeUnresolvedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.unresolvedMember 1) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: bridgeViolatedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9d2b35f751d938c64b53b3223ad4716f40d3be4bfbf7fb80401df20e22cc24ba", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.representation 1 (ctor Option.some [Certification::Bridge] (record Certification::Bridge {slope := 3, offset := 70}))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: bridgeViolatedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::bridgeStraightLineRequest) (bridgeViolatedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.bridgeViolated 1) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: claimMismatchCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: claimMismatchVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (claimMismatchCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.claimMismatch))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierDominatedMemberCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9041f561ca9fb9dd076b7011ea5874b784a7570f7e8eb5c761451a75805dd27d", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: frontierDominatedMemberVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec02ParetoEnvelopeRequest) (frontierDominatedMemberCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.frontierMemberDominated 3) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierMemberAtCountCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9041f561ca9fb9dd076b7011ea5874b784a7570f7e8eb5c761451a75805dd27d", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 1 (cons 2 (cons 4 (nil Nat)))))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: frontierMemberAtCountVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec02ParetoEnvelopeRequest) (frontierMemberAtCountCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainersMalformed) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierMemberOmittedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9041f561ca9fb9dd076b7011ea5874b784a7570f7e8eb5c761451a75805dd27d", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 1 (cons 2 (nil Nat)))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: frontierMemberOmittedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec02ParetoEnvelopeRequest) (frontierMemberOmittedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.frontierMemberOmitted 0) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierMemberUnprovenCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9041f561ca9fb9dd076b7011ea5874b784a7570f7e8eb5c761451a75805dd27d", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 1 (cons 2 (nil Nat))))), premises := (cons (ctor Certification::Premise.excluded 0) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: frontierMemberUnprovenVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec02ParetoEnvelopeRequest) (frontierMemberUnprovenCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 0) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierMembersUnorderedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9041f561ca9fb9dd076b7011ea5874b784a7570f7e8eb5c761451a75805dd27d", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 2 (cons 1 (cons 0 (nil Nat))))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: frontierMembersUnorderedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec02ParetoEnvelopeRequest) (frontierMembersUnorderedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainersMalformed) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierNonmemberUnprovenCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9041f561ca9fb9dd076b7011ea5874b784a7570f7e8eb5c761451a75805dd27d", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 1 (cons 2 (nil Nat))))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.excluded 0) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: frontierNonmemberUnprovenVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec02ParetoEnvelopeRequest) (frontierNonmemberUnprovenCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 3) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierParetoOptimalCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.paretoOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 3 (nil Nat)))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: frontierParetoOptimalVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::frontierParetoOptimalRequest) (frontierParetoOptimalCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.frontier (cons 0 (cons 3 (nil Nat)))))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierPremiseWeakenedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9041f561ca9fb9dd076b7011ea5874b784a7570f7e8eb5c761451a75805dd27d", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 1 (cons 2 (nil Nat))))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: frontierPremiseWeakenedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec02ParetoEnvelopeRequest) (frontierPremiseWeakenedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 3) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierTieCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1466772255fe0b04909cc966b89ee1491a57a25350148f70882d2ad7e51b44a8", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 4 (cons 5 (nil Nat))))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))))))))})
+}
+
+theorem{
+  name: frontierTieVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::frontierTieRequest) (frontierTieCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.frontier (cons 0 (cons 4 (cons 5 (nil Nat))))))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierTieDroppedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1466772255fe0b04909cc966b89ee1491a57a25350148f70882d2ad7e51b44a8", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 4 (nil Nat)))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))))))))})
+}
+
+theorem{
+  name: frontierTieDroppedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::frontierTieRequest) (frontierTieDroppedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.frontierMemberOmitted 5) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierUnresolvedMemberCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "0d79064ce43b84c654fca711763fafc12ba21c24feed113d880b0056d904adef", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 1 (nil Nat)))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: frontierUnresolvedMemberVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::frontierOverUnresolvedRequest) (frontierUnresolvedMemberCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.unresolvedMember 1) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierUnresolvedNonmemberCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "0d79064ce43b84c654fca711763fafc12ba21c24feed113d880b0056d904adef", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: frontierUnresolvedNonmemberVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::frontierOverUnresolvedRequest) (frontierUnresolvedNonmemberCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.unresolvedMember 1) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: frontierVec02Certificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9041f561ca9fb9dd076b7011ea5874b784a7570f7e8eb5c761451a75805dd27d", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.frontierComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 0 (cons 1 (cons 2 (nil Nat))))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (nil Certification::Premise)))))})
+}
+
+theorem{
+  name: frontierVec02Verdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec02ParetoEnvelopeRequest) (frontierVec02Certificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.frontier (cons 0 (cons 1 (cons 2 (nil Nat))))))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbArgminCompleteCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbArgminCompleteVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminCompleteRequest) (lbArgminCompleteCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.argmin (cons 3 (nil Nat)) 167))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbArgminMeasuredCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbArgminMeasuredVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminCompleteRequest) (lbArgminMeasuredCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.argmin (cons 3 (nil Nat)) 167))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbArgminOverSystemsCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbArgminOverSystemsVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbArgminOverSystemsCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.optimum (cons 3 (nil Nat)) 167))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbArgminTieCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1466772255fe0b04909cc966b89ee1491a57a25350148f70882d2ad7e51b44a8", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 4 (cons 5 (nil Nat)))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))))))))})
+}
+
+theorem{
+  name: lbArgminTieVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminTieRequest) (lbArgminTieCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.argmin (cons 4 (cons 5 (nil Nat))) 167))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbAttainerAtCountCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (cons 6 (nil Nat)))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbAttainerAtCountVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbAttainerAtCountCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainersMalformed) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbAttainerBoundedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbAttainerBoundedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbAttainerBoundedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainerUnmeasured 3) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbAttainerOutOfRangeCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (cons 100 (nil Nat)))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbAttainerOutOfRangeVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbAttainerOutOfRangeCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainersMalformed) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbAttainersUnorderedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1466772255fe0b04909cc966b89ee1491a57a25350148f70882d2ad7e51b44a8", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 5 (cons 4 (nil Nat)))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))))))))})
+}
+
+theorem{
+  name: lbAttainersUnorderedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminTieRequest) (lbAttainersUnorderedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainersMalformed) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbDivergingPlanCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "9dda107817981558d026c0b3df8c306bd8a72d7ee140b55d47fa887736402076", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 180 (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (nil Certification::Premise))))})
+}
+
+theorem{
+  name: lbDivergingPlanVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::unknownCostIncompleteRequest) (lbDivergingPlanCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 2) (ctor Certification::Established.correctOnly 0 180 15))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbExcludedAdmittedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.excluded 0) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbExcludedAdmittedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbExcludedAdmittedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 0) (ctor Certification::Established.correctOnly 3 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbExcludedAtLengthCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.excluded 4) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbExcludedAtLengthVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbExcludedAtLengthCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 0) (ctor Certification::Established.correctOnly 3 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbExcludedUnresolvedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "0d79064ce43b84c654fca711763fafc12ba21c24feed113d880b0056d904adef", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 880 (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.excluded 6) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 (cons 6 (nil Nat))))))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 (cons 6 (nil Nat))))))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbExcludedUnresolvedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::boundOverUnresolvedRequest) (lbExcludedUnresolvedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 1) (ctor Certification::Established.correctOnly 0 880 26))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbExtraPremiseCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (nil Certification::Premise))))))))})
+}
+
+theorem{
+  name: lbExtraPremiseVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbExtraPremiseCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.extraPremise 6))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbInfeasibleAttainerCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "2377d8137bc2f93f0b179352011e6b593d0ea4243abac4f94cd9aaf1c05ec387", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 0 (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (nil Certification::Premise))})
+}
+
+theorem{
+  name: lbInfeasibleAttainerVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::infeasibleUniverseRequest) (lbInfeasibleAttainerCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainerInadmissible 0) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbNoAttainerCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (nil Nat)), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbNoAttainerVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbNoAttainerCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.boundUnattained) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbOptimumTieMeasuredCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1466772255fe0b04909cc966b89ee1491a57a25350148f70882d2ad7e51b44a8", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 4 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))))))))})
+}
+
+theorem{
+  name: lbOptimumTieMeasuredVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::optimumTieRequest) (lbOptimumTieMeasuredCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.optimum (cons 4 (nil Nat)) 167))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbOverUnresolvedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "0d79064ce43b84c654fca711763fafc12ba21c24feed113d880b0056d904adef", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 880 (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 (cons 6 (nil Nat))))))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 (cons 6 (nil Nat))))))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbOverUnresolvedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::boundOverUnresolvedRequest) (lbOverUnresolvedCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.argmin (cons 0 (nil Nat)) 880))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbPaysInadmissiblePrefixCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "19a3c18f85a56e1e065a16d5943e88a2d7ba3227843515d5ef27f32a559ffe2b", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 180 (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 3 (nil Nat))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.excluded 3) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.excluded 3) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbPaysInadmissiblePrefixVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::inadmissiblePlanExcludedRequest) (lbPaysInadmissiblePrefixCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 1) (ctor Certification::Established.correctOnly 0 180 15))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbPositionOutOfDomainCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 14 (nil Nat))))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbPositionOutOfDomainVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbPositionOutOfDomainCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 0) (ctor Certification::Established.correctOnly 3 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbPositionsRepeatedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (cons 0 (nil Nat)))))))))))))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbPositionsRepeatedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbPositionsRepeatedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 0) (ctor Certification::Established.correctOnly 3 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbPremiseOmittedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise))))))})
+}
+
+theorem{
+  name: lbPremiseOmittedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbPremiseOmittedCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.missingPremise 5))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbPremiseWeakenedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbPremiseWeakenedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbPremiseWeakenedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 0) (ctor Certification::Established.correctOnly 3 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbPreparationChargedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "a173aba85c1e579ecbe4fe4eb0382ed66bbc44f5ac796ef0711985ac2a42b2c9", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 180 (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (nil Nat))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbPreparationChargedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::preparationChargedRequest) (lbPreparationChargedCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.optimum (cons 0 (nil Nat)) 180))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbTieBoundedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1466772255fe0b04909cc966b89ee1491a57a25350148f70882d2ad7e51b44a8", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 4 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))))))))})
+}
+
+theorem{
+  name: lbTieBoundedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminTieRequest) (lbTieBoundedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 5) (ctor Certification::Established.correctOnly 4 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbTieDroppedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1466772255fe0b04909cc966b89ee1491a57a25350148f70882d2ad7e51b44a8", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 4 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))))))))})
+}
+
+theorem{
+  name: lbTieDroppedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminTieRequest) (lbTieDroppedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainerOmitted 5) (ctor Certification::Established.correctOnly 4 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbUnattainedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 166 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbUnattainedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbUnattainedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.attainerAboveBound 3) (ctor Certification::Established.correctOnly 3 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbUndercutCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 180 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbUndercutVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (lbUndercutCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberBelowBound 3) (ctor Certification::Established.correctOnly 3 167 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbUnresolvedMeasuredCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "0d79064ce43b84c654fca711763fafc12ba21c24feed113d880b0056d904adef", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 880 (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 (cons 6 (nil Nat))))))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 (cons 6 (nil Nat))))))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbUnresolvedMeasuredVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::boundOverUnresolvedRequest) (lbUnresolvedMeasuredCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.unresolvedMember 1) (ctor Certification::Established.correctOnly 0 880 26))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lbUnresolvedUnboundedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "0d79064ce43b84c654fca711763fafc12ba21c24feed113d880b0056d904adef", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 880 (cons 0 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 (cons 6 (nil Nat))))))))) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 (cons 6 (nil Nat))))))))) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: lbUnresolvedUnboundedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::boundOverUnresolvedRequest) (lbUnresolvedUnboundedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberUnproven 1) (ctor Certification::Established.correctOnly 0 880 26))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: normalClaimedGlobalCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 328 (cons 4 (nil Nat))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: normalClaimedGlobalVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (normalClaimedGlobalCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.memberBelowBound 0) (ctor Certification::Established.correctOnly 4 328 46))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: normalNotGlobalCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.normality 4), premises := (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: normalNotGlobalVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (normalNotGlobalCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.optimalityUnproved) (ctor Certification::Established.locallyNormalized 4))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: normalityImprovableCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.normality 2), premises := (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: normalityImprovableVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (normalityImprovableCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.systemNotNormal) (ctor Certification::Established.correctOnly 2 235 22))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: normalityOptimumCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.normality 3), premises := (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (cons (ctor Certification::Premise.paysAtLeast (nil Nat)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: normalityOptimumVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (normalityOptimumCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.optimalityUnproved) (ctor Certification::Established.locallyNormalized 3))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: objectiveMismatchCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: objectiveMismatchVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (objectiveMismatchCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.objectiveMismatch))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionCollapseDistinctCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "3424967e1017c40a45e3024ed98a63f79ce6aca48c53a96bdd031933aa5038ff", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionCollapseDistinctVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::internalBestOnShortListsRequest) (reductionCollapseDistinctCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.reductionIncomplete 3) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: reductionCollapseDistinctPreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::internalBestOnShortListsRequest) (reductionCollapseDistinctCertificate)) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionIncompleteCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "3424967e1017c40a45e3024ed98a63f79ce6aca48c53a96bdd031933aa5038ff", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (nil Nat))))) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionIncompleteVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::internalBestOnShortListsRequest) (reductionIncompleteCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.reductionIncomplete 2) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: reductionIncompletePreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::internalBestOnShortListsRequest) (reductionIncompleteCertificate)) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionIneligibleCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "3424967e1017c40a45e3024ed98a63f79ce6aca48c53a96bdd031933aa5038ff", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionIneligibleVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::internalBestOnShortListsRequest) (reductionIneligibleCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.reductionIncomplete 0) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: reductionIneligiblePreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::internalBestOnShortListsRequest) (reductionIneligibleCertificate)) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionMixedDomainCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionMixedDomainVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (reductionMixedDomainCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.optimum (cons 3 (nil Nat)) 167))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: reductionMixedDomainPreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::argminOverSystemsRequest) (reductionMixedDomainCertificate)) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionOverUnresolvedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "0d79064ce43b84c654fca711763fafc12ba21c24feed113d880b0056d904adef", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.argminComplete), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionOverUnresolvedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::boundOverUnresolvedRequest) (reductionOverUnresolvedCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.unresolvedMember 1) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionParetoCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.paretoOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionParetoVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::frontierParetoOptimalRequest) (reductionParetoCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.frontier (cons 0 (cons 3 (nil Nat)))))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionShortListsCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "3424967e1017c40a45e3024ed98a63f79ce6aca48c53a96bdd031933aa5038ff", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionShortListsVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::internalBestOnShortListsRequest) (reductionShortListsCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.optimum (cons 0 (nil Nat)) 36))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: reductionShortListsPreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::internalBestOnShortListsRequest) (reductionShortListsCertificate)) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionSmallAtThresholdCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "3049d6dc347a335bdf5c9879215dd2db4f767b0398c700e85ecb383cb612c0c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeSmall)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeLarge)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeLarge)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionSmallAtThresholdVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::thresholdEdgeRequest) (reductionSmallAtThresholdCertificate)) = (ctor Certification::Verdict.incomplete (ctor Certification::Obligation.reductionIncomplete 2) (ctor Certification::Established.notCertified))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: reductionSmallAtThresholdPreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::thresholdEdgeRequest) (reductionSmallAtThresholdCertificate)) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionThresholdEdgeCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "3049d6dc347a335bdf5c9879215dd2db4f767b0398c700e85ecb383cb612c0c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeLarge)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.specializeLarge)) (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reductionThresholdEdgeVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::thresholdEdgeRequest) (reductionThresholdEdgeCertificate)) = (ctor Certification::Verdict.certified (ctor Certification::Certified.optimum (cons 0 (nil Nat)) 48))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: reductionThresholdEdgePreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::thresholdEdgeRequest) (reductionThresholdEdgeCertificate)) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: requestRejectedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.calculusPrograms), route := (ctor Certification::Route.reduction), premises := (nil Certification::Premise)})
+}
+
+theorem{
+  name: requestRejectedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::rejectCalculusProgramScopeRequest) (requestRejectedCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.requestRejected (ctor Gnaf::Rejection.uncoveredScope)))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: requestRejectedCachedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "3f95684ff7e39af595acfe481d92955a0186cddad73514537f9f35cbe4c71827", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.reduction), premises := (cons (ctor Certification::Premise.reduced (ctor Certification::Schema.collapse)) (nil Certification::Premise))})
+}
+
+theorem{
+  name: requestRejectedCachedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::rejectCachedUniverseRequest) (requestRejectedCachedCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.requestRejected (ctor Gnaf::Rejection.cachedUniverse)))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: requestRejectedCachedPreserves,
+  parameters: [],
+  statement: ((Certification::certificateReductionsPreserve (GnafFixtures::rejectCachedUniverseRequest) (requestRejectedCachedCertificate)) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reusedEnlargedCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: reusedEnlargedVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::vec08EnlargedRequest) (reusedEnlargedCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.universeMismatch))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: routeIncompatibleCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.frontierCover (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: routeIncompatibleVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (routeIncompatibleCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.routeIncompatible))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: routeLowerBoundParetoCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.vector), claim := (ctor Gnaf::ClaimClass.paretoOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 0 (cons 0 (cons 3 (nil Nat)))), premises := (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.measured) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: routeLowerBoundParetoVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::frontierParetoOptimalRequest) (routeLowerBoundParetoCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.routeIncompatible))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: scopeMismatchCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/1", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.calculusPrograms), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: scopeMismatchVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (scopeMismatchCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.scopeMismatch))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: verifierMismatchCertificate,
+  parameters: [],
+  result: Certification::Certificate,
+  body: (record Certification::Certificate {verifier := "lexlean/gnaf-certification/0", universe := "1576808a8cc2c6fd778ee30459e81124188b3d15ae7b2d30078191c5445805c6", objective := (ctor Gnaf::Objective.scalar), claim := (ctor Gnaf::ClaimClass.globalOptimal), scope := (ctor Gnaf::Scope.grammarUniverse), route := (ctor Certification::Route.lowerBound 167 (cons 3 (nil Nat))), premises := (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.measured) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (cons (ctor Certification::Premise.paysAtLeast (cons 0 (cons 1 (cons 2 (cons 3 (nil Nat)))))) (nil Certification::Premise)))))))})
+}
+
+theorem{
+  name: verifierMismatchVerdict,
+  parameters: [],
+  statement: ((Certification::check (GnafFixtures::argminOverSystemsRequest) (verifierMismatchCertificate)) = (ctor Certification::Verdict.refused (ctor Certification::Refusal.verifierMismatch))),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: inadmissiblePlanExcludedPair0x0Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::inadmissiblePlanExcludedRequest) 0 0 false) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: inadmissiblePlanExcludedPair0x0Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::inadmissiblePlanExcludedRequest) 0 0 true) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: inadmissiblePlanExcludedPair0x1Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::inadmissiblePlanExcludedRequest) 0 1 false) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: inadmissiblePlanExcludedPair0x1Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::inadmissiblePlanExcludedRequest) 0 1 true) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: inadmissiblePlanExcludedPair2x0Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::inadmissiblePlanExcludedRequest) 2 0 false) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: inadmissiblePlanExcludedPair2x0Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::inadmissiblePlanExcludedRequest) 2 0 true) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: internalBestOnShortListsPair0x0Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::internalBestOnShortListsRequest) 0 0 false) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: internalBestOnShortListsPair0x0Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::internalBestOnShortListsRequest) 0 0 true) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: internalBestOnShortListsPair1x0Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::internalBestOnShortListsRequest) 1 0 false) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: internalBestOnShortListsPair1x0Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::internalBestOnShortListsRequest) 1 0 true) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: argminOverSystemsPair0x0Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::argminOverSystemsRequest) 0 0 false) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: argminOverSystemsPair0x0Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::argminOverSystemsRequest) 0 0 true) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: argminOverSystemsPair2x0Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::argminOverSystemsRequest) 2 0 false) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: argminOverSystemsPair2x0Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::argminOverSystemsRequest) 2 0 true) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: thresholdEdgePair0x0Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::thresholdEdgeRequest) 0 0 false) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: thresholdEdgePair0x0Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::thresholdEdgeRequest) 0 0 true) = false),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: thresholdEdgePair1x0Keeps,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::thresholdEdgeRequest) 1 0 false) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: thresholdEdgePair1x0Cheaper,
+  parameters: [],
+  statement: ((Certification::pairRelation (GnafFixtures::thresholdEdgeRequest) 1 0 true) = true),
+  proof: reflexivity{},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

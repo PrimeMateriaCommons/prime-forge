@@ -1,0 +1,91 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/conformance",
+    "crates/model",
+    "crates/prismpm",
+    "xtask",
+]
+exclude = [
+    "crates/lexlean",
+    "stdlib/generated/package",
+    "crates/tree-sitter-pirtm",
+    "rust/kani_harnesses",
+    "rust/ace",
+    "vendor/lexlean",
+    "vendor/lean4-prod/rust/prod-codegen",
+    "vendor/lean4-prod/rust/prod-ir",
+]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+authors = ["Alex Flom"]
+keywords = ["prismpm", "lean", "latex", "architecture", "security"]
+categories = ["compilers", "development-tools"]
+repository = "https://github.com/UOR-Foundation/PrismPM"
+homepage = "https://github.com/UOR-Foundation/PrismPM"
+
+[workspace.dependencies]
+repo-model = { version = "0.3.0", path = "crates/model" }
+repo-conformance = { version = "0.3.0", path = "crates/conformance" }
+prismpm = { version = "0.3.0", path = "crates/prismpm" }
+lexlean = { version = "0.3.0", path = "vendor/lexlean" }
+prod-codegen = { version = "0.1.0", path = "vendor/lean4-prod/rust/prod-codegen" }
+prod-ir = { version = "0.1.0", path = "vendor/lean4-prod/rust/prod-ir" }
+prism-stdlib = { version = "=0.2.0", path = "stdlib/generated/package" }
+
+camino = "1.2"
+base64 = "=0.22.1"
+blake3 = "=1.5.5"
+clap = { version = "4.5", features = ["derive"] }
+ctrlc = "=3.5.2"
+fs4 = { version = "0.13", features = ["sync"] }
+nom = { version = "7", default-features = false }
+proptest = "1.6"
+jsonschema = { version = "=0.50.1", default-features = false }
+same-file = "1.0"
+rustix = { version = "=1.1.4", features = ["fs", "process"] }
+semver = "1.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["unbounded_depth"] }
+serde_yaml = "0.9"
+sha1 = "0.10"
+sha2 = "0.10"
+signal-hook = "0.3"
+tempfile = "3"
+tar = "0.4"
+thiserror = "2"
+toml = "0.8"
+unicode-normalization = "0.1"
+walkdir = "2"
+x509-parser = "=0.18.0"
+
+[workspace.lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+missing_safety_doc = "deny"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+# Native source gates retain every SDK inventory hash, including ARM's
+# portable SHA-256 backend. Optimize hashing without changing driver checks.
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.test.package.sha2]
+opt-level = 3
+
+[patch.crates-io]
+lexlean = { path = "vendor/lexlean" }
+prod-codegen = { path = "vendor/lean4-prod/rust/prod-codegen" }
+prod-ir = { path = "vendor/lean4-prod/rust/prod-ir" }
+prism-stdlib = { path = "stdlib/generated/package" }

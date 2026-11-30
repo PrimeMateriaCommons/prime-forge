@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-496"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue496"
+
+[[form]]
+id = "issue-496"
+channel = "text"
+surface = "Text/4 sessions exceed fixed portable View transport bounds"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 496
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/496"
+created_at = "2026-11-03T07:43:40Z"
+updated_at = "2026-11-03T07:43:40Z"
+body = "A Text/4 application with a 2 MiB modeled request bound and 8 MiB modeled response bound compiles, passes native/Wasm tests and the pinned browser journey, then fails PP5301 because the pinned Hologram portable intent broker has fixed 64 KiB/1 MiB limits. Reproduction: afflom/prism-legal Actions run 41596075055 at 4ca2c5f5d3fea1adefdf474361d5c418c94d8ca0.\n\nThis is a transport mismatch for the generic file-session capability in #491/#495. Keep existing profile defaults and enforce explicit, finite session bounds through the host broker, HTTP envelope and oracle checks. Do not bypass the portable acceptance gate or substitute a simulated application.\n\nThe GitHub integration cannot create an issue in Hologram-Technologies/hologram-live (403 Resource not accessible by integration). A narrow dependency fix can be carried explicitly with pinned source and patch identities until upstream can accept it; the verification evidence must name that patched runtime rather than describe it as unmodified upstream."

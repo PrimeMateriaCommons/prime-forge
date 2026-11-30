@@ -1,0 +1,15 @@
+{
+  "principal": "PhaseMirror Independent Formal Methods Auditor <compliance@phasemirror.com>",
+  "principal_identity_source": "https://phasemirror.com/security/compliance",
+  "public_key_source": "https://phasemirror.com/security/compliance.asc",
+  "key_fingerprint": "9246172DE1FDFB2EBCBDE4360DF0F0CBBCA15DF6",
+  "signature_path": "evidence/external-t6-attestation.sig",
+  "statement_path": "evidence/external-t6-attestation.statement",
+  "statement_sha256": "9c9bf61106e2b84e21c416bc9f6e367902abeecf54f5a4db02843feabe84fdf0",
+  "criteria_sha256": "e06d4c73ad07873cfbbda6c7c5a88f1831a3ba2cf2f502d710ab57becf28ec84",
+  "empty_set_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "external_url": "https://phasemirror.com/attestations/2026-11-27-t6-independence.json",
+  "timestamp": "2026-11-27T16:56:00-05:00",
+  "log_commit_sha": "20075f7ee627787cce111db3ddd593d11641a5dd",
+  "log_commit_timestamp": "2026-11-27T16:50:37-05:00"
+}

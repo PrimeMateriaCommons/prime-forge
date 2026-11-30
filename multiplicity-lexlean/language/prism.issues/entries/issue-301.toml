@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-301"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue301"
+
+[[form]]
+id = "issue-301"
+channel = "text"
+surface = "CHANGELOG and the 1.0 migration guide"
+canonical_source = true
+features = ["closed", "label:kind/documentation", "label:priority/important-soon", "label:area/docs"]
+
+[metadata]
+number = 301
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/301"
+created_at = "2026-10-23T12:40:19Z"
+updated_at = "2026-10-31T17:44:00Z"
+closed_at = "2026-10-31T17:44:00Z"
+labels = ["kind/documentation", "priority/important-soon", "area/docs"]
+body = "Headers exactly: Features Added, Breaking Changes, Bugs Fixed, Other Changes. One migration guide per major; a codemod only if a mechanical rewrite exists.\n\n**Done when:** every release since 0.2.0 has an entry; 0.x to 1.0 guide published.\n**Precedent:** Azure SDK changelog policy; Vercel per-major migration guides and `@ai-sdk/codemod`.\n**Depends on:** STABILITY.md and pre-1.0 versioning policy."

@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-212"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue212"
+
+[[form]]
+id = "issue-212"
+channel = "text"
+surface = "OPM (ISO 19450) and UML 2.5.1 design views for system models"
+canonical_source = true
+features = ["closed", "label:prism-code"]
+
+[metadata]
+number = 212
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/212"
+created_at = "2026-10-21T16:21:42Z"
+updated_at = "2026-10-23T05:17:45Z"
+closed_at = "2026-10-23T05:17:45Z"
+labels = ["prism-code"]
+body = "## Problem\n\nPrismPM models applications against established standards, but `model/standards.toml` admits only ISO/IEC/IEEE 42010:2022, ISO/IEC 27034-1, 27034-5, 27005:2022 and 25010:2023. A downstream model has no admitted way to express design views in Object-Process Methodology (ISO 19450) or UML 2.5.1 (component, sequence, state machine), which prism-code's design facet needs.\n\n## Work\n\n- Admit ISO 19450 and OMG UML 2.5.1 in `model/standards.toml` / `standards.lock`, with the covered subset stated (OPM objects, processes, states and links; UML component, sequence and state-machine diagrams).\n- Add stdlib types and `prism.arch` lexicon entries so a 42010 view can be written in OPM or UML in LexLean, checked against the model's components and edges.\n- Generate a rendering of each view (OPL text for OPM; XMI or a diagram source for UML) as a build artifact.\n\n## Definition of done\n\nA downstream model can state OPM and UML views as 42010 views in LexLean; the SDK checks them against the system model and emits renderings.\n\n## Acceptance criteria\n\n- prism-code's OPM process view of the check pipeline and its UML component/sequence views check and render.\n- A view naming a component or process the system model does not have is refused with a registered diagnostic."

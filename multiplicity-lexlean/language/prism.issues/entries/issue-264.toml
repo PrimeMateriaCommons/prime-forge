@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-264"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue264"
+
+[[form]]
+id = "issue-264"
+channel = "text"
+surface = "Full input lock in `prismpm.lock`"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/holo-format", "label:stability/experimental", "label:module/images"]
+
+[metadata]
+number = 264
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/264"
+created_at = "2026-10-23T12:37:24Z"
+updated_at = "2026-11-01T19:15:41Z"
+closed_at = "2026-10-24T11:05:33Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/holo-format", "stability/experimental", "module/images"]
+body = "Beyond the SDK image digest, record LexLean, Lean 4, rustc and wasm-bindgen versions inside the image, the model document digest, the world hash, and the generation parameters, so regeneration is skipped when nothing changed and the lock can be an attestation subject.\n\n**Done when:** `prism build` refuses to run on a stale lock without `--update`; lock digest appears in provenance `resolvedDependencies`.\n**Precedent:** Kiota `kiota-lock.json` (generation params + description hash, committed); Lake `lake-manifest.json`; Nix `flake.lock` transitive pinning.\n**Depends on:** @prism-code/spec."

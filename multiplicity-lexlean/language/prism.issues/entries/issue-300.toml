@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-300"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue300"
+
+[[form]]
+id = "issue-300"
+channel = "text"
+surface = "Reference docs generated from the spec and the CLI, with executable examples"
+canonical_source = true
+features = ["open", "label:kind/documentation", "label:priority/critical-urgent", "label:area/docs"]
+
+[metadata]
+number = 300
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/300"
+created_at = "2026-10-23T12:40:15Z"
+updated_at = "2026-10-23T16:50:59Z"
+labels = ["kind/documentation", "priority/critical-urgent", "area/docs"]
+body = "Generate the whole Reference and API tabs from the code, so they cannot drift, and execute every example in CI, so they cannot lie.\n\n**Sources, in order of authority**\n- `@prism-code/spec`: types, JSON Schemas, world files, format revision, predicate types. Produces Reference > Format, Attestations, Manifest, Lockfile, Errors, and the API Reference pages for every export.\n- The `prism` CLI's own machine-readable description (`prism --help --json`, every verb with flags, defaults, exit codes). Produces Reference > CLI.\n- The reference application's `examples/` folder. Every code block in the docs that shows an input and an output is one of those examples, rendered; a docs example that is not an example file is a build error.\n- `llms.txt` and `llms-full.md` are generated from the page list and the spec, never hand-edited.\n\n**Rules**\n- Hand-written prose is allowed only on Get started and Guides pages. Reference and API pages have no hand-written body text; headings, tables and examples come from the sources.\n- Every code block is executed in CI against the reference holo (JS, Rust and Python runtimes). Output blocks are the captured output. A diff fails the build.\n- The generator runs on every push to main and on every spec or CLI change; the docs site deploys from its output. No manual publish step.\n- Generated pages state their source and the commit they were generated from in a footer line.\n\n**Done when:** the Reference and API tabs on the site are produced by the generator with zero hand-written body text; every example runs green in CI; a deliberate spec change with no docs change fails CI with the page named.\n\n**Precedent:** Stripe's generator also produces the docs snippets; Docker's CLI reference is generated from the CLI's YAML; Rust doctests.\n\n**Depends on:** `@prism-code/spec` (#263), the CLI (#270 and the M3 verbs), the conformance suite (#287), docs site (#299).\n\nPart of the Prism SDK v1.0 roadmap, M4: https://github.com/orgs/UOR-Foundation/projects/12\n"

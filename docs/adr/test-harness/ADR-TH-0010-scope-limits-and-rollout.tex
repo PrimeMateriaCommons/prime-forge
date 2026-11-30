@@ -1,0 +1,103 @@
+\input{adr-common}
+
+\title{ADR-TH-0010: Scope, Limits, and Rollout}
+\date{2026-11-25}
+\author{PRIME Engineering Record}
+
+\begin{document}
+\maketitle
+
+\statusline
+\boundaryline
+\relatedline{ADR-TH-0001 through ADR-TH-0009; \code{docs/Test Harness Template.md}, ``What this plan does not solve''}
+
+\section{Context}
+
+The harness verifies the harness's four surfaces. It does not by itself produce
+a Phase 7 verdict on the chain. Confusing those two claims would turn an
+engineering instrument into an authority it does not have.
+
+\section{Decision}
+
+\subsection{Declared limits}
+
+\begin{enumerate}
+  \item \textbf{Kani coverage completeness:} Kani proves the properties written
+        in the harnesses. A function with no harness is not proved, and a harness
+        count does not measure the fraction of code covered. Whether a property
+        is the right property is a review question.
+  \item \textbf{Benchmark statistical power:} A 95\% CI bound with a 50\%
+        shared-runner threshold catches large regressions and ignores small
+        ones. A 5\% hot-path regression needs dedicated runners or
+        instruction-count gating.
+  \item \textbf{Docs wrong rather than stale:} The drift gate catches mismatch
+        against generated output. It does not catch a generator reading the
+        wrong source.
+  \item \textbf{Chain verdict:} The harness does not judge the chain. It is the
+        instrument that will be able to judge a supplied current-chain package
+        after the preconditions exist.
+\end{enumerate}
+
+\subsection{Honest current-chain statement}
+
+The following statement is unchanged by this ADR series:
+
+\begin{verbatim}
+Current-chain verdict: `NOT_EVALUATED`. This is not `Absent`, `Claimed`, `Witnessed`, or `Impassable`.
+\end{verbatim}
+
+\code{NOT_EVALUATED} is a pre-judge reporting state, not an eighth
+\code{VerdictKind}. The seven judge verdicts remain total on supplied packages.
+
+\subsection{Open preconditions}
+
+The harness cannot be used as an authoritative current-chain instrument until
+all of the following exist:
+
+\begin{enumerate}
+  \item an authorized governance party to receive and act on a verdict;
+  \item a witnessed Phase 6 result;
+  \item a versioned, content-addressed current-chain Phase 7 package;
+  \item generation-level DDC for the Rust-to-Prism bridge under change.
+\end{enumerate}
+
+Accordingly:
+
+\begin{verbatim}
+machine_usability: NOT_ESTABLISHED
+holo_regenerated: no
+\end{verbatim}
+
+No boundary crossing, license legality, receipt soundness, consumer verifier
+correctness, governance authorization, or generation-level DDC is established
+by this ADR series.
+
+\subsection{Rollout milestones}
+
+\begin{center}
+\begin{tabular}{llp{7.0cm}}
+\toprule
+Milestone & Name & Exit criterion \\
+\midrule
+M0 & Decision records & This ADR series is inside PRIME and reviewable. \\
+M1 & Local gates & \code{cargo kani --workspace} and \code{cargo bench --no-run} pass locally; replay and docs generators run locally. \\
+M2 & Self-tests & Every gate has a fail-then-pass planted-defect record inside PRIME. \\
+M3 & Required CI & All six checks are required; sticky report is the only PR writer. \\
+M4 & Operational acceptance & Governance, witnessed Phase 6, package supply, and generation-level DDC exist before any chain verdict is asserted. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Milestones M0 through M3 are engineering milestones. M4 is not satisfied by
+engineering work alone.
+
+\section{Consequences}
+
+\begin{itemize}
+  \item The harness can be built without implying organizational authority.
+  \item Evidence about the harness is kept separate from evidence about the chain.
+  \item Rollout state is checkable rather than asserted by prose alone.
+  \item The current-chain verdict remains honest and unchanged.
+\end{itemize}
+
+\end{document}

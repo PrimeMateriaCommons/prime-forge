@@ -1,0 +1,29 @@
+{
+  "name": "phase-mirror-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phase Mirror - Local-First Sovereign Agentic Substrate Monorepo",
+  "workspaces": [
+    "packages/phase-mirror-agent",
+    "packages/phase-mirror-client",
+    "packages/phasemirror-coder",
+    "packages/phase-mirror-echo",
+    "packages/phase-mirror-surface"
+  ],
+  "scripts": {
+    "build": "./scripts/build-all.sh",
+    "test": "./scripts/test-all.sh",
+    "package": "./scripts/package-all.sh",
+    "check": "cargo check --workspace"
+  },
+  "keywords": [
+    "agentic",
+    "sovereignty",
+    "local-first",
+    "mcp",
+    "formal-verification",
+    "phase-mirror"
+  ],
+  "author": "Phase Mirror Contributors",
+  "license": "MIT OR Apache-2.0"
+}

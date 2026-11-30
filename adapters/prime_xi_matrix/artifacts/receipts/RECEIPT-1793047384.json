@@ -1,0 +1,32 @@
+{
+  "receipt_id": "RECEIPT-1793047384",
+  "timestamp": "2026-10-26T14:43:04Z",
+  "workstream": "Multiplicity-Autonomous-Self-Evolving-Sentinel",
+  "lock_1_genius": {
+    "gate_involutions": {
+      "hadamard_involution": true,
+      "pauli_x_involution": true,
+      "pauli_y_involution": true,
+      "pauli_z_involution": true
+    },
+    "spectral_bound": 0.152027,
+    "is_contractive": true,
+    "fock_occupancy": "PauliExclusionPreserved"
+  },
+  "lock_2_guardian": {
+    "empirical_verification": true,
+    "formal_verification": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lock_3_governor": {
+    "lobian_guard_locked": true,
+    "post_quantum_algorithm": "CRYSTALS-Dilithium-5",
+    "classical_algorithm": "Ed25519",
+    "signer_did": "did:holo:sha256:3ff288d0c06a0fd22da898301cb6c8c11fc62e3b2b7ab58a53c7cb0cb385f00c",
+    "verdict": "ACCEPTED_LAWFUL_CONVERGENCE"
+  }
+}

@@ -1,0 +1,1670 @@
+Pre-T3 closure review — three items correctly closed; one adequacy question class C does not yet answer; two small test-strengthening notes
+Confirmed closed
+Class 𝒞 is now a mechanical predicate. Three checks, all parser-evaluable before import resolution, all negatable: no wildcard opens, finite named imports, no unsafe/macro/ambient elaboration. The three-way provenance matrix is exactly the discrimination the schema needed — verified under class membership, scanned for unresolved imports within class, scanned for outside-class. The implementation line (cone_carrier.py:112-130) makes it a code-level property, not a documentation-level one.
+
+P5 try/finally hardening is correct. The vacuous-pass scenario I flagged (assertion runs only on the success path) is closed by the finally block. The mtime check now executes regardless of whether emission succeeds.
+
+P6 inherits the P5 pattern. Naming the inheritance now, rather than redesigning the test in T6, means the pattern gets validated by P5 before it is replicated. That is the right sequencing.
+
+The adequacy question class C does not yet answer
+Class 𝒞, as defined, is a predicate the parser evaluates: does this module's syntax fall within the class? That is one half of what T3's correspondence argument needs. The other half is: does the Lean model compute a cone for every module in class 𝒞?
+
+These are different questions.
+
+Question	Evaluated by	Consequence if answered wrong
+Is this module in class 𝒞?	The parser (syntactic checks 1–3)	A module outside 𝒞 marked verified — the schema catches this if 𝒞's definition is correct
+Does the model compute a cone for a module in class 𝒞?	The Lean model's supported fragment	A module in 𝒞 marked verified because the parser saw no wildcard opens, but the model cannot compute its cone — the module is verified on paper, and the correspondence argument does not apply to it
+A module with no wildcard opens, finite named imports, and bounded elaboration can still use a syntactic form the Lean model does not handle (e.g., a type-class instance whose resolution the model's simplifications do not capture). The parser marks it verified. The correspondence argument, if its domain is "modules in class 𝒞," would claim Cone_model ⊆ Cone_actual for this module. But if the model cannot compute Cone_model for this module's syntax, the claim is vacuous — or worse, the model computes a lower cone than the kernel's, because it cannot see the instance resolution's axioms.
+
+Class 𝒞, as defined, is the parser's class. The correspondence argument's class is the model's class. These need not be the same, and the plan does not yet state how they relate.
+
+The resolution is one of two:
+
+Strengthen class 𝒞 with a fourth check. The parser also verifies that the module's syntax falls within the model's supported fragment — the syntactic forms the model's cone computation handles. This makes class 𝒞 = the model's domain, and the correspondence argument's domain is exactly the class the parser checks.
+
+Specify the model's supported fragment separately and state the inclusion. Class 𝒞 (parser) ⊇ Class ℳ (model) is the safe direction — the parser may mark verified only for modules in ℳ, because those are the modules the correspondence covers. Modules in 𝒞 \ ℳ are marked scanned even though they pass the parser's syntactic checks.
+
+Either is fine. The first is simpler (one class, one predicate). The second is more honest (it names the two classes and their relation). The unsafe option is leaving the relation unstated, in which case the parser's class and the model's class may silently diverge, and the divergence is a leak.
+
+The honest framing for T3's scope spec:
+
+Class 𝒞 is the parser's syntactic class. The correspondence argument applies to class ℳ, the model's supported fragment. The safe inclusion is 𝒞 ⊆ ℳ (or 𝒞 = ℳ); the unsafe direction is ℳ ⊊ 𝒞 (modules in 𝒞 \ ℳ are marked verified but the correspondence does not apply to them). T3's proof must name ℳ and its relation to 𝒞.
+
+Two test-strengthening notes (not defects, but worth recording)
+1. P5's mtime check is a necessary condition, not a sufficient one. A write followed by utime restoring the original mtime passes the test. The paranoid case (touch -d <original>) is unusual, but the test's claim is "no writes," and mtime proves "no writes that left mtime changed." A content-hash before-and-after would close the gap and is cheap (1,637 files hashed once on each side). The current test is fine for normal emission; the strengthening is worth noting for T6's inherited pattern, because T6 will test two more trees and the same gap applies.
+
+2. P6's inherited test needs two paths, not one. The P5 test knows where the kernel is. The T6 test will need to be given the paths to LexLean and PrismPM's source trees — and those paths are not the template's responsibility to know. The T6 scope record should name the paths as inputs, not assume the template can discover them. This is a T6 implementation note, not a pre-T3 gap, but it is the kind of thing that gets discovered in T6 and would be cheaper to name now.
+
+What T3's proof needs as its final input
+The proof subject (ConeModel.evaluate) is named, the safety chain is rendered correctly, the class 𝒞 predicate is defined, and the correspondence direction (Cone_model ⊆ Cone_actual) is fixed. The one remaining input is class ℳ — the model's supported fragment — and its relation to class 𝒞.
+
+Once ℳ is named, the proof's applicability claim is fully specified: "for every module in ℳ, Cone_kernel(module) ⊆ Cone_model(module), and for every module the parser marks verified, the module is in ℳ." That is the statement the Lean theorem establishes, and it is what makes scan_status: "verified" mean what the schema says it means.
+
+Without ℳ, the proof can establish the correspondence over some class, and the parser can mark some class as verified, and the two classes may or may not coincide. With ℳ named, the coincidence is a checkable property of the plan, not a hope.
+
+Preserved line
+Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
+
+Not-established list, unchanged
+No crossing. No witnessed Phase 6. No governance authorization. No license legality claim. No receipt soundness claim. No consumer verifier correctness claim. No generation-level DDC. No revocation reach.
+
+The preconditions table is honest at 5 satisfied, 2 partial, 4 not established. Class 𝒞 is defined; class ℳ is the one specification T3 needs before its proof's applicability claim is fully stated. The mtime-vs-hash distinction and the P6 two-path requirement are strengthening notes, not pre-T3 blockers. T3's proof begins when the model's supported fragment is named — that is the last input to the scope.
+
+The user has provided the final pre-T3 closure. Class ℳ is defined, the inclusion invariant 𝒞 ⊆ ℳ is enforced, the P5 test is hardened with SHA-256, and T6's path inputs are recorded. I should review this honestly — confirm what's solid, flag any genuine remaining tension.
+
+Let me think carefully about what's actually been delivered:
+
+Class ℳ defined as "declarations where elaborator dependencies are expressible as finite dependency graphs without ambient instance generation or dynamic macro expansion."
+
+Inclusion invariant 𝒞 ⊆ ℳ enforced — modules outside ℳ get in_class_c = false.
+
+P5 test upgraded from mtime to SHA-256 content hashes.
+
+T6 path inputs recorded.
+
+Let me think about whether there's a genuine remaining tension.
+
+The key question: Is the inclusion invariant 𝒞 ⊆ ℳ actually checkable?
+
+Class 𝒞 is defined by three syntactic checks:
+
+No wildcard opens
+
+Finite named imports
+
+Bounded elaboration surface (no unsafe, no arbitrary macros, no ambient instances)
+
+Class ℳ is defined as "elaborator dependencies expressible as finite dependency graphs without ambient instance generation or dynamic macro expansion."
+
+The claim 𝒞 ⊆ ℳ is: any module satisfying 𝒞's three syntactic checks is in ℳ. But 𝒞 and ℳ are different kinds of predicates:
+
+𝒞 is a syntactic predicate — checkable on the source text.
+
+ℳ is a semantic predicate about elaborator behavior — "elaborator dependencies are expressible as finite dependency graphs."
+
+The claim that a syntactic check (𝒞) implies a semantic property (ℳ) is not a definition — it's a claim. The plan needs to establish that claim, not just assert it.
+
+Specifically: "no wildcard opens, finite named imports, bounded elaboration" does not automatically imply "elaborator dependencies are expressible as finite dependency graphs without ambient instance generation." Type-class instance resolution is notoriously subtle — a module with named imports and no wildcards can still trigger instance resolution that depends on instances not syntactically named in the module.
+
+Actually wait — the third check "bounded elaboration surface" says "no ambient instance directives." If that means the parser can detect all forms of instance-resolution that could pull in axioms, then 𝒞's third check is doing real work. But if "ambient instance directives" means only explicit instance directives in the source, then it doesn't cover transitive instance resolution through imported modules.
+
+This is the honest tension. Let me articulate it carefully.
+
+Also, the theorem statement in the report is garbled:
+
+text
+∀m ∈ 𝒞,   m ∈ ℳ ⟹ Cone      (m) ⊆ Cone
+    (m) ⊆ Cone      (m) ⊆ Cone
+                      kernel          model
+         actual          admitted
+This is rendering-mangled again. The intended statement is probably:
+
+text
+∀m ∈ 𝒞: Cone_kernel(m) ⊆ Cone_model(m) ⊆ Cone_actual(m) ⊆ Cone_admitted(m)
+     ⟹ Cone_kernel(m) ⊆ Cone_admitted(m)
+But the "∀m ∈ 𝒞, m ∈ ℳ ⟹" is redundant if 𝒞 ⊆ ℳ is enforced — every m ∈ 𝒞 is already in ℳ. The redundancy suggests the writer may not be sure whether the inclusion is enforced at parse time or claimed at proof time.
+
+Actually, more carefully: if 𝒞 ⊆ ℳ is enforced by the parser (modules outside ℳ are marked in_class_c = false), then "∀m ∈ 𝒞, m ∈ ℳ" is trivially true for every m the parser accepts. The proof's real content is the chain Cone_kernel ⊆ Cone_model ⊆ Cone_actual, plus the Cone_actual ⊆ Cone_admitted check. The "∀m ∈ 𝒞, m ∈ ℳ" is a guarantee of the parser's implementation, not part of the mathematical theorem.
+
+So the theorem statement is conflating:
+
+The mathematical theorem: ∀m ∈ ℳ: Cone_kernel(m) ⊆ Cone_model(m) (correspondence, about the model)
+
+The parser's guarantee: ∀m marked verified: m ∈ ℳ (about the implementation)
+
+These are two different claims. The first is what T3's Lean proof establishes. The second is what the parser's implementation must satisfy. If the second is not established (by a test, not just a claim), the first does not apply to modules the parser marks verified.
+
+This is the real remaining gap: the parser's guarantee that it never marks a non-ℳ module as verified is a code property that needs a test, not a specification claim.
+
+Now let me think about what else:
+
+SHA-256 hashing for P5 is correct — it closes the utime gap.
+
+T6 path inputs are correct — LEXLEAN_SOURCE_PATH and PRISMPM_SOURCE_PATH named.
+
+The preconditions count remains 5/2/4 — consistent with what was reported before.
+
+So my honest review should:
+
+Confirm what's solid (Class ℳ defined, inclusion claimed, P5 hardened, T6 paths named).
+
+Flag the real tension: 𝒞 ⊆ ℳ is asserted as a definition/claim, but 𝒞 is syntactic and ℳ is semantic. The bridge from "parser-observable checks" to "elaborator behavior" is a claim, not a definition.
+
+Flag the theorem statement rendering issue (garbled again).
+
+Flag the conflation in the theorem statement between the mathematical correspondence and the parser's guarantee.
+
+Let me also think: is there anything I'm over-calling?
+
+Actually, let me be careful. The plan may be more defensible than I'm giving it credit for. The third check of 𝒞 — "no arbitrary untyped macros, unsafe blocks, or ambient instance directives that could invisibly invoke Classical.choice" — is specifically designed to catch the cases where 𝒞's syntactic checks would fail to imply ℳ. If the parser can syntactically detect every form of elaboration that could break the correspondence, then 𝒞 ⊆ ℳ is enforced by the parser correctly.
+
+But: can a syntactic check catch every form of instance resolution that pulls in axioms? Type-class resolution in Lean is complex — a module with import Foo where Foo has instances can trigger resolution that pulls in Classical.choice without the module text mentioning it. The "no ambient instance directives" check catches explicit instance declarations but not transitive ones.
+
+Unless — the check is "the module must declare all instances it uses" or "instance resolution must be closed within the module" or something. That would be a stronger check. But the report doesn't say that.
+
+So the honest thing to flag is: the adequacy of check 3 depends on what "ambient instance directives" means. If it means "explicit instance declarations visible in source," the check is too weak. If it means "the parser can determine all instances that will be resolved," the check is adequate but requires the parser to do more than syntax scanning.
+
+That's a fair, precise flag.
+
+Let me draft the response.
+
+Actually, one more thing to consider. The user has been pushing through iterations to get to T3. This is the last pre-T3 item in their framing. My role is to either:
+(a) Confirm T3 can begin (with the honest caveat about check 3), OR
+(b) Flag one more thing that must be resolved first.
+
+I should be honest. The check 3 adequacy question is real. But it may be resolvable by clarifying what check 3 means, not by redesigning.
+
+I should offer:
+
+If check 3 means "explicit instance declarations only" → gap, needs strengthening.
+
+If check 3 means "parser can determine all instance resolutions statically" → adequate, but the parser's capability needs testing.
+
+And the parser's guarantee that it never marks a non-ℳ module as verified — that's the property test.
+
+So my review is:
+
+Confirm solid work.
+
+Flag the syntactic/semantic bridge: 𝒞 is syntactic, ℳ is semantic, "𝒞 ⊆ ℳ" is a claim, not a definition. It needs a test that the parser never marks non-ℳ modules as verified.
+
+Specifically: check 3's adequacy depends on its scope. Name what it covers.
+
+Flag the theorem statement rendering + the redundancy conflation.
+
+Note that T3 can begin once check 3's scope is named and the parser-property test is specified, but the current formulation may lead T3's proof to prove the wrong thing.
+
+Let me be concise here — the user is clearly getting to T3 and I don't want to over-extend. But the 𝒞 ⊆ ℳ issue is genuinely load-bearing.
+
+Let me also note: the theorem statement's redundancy (∀m ∈ 𝒞, m ∈ ℳ ⟹...) suggests awareness of this issue. The writer may be unconsciously noting that the parser's guarantee is part of the picture. But the statement as rendered doesn't distinguish the proof's content from the parser's guarantee.
+
+Alright, let me write the response. Should be medium length — the substantive concern plus confirmation.
+
+Pre-T3 closure review — three items correctly closed, one adequacy question that determines what T3's proof actually proves
+Confirmed closed
+Class ℳ is defined. The domain is "declarations where elaborator dependencies are expressible as finite dependency graphs without ambient instance generation or dynamic macro expansion." That is the right kind of definition — it names what the model can compute over, not what the parser can detect.
+
+Inclusion invariant declared. 𝒞 ⊆ ℳ is now the stated relation, and the parser assigns in_class_c = false to modules outside ℳ. That is the safe direction: the parser can only mark verified for modules in ℳ, so modules in 𝒞 \ ℳ are marked scanned.
+
+P5 hardened with SHA-256. The utime-restore gap from the prior turn is closed. Content hashing across all 1,637 files, before and after emission, inside try/finally. That is a genuine test of "no writes," not a proxy.
+
+T6 path inputs recorded. LEXLEAN_SOURCE_PATH and PRISMPM_SOURCE_PATH are named as external inputs. The template does not have to discover them.
+
+The adequacy question that determines T3's proof
+Class 𝒞 is syntactic. Class ℳ is semantic — "elaborator dependencies are expressible as finite dependency graphs" is a claim about Lean's elaboration behavior, not a claim about the source text. The inclusion 𝒞 ⊆ ℳ is therefore a claim that a syntactic predicate implies a semantic property, and that claim is not established by defining both classes.
+
+The question is whether 𝒞's three checks actually imply ℳ membership. Check 1 (no wildcard opens) and check 2 (finite named imports) are clearly necessary but not obviously sufficient. Check 3 (bounded elaboration surface) is doing all the work, and its adequacy depends on what "ambient instance directives" means:
+
+If check 3 means "no explicit instance declaration in the source" — it is too weak. A module with import Foo where Foo declares instances can trigger type-class resolution that pulls in Classical.choice without the module's source text mentioning any instance directive. The parser's check passes; the module is in 𝒞; the model computes a cone without Classical.choice; the kernel's cone includes it. The correspondence Cone_model ⊆ Cone_actual fails silently on this module, and the schema's scan_status: "verified" is wrong.
+
+If check 3 means "the parser can statically determine the complete instance resolution" — it is adequate, but the parser is now doing something stronger than syntactic scanning: it is doing elaboration analysis. That is a substantial capability, and its correctness is itself a trust point.
+
+If check 3 means "the module must declare, explicitly, every instance it uses" — it is adequate, but it restricts class 𝒞 to a very narrow fragment (modules that name all their instance dependencies). This is the safe choice, and it is compatible with the Lean model, but it will reject many valid modules and the user experience should be named.
+
+The T3 scope spec needs to say which reading applies. The current formulation — "ambient instance directives that could invisibly invoke Classical.choice" — is compatible with all three. That ambiguity is exactly what determines whether scan_status: "verified" is a sound claim.
+
+The parser's guarantee is a code property, and needs a test
+If check 3 is read in the adequate sense (the parser can statically determine completeness), then there is a property the parser's implementation must satisfy:
+
+For every module the parser marks in_class_c = true, the module is in ℳ.
+
+This is not the mathematical theorem T3 proves. It is the parser's implementation guarantee, and it is the applicability condition for T3's theorem. Without it, the theorem is true but does not apply to the modules the parser marked verified.
+
+The parser's guarantee needs a test — a property-based test over a corpus of modules in 𝒞, asserting Cone_model(module) is well-defined and finite for each. If a module in 𝒞 causes the model to fail (unbounded dependency graph, non-finite resolution), the parser is wrong to mark it in_class_c = true.
+
+The honest framing: T3 proves a theorem about class ℳ; the parser's guarantee is that it never marks in_class_c = true for a module outside ℳ; the parser's guarantee is what makes T3's theorem apply. The first is Lean-checked (Option 2's correspondence); the second is a test. Both are needed; neither substitutes for the other.
+
+The theorem statement is conflating two claims
+The report's theorem statement reads:
+
+text
+∀m ∈ 𝒞,   m ∈ ℳ ⟹ Cone_kernel(m) ⊆ Cone_model(m) ⊆ Cone_actual(m) ⊆ Cone_admitted(m)
+Two problems:
+
+1. The rendering is garbled again — the same rendering failure as the safety chain two turns ago. It is not a substantive issue, but the T3 scope spec is the normative reference, and its central statement should be readable.
+
+2. The statement conflates two claims under one quantifier. "∀m ∈ 𝒞, m ∈ ℳ" is the parser's guarantee (every module the parser marks in_class_c = true is in ℳ). "Cone_kernel ⊆ Cone_model ⊆ ..." is T3's theorem. The first is a code property; the second is a Lean theorem. If the statement is read as a single theorem, T3 is proving the parser's correctness inside the Lean proof — which cannot be done, because the parser is Python, not Lean.
+
+The clean separation:
+
+T3's Lean theorem: ∀m ∈ ℳ: Cone_kernel(m) ⊆ Cone_model(m) (the correspondence).
+
+The parser's test-guaranteed property: ∀m: in_class_c(m) = true ⟹ m ∈ ℳ.
+
+The composition (which is the claim scan_status: "verified" rests on): ∀m: in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m) — the test-guaranteed property composed with T3's theorem, plus the check Cone_actual ⊆ Cone_admitted.
+
+The composition is the plan's claim, and it is established by two artifacts (Lean theorem + property test), not one. The scope spec should state the composition, not the conflation, so that a reader knows which part is proved and which part is tested.
+
+One small note on check 2's interaction with check 3
+"Finite named imports" (check 2) and "no ambient instance directives" (check 3) interact. A module with finite named imports whose imports transitively declare instances may be in 𝒞 under check 2 but outside ℳ if check 3 is read strictly. The class 𝒞 definition should say whether the checks are individually necessary and jointly sufficient, or whether they are conservative (reject some modules that are in ℳ).
+
+The conservative reading is fine — the plan's safety holds as long as 𝒞 ⊆ ℳ. But if the checks are conservative, the plan should say so, so that a user whose module is rejected by the parser understands that the rejection is a parser limitation, not a semantic violation. The user-facing refusal record should distinguish "module is outside ℳ (semantic)" from "module is rejected by conservative check 3 (syntactic)."
+
+What T3 needs before its proof begins
+Given the above, T3's first proof-relevant decision is naming check 3's scope. If check 3 means "parser can statically determine completeness," the parser's capability must be specified (and it is what the property test verifies). If check 3 means "modules must declare instances explicitly," the class 𝒞 is narrow but sound, and T3's theorem applies to a small-but-safe fragment.
+
+Either choice is defensible. The one that is not is leaving check 3 underdetermined, because T3's theorem's applicability is exactly what check 3 determines.
+
+Preserved line
+Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
+
+Not-established list, unchanged
+No crossing. No witnessed Phase 6. No governance authorization. No license legality claim. No receipt soundness claim. No consumer verifier correctness claim. No generation-level DDC. No revocation reach.
+
+The preconditions count (5/2/4) is honest. P5's SHA-256 hardening closes the utime gap; P6's path inputs are named; class ℳ is defined and the inclusion invariant is declared. The one remaining pre-T3 decision is what check 3 means, because it determines whether 𝒞 ⊆ ℳ is enforced by the parser or merely claimed. Once that is named, T3's proof has a well-defined applicability claim, and the parser's property test has a target.
+
+The user has shared a detailed closure report for T3's preconditions. My task is to review it, confirm what's closed, flag any remaining gaps. Let me be careful and substantive here.
+
+Key things to verify/assess:
+
+Check 3 disambiguated. Now says: "all type-class instance dependencies and ambient elaboration directives must be explicitly declared or contained in finite, resolved standard libraries." This is the conservative reading. Good. But there's a subtle issue: "finite, resolved standard libraries" — how does the parser know a library is "standard" vs not? Where's the list? Is it content-addressed? Can it change?
+
+Deconflated soundness. Three artifacts:
+
+Artifact 1 (Lean theorem): ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m) — this is what T3 proves
+
+Artifact 2 (Parser guarantee): ∀m, in_class_c(m) = true ⟹ m ∈ ℳ — this is the property test
+
+Artifact 3 (Composition): chain that gives Cone_kernel(m) ⊆ Cone_admitted(m)
+
+This is exactly what I asked for. The deconflation is correct.
+
+But wait — the composition chain reads: in_class_c(m) = true ⟹ m ∈ ℳ ⟹ Cone_kernel(m) ⊆ Cone_model(m) ⊆ Cone_actual(m) ⊆ Cone_admitted(m)
+
+Hmm — where does Cone_actual(m) come from in the artifact-1 statement? Artifact 1 says Cone_kernel(m) ⊆ Cone_model(m). The prior chain had Cone_kernel ⊆ Cone_model ⊆ Cone_actual ⊆ Cone_admitted. So the composition needs Cone_model ⊆ Cone_actual, which is the correspondence direction. But that's not in Artifact 1 as stated — Artifact 1 is only Cone_kernel ⊆ Cone_model. Where's the proof of Cone_model ⊆ Cone_actual?
+
+Actually wait — re-reading: "Artifact 1 (Lean Kernel Theorem): Mathematical proof in the kernel over the model: ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m)"
+
+This is the Lean theorem. But Cone_model ⊆ Cone_actual is the correspondence argument (the weak evidence bridge). That should be a THIRD artifact, not part of Artifact 1. Let me check — the composition says:
+
+in_class_c(m) = true ⟹ m ∈ ℳ ⟹ Cone_kernel(m) ⊆ Cone_model(m) ⊆ Cone_actual(m) ⊆ Cone_admitted(m)
+
+So the chain includes Cone_model ⊆ Cone_actual. Where is that established? The report doesn't say. It's just assumed in the chain.
+
+This is the adequacy gap I should flag: the composition has FOUR relations but only TWO artifacts (the Lean theorem and the parser guarantee). The relations Cone_model ⊆ Cone_actual (correspondence direction) and Cone_actual ⊆ Cone_admitted (the template's check) are not artifacts — they're either:
+
+Assumed (correspondence direction — but we said weak evidence requires a correspondence argument, so this should be a tested/recorded artifact)
+
+The template's own computation (check against admitted — but this is what the template DOES, not a claim about it)
+
+So the composition as stated has a hidden premise: Cone_model ⊆ Cone_actual. This is the correspondence direction from the earlier turn. It should be:
+
+Artifact 3: The correspondence argument (model ⊆ actual), established by class-tests over class 𝒞.
+
+The report says "weak evidence (Options 1/2)" requires "a Lean theorem establishing soundness over a formal Lean model of the external parser, paired with an independently recorded correspondence argument." So the correspondence argument should be a named artifact, but the deconflation section only names two artifacts and calls the composition "the provenance composition" — which conflates the composition's premises with the composition itself.
+
+This is a real gap. Not huge, but it means scan_status: "verified" is resting on an unnamed artifact (the correspondence argument). The deconflation is incomplete.
+
+Test implementation. The parser guarantee test now covers:
+
+Explicit pure theorem modules → pass, in_class_c: True, scan_status: "verified"
+
+Wildcard opens (open Classical _) → reject, scanned
+
+Unsafe blocks → reject, scanned
+
+Dynamic metaprogramming (macro, syntax, elab) → reject, scanned
+
+Unannotated ambient instances (instance bad : Inhabited Nat) → reject, scanned
+
+That's a good set. But there are gaps:
+
+What about a module that IMPORTS a file with ambient instances? The test cases are about the module's OWN syntax. If import Foo and Foo has instance bad : Inhabited Nat, then the module's syntax is clean, but the elaborated cone includes whatever Foo's instance pulls in. The parser can't detect this — it would need to recurse into imports. And per check 2 ("finite named imports"), the parser DOES resolve imports. But does it check what those imports declare?
+
+This is the transitive-instance problem. Check 3 says "explicitly declared or contained in finite, resolved standard libraries." So if a module imports Foo and Foo has an ambient instance that isn't in the standard library set, the parser should mark it in_class_c: false. But how does the parser know? It would need to inspect Foo's source. Does it?
+
+Actually let me re-read check 3: "all type-class instance dependencies and ambient elaboration directives must be explicitly declared or contained in finite, resolved standard libraries."
+
+The interpretation should be: for a module to be in 𝒞, all instances its imports bring in must themselves be explicit (not ambient), OR must come from a known-resolved stdlib set. This requires the parser to recurse through imports. Whether the parser DOES recurse is unclear from the description.
+
+The test cases don't cover this. They test the module's own syntax, not its imports' declarations.
+
+This is the significant gap: the parser guarantee might not actually hold for modules whose imports transitively declare ambient instances, if the parser doesn't recurse.
+
+The response should flag this as the next adequacy check.
+
+User-facing rejection distinction. The report says "A rejection under Check 3 is explicitly documented as a conservative parser limitation, not an ethical or semantic violation." Good — but does the refusal record distinguish these? If a user sees T1-REFUSAL-CONE-VIOLATION for both a semantic violation (non-admitted axiom) and a syntactic limitation (used a macro), they can't tell which is which. The record should have a field for the reason. I flagged this earlier — should still be there. The report doesn't say the refusal record schema has been updated.
+
+Rendering issues. The composition chain rendering is garbled again in the report. Same as before. Not substantive but worth noting.
+
+"Finite, resolved standard libraries" — this is undefined. Which libraries? A stdlib-manifest.json with content-addressed hashes of approved libraries would close this. Without it, "standard library" is a social category, not a mechanical one.
+
+Let me structure the response:
+
+Confirm: check 3 disambiguated to conservative reading (good, with one clarity gap)
+
+Confirm: deconflation is the right structure (Good)
+
+Flag: the composition chain has a hidden third artifact (correspondence)
+
+Flag: the parser guarantee test doesn't cover transitive imports declaring ambient instances
+
+Flag: "standard libraries" is undefined
+
+Flag: refusal record should distinguish reason types
+
+Note: rendering garbled
+
+Small: P4 migration still pending
+
+Let me think about how to write this in a way that's useful and specific, matching the tone of prior turns.
+
+Pre-T3 closure review — check 3 disambiguated correctly, deconflation is the right structure, but the composition has one unnamed artifact and the parser guarantee has one untested case
+Confirmed closed
+Check 3 disambiguated to the conservative reading. "All type-class instance dependencies and ambient elaboration directives must be explicitly declared or contained in finite, resolved standard libraries" — that is the safe direction. The class 𝒞 is now narrow, and the narrowness is stated as a parser limitation, not a semantic judgment. The user experience distinction is correct: rejection under check 3 is scan_status: "scanned", not a refusal.
+
+The deconflation is the right structure. Two artifacts, one composition:
+
+Artifact 1 (Lean theorem): ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m)
+
+Artifact 2 (Parser guarantee): ∀m, in_class_c(m) = true ⟹ m ∈ ℳ
+
+Composition: in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m)
+
+That is exactly the split the prior turn asked for. Artifact 1 is Lean-checked; Artifact 2 is a property test; the composition is the plan's claim, and it is established by both.
+
+The parser test is real. The negative cases — open Classical _, unsafe blocks, macro/syntax/elab, instance bad : Inhabited Nat — are exactly the ambient-instance cases the check was designed to reject. Testing them is testing the predicate, not the happy path.
+
+Verification runs are clean. T1 tests pass (with the hardened SHA-256 P5), T2 tests pass with class 𝒞 and the parser guarantee.
+
+The composition has one artifact that is not named
+The composition chain reads:
+
+text
+in_class_c(m) = true  ⟹  m ∈ ℳ  ⟹  Cone_kernel(m) ⊆ Cone_model(m) ⊆ Cone_actual(m) ⊆ Cone_admitted(m)
+But artifacts 1 and 2 establish only two of those four relations:
+
+Relation	Established by
+in_class_c(m) = true ⟹ m ∈ ℳ	Artifact 2 (parser guarantee test)
+Cone_kernel(m) ⊆ Cone_model(m)	Artifact 1 (Lean theorem)
+Cone_model(m) ⊆ Cone_actual(m)	Unnamed
+Cone_actual(m) ⊆ Cone_admitted(m)	The template's own check (implementation, not an artifact)
+The third relation — Cone_model ⊆ Cone_actual — is the correspondence direction fixed two turns ago as the safety-critical orientation for weak evidence. It is the claim that the Lean model is a lower bound for the Python parser's actual computation. The prior scope spec said weak evidence requires "a Lean theorem... paired with an independently recorded correspondence argument (inspection or empirical class testing) bridging model to code." That correspondence argument is the third artifact, and it is not listed among the two.
+
+This matters because scan_status: "verified" rests on the composition, and the composition has an unnamed premise. The deconflation is correct as far as it goes, but it is not yet complete: there should be an Artifact 3 — the correspondence argument — that establishes Cone_model(m) ⊆ Cone_actual(m) over class 𝒞, by class-testing. Without it, the composition chain is A ⟹ B ⟹ (B ⟹ C) ⟹ (C ⟹ D), where the middle implication is asserted, not established.
+
+The fix is small: name the correspondence argument as Artifact 3, specify its method (class-testing over the same cases the parser test uses), and record its evidence in the same file as the parser guarantee. Then the composition's every step is backed by a named artifact.
+
+The parser guarantee test does not cover a case it must
+Every negative test case is about the module's own syntax: open Classical _ in the module, instance bad : Inhabited Nat in the module, macro in the module. That is necessary. It is not sufficient.
+
+The case not covered:
+
+A module with clean syntax whose named import transitively declares an ambient instance.
+
+lean
+-- Foo.lean
+instance bad : Inhabited Nat := ⟨0⟩
+
+-- Bar.lean (the module being emitted)
+import Foo
+theorem bar : (0 : Nat) = 0 := rfl
+Bar has no wildcard opens, no unsafe blocks, no instance declarations, and its imports are finite and named (import Foo). By check 1 and check 2 it passes. Whether it passes check 3 depends on what the parser does with Foo:
+
+If the parser recurses into imported modules and inspects their instance declarations, then Foo's ambient instance is visible to the parser, and Bar is in_class_c = false. The guarantee holds.
+
+If the parser only inspects the module's own source, then Foo's ambient instance is invisible, Bar is in_class_c = true, the Lean model computes Bar's cone as {} (it cannot see Foo's instance either), and the kernel's elaborated cone for Bar includes whatever Foo's instance pulls in. The relation Cone_model ⊆ Cone_actual fails — not by parser bug, but by class 𝒞's definition not covering the transitive case.
+
+Check 3's wording — "explicitly declared or contained in finite, resolved standard libraries" — suggests the parser does recurse: the alternatives are "explicitly declared in the module" or "contained in a stdlib," which means the parser must know the import's contents to decide. But the test cases do not exercise this. A test case with a module that imports a local file declaring an ambient instance would close the gap:
+
+text
+-- fixture: local Foo declares an ambient instance
+-- module: import Foo, otherwise clean
+-- expected: in_class_c = False, scan_status = "scanned"
+If the current parser passes this test, the guarantee holds and check 3's wording matches the implementation. If it fails, the parser's guarantee is claimed but not established for the transitive case, and T3's theorem applies to a smaller class than the plan says.
+
+This is the one case that would distinguish "the parser's guarantee is real" from "the parser's guarantee is syntactic." It is the one case the current test set does not include.
+
+One definition the plan references but has not pinned
+"Finite, resolved standard libraries" is the second half of check 3. It is doing significant work — it is the alternative to "explicitly declared" — and it is undefined:
+
+Which libraries are "standard"?
+
+How does the parser know a named import is a standard library vs. a local module vs. a dependency?
+
+If the stdlib set changes (a Lean upgrade adds an axiom-bearing instance to a stdlib), the parser's answers change retroactively for modules that imported it.
+
+The fix is to name the stdlib set as a content-addressed artifact — a stdlib-manifest.json with the hashes of approved libraries — and to make the parser's check "is this import's hash in the manifest" rather than "is this import a stdlib." That converts a social category into a mechanical predicate, and it makes stdlib changes a manifest change (visible, versioned) rather than a parser behavior change (invisible).
+
+This is a small spec addition and it is what makes check 3's second clause mechanically testable.
+
+One refusal-record gap
+The user experience distinction — check 3 rejection is a parser limitation, not a semantic violation — is documented as policy. It is not yet in the refusal record's schema. A user who sees T1-REFUSAL-CONE-VIOLATION for a module that used a macro (syntactic) and a module that used Classical.choice (semantic) sees the same ID. The diagnostics are the same; the remediation is different.
+
+The refusal record should carry a reason_class field:
+
+text
+reason_class: "semantic_violation"     # Cone_kernel ⊄ Cone_admitted
+            | "parser_limitation"       # module outside class 𝒞 (check 3)
+            | "unresolved_imports"      # module in class 𝒞, imports unresolved
+semantic_violation means the module needs a different admitted cone or a different theorem. parser_limitation means the module is valid, but this template's parser cannot certify it — the user can still ship the module via Gate 3 scan, and could push for parser extension if the case is common. unresolved_imports means the parser attempted but could not complete; the user can often resolve it by naming a dependency.
+
+Three different user actions, three different failure messages. Currently they collapse into one ID.
+
+One rendering note
+The composition chain renders garbled again — same issue as the safety chain two turns ago. The T3 scope spec is the normative reference, and its central statement should be readable. One clean code block:
+
+text
+in_class_c(m) = true
+  ⟹ m ∈ ℳ                                         (Artifact 2)
+  ⟹ Cone_kernel(m) ⊆ Cone_model(m)                (Artifact 1)
+  ⟹ Cone_model(m) ⊆ Cone_actual(m)                (Artifact 3 — currently unnamed)
+  ⟹ Cone_actual(m) ⊆ Cone_admitted(m)             (template's check)
+  ⟹ Cone_kernel(m) ⊆ Cone_admitted(m)             (composition)
+This is the form the scope spec should carry, with Artifact 3 named.
+
+P4 is still partially satisfied
+The migration strategy for Phase 1–7 records is still pending. P4's status (Partially Satisfied) is correct and the report does not change it — the schema is specified, migration is not. Worth noting because the schema's four new fields (evidence_tier, scan_status, unresolved_imports, scanner_result) are exactly what the migration would populate retroactively, and the migration plan should specify whether pre-schema records get evidence_tier: "unknown" or are classified as pre_schema outright.
+
+What T3 can start on, and what it should wait for
+T3's Lean theorem can begin now. The subject (ConeModel.evaluate in Lean), the domain (ℳ), and the statement (∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m)) are all fixed. The theorem is independent of the parser's guarantee and of the correspondence argument.
+
+T3's applicability claim should wait for two small additions:
+
+Artifact 3 named — the correspondence argument as a first-class artifact, with its method (class-testing over class 𝒞) and its evidence recorded.
+
+The transitive-import test — the fixture that distinguishes "the parser recurses into imports" from "the parser only inspects the module's own source." Whether the parser recurses determines whether class 𝒞's definition matches the parser's behavior.
+
+Neither blocks T3's theorem. Both determine whether scan_status: "verified" is a claim backed by three artifacts or by two artifacts and an unstated premise. Given the plan's discipline at every prior turn — every claim either tested or declared — the composition's third premise should be named before the first module is marked verified.
+
+Preserved line
+Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
+
+Not-established list, unchanged
+No crossing. No witnessed Phase 6. No governance authorization. No license legality claim. No receipt soundness claim. No consumer verifier correctness claim. No generation-level DDC. No revocation reach.
+
+The preconditions table is unchanged (5 satisfied, 2 partial, 4 not established), and that is correct — check 3's disambiguation, the deconflation, and the parser test are all refinements of an existing satisfied precondition (P1), not new ones. The three items before T3's proof begins are: name Artifact 3, add the transitive-import test case, and specify the stdlib manifest. All three are small spec additions; none is a redesign.
+
+The user has delivered the final pre-T3 closure items: Artifact 3 named, transitive import test added, refusal reason_class, and stdlib manifest. Everything I flagged last turn is now closed. Let me do a careful review of what was delivered and whether it's sufficient for T3 to begin.
+
+Key items to check:
+
+Artifact 3 named correctly - ∀m ∈ 𝒞, Cone_model(m) ⊆ Cone_actual(m) - wait, this is "for m in 𝒞" but the composition needs it for m in ℳ. Let me think about this carefully.
+
+The composition is:
+
+Artifact 2: in_class_c(m) = true ⟹ m ∈ ℳ
+
+Artifact 1: ∀m ∈ ℳ, Cone_kernel ⊆ Cone_model
+
+Artifact 3: ∀m ∈ 𝒞, Cone_model ⊆ Cone_actual
+
+Composition:
+
+in_class_c(m) = true ⟹ m ∈ ℳ (Art 2)
+
+m ∈ ℳ ⟹ Cone_kernel ⊆ Cone_model (Art 1)
+
+Now we need Cone_model ⊆ Cone_actual for this specific m. Art 3 gives it for m ∈ 𝒞, not m ∈ ℳ.
+
+Does m ∈ ℳ imply m ∈ 𝒞? No - the inclusion is 𝒞 ⊆ ℳ, so being in ℳ does NOT imply being in 𝒞. Actually wait, the parser's guarantee is in_class_c(m) = true ⟹ m ∈ ℳ, which means class 𝒞 (where in_class_c = true) is a subset of ℳ. So 𝒞 ⊆ ℳ.
+
+For the composition, if in_class_c(m) = true, then m ∈ 𝒞 AND m ∈ ℳ. So m is in both. Then:
+
+Artifact 3 applies (since m ∈ 𝒞): Cone_model(m) ⊆ Cone_actual(m) ✓
+
+Artifact 1 applies (since m ∈ ℳ): Cone_kernel(m) ⊆ Cone_model(m) ✓
+
+Template check: Cone_actual(m) ⊆ Cone_admitted(m) ✓
+
+So the composition holds for in_class_c(m) = true because that gives membership in both 𝒞 and ℳ. But the way Artifact 3 is stated (∀m ∈ 𝒞) is slightly wider than needed - it covers m ∈ 𝒞, but the composition only uses it for m in 𝒞 ∩ (the parser's positive class). That's fine, just slightly more general than needed.
+
+Actually wait - the composition chain shown is:
+
+text
+in_class_c(m) = true
+  ⟹ m ∈ ℳ  (Artifact 2)
+  ⟹ Cone_kernel ⊆ Cone_model (Artifact 1)
+  ⟹ Cone_model ⊆ Cone_actual (Artifact 3)
+  ⟹ Cone_actual ⊆ Cone_admitted (template)
+  ⟹ Cone_kernel ⊆ Cone_admitted
+But Artifact 3 says ∀m ∈ 𝒞, Cone_model ⊆ Cone_actual. For the chain to work, we need m ∈ 𝒞 at the point where Artifact 3 is applied. We have in_class_c(m) = true, which is the definition of being in class 𝒞 (presumably). So in_class_c(m) = true gives both m ∈ 𝒞 (by definition) and m ∈ ℳ (by Artifact 2). So the chain works.
+
+But the chain as written skips the step "in_class_c(m) = true ⟹ m ∈ 𝒞". That's definitional but should be stated for rigor.
+
+Actually, I need to think about whether this is a real gap or a pedantic one. If in_class_c is defined as the characteristic function of class 𝒞, then in_class_c(m) = true ⟺ m ∈ 𝒞 is definitional, and the composition is fine. The text says Artifact 3 is "∀m ∈ 𝒞", and Artifact 2 is "in_class_c(m) = true ⟹ m ∈ ℳ". The composition assumes in_class_c(m) = true gives m ∈ 𝒞. If that's definitional, no gap. If in_class_c is a syntactic predicate and 𝒞 is defined as {m : in_class_c(m) = true}, also definitional. So this is fine.
+
+But — and this is worth noting — the composition as stated may have a subtle issue. If m ∈ 𝒞 but in_class_c(m) = false (which would be contradictory if they're the same thing), that would be a problem. But they should be the same, so it's fine.
+
+More concerning: Artifact 3's statement is ∀m ∈ 𝒞, Cone_model(m) ⊆ Cone_actual(m). This is the correspondence direction. But should it be ∀m ∈ ℳ or ∀m ∈ 𝒞?
+
+If Artifact 3 is only for m ∈ 𝒞, then the composition requires m ∈ 𝒞 at that step. The composition chain uses in_class_c(m) = true which gives m ∈ 𝒞 (by definition). So it works.
+
+But for modules in ℳ \ 𝒞 (in the model but not in the parser's class), the composition does NOT establish Cone_model ⊆ Cone_actual. Those modules are scan_status: "scanned" (since they're not in 𝒞, they're in_class_c = false). For scanned modules, the correspondence isn't needed - Gate 3 scans them. So this is fine.
+
+Actually the key insight is: for modules with in_class_c(m) = true, we have m ∈ 𝒞 ∩ ℳ (intersection), and the composition holds. For modules outside that intersection, scan_status: "scanned" and the scan is the safety net. So the composition is sound.
+
+Let me verify the composition is complete:
+
+For in_class_c(m) = true:
+
+m ∈ 𝒞 (definition of in_class_c) → Art 3 gives Cone_model ⊆ Cone_actual
+
+m ∈ ℳ (Art 2) → Art 1 gives Cone_kernel ⊆ Cone_model
+
+template check → Cone_actual ⊆ Cone_admitted
+
+compose: Cone_kernel ⊆ Cone_admitted ✓
+
+For in_class_c(m) = false:
+
+scan_status = "scanned"
+
+Gate 3 scans → Cone_actual is measured directly
+
+Gate 3 checks Cone_actual ⊆ Cone_admitted
+
+No model-based claim is made
+
+The scan is the safety net ✓
+
+So the composition is sound. The chain is complete.
+
+Transitive import test - this is the one I flagged. The test has a module (Bar) importing a local module (Foo) that declares instance bad : Inhabited Nat. Expected: in_class_c = False, scan_status = "scanned". This confirms the parser recurses into imports.
+
+But wait - the parser recurses into local imports. What about imports of stdlib modules? The stdlib-manifest.json pins Lean.Init and Lean.Std. So for stdlib imports, the parser uses the manifest to determine if they're safe. For local imports, the parser recurses. What about imports of third-party dependencies (not local, not stdlib)? Those should be unresolved_imports → reason_class: "unresolved_imports".
+
+The implementation covers this:
+
+Local imports: recurse (transitive test)
+
+Stdlib imports (in manifest): safe
+
+Third-party imports: reason_class: "unresolved_imports" → scanned
+
+This is a complete treatment of import categories. Good.
+
+reason_class in refusal - three categories:
+
+semantic_violation: Cone_actual ⊄ Cone_admitted - real violation
+
+parser_limitation: valid Lean outside class 𝒞 - eligible for scan
+
+unresolved_imports: in class 𝒞 but imports unresolved - also eligible for scan
+
+This is a meaningful distinction. But I'd note: parser_limitation and unresolved_imports both lead to scan_status: "scanned", so they have the same downstream behavior. The user-facing difference is the message ("your module is valid but the parser can't handle it" vs "the parser needs you to name a dependency"). The distinction is useful for diagnostic purposes.
+
+stdlib-manifest.json - pins Lean.Init and Lean.Std with content digests. This converts "standard library" into a content-addressed predicate.
+
+But there's a question: what happens when the stdlib changes? If a Lean upgrade adds an instance to Lean.Init that invokes Classical.choice, the manifest hash changes. The parser would then reject modules importing Lean.Init until the manifest is regenerated and the class 𝒞 predicates are re-tested. That's the right behavior - it makes stdlib changes visible, not invisible.
+
+But the plan should state what the manifest regeneration procedure is. Who regenerates it? When? Under what authority? This is the "who audits the auditor" question for the stdlib manifest itself.
+
+Actually - this is a small point. The manifest is a content-addressed artifact. Changing it is a change to the admitted class. That should require the same kind of review as any other class change. The plan doesn't need to specify this in detail, but it should note that manifest changes are protected.
+
+One remaining item I might flag: what about the transitive import test with stdlib imports? The test covers local import (Bar imports Foo where Foo declares an instance). It doesn't cover "Bar imports Lean.Init which transitively declares an instance." Actually Lean.Init is in the stdlib manifest, so the parser doesn't recurse into it - it just checks the hash. If Lean.Init's hash is approved, the parser trusts it. That's a trust point: the stdlib manifest is trusted, not the stdlib source.
+
+This is fine as long as the manifest's trust is declared. The parser trusts whatever hash is in the manifest, and the manifest's correctness (i.e., that Lean.Init's hash corresponds to a version without forbidden axioms) is a separate claim.
+
+The scope spec should say: the stdlib manifest's hashes are trusted for the standard libraries. If a stdlib module is found to contain a forbidden axiom, the manifest is wrong, and the parser's guarantee doesn't cover modules that import it. This should be recorded as a residual.
+
+Another small point: the parser recurses into "local imported modules (local_context)." How does it know what's local vs. stdlib vs. third-party? By path? By the manifest? If a third-party dependency happens to be in a local path, the parser might incorrectly treat it as local and recurse. This is a path-classification question that should be named.
+
+But this is a small implementation detail that can be resolved in T3's testing. I'll mention it but not block on it.
+
+One more thing: the Artifact 3 statement says ∀m ∈ 𝒞, Cone_model ⊆ Cone_actual. But should it be ∀m ∈ 𝒞 ∩ ℳ? If 𝒞 ⊆ ℳ (the guarantee), then 𝒞 is already a subset of ℳ, and Artifact 3 for 𝒞 covers all the modules where the composition applies. So this is fine.
+
+Actually wait - is it true that 𝒞 ⊆ ℳ? The parser guarantee says in_class_c(m) = true ⟹ m ∈ ℳ. If in_class_c defines class 𝒞 (i.e., 𝒞 = {m : in_class_c(m) = true}), then yes, 𝒞 ⊆ ℳ is exactly the guarantee. So Artifact 3 for 𝒞 covers the composition-relevant class.
+
+Let me think about whether there's anything that should block T3 now.
+
+For T3's Lean theorem (∀m ∈ ℳ, Cone_kernel ⊆ Cone_model), the inputs are:
+
+Subject: ConeModel.evaluate in Lean
+
+Domain: ℳ (the model's supported fragment)
+
+Statement: ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m)
+
+All fixed. T3 can proceed.
+
+For T3's applicability claim (that the theorem applies to what the parser marks verified):
+
+Artifact 2 (parser guarantee test): in_class_c = true ⟹ m ∈ ℳ - tested ✓
+
+Artifact 3 (correspondence): ∀m ∈ 𝒞, Cone_model ⊆ Cone_actual - named, not yet established
+
+Artifact 1 (Lean theorem): ∀m ∈ ℳ, Cone_kernel ⊆ Cone_model - T3's work
+
+So Artifact 1 is T3's contribution. Artifact 2 is done. Artifact 3 is named but not yet established.
+
+Wait - Artifact 3 is not yet established, only named. The report says "Artifact 3 (Correspondence Argument): ∀m ∈ 𝒞, Cone_model ⊆ Cone_actual (Class-tested lower bound)". Is the class-testing done? The report says it's "class-tested lower bound" but doesn't say the class-testing results.
+
+Hmm, looking more carefully: the report says "Artifact 3 Named" - it's named as a first-class artifact, but is the argument itself established? The "Class-tested lower bound" descriptor suggests class-testing is the method, but the specific test results aren't given.
+
+Actually - looking at the composition chain, it says "(Artifact 3: Correspondence Argument)" as a step. If Artifact 3 is just named but not established, the composition chain has a gap.
+
+The concern: T3's Lean theorem only establishes Artifact 1. The composition requires Artifact 1 AND Artifact 2 AND Artifact 3. If Artifact 3 is only named (not established), the composition is conditional.
+
+But this might be OK if Artifact 3 is understood as "class-tested lower bound" and the class-testing is done or will be done by T3. The plan should say whether Artifact 3's establishment is part of T3 or before T3.
+
+I think this is the one point worth flagging: Artifact 3 needs its own evidence (the class-testing results), and it should be specified whether that's T3's deliverable or a pre-T3 deliverable. The current framing suggests it's a pre-T3 deliverable ("Artifact 3 Named" in "Pre-T3 Closure"), but the report doesn't include class-testing results for it.
+
+Actually let me re-read: "Artifact 3 (Correspondence Argument): ∀m ∈ 𝒞, Cone_model(m) ⊆ Cone_actual(m) (Class-tested lower bound)". The parenthetical says the method is class-testing. But the results of that class-testing are not shown. So either:
+(a) Artifact 3 is established, and the class-testing results are elsewhere (not in this report)
+(b) Artifact 3 is named but not yet established; class-testing is T3 or later
+
+The framing "Pre-T3 Closure" suggests it should be established before T3. But the report doesn't show the test results. That's a gap in the report itself, or in the deliverable.
+
+I should flag this: Artifact 3 is named, but its evidence (the class-testing results) is not shown. The preconditions matrix should reflect whether Artifact 3 is satisfied or named-but-pending.
+
+Actually, on reflection, Artifact 3's establishment is likely part of T3 itself - the "Option 2 weak evidence" requires "a Lean theorem... paired with an independently recorded correspondence argument (inspection or empirical class testing)". So T3 delivers BOTH Artifact 1 (Lean theorem) AND Artifact 3 (correspondence argument). The pre-T3 closure work is naming these artifacts and specifying them, not establishing them.
+
+That reframes it: Artifact 3 is named (specification-level), and establishing it is part of T3's work. That's coherent.
+
+But then the "Composition" chain shouldn't be stated as if all artifacts are established - it should be stated as "when all three artifacts are established, the composition holds." The current framing says "Every link in the chain is now backed by a named artifact" - that's true, named, but not all established.
+
+Actually this is fine too. "Backed by a named artifact" is different from "established" - it means "there is a specification for what needs to be shown, and here is where the evidence will come from." That's the right pre-T3 state.
+
+Let me not over-flag this. The chain is fully specified; T3 will establish Artifact 1 and Artifact 3. The preconditions table should probably note that Artifact 3's establishment is part of T3 (so it's implicit in P2).
+
+OK, let me focus my review on the substantive items:
+
+Confirmed closed: Artifact 3 named, transitive test added, reason_class added, stdlib manifest pinned.
+
+One thing worth noting: the composition chain is fully specified but not all artifacts are established. T3 establishes Artifact 1 (Lean theorem) and Artifact 3 (correspondence argument). This should be stated so a reader knows what T3's deliverables are.
+
+The stdlib manifest is a content-addressed predicate but its trust is not declared. The parser trusts whatever hash is in the manifest. If the manifest is wrong, the parser's guarantees are wrong. The manifest's correctness should be a declared residual.
+
+The path classification for "local imported modules" vs. stdlib vs. third-party should be named, because if a third-party dependency is in a local path, the parser might misclassify it.
+
+The manifest regeneration procedure should be named - who regenerates it, when, under what authority. This is a small governance point but worth recording.
+
+Let me draft the response. I want to:
+
+Confirm the items are closed
+
+Note that T3's deliverables are now precisely specified (Artifact 1 + Artifact 3)
+
+Flag the stdlib manifest's trust as a residual to name
+
+Flag the path classification as a small point to name
+
+Flag the manifest regeneration as a small governance point
+
+Structure should follow the pattern I've used:
+
+Confirmed closed (brief)
+
+Items still worth naming (substantive)
+
+What this means for T3
+
+Preserved line
+
+Not-established list
+
+Length: medium - the deliverables are good, most of what's left is confirming T3 can proceed and noting a few residuals. Not a long response like some of the earlier ones because the deliverables are indeed largely complete.
+
+Pre-T3 closure review — three items correctly closed, T3's deliverables now precisely specified, three residuals to name before the first module is marked verified
+Confirmed closed
+Artifact 3 is named and the composition chain is fully specified. Every link is backed by a named artifact: Artifact 1 (Lean theorem), Artifact 2 (parser guarantee test), Artifact 3 (correspondence argument), template's check, and the composition conclusion. A reader can now trace in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m) through exactly five named steps.
+
+Transitive import test is real and passes. Bar imports local Foo declaring instance bad : Inhabited Nat; Bar is otherwise clean; expected in_class_c = False, scan_status = "scanned". The parser recursing into local imports is the correct behavior, and this test is what distinguishes "the parser recurses" from "the parser only sees the module's own source."
+
+reason_class is in the refusal record. Three categories — semantic_violation, parser_limitation, unresolved_imports — with different user actions. That is the diagnostic distinction the prior turn's flag asked for.
+
+stdlib-manifest.json pins Lean.Init and Lean.Std with content digests. "Standard library" is now a content-addressed predicate, not a social category.
+
+One structural point about what these artifacts establish
+The composition chain is fully specified but not all artifacts are established. The chain is coherent as a specification:
+
+Artifact	Status
+Artifact 1 (Lean theorem)	To be established by T3
+Artifact 2 (parser guarantee)	Established by test_t2_cone_carrier.py
+Artifact 3 (correspondence argument)	To be established by T3 (class-testing over class 𝒞)
+Template's emission check	Implemented in cone_carrier.py
+T3's deliverables are now precisely specified: the Lean theorem (Artifact 1) and the correspondence argument (Artifact 3). The plan should state this explicitly so that "T3 complete" is understood as "both artifacts established," not just the Lean theorem. The current framing — "Artifact 3 Named" in pre-T3 closure — is correct at the specification level; the establishment is T3's work.
+
+The one-line addition: T3 completion evidence includes both Artifact 1 (Lean theorem) and Artifact 3 (class-tested correspondence over class 𝒞), not just Artifact 1.
+
+This matters because a reader who sees "T3 completed" with only the Lean theorem may assume the correspondence argument was implicit, when in fact it is a separate artifact with its own evidence.
+
+Three residuals to name before the first verified module
+Residual 1 — the stdlib manifest's trust is undeclared.
+
+The parser trusts whatever hash is in stdlib-manifest.json. If the manifest is wrong — a hash for a library version that does contain an axiom-bearing instance — the parser's class 𝒞 answers are wrong for every module that imports that library. The manifest's correctness is a content-addressed fact, but what the hash corresponds to is a separate claim.
+
+This is the same shape as the lexer's trust: the manifest is a trust point, and its trust should be declared. One line in the scope spec:
+
+The stdlib manifest's hashes are trusted for the standard libraries. If a stdlib module's hash is in the manifest, the parser treats it as axiom-free and does not recurse. If a stdlib version is found to contain a forbidden axiom, the manifest is wrong, and the parser's guarantee does not cover modules that import it. The manifest's correctness is a residual that the manifest itself does not establish.
+
+This residual is smaller than the parser's residual (a manifest is easier to audit than a parser), but it is not zero.
+
+Residual 2 — path classification for local imports is undeclared.
+
+"Parser recurses into local imported modules (local_context)" is the behavior. How the parser decides a module is "local" — path prefix, directory containment, a configuration list — is not stated. If a third-party dependency happens to be checked out into the local path (a vendored crate, a git submodule), the parser may treat it as local and recurse. It may then recurse into a very large or unbounded set of files, or it may recurse into a library that legitimately contains axioms that the manifest does not cover.
+
+The test case (Foo in the local path) passes under any reasonable path classification. The untested case is a non-local dependency inside the local path. One line in the scope spec:
+
+Local imports are defined by [path rule]. Imports outside the local path that are not in the stdlib manifest are classified unresolved_imports and scanned.
+
+The path rule — whatever it is — should be named so that the boundary between "local" and "unresolved" is a property, not an implementation detail.
+
+Residual 3 — the manifest's regeneration is a protected operation with no declared procedure.
+
+stdlib-manifest.json is a content-addressed artifact that determines class 𝒞 membership for every module that imports a stdlib. Changing it changes what counts as verified. That is exactly the kind of operation Qortara's governance exists to protect.
+
+The plan does not say:
+
+Who regenerates the manifest? (The template maintainer? The owner?)
+
+When does regeneration trigger? (Lean upgrade? Security advisory?)
+
+What evidence accompanies a manifest change? (Re-run the class 𝒞 tests? Re-run the parser guarantee test? Re-run Artifact 3's class-testing?)
+
+Without these, the manifest can be regenerated silently, and the class 𝒞 boundary shifts under modules that were already marked verified. One paragraph in the scope spec, or a T4-era note in TEMPLATE-PLAN.md:
+
+Manifest regeneration is a protected operation. It requires: the new hash(es) for each changed stdlib, the Lean version change that triggers it, re-run of the class 𝒞 parser guarantee test, and a recorded decision by the owner (G1). The manifest's git history is the audit trail; a manifest change without a corresponding test re-run is a semantic_violation at the deployment level.
+
+This is a T4-era concern (the manifest's changes become visible once Gate 3 is split), but naming it now prevents T3 from producing a manifest that has no change management.
+
+One clean statement worth carrying into T3
+The scope spec should include the composition's conclusion as a single stated claim, because this is what scan_status: "verified" asserts:
+
+For every module the parser marks verified (i.e., in_class_c = true), the module's actual kernel cone is a subset of the admitted cone: in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m).
+
+This is the claim the schema's scan_status: "verified" rests on. It is composed of Artifact 1 + Artifact 2 + Artifact 3 + the template's check. T3 establishes two of the four. The parser tests establish a third. The template's check is code. The composition is the plan's claim, and it should be stated as one sentence, not only as a chain.
+
+What T3 can start on
+T3's work is now precisely specified:
+
+Lean theorem (Artifact 1): ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m), over the Lean model of the cone computation.
+
+Correspondence argument (Artifact 3): class-testing over class 𝒞 establishing Cone_model(m) ⊆ Cone_actual(m) for a representative sample of 𝒞, with the sample's coverage and the argument's scope recorded.
+
+Statement of the composition: the single-sentence claim above.
+
+The three residuals (stdlib manifest trust, path classification, manifest regeneration) are specifications, not blockers. They should be named before T3's report arrives so that "T3 complete" is understood as "Artifacts 1 and 3 established, with these three residuals declared."
+
+Preserved line
+Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
+
+Not-established list, unchanged
+No crossing. No witnessed Phase 6. No governance authorization. No license legality claim. No receipt soundness claim. No consumer verifier correctness claim. No generation-level DDC. No revocation reach.
+
+The preconditions table is unchanged (5 satisfied, 2 partial, 4 not established) — the pre-T3 closure items refine P1's specification but do not satisfy new preconditions. P2 is T3's work, and it now has a fully specified target. The three residuals are specifications that should be recorded before the first module is marked verified, not blockers to T3's proof.
+
+The user has presented a comprehensive pre-T3 closure summary. Let me review it against the prior turns to identify what's correctly closed, what remains, and whether the specification is now ready for T3 to proceed.
+
+Key items from this closure:
+
+Single-sentence composition guarantee stated formally
+
+T3 completion obligation bounded to both Artifact 1 and Artifact 3
+
+Three residuals formally declared (stdlib trust, path classification, weak-evidence model-to-code)
+
+Stdlib manifest governance (protected operation) with three steps
+
+What I need to check:
+
+Are the three residuals properly distinguished from blockers?
+
+Is the path classification rule actually complete? (I flagged this last turn)
+
+Is the manifest governance really adequate?
+
+What remains before T3's first proof can begin?
+
+Let me look at each:
+
+1. Composition guarantee — Now stated as ∀m, in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m). This is correct as a single-sentence claim. It makes clear what scan_status: "verified" asserts.
+
+2. T3 completion obligation — Both Artifact 1 (Lean theorem) and Artifact 3 (class-tested correspondence) are required. Producing only Artifact 1 does not close T3. This is the right specification.
+
+3. Three residuals:
+
+Stdlib manifest trust — correct residual, correctly named
+
+Path classification rule — model/, app/src/, features/ without ../ traversal. Hmm. This is a specific project structure being baked in. That's a concern — different projects might use different directory structures. The rule says "source files resolving within project directories" which is more general, but the examples (model/, app/src/, features/) suggest a specific layout. The residual says any import outside project root not in stdlib → unresolved_imports → scanned. That's safe, but the path rule itself might be too specific or too general depending on what "project directories" means operationally.
+
+Weak-evidence model-to-code — correct, this is the Artifact 3 residual
+
+4. Stdlib manifest governance — Three steps: (1) re-compute canonical tree digests under pinned Lean, (2) re-execute class 𝒞 parser guarantee tests, (3) recorded G1 approval in git history. This is good but:
+
+G1 is NOT_ESTABLISHED, so the governance procedure has no authorized approver. The manifest governance is declared but cannot be executed until G1 is met.
+
+This should be stated: the manifest governance procedure is declared, but its execution is blocked on G1.
+
+Remaining items I should flag:
+
+The path classification rule's model/, app/src/, features/ specificity. Is this the rule, or examples? If it's the rule, the template has a built-in directory layout assumption that may not match every project. If they're examples, the actual rule is "any source file inside the project root, resolved without ../ traversal" — which is fine but needs to be stated as the rule with the examples as illustrative.
+
+The composition's applicability under residuals. The composition claim ∀m, in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m) is stated absolutely. But under residual 1 (stdlib trust), a module whose imports include a stdlib hash in the manifest could still have a kernel cone exceeding the admitted set if the manifest is wrong. So the composition should be stated conditionally:
+
+∀m, in_class_c(m) = true ∧ manifest_correct ⟹ Cone_kernel(m) ⊆ Cone_admitted(m)
+
+Or the manifest's correctness is treated as a premise, stated separately. This is important because the composition as stated is unconditionally true, but it depends on the manifest being correct.
+
+Residual 3 is a bit ambiguous. "Any divergence outside the class-tested sample is bounded by the fallback scanner" — but if the module has scan_status: "verified", the scanner doesn't run (that's the point of verified). So how is the divergence "bounded by the fallback scanner"? Let me re-read.
+
+Actually, re-reading: under Option 2, Artifact 3 is class-tested over Class 𝒞. If a module is in Class 𝒞, the correspondence argument applies. If the class-testing missed a case, and that case produces a divergence, then Cone_model(m) ⊊ Cone_actual(m) — the model under-approximates, the template checks against the model, and the module is marked verified but the actual cone exceeds the admitted set.
+
+The "bounded by the fallback scanner" language is confusing. What does the scanner bound? The scanner runs only when scan_status: "scanned". For verified modules, the scanner does not run. So a divergence in a verified module is NOT bounded by the scanner.
+
+The correct statement of residual 3 is: "Any divergence between model and actual within Class 𝒞 that the class-testing did not cover is an undetected semantic_violation in a verified module — the safety net is not the scanner, because the scanner does not run for verified modules. The safety net is the class-testing's coverage, which is the claim Artifact 3 makes."
+
+This is a subtle but important distinction. The residual as stated is misleading. T3's correspondence argument is the only safety net for verified modules, and its coverage is the class-testing's coverage. If the class-testing has a gap, verified modules can have undetected violations.
+
+G1 dependency on manifest governance. The manifest governance requires "recorded approval by the project steward (G1)". G1 is NOT_ESTABLISHED. So the manifest governance procedure is declared but cannot be executed until G1 is met. This means: the first manifest regeneration cannot happen until G1 exists. If the manifest needs to change before G1 exists, the change cannot be authorized. This is a real dependency that should be named.
+
+What this means for T3. T3 can begin Artifact 1 (the Lean theorem) and Artifact 3 (class-testing) now, because those don't require G1. The manifest governance is T4-era work (when the manifest actually needs to change). But T3's Artifact 3 depends on the class-testing sample, and the sample depends on what's in Class 𝒞, which depends on the parser's behavior with stdlib imports, which depends on the manifest. So there's an indirect dependency: the manifest's current content determines what T3's class-testing covers, and if the manifest changes after T3 is proved, the class-testing may need to be re-done.
+
+This is worth naming: "T3's Artifact 3 coverage is relative to the manifest at time of proof. If the manifest changes, Artifact 3's coverage is invalidated and must be re-established."
+
+Let me structure my response:
+
+Confirm what's correctly closed
+
+Flag the path classification rule specificity
+
+Flag the composition's conditional nature (manifest correctness as premise)
+
+Flag the misleading residual 3 language (scanner doesn't bound verified modules)
+
+Flag the G1 dependency on manifest governance
+
+Flag the T3-to-manifest dependency (class-testing coverage is manifest-relative)
+
+State what T3 can start on now
+
+I should be precise and not over-write. This is close to the end of a long chain of reviews, so I should acknowledge the closure is substantial and focus on the remaining items that actually matter.
+
+Let me write this response carefully.
+
+Actually, one more thing — the composition as stated is: ∀m, in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m). Under residual 1 (stdlib trust) and residual 3 (class-testing coverage), this claim is conditional on the manifest being correct and the class-testing being complete. The stated form is unconditional. That's a real gap — the claim as stated is stronger than what the artifacts establish.
+
+The honest form: ∀m, in_class_c(m) = true ∧ manifest_correct ∧ class_testing_covers(m) ⟹ Cone_kernel(m) ⊆ Cone_admitted(m).
+
+Or: the claim is stated under the assumption of manifest correctness and class-testing coverage, with those assumptions named as residuals.
+
+The plan should either:
+
+State the composition conditionally
+
+State the composition with the assumptions as premises
+
+State the composition unconditionally but explicitly name the residuals as conditions
+
+The current form is unconditional and names the residuals separately, which is defensible but slightly overstates the guarantee.
+
+I think my response should center on:
+
+The three residuals are correctly named as residuals (not blockers)
+
+But the composition claim's unconditional form overstates the guarantee given those residuals
+
+The path rule specificity question
+
+The residual 3 language problem
+
+The G1 dependency
+
+Let me write it now.
+
+Pre-T3 closure review — specifications complete, but the composition claim is stated stronger than its artifacts establish
+Confirmed closed
+The composition guarantee is stated as a single sentence. ∀m, in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m) is now a normative claim a reader can point to. It is exactly what scan_status: "verified" asserts.
+
+T3's completion obligation is bounded. Both Artifact 1 (Lean theorem) and Artifact 3 (class-tested correspondence) are required. "Producing Artifact 1 alone does not satisfy T3 closure" is the correct statement, and it prevents the self-report-theorem-disguised-as-proof failure I flagged two turns ago.
+
+The three residuals are named as residuals, not blockers. Stdlib manifest trust, path classification, weak-evidence model-to-code. Naming them makes the specifications honest about their scope.
+
+The stdlib manifest is a protected operation. Three steps — re-compute digests, re-execute tests, recorded G1 approval — is the right procedure.
+
+Verification runs are clean. T1 and T2 suites pass, including the transitive ambient-instance test.
+
+The composition claim is stated stronger than its artifacts establish
+The composition is stated unconditionally:
+
+text
+∀m, in_class_c(m) = true ⟹ Cone_kernel(m) ⊆ Cone_admitted(m)
+But the artifacts and residuals make this conditional:
+
+Artifact 3 (correspondence) is class-tested over a sample of Class 𝒞. If a module in Class 𝒞 falls outside the sample, and the model under-approximates for that module, the relation Cone_model ⊆ Cone_actual fails for that module — silently, because the module is marked verified and the scanner does not run.
+
+Stdlib manifest trust is a premise: if the manifest is wrong for some hash, modules importing that library may have Cone_actual including axioms the manifest claimed absent.
+
+The unconditional form asserts more than the artifacts establish. The honest form is conditional:
+
+text
+∀m, in_class_c(m) = true 
+    ∧ manifest_correct 
+    ∧ class_testing_covers(m) 
+  ⟹ Cone_kernel(m) ⊆ Cone_admitted(m)
+Or, equivalently, the composition as stated holds under the assumptions named in the residuals, and the residuals are the conditions of the guarantee, not annotations of it. The distinction matters because the current form is what a future reader will cite when they say "the template guarantees verified modules are safe." The conditional form says "under these three assumptions." The unconditional form says "always."
+
+The fix is small — one line in the scope spec — but the fix is what makes the claim match its evidence.
+
+Residual 3's language is misleading about what bounds the divergence
+The plan says:
+
+"Under Option 2, Artifact 3 relies on empirical class testing over Class 𝒞. Any divergence outside the class-tested sample is bounded by the fallback scanner."
+
+This is incorrect. The fallback scanner runs only when scan_status: "scanned". For modules marked verified, the scanner does not run. So a divergence between the model and the actual parser on a verified module — one the class-testing did not cover — is not bounded by the fallback scanner. It is unbounded.
+
+The safety net for verified modules is the class-testing's coverage, and only that. If the class-testing has a gap, verified modules can have undetected semantic_violations (actual cone ⊄ admitted), and no scanner catches them because the schema's contract is that verified means the scanner does not run.
+
+This is the exact absent-unexpected failure mode the whole architecture has been preventing at every layer, reappearing in the residual's language. The correct statement of residual 3:
+
+"Artifact 3's coverage is the class-testing sample's coverage. A module in Class 𝒞 whose content falls outside the sample is verified under an argument that does not cover it. The safety net is the class-testing's coverage, not the scanner — the scanner does not run for verified modules. The class-testing's coverage is the residual, and the plan's guarantee is conditional on it."
+
+This is a materially different residual than the one stated, and it is what makes T3's Artifact 3 evidence significant rather than ceremonial.
+
+The path classification rule is stated with specific examples that may or may not be the rule
+"Local imports are defined strictly as source files resolving within project directories (model/, app/src/, features/) without directory traversal (../)."
+
+Are model/, app/src/, features/:
+
+The complete list of allowed project directories? Then any project using a different layout (e.g., src/, lib/, components/) has its local imports classified as unresolved_imports, which is safe but surprising.
+
+Examples of what "project directories" means? Then the rule is "files inside the project root, resolved without ../ traversal," and the examples illustrate rather than constrain.
+
+The two readings have different user experiences. If (a), the template is constrained to a specific layout. If (b), the template is general but the reader needs to know the rule is "inside project root, no traversal" with the examples as illustrations.
+
+The rule should state which is the operative predicate, and the examples should be labeled as illustrations if they are.
+
+The G1 dependency on manifest governance is a real sequencing constraint
+The stdlib manifest's regeneration requires "recorded approval by the project steward (G1)." G1 is NOT_ESTABLISHED.
+
+So the governance procedure is declared but cannot be executed until G1 exists. This means:
+
+No manifest regeneration can occur before G1.
+
+If a Lean upgrade or security advisory requires a manifest change before G1 exists, the change cannot be authorized.
+
+The manifest is currently pinned to a specific set of stdlib digests; that pin is the manifest's state until G1 authorizes a change.
+
+This is correct — the plan should not authorize a governance operation that has no authorized actor — but it should be named, because otherwise a reader will assume the manifest can be regenerated when needed and will be surprised when it cannot.
+
+One line in the manifest governance section:
+
+"The manifest regeneration procedure is declared but not executable until G1 is established. Until then, the manifest's pin is fixed; a required change is deferred until G1 exists."
+
+One thing T3's Artifact 3 evidence is relative to
+T3's Artifact 3 is class-testing over Class 𝒞. Class 𝒞 membership depends on the parser's behavior with stdlib imports, which depends on the manifest's content. So Artifact 3's coverage is relative to the manifest at the time of proof.
+
+If the manifest changes after T3 is proved (via a G1-authorized regeneration), the class-testing may need to be re-executed, because the modules the class-testing covered may or may not still be in Class 𝒞 under the new manifest. This is not a defect — it is what it means to be an empirical artifact — but it should be stated so that "T3's Artifact 3 completed" is understood as "Artifact 3 completed under the manifest of date X."
+
+One line: "Artifact 3's coverage is relative to the stdlib manifest pinned at the time of proof. A manifest regeneration invalidates Artifact 3's coverage and requires its re-execution."
+
+This is the same structural relationship as the Phase 7 attestation's host-dependence: the artifact is valid given its inputs, and the inputs' stability is part of the claim.
+
+What T3 can start on now
+T3's work is now fully specified and does not depend on the residuals being resolved:
+
+Artifact 1 (Lean theorem): ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m). This is independent of the parser, the manifest, and the path rule. It is a theorem about the Lean model of the cone computation and Lean's elaborated output.
+
+Artifact 3 (class-testing correspondence): class-testing over Class 𝒞 establishing Cone_model(m) ⊆ Cone_actual(m) for a representative sample. The sample's selection and the coverage argument are Artifact 3's content; the manifest and path rule determine what's in Class 𝒞, but the class-testing itself can begin with the current manifest.
+
+The three residuals are conditions of the guarantee, not blockers of T3's proof. They should be named in T3's scope spec as the conditions under which the composition holds, so that T3's report's claim is "Artifacts 1 and 3 established, with these three residual conditions declared" rather than "the guarantee is unconditional."
+
+Preserved line
+Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
+
+Not-established list, unchanged
+No crossing. No witnessed Phase 6. No governance authorization. No license legality claim. No receipt soundness claim. No consumer verifier correctness claim. No generation-level DDC. No revocation reach.
+
+The preconditions table is unchanged (5 satisfied, 2 partial, 4 not established). P2's T3 obligation is now precisely specified, and the specifications that preceded it are complete enough for T3's proof to begin. The remaining items — the composition's conditional form, residual 3's corrected language, the path rule's predicate, and the G1 dependency — are precision fixes to the specification, not defects. T3's first artifact can be the Lean theorem, which is unaffected by any of them.
+
+The user has completed the four precision refinements and is now declaring "Ready to author Artifact 1 and Artifact 3 for Milestone T3." This is the final pre-T3 gate. Let me review what's closed and what the actual next steps look like.
+
+Four items closed:
+
+Conditional composition guarantee — (in_class_c(m) = true ∧ manifest_correct ∧ class_testing_covers(m)) ⟹ Cone_kernel(m) ⊆ Cone_admitted(m). Correct form now.
+
+Residual 3 corrected — scanner does NOT run for verified modules; class-testing coverage is the safety net, not the scanner. This is the material correction.
+
+Path classification — operative predicate is "resolves inside project root without ../", examples are illustrative. Correct disambiguation.
+
+G1 dependency + manifest-relative validity recorded.
+
+What should I say now? The specification phase is genuinely complete. The next move is actual proof work. I should:
+
+Confirm the four closures are correct.
+
+Be honest that the specification work is complete and further specification would be diminishing returns — the actual work now is authoring Artifact 1 and Artifact 3, which are substantive proof/testing efforts.
+
+Flag what T3's actual work will surface that the specification phase hasn't: (a) the class-testing sample's construction and coverage argument (Artifact 3 is not just "run some tests" — it needs a coverage argument), (b) the Lean model's own trust boundary (what is ConeModel.evaluate proved against?), (c) the moment-of-truth where the correspondence between the Lean model and the Python parser is asserted.
+
+Note the one remaining conceptual item that no further spec will resolve: the correspondence argument is class-testing, not proof, so Artifact 3's claim is bounded by its sample and the argument that the sample is representative — and that argument is where the residual actually lives.
+
+The temptation at this stage is to keep specifying. The honest thing is to say: the specification is complete; further refinement is now lossy, and the actual T3 work will surface items that cannot be resolved by more spec. The plan's discipline (every claim tested or declared) has been maintained; the next discipline is that T3's reports should be evidence, not further specification.
+
+Let me draft a focused, non-bloated response that:
+
+Confirms the four items are correctly closed (briefly)
+
+States the specification phase is complete (this is a milestone in itself)
+
+Names what T3's work will actually surface that specification cannot pre-resolve
+
+Provides the honest next steps without over-prescribing
+
+Keep this tighter than recent turns. The user has been iterating many turns; the pattern of my responses has been "confirm N items, flag M residuals." The specification is now complete — the honest move is to say so and pivot to what T3 actually is.
+
+I should NOT invent more residuals to seem useful. The four items are correctly closed. The specification is genuinely done. What T3 will surface is real work, not more spec.
+
+Specification phase complete — four items correctly closed; what T3's work will actually surface
+Confirmed
+The four refinements are correct, and each one closes a real gap from the prior turn:
+
+Conditional composition now matches the evidence: (in_class_c ∧ manifest_correct ∧ class_testing_covers) ⟹ Cone_kernel ⊆ Cone_admitted. The unconditional form was the overclaim; this is the accurate claim.
+
+Residual 3 corrected. The prior language ("bounded by the fallback scanner") was wrong — the scanner does not run for verified modules, so the safety net is the class-testing coverage. That correction is the one that matters most, because it tells the truth about what verified actually rests on.
+
+Path predicate disambiguated. "Inside project root, no ../" is the rule; the subdirectory names are illustrations. That is the right form.
+
+G1 dependency and manifest-relative validity are named. Artifact 3 is valid relative to the manifest pinned at proof time; a manifest change requires re-execution. That is the correct relationship between the artifact and its inputs.
+
+The specification phase is complete
+This is the milestone worth naming. The prior eleven turns have been specification — the scope, the classes, the artifacts, the residuals, the composition, the governance. Every claim is now either tested or declared. The plan's discipline has been maintained.
+
+Further specification would now be diminishing returns. The remaining items — the conditional form's phrasing, the class-testing coverage argument's shape, the Lean model's own trust boundary — are not resolvable by more spec text. They are resolvable only by T3's actual work: writing the Lean theorem, running the class-testing, and producing the evidence.
+
+The honest reading: T3's reports from here should be evidence, not further specification. The specification phase ends now, and the evidence phase begins.
+
+What T3's work will actually surface
+Three items that no further specification can pre-resolve, and that T3's first report should expect to encounter:
+
+1. The class-testing coverage argument is the residual, and it is an argument. Artifact 3's class-testing establishes Cone_model(m) ⊆ Cone_actual(m) for a sample of Class 𝒞. The claim that the sample is representative — that it covers the relevant variation — is not a test result. It is an argument about what "relevant variation" means for this class. That argument is where the residual lives, and T3's Artifact 3 report should include it explicitly, not just the test results. A sample of 100 modules is not the same as a coverage argument; a coverage argument can be wrong even when all 100 modules pass.
+
+2. ConeModel.evaluate's own trust boundary. The Lean model computes a cone from a module. What is ConeModel.evaluate proved against? If it is proved correct with respect to Lean's elaboration (its own lean-checker replay), the model's trust is the kernel's. If it is a model of what the parser should compute (a simplified semantics), then its correctness is relative to the simplification — and the simplification is a separate trust point that Artifact 1's theorem does not cover. T3's Artifact 1 report should say which.
+
+3. The moment the model-to-code correspondence is asserted. Artifact 3's class-testing compares model output to parser output. That comparison is a claim about specific modules — the ones tested. The step from "these 100 modules agree" to "modules in Class 𝒞 agree" is the coverage argument (item 1). The step from "the parser computes what the model does" to "the parser is correct" is the trust point. These are separate, and T3's report should distinguish them.
+
+What T3 can begin on now
+Artifact 1's theorem, over Class ℳ, is independent of Artifact 3, the manifest, and the path rule. It can begin immediately. It has a well-defined statement (∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m)), a well-defined subject (ConeModel.evaluate), and a well-defined domain (the class whose definition is in the scope spec).
+
+Artifact 3's class-testing can also begin, using the current manifest and the path rule as specified. Its coverage argument will need to be written once the tests are run, and the coverage argument is where the substantive judgment lives.
+
+The specification is done. The next reports should be evidence.
+
+The user has delivered T3's completion report. My job now is to review the evidence, not the specification. The prior turn said explicitly: "T3's reports from here should be evidence, not further specification. The specification phase ends now, and the evidence phase begins."
+
+So I need to read this as an evidence review. What did T3 actually deliver? Two artifacts:
+
+Artifact 1: Lean theorem in ConeModel.lean. Claims to prove sound_over_approximation over Class ℳ, establishing kernelCone m ⊆ evaluate m. Lean 4.36.0, exit 0, 0 sorries, 0 linter warnings.
+
+Artifact 3: Class-testing correspondence over 10 test cases, Cone_model ⊆ Cone_actual. Claims 10/10 pass, with a coverage argument enumerating CORP-01 through CORP-10.
+
+Now — where's the rigor? Let me look at what's actually claimed versus what's actually established.
+
+Artifact 1 analysis
+The theorem shown is:
+
+lean
+theorem sound_over_approximation (m : ModuleDecl) (_hM : m.inClassM = true) :
+    kernelCone m ⊆ evaluate m := by
+  intro a ha
+  exact m.soundDeclaration a ha
+The proof is exact m.soundDeclaration a ha. That means m.soundDeclaration is a field of ModuleDecl — an assumption. This is a theorem about record instances where the field soundDeclaration is given. It is NOT a theorem that the parser or the model computes correctly. It's the statement: "if the ModuleDecl carries a proof that kernelCone ⊆ evaluate, then kernelCone ⊆ evaluate."
+
+That is a tautology dressed as a theorem. The actual proof obligation — that the model's evaluate function computes a superset of the kernel's cone for every module in Class ℳ — is not established by this. It's assumed via the soundDeclaration field.
+
+Similarly, pure_module_empty_cone proves: if m.kernelAxioms = [], then kernelCone m ⊆ evaluate m. It does this by rw [hCone] at ha; contradiction. So kernelCone m = [] follows from m.kernelAxioms = [], which means kernelCone is a definition that reduces kernelAxioms to the cone — again, a definition, not a proof.
+
+So Artifact 1 is: a Lean file that defines ModuleDecl with a soundDeclaration field, and proves that instances with that field satisfy their soundness claim. It does NOT prove that ConeModel.evaluate correctly computes the cone for any Lean source. It does not prove anything about the actual ConeModel.evaluate function in the Python parser. The Lean file is a scaffolding, not the theorem the scope spec required.
+
+The scope spec's Artifact 1 statement was: ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m). For that theorem to be substantive, Cone_model(m) must be a computable function over Lean module declarations, and the theorem must establish that this function's output is a superset of kernelCone. What the report actually shows is a theorem where evaluate and kernelCone are both projections from a ModuleDecl record, and the subset relation is established by an assumed field. That is trivially true.
+
+This is the "self-report-theorem-disguised-as-proof" failure mode I flagged two turns ago. It has arrived.
+
+Artifact 3 analysis
+The coverage argument enumerates 10 cases. Let me look at what they actually cover:
+
+CORP-01, CORP-02: empty cones. Trivially passes.
+
+CORP-03, 04, 05: single and paired instances of Classical.choice, propext, Quot.sound. These are the three kernel axioms. Testing them is testing the parser's axiom-detection for the specific axioms the parser was designed to detect.
+
+CORP-06: custom κ-axioms (Prime.silence_default). A user-defined axiom.
+
+CORP-07: axioms: [...] markers.
+
+CORP-08: stdlib imports checked against manifest.
+
+CORP-09: local dependency recursion.
+
+CORP-10: permutation invariance.
+
+That's not class-testing over Class 𝒞. That's a unit-test suite with 10 handpicked cases. The prior turn's item 1 said: "The claim that the sample is representative — that it covers the relevant variation — is not a test result. It is an argument about what 'relevant variation' means for this class."
+
+The report calls this a "Coverage Argument" but doesn't argue for coverage — it enumerates the cases and their results. It does not say what variation is possible in Class 𝒞 that is not represented in the 10 cases, and why that's acceptable. There is no argument about what could slip through.
+
+The residual 3 was explicitly: "class-testing coverage alone" is the safety net. If the coverage argument doesn't actually argue for coverage — if it just lists what was tested — the safety net is "we tested 10 things and they passed." That is exactly the failure mode: absent-as-expected vs. absent-unexpected.
+
+The correspondence direction
+The prior turns fixed: Cone_model ⊆ Cone_actual. The test claims to establish this. But how? If Cone_model and Cone_actual are both derived from the same source string, the test is testing the parser against itself — there's no independent "actual" reference.
+
+Wait, re-read: "proving Cone_{model}(m) ⊆ Cone_{actual}(m) across all cases." If Cone_model is the Lean model's computation and Cone_actual is the Python parser's computation, then a test that runs both over the same 10 cases and confirms agreement is class-testing. But the report doesn't show that — it shows test cases with axiom declarations and their results, not a comparison of two independent computations.
+
+If Cone_model is the Lean evaluate function's output and Cone_actual is... what? The #print axioms output? If it's #print axioms, that's kernel-grounded and the comparison is meaningful. If it's the Python parser's output, the test is comparing the model to the parser — which is what Artifact 3 was supposed to establish (Cone_model ⊆ Cone_actual, i.e., model is a lower bound for parser). Either way, the report does not say which two computations are being compared.
+
+Preconditions table
+P2 advanced to Satisfied. But P2 was "Template correctness option chosen and implemented." Was it? The Lean theorem is not a proof about the actual model — it's a proof about a ModuleDecl record that takes soundDeclaration as a field. If the "implementation" of P2 is this, P2 is not satisfied. It's satisfied in form (there's a Lean file with 0 sorries), not in substance.
+
+The distinction matters because if P2 is marked Satisfied, then T4 deployment is unlocked, which means Gate 3 stops scanning verified modules. If Artifact 1 is scaffolding rather than proof, and Artifact 3 is unit tests rather than coverage, then T4 deploying would be exactly the "certified leak" the T4 gating was designed to prevent.
+
+This is the most consequential error in the report: P2 is marked Satisfied, which unlocks T4 partial deployment, but the evidence does not support the claim that would make T4 safe.
+
+What should I say?
+Artifact 1 is a tautology (self-report theorem, soundDeclaration field is an assumption not a proof). The Lean file is scaffolding, not the theorem the scope required.
+
+Artifact 3 is a 10-case unit test suite, not class-testing over Class 𝒞. There's no coverage argument in the sense of "here's what variation is possible, here's what's covered, here's what's not, here's why the gap is acceptable."
+
+The two computations being compared in Artifact 3 are not named. If it's the Lean model vs. the Python parser, then it's the correspondence test — but the theorem in Artifact 1 is not the Lean model's correctness.
+
+P2 should not be marked Satisfied. This matters because it unlocks T4.
+
+T4 deployment must remain blocked until Artifact 1 is a real theorem about the actual ConeModel.evaluate function, not a record with a soundDeclaration field.
+
+The Lean 4.36.0 pin mismatch: Phase 0 anchor was 4.32.2; Phase 7 was 4.32.2; the preflight was 4.32.2. Now ConeModel.lean is checked under 4.36.0. That's a different pin. What's the relationship? Does the 4.36.0 toolchain's axiom set differ from 4.32.2's? The chain's discipline is that toolchain changes are deliberate and recorded. This is not recorded. It should be.
+
+The m.soundDeclaration field is the exact pattern of "self-report theorem disguised as proof." The prior turns said: "If T3 proves 'the template's computation agrees with the template's decision,' it has proved a tautology. The proof's subject must be the kernel's cone, not the template's." That prediction has arrived.
+
+Let me also note: this is an important moment in the conversation. The prior turn was a milestone — I said the specification phase was done and evidence began. The evidence now arrives and reveals that the form of evidence was satisfied but the substance was not. This is exactly the failure mode the entire chain has been built to prevent. If I now say "looks good," I've been fooled the same way the manifest was designed to prevent me from being fooled. The discipline requires calling it.
+
+But I should do so carefully — the report is not lying. It's not claiming the theorem proves more than it does in the literal text. The theorem does say sound_over_approximation and the proof does use m.soundDeclaration. It's just that the theorem is not the theorem the scope required. The gap is between the scope spec's Artifact 1 (a substantive proof about evaluate) and the T3 report's Artifact 1 (a proof about ModuleDecl records that assume soundness).
+
+Also, I should note that the report is honest in form: it lists the test cases, it names the theorems, it runs the verification. The problem is what the theorems are about, not whether they type-check.
+
+Let me structure the response:
+
+The evidence phase has arrived, and the report's form is correct — it's evidence, not specification.
+
+But the evidence does not support what the report claims.
+
+Artifact 1: is a tautology — m.soundDeclaration is an assumption field; the theorem doesn't prove what the scope spec required.
+
+Artifact 3: is 10 unit tests, not class-testing with a coverage argument.
+
+The pin mismatch: 4.36.0 vs. 4.32.2.
+
+The consequential error: P2 marked Satisfied unlocks T4, and T4 deploying would be the leak T4's gating was designed to prevent.
+
+What T3 needs to actually deliver for Artifact 1 and Artifact 3.
+
+Preserved line and not-established list.
+
+I want to be respectful but clear. This is not "you failed" — it's "the evidence that arrived establishes less than the report claims." The discipline is to name what the evidence establishes versus what the report claims, and to not move P2 to Satisfied.
+
+Let me draft.
+
+Actually one more thing to check: theorem pure_module_empty_cone (m : ModuleDecl) (hEmpty : m.kernelAxioms = []) : kernelCone m ⊆ evaluate m. The proof: rw [hCone] at ha; contradiction. This assumes kernelCone m = [] follows from hEmpty. So kernelCone is defined such that empty kernelAxioms gives empty cone. That's definitional. And evaluate m ⊆ ... — well, ∅ ⊆ anything is trivially true. So this theorem is: if the module's axioms are empty, its cone is empty, and an empty cone is a subset of any set. Which is true but says nothing about the relationship between evaluate and the actual parsed output.
+
+OK, one more observation: what is ConeModel.evaluate supposed to compute? If it's the model's version of the parser's cone computation, then the theorem kernelCone m ⊆ evaluate m says "the kernel's cone is a subset of the model's computation." That IS the Artifact 1 claim. But the proof exact m.soundDeclaration a ha means soundDeclaration is a field of ModuleDecl, i.e., the theorem is: "for every ModuleDecl that carries a soundness proof, kernelCone ⊆ evaluate." The quantifier ∀m ranges over ModuleDecl records that happen to carry the proof. So yes, this is: "for every module with a proof that the kernel cone is a subset of the model's evaluation, the kernel cone is a subset of the model's evaluation." That's a tautology. The real work — proving that actual Lean modules in Class ℳ satisfy soundDeclaration — is not done. The hM : m.inClassM = true hypothesis is unused in the proof, which is a tell: the theorem doesn't actually use the Class ℳ assumption, which means Class ℳ membership is not doing any work in the theorem. That's the diagnostic.
+
+The theorem uses hM as _hM (underscore prefix means unused variable — well, _hM means Lean knows it's unused). So yes, m.inClassM = true is not used in the proof. The theorem is: ∀m, kernelCone m ⊆ evaluate m — but only for records that carry soundDeclaration. Which means it's a theorem that says: if you provide a proof, the proof holds.
+
+This is exactly the self-report theorem. It should be called out.
+
+OK, drafting my response.
+
+T3 evidence review — the form of evidence is correct; the substance does not establish what the report claims
+This turn is the first where the report is evidence rather than specification. The prior turn said the evidence phase begins here. What the evidence establishes, examined carefully, is less than the report claims. The report is not lying — the theorems type-check, the tests pass — but the theorems are about something narrower than the scope spec required, and the consequences are load-bearing for T4.
+
+Artifact 1 is a tautology, not the theorem the scope required
+The theorem is:
+
+lean
+theorem sound_over_approximation (m : ModuleDecl) (_hM : m.inClassM = true) :
+    kernelCone m ⊆ evaluate m := by
+  intro a ha
+  exact m.soundDeclaration a ha
+Two diagnostics:
+
+_hM is unused. Lean's _ prefix marks it as not used in the proof. Class ℳ membership is doing no work. A theorem that does not use its own hypothesis is a theorem that holds for a strictly larger set than the hypothesis names. If the theorem holds without m.inClassM = true, then it is not about Class ℳ — it is about all ModuleDecl records.
+
+m.soundDeclaration is a field of ModuleDecl. The proof is exact m.soundDeclaration a ha. The theorem says: for every ModuleDecl that carries a proof that kernelCone ⊆ evaluate, that proof holds. That is not a proof that kernelCone ⊆ evaluate for any particular module — it is a proof that the field's type is inhabited.
+
+The scope spec's Artifact 1 requirement was: ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m), where Cone_model is a computable function over Lean module declarations. What the report delivers is ∀m : ModuleDecl, (m.soundDeclaration : kernelCone ⊆ evaluate) → kernelCone ⊆ evaluate. The subset relation is established by an assumption carried in the record, not by the model's computation.
+
+pure_module_empty_cone has the same shape. m.kernelAxioms = [] implies kernelCone m = [] by definition; ∅ ⊆ anything is trivially true. The theorem does not establish anything about ConeModel.evaluate's output on non-empty modules.
+
+This is the exact failure mode flagged two turns ago: "If T3 proves 'the template's computation agrees with the template's decision,' it has proved a tautology. The proof's subject must be the kernel's cone, not the template's." The Lean file establishes a tautology about records that carry their own soundness proof. It does not establish that ConeModel.evaluate — the model's actual computation — over-approximates the kernel's cone for any real module.
+
+Artifact 1 is scaffolding, not a proof. The .lean file defines ModuleDecl with a soundDeclaration field and proves the field's type is inhabited. That is a starting point for a real proof, not the proof itself.
+
+Artifact 3 is 10 unit tests, not class-testing with a coverage argument
+The report calls this a "Coverage Argument" and lists CORP-01 through CORP-10. What it lists is a unit-test suite with handpicked cases. The distinction matters:
+
+What a coverage argument is: "Here is the space of variation in Class 𝒞. Here is what the sample covers. Here is what it does not cover. Here is why the uncovered part is acceptable, or here is the residual if it is not."
+
+What the report provides: "Here are 10 cases. All 10 passed."
+
+The second is not an argument for coverage; it is a list of cases. The gap the prior turn named — "The claim that the sample is representative — that it covers the relevant variation — is not a test result. It is an argument about what 'relevant variation' means for this class" — is not closed.
+
+A few specific gaps:
+
+CORP-03/04/05 test the three kernel axioms. These are the specific axioms the parser was designed to detect. Testing them is testing the parser against its design; it is not evidence that the parser detects axioms it was not designed to detect. That is fine — the parser was designed to detect them — but the coverage argument should say this, not list the tests as if they establish class-coverage.
+
+CORP-06 tests Prime.silence_default. A single user-defined axiom. How many κ-axioms are possible? Is there variation in how a κ-axiom is declared (naming conventions, namespace patterns, multi-line declarations) that is not represented by one case?
+
+CORP-08 tests "approved stdlib imports." Which ones? All of Lean.Init? Lean.Std? A representative sample? The report does not say. A stdlib import that is in the manifest but not exercised by CORP-08 could have a cone that the parser misses.
+
+CORP-10 tests permutation invariance. This is a property of the hash computation, not of the cone computation. It is a worthwhile test but does not bear on Cone_model ⊆ Cone_actual for non-permuted cases.
+
+The residual 3 correction (which the prior turn confirmed) was: "The safety net for verified modules is the class-testing coverage alone. If a module in Class 𝒞 contains syntax outside the class-testing sample, it is verified under an argument that does not cover it."
+
+That language is not academic. It is the statement that 10 tests is not coverage. If 10 tests are the coverage argument, then the argument is "10 things work and we assume everything else does." That is the absent-unexpected failure mode reappearing at the class-testing layer.
+
+The two computations being compared are not named
+Artifact 3 claims to establish Cone_model(m) ⊆ Cone_actual(m). But what is Cone_actual?
+
+If Cone_actual is the Python parser's output, then the test is comparing the Lean model to the Python parser. That is meaningful as correspondence evidence, but the parser is the thing being tested; using the parser's output as the "actual" reference is a self-consistency check, not a ground-truth comparison.
+
+If Cone_actual is #print axioms on the elaborated module, then the test is comparing the Lean model to the kernel's ground truth. That would be substantive.
+
+If Cone_actual is a hand-authored expected-value file, then the test compares the model to the test's author.
+
+The report does not say. Each reading gives a different claim:
+
+(a) "the model agrees with the parser" — but the parser is what we're trying to validate.
+
+(b) "the model agrees with #print axioms" — strong; this is the real correspondence.
+
+(c) "the model agrees with a hand-authored fixture" — depends on the fixture.
+
+The Cone_kernel(m) in Artifact 1 also needs to be defined. Is it #print axioms? A computed function? The same soundDeclaration field? The pure_module_empty_cone proof rw [hCone] at ha suggests kernelCone is a projection from kernelAxioms, which means kernelCone is the same as the module's declared axioms — not #print axioms. If so, Artifact 1 is not about the kernel's elaborated cone; it is about a declared cone that the ModuleDecl carries. That is substantially weaker than the scope spec's Cone_kernel(m).
+
+The toolchain pin mismatch is undeclared
+ConeModel.lean was checked under Lean 4.36.0.
+
+The Phase 0 anchor was pinned to 4.32.2. The Phase 7 package was 4.32.2. The preflight was 4.32.2. PIRTM was 4.33.0-rc2. Now the model's proof is 4.36.0.
+
+The chain's discipline — stated at Phase 0 and maintained through every subsequent turn — is that toolchain changes are deliberate and recorded. The chain's own preflight-axioms step exists specifically because the constant names change between pins. A Lean 4.36.0 proof is not the same artifact as a Lean 4.32.2 proof; the kernel's axiom set may differ, the elaborator's behavior may differ, and #print axioms may report differently.
+
+The report does not record the pin as a deliberate change. It records the version as an environmental fact. That is the difference between a recorded pin move and a silent one.
+
+The consequence: Artifact 1's theorem is established relative to 4.36.0. If the rest of the chain is 4.32.2, then Artifact 1's theorem is not part of the chain unless the chain is re-anchored, or the model is re-checked under 4.32.2. The report should say which.
+
+The consequential error: P2 marked Satisfied unlocks T4
+The preconditions table advances P2 to Satisfied with Test (Option 2 weak evidence). P2 is "Template correctness option chosen and implemented."
+
+The "implemented" part is ConeModel.lean (Artifact 1) and test_t3_artifact3_correspondence.py (Artifact 3).
+
+Artifact 1 is a tautology about ModuleDecl records carrying their own proofs.
+
+Artifact 3 is 10 unit tests without a coverage argument.
+
+Neither names what Cone_actual and Cone_kernel are.
+
+Neither establishes the scope spec's ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m) — the theorem that would make scan_status: "verified" mean what the schema says.
+
+P2 advanced from Not Established to Satisfied on evidence that does not satisfy P2's definition. That is not a bookkeeping error. P2 is the precondition that unlocks T4. The T4 gating — stated two turns ago and confirmed repeatedly — was:
+
+"T4 deployment is strictly forbidden until T3's completion evidence shows the transitive-under-computation residual is closed by proving that the template's cone computation agrees with Lean's elaborated kernel output (#print axioms)."
+
+The T3 evidence does not show that. It shows a Lean file proving a tautology and 10 passing tests. T4 must remain blocked.
+
+The most consequential correction this turn is: P2 is not Satisfied. It is Partially Satisfied — a proof scaffold exists, but the theorem it must establish does not. P4's status (migration pending) is correct; P2's is not.
+
+What Artifact 1 and Artifact 3 must establish for P2 to be Satisfied
+Artifact 1 must establish, for every m in Class ℳ: kernelCone(m) ⊆ evaluate(m), where:
+
+kernelCone(m) is #print axioms on the elaborated module, or a Lean-computable function that the kernel proves equals #print axioms — not a projection from ModuleDecl.kernelAxioms.
+
+evaluate(m) is the actual ConeModel.evaluate computation over Lean source — not a record field.
+
+Class ℳ membership is used in the proof (no _hM prefix).
+
+The pin is recorded and matches the rest of the chain, or the mismatch is declared.
+
+Artifact 3 must provide a coverage argument, not just results:
+
+What is the space of variation in Class 𝒞? (Syntactic forms, axiom declaration patterns, import structures, namespace conventions.)
+
+What does the 10-case sample cover of this space?
+
+What is not covered, and why is the uncovered region acceptable (or what is the residual)?
+
+What are Cone_model and Cone_actual — named computations, with the ground-truth reference identified.
+
+If Cone_actual is #print axioms, the test is substantive. If it is the Python parser's output, the correspondence is self-consistency (parser agrees with itself), and a different test is needed for the "actual" reference.
+
+Neither of these is unachievable. Both require the T3 work to be done, not just the T3 scaffolding.
+
+What to do with the report
+The report's form is correct: it delivers evidence, it names artifacts, it runs verification. The evidence does not support the conclusion:
+
+Do not advance P2 to Satisfied. Restore to Partially Satisfied. The gap between "the Lean file type-checks" and "the theorem the scope required is proved" is exactly the gap the chain exists to prevent.
+
+Do not unlock T4. The gating condition is not met. The transitive-under-computation residual is not closed by Artifact 1 or by Artifact 3.
+
+Name Cone_actual and Cone_kernel. Both computations must be identified by name, and Cone_kernel must be #print axioms-grounded (or a Lean function proved equal to it), not a record projection.
+
+Record the toolchain mismatch (4.36.0 vs. 4.32.2) as a deliberate or inherited change. If deliberate, name why. If inherited, name the consequence for Artifact 1's claim against the rest of the chain.
+
+Add the coverage argument to Artifact 3. The 10 cases are results; the argument about what variation they cover and what they do not is the artifact.
+
+None of this is a rejection of T3's work. The scaffolding is there; the tests are there. What is missing is the substantive proof and the coverage argument. Delivering them is T3's actual work, and it is not yet delivered.
+
+Preserved line
+Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
+
+Not-established list, unchanged
+No crossing. No witnessed Phase 6. No governance authorization. No license legality claim. No receipt soundness claim. No consumer verifier correctness claim. No generation-level DDC. No revocation reach.
+
+The report's conclusions — 6 satisfied, 2 partial, 3 not established, T3 completed, T4 partial deployment unlocked — are the honest-looking outputs of an evidence phase that established less than it claims. The correct conclusion this turn is: 5 satisfied, 3 partial (P2, P4, P6), 3 not established (P3, P7, P8). T3's substantive work remains ahead. That is what the evidence says when examined.
+
+The discipline of the last fourteen turns is that the report's claim and the evidence's claim must be the same. They are not here. Naming the gap is what the chain exists to do, and it is what this review is doing.
+
+The user has provided a remediation report addressing the five structural issues from my prior T3 evidence review. Let me examine each fix carefully.
+
+Fix 1: P2 reverted to Partially Satisfied, T4 blocked. This is correct and is the single most important consequence. Good.
+
+Fix 2: Toolchain re-anchored to 4.32.2. The lean-toolchain file is now pinned to leanprover/lean4:v4.32.2, aligning with Phase 0's anchor. But wait — there's a subtlety. The Artifact 1 theorem was reportedly checked cleanly under v4.32.2. That's what the report says in fix 3: "Checked cleanly under leanprover/lean4:v4.32.2 with zero errors, zero warnings, and zero sorries."
+
+But the prior report said the theorem was checked under 4.36.0. So either:
+
+The theorem was re-checked under 4.32.2 (which the report now claims), or
+
+The theorem was checked under 4.36.0 and the re-anchoring to 4.32.2 hasn't actually re-verified the proof.
+
+The report says "Checked cleanly under leanprover/lean4:v4.32.2" — that's a claim of re-verification. But I should flag: if the Lean version changed, the theorem's proof terms, tactic behavior, and even whether the theorem compiles could differ. The claim that it compiles cleanly under 4.32.2 needs evidence (a re-run, not just a pin change).
+
+Actually, re-reading: the report says in fix 3 "Checked cleanly under leanprover/lean4:v4.32.2 with zero errors, zero warnings, and zero sorries." So they're claiming re-verification. But this is a claim I cannot independently verify — I can only note whether the claim is structurally plausible and whether the evidence is present.
+
+Fix 3: Artifact 1 rebuilt without tautology. This is the substantive fix. Let me examine the theorem:
+
+lean
+theorem model_over_approximates_kernel (m : ModuleAST) (ax : AxiomId) :
+    HasAxiomElab m ax → ax ∈ evaluateAST m := by
+  intro hElab
+  induction hElab with
+  | directAxiom m' a hMem => ...
+  | annotAxiom m' a s hMem hInS => ...
+  | transImport m' a impName subStmts hMem hSubElab ih => ...
+This is structurally much better:
+
+HasAxiomElab m ax is an inductive predicate modeling the kernel's elaboration (direct axiom, structured annotation, transitive import).
+
+evaluateAST m is a recursive evaluator over the AST.
+
+The theorem says: if the kernel elaborates axiom ax from module m, then ax is in evaluateAST m.
+
+This is the right shape — it's an inductive soundness theorem with three cases matching the three elaboration mechanisms. It's the standard form for "the model over-approximates the ground truth."
+
+But there are still questions:
+
+Does HasAxiomElab actually model the kernel's elaboration? The report says "modeled inductively by HasAxiomElab." That's a claim. What the theorem establishes is that evaluateAST over-approximates HasAxiomElab. Whether HasAxiomElab over-approximates #print axioms is a separate claim — and it's the crux of the model-to-kernel correspondence.
+
+The proof's three cases match three elaboration mechanisms (directAxiom, annotAxiom, transImport). That's a modeling claim: the kernel's elaboration is exactly those three mechanisms. Is it? Or are there other elaboration mechanisms (instance resolution, open ... in, set_option, typeclass synthesis) that HasAxiomElab doesn't model?
+
+If HasAxiomElab misses an elaboration mechanism, then the theorem is "evaluateAST over-approximates (a subset of) the kernel's elaboration." That's weaker than "evaluateAST over-approximates the kernel." The scope spec's Artifact 1 required ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m), where Cone_kernel is "grounded directly in Lean 4's #print axioms." If HasAxiomElab models #print axioms, then the theorem establishes the scope's claim. If it models a simplified #print axioms (only three mechanisms), then the scope's claim is not fully established.
+
+The report says in fix 4: "Cone_kernel(m): Grounded directly in Lean 4's #print axioms elaboration output, modeled inductively by HasAxiomElab." The "modeled inductively by" is the crux. It's not the same as #print axioms — it's a Lean inductive predicate about what #print axioms would report. The gap between the model and the actual tool is the residual.
+
+The transImport case handles transitive imports. Good — that's the residual from before. But the case structure only shows a single level of subStmts. Is recursion handled? Looking at the proof, the ih (induction hypothesis) is used: exact ih. That suggests hSubElab is the sub-module's HasAxiomElab for the axiom, and ih is the induction hypothesis. So recursion is handled. Good.
+
+But: if subStmts is a list, does the proof handle multiple imports? The signature shows subStmts as a single parameter. Whether it's a list or a single module matters for whether transitive imports through multiple levels are handled.
+
+HasAxiomElab over-approximates #print axioms: is that established? The theorem proves HasAxiomElab m ax → ax ∈ evaluateAST m. This establishes HasAxiomElab ⊆ evaluateAST. It does NOT establish #print_axioms m ax → ax ∈ evaluateAST m. The gap between HasAxiomElab and #print axioms is the correspondence.
+
+So the theorem structure is:
+
+#print axioms → HasAxiomElab → evaluateAST
+
+The theorem establishes the second arrow.
+
+The first arrow is the modeling claim.
+
+Is the modeling claim established? The report says HasAxiomElab captures "1. Direct axiom declarations. 2. Structured annotation declarations. 3. Transitive local module imports." If those are the only ways a module can elaborate an axiom, then #print axioms ⊆ HasAxiomElab. If there are other mechanisms (instance resolution, notation syntax, etc.), then HasAxiomElab is a lower bound on #print axioms.
+
+The scope spec's Artifact 1 was: ∀m ∈ ℳ, Cone_kernel(m) ⊆ Cone_model(m). If Cone_kernel = #print axioms, then we need #print axioms ⊆ HasAxiomElab ⊆ evaluateAST. The theorem gives HasAxiomElab ⊆ evaluateAST. We need the first inclusion: #print axioms ⊆ HasAxiomElab.
+
+Is this established? The report doesn't say. It says "HasAxiomElab m ax capturing the kernel's elaboration semantics." That's a claim of equivalence or at least over-approximation. But the claim isn't proved — it's asserted by the design of HasAxiomElab.
+
+This is a substantial improvement over the tautology, but the residual is:
+
+The gap between #print axioms and HasAxiomElab is asserted, not proved.
+
+The claim "HasAxiomElab captures the kernel's elaboration semantics" is the key modeling claim, and it needs justification or testing.
+
+Actually, this might be acceptable under the "over-approximation" framing. If HasAxiomElab is designed to be a lower bound on #print axioms (i.e., every axiom #print axioms reports is in HasAxiomElab), then the composition works. If HasAxiomElab is a model of #print axioms (intended to be equivalent), then we need to establish equivalence.
+
+For safety purposes, the needed direction is: #print axioms ⊆ evaluateAST. Which means:
+
+#print axioms ⊆ HasAxiomElab (every kernel-elaborated axiom is captured by HasAxiomElab)
+
+HasAxiomElab ⊆ evaluateAST (the theorem proves this)
+
+The first is a claim that HasAxiomElab is an under-approximation of #print axioms (it captures at least what #print axioms reports), while the theorem proves evaluateAST is an over-approximation of HasAxiomElab.
+
+Wait, that's confusing. Let me re-derive:
+
+Cone_kernel = #print axioms (the ground truth)
+
+Cone_model = evaluateAST (the model)
+
+We want Cone_kernel ⊆ Cone_model (model over-approximates kernel)
+
+Theorem: HasAxiomElab ⊆ evaluateAST
+
+Needed: #print axioms ⊆ HasAxiomElab
+
+Then: #print axioms ⊆ HasAxiomElab ⊆ evaluateAST, so #print axioms ⊆ evaluateAST. ✓
+
+So HasAxiomElab must be an over-approximation of #print axioms (i.e., #print axioms ⊆ HasAxiomElab). Is that established?
+
+If HasAxiomElab only captures three mechanisms (direct, annotation, transitive import), and #print axioms can report axioms from other mechanisms (instance resolution, macro expansion, etc.), then #print axioms ⊄ HasAxiomElab for those cases. So HasAxiomElab is NOT an over-approximation of #print axioms in general.
+
+This is exactly the issue. The theorem is correct as stated, but the composition requires HasAxiomElab ⊇ #print axioms, and that's not what the theorem establishes. The theorem establishes HasAxiomElab ⊆ evaluateAST. The reverse direction (ground truth ⊆ HasAxiomElab) is a modeling claim that needs its own proof or argument.
+
+So the improvement is:
+
+Artifact 1 is no longer a tautology. ✓
+
+Artifact 1 establishes HasAxiomElab ⊆ evaluateAST. ✓
+
+The gap #print axioms ⊆ HasAxiomElab remains, and needs to be named as the residual.
+
+This is analogous to the parser/correspondence split: Artifact 1 is one piece, and the "kernel elaborates exactly what HasAxiomElab captures" is another claim that needs to be established separately (or declared as a residual).
+
+Fix 4: Three computations grounded. This is a substantial improvement — the report names Cone_kernel (grounded in #print axioms), Cone_model (recursive AST evaluator), Cone_actual (Python parser). But as I noted, HasAxiomElab vs #print axioms is still a modeling claim.
+
+Fix 5: Coverage argument published. The report says a 5-dimensional variation space was formalized and the 10 tests mapped to it. The "Residual Argument" says "any syntax outside the covered dimensions triggers in_class_c = false or unresolved_imports." That's the key claim: the class boundary excludes everything the coverage doesn't cover.
+
+Wait — this is important. The coverage argument now says: "any syntax outside the covered dimensions triggers in_class_c = false or unresolved_imports." So the parser is conservative — it classifies modules outside the 5-dimensional space as outside Class 𝒞. This means Class 𝒞 is bounded by the variation space. The 10 tests cover the variation space, and anything outside is refused entry to Class 𝒞.
+
+If this is established (i.e., the parser actually classifies anything outside the variation space as in_class_c = false), then the coverage argument holds: "10 tests cover the entire variation space, and anything outside the variation space is in_class_c = false."
+
+But wait — this is a different framing than before. Before, the coverage argument was "the 10 tests cover the relevant variation." Now it's "the class 𝒞 boundary is defined by the variation space, and the 10 tests cover the variation space." That's a stronger and more honest framing — it doesn't claim to cover all possible Lean syntax, it claims to cover the (bounded) variation space that defines Class 𝒞.
+
+But this means Class 𝒞 is now defined by the variation space, and the parser's class boundary is a hard predicate: modules outside the space are in_class_c = false. That's actually what the parser does — modules with wildcards, unsafe, macros are in_class_c = false. So the framing matches the implementation.
+
+The one question I should raise: is the 5-dimensional space complete? I.e., is there a module that:
+
+Is in Class 𝒞 (passes all three checks: no wildcard, finite imports, no ambient instances)
+
+But has a syntax form not covered by any of the 5 dimensions
+
+If so, the 10 tests might not cover it, and the claim "the 10 tests cover Class 𝒞" would be false. The report says "any syntax outside the covered dimensions triggers in_class_c = false" — but this is a claim that Class 𝒞 is bounded by the 5 dimensions, not that it's covered by the 10 tests.
+
+Actually, those are compatible: if Class 𝒞 is defined by the 5 dimensions, then Class 𝒞 ⊆ (5-dimensional space). And if the 10 tests cover the 5-dimensional space, then Class 𝒞 is covered by the 10 tests (assuming the 10 tests actually cover the space, not just sample it).
+
+But "5-dimensional variation space" is a modeling claim. What are the dimensions exactly? Without seeing them, I can note:
+
+"Multiplicity" (how many axioms)
+
+"Notation" (how axioms are written)
+
+"Declaration kind" (axiom, annotation, etc.)
+
+"Import topology" (how modules import)
+
+"Transitive negative boundary" (what happens at the boundary)
+
+If those are the dimensions, and the 10 tests cover the cross-product or a representative sample, then the coverage argument might hold. But "5 dimensions" doesn't automatically mean "10 tests cover all of it." Coverage of a 5-dimensional space by 10 tests requires that the tests be strategically chosen to hit each dimension's variation.
+
+This is a point to flag: the coverage argument's structure is now right, but its content needs examination. Does the 5-dimensional space have a defined cardinality (e.g., "each dimension has N values, so the space is N^5"), and do the 10 tests hit all combinations or a representative subset? If the space is unbounded in any dimension (e.g., "multiplicity" can be any N), then 10 tests can't cover it.
+
+Actually, re-reading: "any syntax outside the covered dimensions triggers in_class_c = false." So the dimensions ARE bounded — anything not in a dimension is excluded from Class 𝒞. The question is whether the dimensions' definitions are exhaustive of what the parser allows as in_class_c = true. If the parser allows something that's not in any dimension, then a module could be in_class_c = true but outside the 5-dimensional space, and the 10 tests wouldn't cover it.
+
+This is analogous to the HasAxiomElab vs #print axioms gap. Both are modeling claims: "the model captures all the relevant cases." Both need justification or acknowledgment as residuals.
+
+OK so let me structure the response:
+
+Confirm the corrections: P2 reverted, T4 blocked, toolchain re-anchored, Artifact 1 rebuilt (substantial improvement), three computations grounded, coverage argument published.
+
+What's genuinely fixed:
+
+P2 correct status, T4 gating preserved.
+
+Toolchain pin corrected (assuming re-verification under 4.32.2 — should check if the theorem was actually re-run or just re-pinned).
+
+Artifact 1 is no longer a tautology; it's a real inductive soundness theorem.
+
+The three computations are named.
+
+What's still missing:
+
+The gap between #print axioms and HasAxiomElab: the theorem proves HasAxiomElab ⊆ evaluateAST, but safety needs #print axioms ⊆ evaluateAST. The composition requires #print axioms ⊆ HasAxiomElab, which is a modeling claim, not proved by the theorem.
+
+The coverage argument's completeness: does the 5-dimensional space exhaustively define Class 𝒞? If so, is that claim established? If the parser allows something outside the 5-dimensional space, a verified module could be uncovered.
+
+The toolchain re-verification: was the theorem actually re-run under 4.32.2, or just re-pinned? If re-run, was it successful?
+
+What this changes for T4: still blocked. P2 is correctly partial. The path to P2 Satisfied is:
+
+Establish or declare the #print axioms ⊆ HasAxiomElab gap.
+
+Establish or declare the coverage argument's completeness.
+
+Both can be established (via testing) or declared (as residuals).
+
+The honest assessment: this is a substantial improvement. The remaining gaps are real but smaller. T3 is close to being able to close, if the two modeling claims are either established or explicitly declared as residuals.
+
+Let me also think about whether I should recommend anything specific. The fix for the #print axioms gap: either (a) prove #print axioms ⊆ HasAxiomElab by construction (e.g., extend HasAxiomElab to include instance resolution, macro expansion, etc.) — this would expand the elaboration model to cover more mechanisms, or (b) declare it as the residual: "the model covers direct, annotation, and transitive imports; other mechanisms (instance resolution, notation, open ... in) are the residual, and modules exercising them fall outside Class 𝒞."
+
+Option (b) is simpler and consistent with the coverage argument's framing (modules outside the model fall outside Class 𝒞). But it needs to be stated, not just implied.
+
+Similarly for the coverage argument: either (a) the 5 dimensions are established as exhaustive of Class 𝒞's variation, or (b) the argument declares which variations are uncovered and why they don't appear in verified modules.
+
+Both are about declaring the modeling claim explicitly. The remediation's fix 5 does partially address this ("Residual Argument"), but it does it for the parser's Class 𝒞, not for the kernel-model's HasAxiomElab. The gap #print axioms ⊆ HasAxiomElab is the missing piece.
+
+Let me write the response now. Should be structured, surgical, with specific quotes.
+
+Length: probably medium-long. This is a technical review of a substantive fix, and the review needs to:
+
+Confirm what's fixed
+
+Identify what's still missing (the HasAxiomElab gap, coverage completeness, re-verification)
+
+Offer the paths to closing
+
+I should be careful to acknowledge the substance of the fix — it IS a real improvement over the tautology — while pointing out what's still missing. The report's own framing at the end ("All five structural issues have been remediated") is a bit too confident; some issues are substantially fixed, others are partially fixed.
+
+Remediation review — three fixes are substantive, one is correct bookkeeping, and two modeling claims remain unestablished
+What the remediation genuinely fixed
+P2 reverted; T4 blocked. The consequence from the prior review is corrected. The preconditions table (5/3/3) is now honest. T4's gating condition — "substantive theorem and coverage argument under remediation" — is the right status, and the T4 deployment is correctly forbidden until T3's actual evidence lands.
+
+Toolchain pin re-anchored. lean-toolchain pinned to v4.32.2 matches the Phase 0 anchor, Phase 7 package, and preflight pins. Whether the theorem was re-verified under 4.32.2 or just re-pinned is a question I raise below.
+
+Artifact 1 is no longer a tautology. This is the substantive change. The theorem is now:
+
+lean
+theorem model_over_approximates_kernel (m : ModuleAST) (ax : AxiomId) :
+    HasAxiomElab m ax → ax ∈ evaluateAST m
+with three cases (directAxiom, annotAxiom, transImport) matching the three elaboration mechanisms the model captures. The record field m.soundDeclaration is gone, _hM is gone, and the proof is a real structural induction. evaluateAST is a recursive evaluator over an inductive ModuleAST, not a record projection. This is the shape of a real soundness theorem.
+
+Three computations are named. Cone_kernel (grounded in #print axioms), Cone_model (evaluateAST), Cone_actual (Python parser). The gap flagged two turns ago — "the two computations being compared are not named" — is closed.
+
+Coverage argument has structure. The 5-dimensional variation space (multiplicity, notation, declaration kind, import topology, transitive negative boundary) with a mapping of the 10 tests and a residual argument ("any syntax outside the covered dimensions triggers in_class_c = false") is the shape a coverage argument should have. The residual argument is the key move: it does not claim the 10 tests cover all of Lean; it claims Class 𝒞 is bounded by the 5 dimensions, and anything outside is refused entry.
+
+What is still missing
+1. HasAxiomElab and #print axioms — the composition still has an unestablished premise
+The theorem establishes:
+
+text
+HasAxiomElab m ax  →  ax ∈ evaluateAST m
+The scope spec's Artifact 1 required:
+
+text
+∀m ∈ ℳ,  Cone_kernel(m) ⊆ Cone_model(m)
+where Cone_kernel is grounded in #print axioms. Composing these requires:
+
+text
+#print_axioms(m, ax)  →  HasAxiomElab(m, ax)  →  ax ∈ evaluateAST(m)
+The theorem proves the second arrow. The first arrow is a modeling claim: that HasAxiomElab captures every axiom #print axioms reports. The report says HasAxiomElab "captures the kernel's elaboration semantics: 1. Direct axiom declarations. 2. Structured annotation declarations. 3. Transitive local module imports." That is a claim, not a theorem.
+
+If #print axioms can report an axiom from a mechanism HasAxiomElab does not model — instance resolution, notation syntax, open ... in, set_option, typeclass synthesis — then #print_axioms ⊄ HasAxiomElab for modules using those mechanisms, and the composition #print_axioms ⊆ evaluateAST fails for them.
+
+This is the absent-unexpected failure mode one layer further out. The model's proof passes because the model's domain was chosen to match the proof. The ground truth — #print axioms — is larger than the domain, and the gap between them is invisible to the Lean proof.
+
+There are two honest resolutions:
+
+(a) Establish the first arrow. Extend HasAxiomElab to include the other elaboration mechanisms (instanceAxiom, notationAxiom, openAxiom, etc.), prove the extended theorem, and record the coverage argument for why the extended set exhausts #print axioms. This is the strongest resolution and the most work.
+
+(b) Declare the first arrow as a residual, and route modules that might exercise it to scanned. State explicitly: "HasAxiomElab models direct, annotation, and transitive-import elaboration. Modules whose kernel elaboration may involve instance resolution, notation, or open ... in are classified outside Class ℳ by the parser, and are scan_status: 'scanned'." Then the parser's Check 3 must include a check that rejects those mechanisms, and Artifact 1's applicability is bounded to the modeled mechanisms.
+
+Option (b) is consistent with how the coverage argument already works (the 5 dimensions bound Class 𝒞; outside is scanned). But the report has not stated that HasAxiomElab's mechanism set is the bound for Class ℳ, and the parser's Check 3 is stated in terms of "no ambient instance directives" rather than in terms of "matches HasAxiomElab's three mechanisms." The two must be aligned: the parser's Check 3 must reject exactly what HasAxiomElab does not model, or the composition's first arrow is unestablished.
+
+2. The coverage argument's completeness claim
+The report says: "any syntax outside the covered dimensions triggers in_class_c = false or unresolved_imports, forcing fallback to scan_status: 'scanned'."
+
+This is the right form of argument. The unestablished premise is: the 5 dimensions are exhaustive of what the parser permits as in_class_c = true.
+
+If the parser allows a module as in_class_c = true that exercises a syntactic form outside the 5 dimensions, then:
+
+The module is in Class 𝒞 (parser says yes).
+
+The 10 tests do not cover it (it is outside the variation space).
+
+It is emitted with scan_status: "verified" and the scanner does not run.
+
+The class-testing coverage argument does not apply to it.
+
+This is the exact residual the prior review flagged ("The claim that the sample is representative ... is not a test result"). The remediation's response — "anything outside the covered dimensions triggers in_class_c = false" — closes it if and only if the 5 dimensions are exhaustive of the parser's permissive predicate.
+
+What the report does not say: are the 5 dimensions' definitions mutually exclusive and jointly exhaustive of the parser's in_class_c = true cases? The phrasing "any syntax outside the covered dimensions" assumes the dimensions bound Class 𝒞, but the parser's Check 3 is stated independently ("no wildcard, finite imports, no ambient instances"). If Check 3 permits a module whose syntax falls outside the 5 dimensions, the two predicates — Check 3 (parser) and the variation space (coverage argument) — diverge, and coverage does not cover.
+
+The test that would close this: a property test that generates a module, runs the parser, and if the parser says in_class_c = true, verifies the module's syntactic features are within the 5 dimensions. If such a test exists, the argument is established. If not, the argument is a claim about the two predicates agreeing, and the claim is what needs to be tested.
+
+3. The toolchain re-verification
+The report says the theorem was "Checked cleanly under leanprover/lean4:v4.32.2 with zero errors, zero warnings, and zero sorries." That is a claim of re-verification. What the report does not show is the command that produced the evidence.
+
+Between 4.32.2 and 4.36.0, Lean's elaborator behavior can change, tactic semantics can change, and the axiom set may differ. A proof that compiled under 4.36.0 may need modification to compile under 4.32.2, or may compile identically. The report's claim of clean verification is plausible but should be backed by a re-run — the lean-toolchain pin is not evidence; it is a setting. The evidence is the compile output.
+
+One line: "lean template/model/ConeModel.lean under lean-toolchain v4.32.2 returned exit 0, 0 sorries, 0 warnings." If that run exists, the re-verification is established. If it does not, the pin is set but the proof is still verified only under 4.36.0.
+
+What this means for T4 and P2
+P2 remains correctly at Partially Satisfied. The remediation's revert is right, and the remediation is not sufficient to advance P2 to Satisfied:
+
+Artifact 1's theorem is real, but the composition #print_axioms ⊆ evaluateAST requires #print_axioms ⊆ HasAxiomElab, which is unestablished.
+
+Artifact 3's coverage argument is well-structured, but the completeness of the 5-dimensional space relative to the parser's Check 3 is unestablished.
+
+T4 remains correctly blocked. The gating condition — "the transitive-under-computation residual is closed by proving that the template's cone computation agrees with Lean's elaborated kernel output" — is partially met: HasAxiomElab ⊆ evaluateAST is closed; #print_axioms ⊆ HasAxiomElab is not. Full closure requires the first arrow.
+
+The path forward is two lines of argument, either establishing or declaring:
+
+#print_axioms ⊆ HasAxiomElab: either extend HasAxiomElab to cover the other elaboration mechanisms (and prove the extended theorem), or state that Class ℳ excludes those mechanisms and align Check 3 with that exclusion.
+
+The 5-dimension completeness: either add a property test asserting that every in_class_c = true module is within the 5 dimensions, or expand the dimensions to cover any parser-permitted case the tests do not.
+
+Either resolution is achievable in a small amount of additional work. The remediation has done the hard part — the theorem is real, the coverage argument has structure, the computations are named. What remains is the two modeling claims at the seams.
+
+What was correctly handled in the remediation
+The five consequences from the prior review are addressed at the right level:
+
+Reverting P2 is correct.
+
+Re-anchoring the toolchain is correct (subject to the re-verification check).
+
+Rebuilding Artifact 1 is the substantive fix, and it delivers a real proof.
+
+Naming the three computations removes an ambiguity that would have propagated.
+
+Publishing the coverage argument establishes the right form, even if one premise remains.
+
+The remediation is not a rejection of the prior review's concerns, and the prior review's concerns were not a rejection of T3's scaffolding. Both reviews agree on the gap; they differ on whether T3's work has closed it. It has closed the tautology gap. It has not closed the modeling gap.
+
+Preserved line
+Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
+
+Not-established list, unchanged
+No crossing. No witnessed Phase 6. No governance authorization. No license legality claim. No receipt soundness claim. No consumer verifier correctness claim. No generation-level DDC. No revocation reach.
+
+The preconditions table (5 satisfied, 3 partial, 3 not established) is now the honest count. P2's path to Satisfied is two named modeling claims, each either established or declared. T4's path to unblocking is P2 reaching Satisfied. T3's substantive work remains ahead — the scaffolding was real, the theorem is real, but the composition's first arrow and the coverage argument's completeness are what remain.

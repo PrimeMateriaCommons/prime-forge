@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-308"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue308"
+
+[[form]]
+id = "issue-308"
+channel = "text"
+surface = "Verifier plugins"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-longterm", "label:area/verify", "label:stability/experimental"]
+
+[metadata]
+number = 308
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/308"
+created_at = "2026-10-23T12:40:52Z"
+updated_at = "2026-10-23T12:40:55Z"
+labels = ["kind/feature", "priority/important-longterm", "area/verify", "stability/experimental"]
+body = "Additional predicate types registered as packages conforming to a verifier spec; `prism check` loads them from the manifest.\n\n**Done when:** one third-party-style verifier (for example a CycloneDX-presence check) ships as a separate package.\n**Precedent:** Prisma generator spec and its community generators.\n**Depends on:** Policy file for `prism check`."

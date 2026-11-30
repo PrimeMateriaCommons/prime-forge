@@ -1,0 +1,2306 @@
+{
+  "generated_utc": "2026-10-14T21:49:56Z",
+  "version": "2.0",
+  "lean": {
+    "decls": 142,
+    "sorry_total": 0,
+    "sorry_manifested": true,
+    "axioms_total": 0,
+    "axioms_postulates": 0,
+    "axioms_manifested": true,
+    "mathlib_imports": 0
+  },
+  "manifest": {
+    "entries": 13,
+    "permitted_leaves": 13,
+    "drift": 0,
+    "overdue": 0,
+    "reentrant_adrs": 0
+  },
+  "tensions": {
+    "open": 0,
+    "total_score": 0
+  },
+  "plan_adrs": [
+    {
+      "id": "ADR-PML-049",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (5 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 20.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-050",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (5 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 20.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-051",
+      "title": "Documented Lean theorems missing in the `bindu-rta` subsystem (3 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 12.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-052",
+      "title": "Documented Lean theorems missing in the `zmos` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-053",
+      "title": "Automated Active Space Selection (AEGISS)",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 0.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-054",
+      "title": "Documented Lean theorems missing in the `governance` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-055",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-056",
+      "title": "Documented Lean theorems missing in the `general` subsystem (31 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 40.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-057",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-058",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-059",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (5 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 20.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-060",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (5 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 20.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-061",
+      "title": "Documented Lean theorems missing in the `bindu-rta` subsystem (3 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 12.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-062",
+      "title": "Documented Lean theorems missing in the `zmos` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-063",
+      "title": "Documented Lean theorems missing in the `sigma` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-064",
+      "title": "Documented Lean theorems missing in the `governance` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-065",
+      "title": "ADR ID-Space Fragmentation violates formal traceability invariant",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 96.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-066",
+      "title": "Mathlib Exclusion/Inclusion Ghost Policy creates unprovable formal claims",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 45.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-067",
+      "title": "Consequence Entailment Vacuum \u2014 formal ADR model has no consequence-checker",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-068",
+      "title": "ADR Test Driver Ghost \u2014 `adr_test` in lakefile points to non-existent module",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-069",
+      "title": "Two-Track Verification Ghost \u2014 Rust/Kani track has no harnesses in workspace",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-070",
+      "title": "Status Re-entrancy Violation \u2014 Accepted ADRs reopened by Dissonance Loop",
+      "status": "Proposed",
+      "axis": "",
+      "owner": "",
+      "score": 10.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-071",
+      "title": "Sorry Manifest as Moral-Hazard Control \u2014 manifested sorrys are policy violations, not pass conditions",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 12.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-072",
+      "title": "Dissonance Loop as Ungoverned Meta-Policy \u2014 generates ADRs without formal governance",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-073",
+      "title": "Proposed ADRs Misclassified as Academic Papers \u2014 ADR-120, ADR-121 have zero ADR structure",
+      "status": "Accepted",
+      "axis": "",
+      "owner": "",
+      "score": 12.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-074",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-075",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-076",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-077",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-078",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-079",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-080",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-081",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-082",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-083",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-084",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-085",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 15.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-086",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-087",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-088",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-089",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-090",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-091",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 15.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-092",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-093",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-094",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-095",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-096",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-097",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-098",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 15.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-099",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-100",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-101",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-102",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-103",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-104",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 45.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-105",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-106",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-107",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-108",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-109",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-110",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-111",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 45.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-112",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-113",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-114",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-115",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-116",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-117",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-118",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 45.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-119",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-120",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-121",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-122",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-123",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-124",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-125",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-126",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 15.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-127",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-128",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-129",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-130",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-131",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-132",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-133",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 15.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-134",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-135",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-136",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-137",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 150.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-138",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-139",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-140",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 15.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-141",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-142",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-143",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-144",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 150.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-145",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-146",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-147",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-148",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-149",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-150",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 150.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-151",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-152",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-153",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-154",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-155",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-156",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 150.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-157",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-158",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-159",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-160",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-161",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-162",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-163",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-164",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-165",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-166",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-167",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-168",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-169",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-170",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-171",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-172",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-173",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-174",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-175",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-176",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-linkage theorems)",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 64.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-177",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-178",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-179",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-180",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-181",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-182",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-183",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-184",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-185",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-186",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-187",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-188",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-189",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-190",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-191",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-192",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-193",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 84.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-194",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-195",
+      "title": "Accepted ADRs may be re-entrant (reopened without supersession): ADR-PML-070.md",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 8.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-196",
+      "title": "Documented Lean theorems missing in the `general` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-197",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-198",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 84.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-199",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-200",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-201",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 56.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-202",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-203",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-204",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-205",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-206",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-207",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-208",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-209",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-210",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-211",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-212",
+      "title": "Formal-verification purity claims: 11 source doc(s) with residual historical/aspirational claims",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-213",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-214",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-215",
+      "title": "Formal-verification purity claims: 11 source doc(s) with residual historical/aspirational claims",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-216",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-217",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-218",
+      "title": "Formal-verification purity claims: 11 source doc(s) with residual historical/aspirational claims",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-219",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-220",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-221",
+      "title": "Formal-verification purity claims: 10 source doc(s) with residual historical/aspirational claims",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-222",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-223",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-224",
+      "title": "Formal-verification purity claims: 10 source doc(s) with residual historical/aspirational claims",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 120.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-225",
+      "title": "Invariant enforcement: 8/9 theorems proven sorry-free; residual risk remains",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-226",
+      "title": "Control surfaces linked via CertificationGate governance theorems; cross-layer (Lean\u2194Rust) enforcement gap remains",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-227",
+      "title": "Unified Multi-Layer Verification Test Harness for Stack Mechanics",
+      "status": "",
+      "axis": "",
+      "owner": "",
+      "score": 0.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-DISRESOLVE-001",
+      "title": "Resolve Ghost Theorems and Unproven Invariants",
+      "status": "Proposed",
+      "axis": "",
+      "owner": "",
+      "score": 0.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-001",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Resolved",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 150.0,
+      "leaked": false,
+      "has_resolution": true
+    },
+    {
+      "id": "ADR-PML-002",
+      "title": "Formal-verification purity claims: 3 source doc(s) with residual historical/aspirational claims",
+      "status": "Resolved",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 18.0,
+      "leaked": false,
+      "has_resolution": true
+    },
+    {
+      "id": "ADR-PML-003",
+      "title": "Declared control surfaces (circuit-br3aker / vet0 / triple-l0ck) not provably wired to enforcement",
+      "status": "Resolved",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 6.0,
+      "leaked": false,
+      "has_resolution": true
+    },
+    {
+      "id": "ADR-PML-004",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Resolved",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 15.0,
+      "leaked": false,
+      "has_resolution": true
+    },
+    {
+      "id": "ADR-PML-005",
+      "title": "Ledger exhaustiveness \u2014 inline `:= sorry` invisibility and unmanifested sorry blocks",
+      "status": "Resolved",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-examiner",
+      "score": 0.0,
+      "leaked": false,
+      "has_resolution": true
+    },
+    {
+      "id": "ADR-PML-006",
+      "title": "Invariant enforcement: 1/9 theorems proven sorry-free; residual risk remains",
+      "status": "Resolved",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 12.0,
+      "leaked": false,
+      "has_resolution": true
+    },
+    {
+      "id": "ADR-PML-007",
+      "title": "Unledgered axioms: 155 mathematical postulate(s), 277 infrastructure symbol(s) with no alp_sorry_manifest.json entry",
+      "status": "Resolved",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-examiner",
+      "score": 80.0,
+      "leaked": false,
+      "has_resolution": true
+    },
+    {
+      "id": "ADR-PML-008",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (8 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-009",
+      "title": "Formal-verification purity claims: 1 source doc(s) with residual historical/aspirational claims",
+      "status": "Resolved",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 8.0,
+      "leaked": false,
+      "has_resolution": true
+    },
+    {
+      "id": "ADR-PML-010",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-011",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-012",
+      "title": "Documented Lean theorems missing in the `archivum` subsystem (4 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-013",
+      "title": "Documented Lean theorems missing in the `alp` subsystem (4 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-014",
+      "title": "Documented Lean theorems missing in the `goldilocks` subsystem (2 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 8.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-015",
+      "title": "Documented Lean theorems missing in the `uor` subsystem (2 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 8.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-016",
+      "title": "Documented Lean theorems missing in the `roc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-017",
+      "title": "Documented Lean theorems missing in the `uac` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-018",
+      "title": "Documented Lean theorems missing in the `general` subsystem (71 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 40.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-019",
+      "title": "Formal-verification purity claims contradict the UAC-ALP boundary reality",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 200.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-020",
+      "title": "alp_sorry_manifest.json permits sorrys that are absent from the current lean tree (stale boundary)",
+      "status": "Proposed",
+      "axis": "intent vs operating incentives",
+      "owner": "the-guardian",
+      "score": 150.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-021",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (24 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 40.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-022",
+      "title": "Documented Lean theorems missing in the `bindu-rta` subsystem (15 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 40.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-023",
+      "title": "Documented Lean theorems missing in the `governance` subsystem (11 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 40.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-024",
+      "title": "Documented Lean theorems missing in the `sigma` subsystem (11 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 40.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-025",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 36.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-026",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (8 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-027",
+      "title": "Documented Lean theorems missing in the `zmos` subsystem (8 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 32.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-028",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-029",
+      "title": "Documented Lean theorems missing in the `archivum` subsystem (4 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-030",
+      "title": "Documented Lean theorems missing in the `alp` subsystem (4 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-031",
+      "title": "Documented Lean theorems missing in the `goldilocks` subsystem (2 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 8.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-032",
+      "title": "Documented Lean theorems missing in the `uor` subsystem (2 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 8.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-033",
+      "title": "Documented Lean theorems missing in the `roc` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-034",
+      "title": "Documented Lean theorems missing in the `uac` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-035",
+      "title": "Analytic-shadow fingerprint missing from the `KernelTelemetry` contract (3 gaps)",
+      "status": "Adopted",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 12.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-036",
+      "title": "Analytic-shadow fields present in `KernelTelemetry` but not fed back into `effective_eta` / Mode-3 wrapper (3 gaps)",
+      "status": "Adopted",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 9.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-037",
+      "title": "`gaugeFix` positivity theorem and shadow-aware Mode-3 wrapper not yet formalized in Lean (3 gaps)",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 9.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-038",
+      "title": "Formalize the Canonical MKT Quaternion Axis and non-abelian `SU(2)` prime generators in `lean/dynamics/Quarternion.lean` (gap)",
+      "status": "Proposed",
+      "axis": "intent (documents / corpus narrative) vs implementation (lean/)",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-039",
+      "title": "Formalize the Universal Multiplicity Equation (`\u039b_m`, `\u039e(t)`, `M`) in the verified Lean 4 layer (gap)",
+      "status": "Proposed",
+      "axis": "intent (documents / corpus narrative) vs implementation (lean/)",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-040",
+      "title": "Documented physical/mathematical invariants asserted as guaranteed but risk not owned",
+      "status": "Proposed",
+      "axis": "risk claimed vs risk owned",
+      "owner": "the-publisher",
+      "score": 84.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-041",
+      "title": "Declared control surfaces (circuit-breaker / veto / triple-lock) not provably wired to enforcement",
+      "status": "Proposed",
+      "axis": "control desired vs available",
+      "owner": "the-guardian",
+      "score": 24.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-042",
+      "title": "Documented Lean theorems missing in the `adr-scaffold` subsystem (4 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-043",
+      "title": "Documented Lean theorems missing in the `general` subsystem (4 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-044",
+      "title": "Documented Lean theorems missing in the `moc` subsystem (4 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 16.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-045",
+      "title": "Documented Lean theorems missing in the `bindu-rta` subsystem (3 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 12.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-046",
+      "title": "Documented Lean theorems missing in the `zmos` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-047",
+      "title": "Documented Lean theorems missing in the `sigma` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    },
+    {
+      "id": "ADR-PML-048",
+      "title": "Documented Lean theorems missing in the `governance` subsystem (1 gaps)",
+      "status": "Proposed",
+      "axis": "urgency vs capacity",
+      "owner": "the-examiner",
+      "score": 4.0,
+      "leaked": false,
+      "has_resolution": false
+    }
+  ]
+}

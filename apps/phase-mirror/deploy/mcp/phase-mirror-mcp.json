@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "phase-mirror": {
+      "command": "/home/multiplic/.local/bin/phase-mirror-mcp",
+      "args": [],
+      "env": {
+        "PHASE_MIRROR_AGENT_URL": "http://127.0.0.1:8080",
+        "RUST_LOG": "info,phase_mirror_mcp=debug"
+      }
+    }
+  }
+}

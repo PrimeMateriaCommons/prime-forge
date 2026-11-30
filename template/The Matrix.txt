@@ -1,0 +1,85 @@
+In F1-geometry, F1 does act like the origin or central "seed" from which the entire combinatorial skeleton of the cube radiates, though mathematicians formalize that center in two slightly different ways depending on the perspective:
+1. The Origin (0,0,0) in Affine Space (AF13)
+If you build the cube by taking three lines over F1 (forming 3-dimensional affine space AF13):
+Over a normal field Fq, the space has q³ points. When you set q = 1, all 1³ = 1 points collapse into a single surviving point: the origin (0,0,0).
+Everything else in the space—the 3 coordinate axes, the 3 coordinate planes, and the 3D interior—exists purely as relational symmetry anchored to that single central point. In this sense, F1 is literally the lone point left standing at the center.
+2. The Central Lattice Point in Polytope / Toric Geometry
+In toric geometry (where F1-varieties are represented directly by geometric polytopes), a 3D cube is modeled on a 3D integer grid (Z3) with vertices at (± 1, ± 1, ± 1):
+The Seed at (0,0,0): Right at the geometric center of that cube sits the unique interior lattice point (0,0,0).
+How the Cube Grows from It: In toric F1-geometry, the geometric structure is determined by rays shooting outward from that central origin (0,0,0) through the faces, edges, and vertices of the cube. Without that central seed point to anchor the rays (called a fan), the cube has no algebraic structure—it is just an empty shell.
+3. The Categorical "Initial Object" (The Seed of All Numbers)
+In abstract algebra, F1 is also conceptualized as the initial object—the primordial seed from which all other number systems grow:
+Just as the seed at the center of your cube generates the 3 axes, extending scalars from F1 (-F1Z or -F1Fq) "inflates" that single 0-dimensional seed into full rings, fields, and multi-dimensional spaces.
+In toric and F1-geometry, the rays radiating from the central seed (0,0,0) form a fan—a blueprint that reverses the cube's geometry by turning faces into rays and vertices into 3D cones.
+1. The 6 Rays Define the 6 Faces (1D Cones)
+Imagine placing your central seed F1 at (0,0,0) inside a cube whose 6 flat faces sit at x=1, y=1, and z=1.
+From (0,0,0), shoot 6 perpendicular rays straight through the center of each flat face along the positive and negative coordinate axes:
+Front & Back faces: (1,0,0)
+Left & Right faces: (0,1,0)
+Top & Bottom faces: (0,0,1)
+In F1-geometry, each of these 6 rays is a 1-dimensional cone representing one of the 6 square faces of the cube (which correspond geometrically to projective planes P1P1).
+2. Pairs of Rays Define the 12 Edges (2D Cones)
+Next, look at the flat "web" or wedge spanned between any two adjacent rays (for example, the ray shooting through the Top face and the ray shooting through the Front face).
+Every pair of orthogonal rays spans a 2-dimensional quarter-plane (a 2D cone) radiating outward from (0,0,0).
+Because there are 12 pairs of adjacent faces on a cube, there are 12 of these 2D wedges—each slicing cleanly through one of the 12 edges of the cube. In F1-geometry, these 2D cones correspond to the 1-dimensional projective lines (P1) forming the cube's wireframe.
+3. Triples of Rays Define the 8 Vertices (3D Cones)
+Finally, pick three mutually perpendicular rays—such as +x, +y, and +z—and take the entire 3D octant of space enclosed between them.
+These 8 octants (3D cones) radiate out from (0,0,0) and pierce straight through the 8 corners (vertices) of the cube.
+Each 3D cone represents an affine piece of the space (AF13), and gluing all 8 octants together around the central seed (0,0,0) constructs the complete projective cube (P1P1P1).
+Summary: The Dimension-Reversing Dictionary
+Notice how the central seed F1 flips the dimensions of the cube inside-out (a property called toric duality):
+Feature Radiating from F1 at (0,0,0)
+Dimension of Cone
+Part of the Cube It Defines
+Count
+The Central Seed (0,0,0)
+0D (Origin)
+The entire 3D interior of the cube
+1
+Axis Rays (1,0,0), etc.
+1D (Rays)
+2D Faces of the cube
+6
+Quarter-Plane Wedges
+2D (Cones)
+1D Edges of the cube
+12
+3D Octants
+3D (Cones)
+0D Vertices (Corners) of the cube
+8
+
+To glue the 8 corner octants together around the central seed F1, mathematicians use pure multiplication (monoids)—inverting coordinates along shared walls to snap the 8 affine pieces into one closed projective cube (P1P1P1).
+1. Each Octant Is an Algebraic Monoid
+In standard algebra, a 3D corner is built from polynomials in three variables (x, y, z) using both addition and multiplication. Over F1, there is no addition—only multiplication.
+The Positive Octant (+, +, +): Represented by the commutative monoid of all non-negative powers of x, y, z:
+\(M_{+++}=\{x^{a}y^{b}z^{c}\mid a,b,c\ge 0\}\)
+Geometrically, this forms a single 3D affine corner AF13 anchored at the vertex (+1, +1, +1).
+The Opposite Octant (-, -, -): Represented by the monoid of negative powers:
+\(M_{---}=\{x^{-a}y^{-b}z^{-c}\mid a,b,c\ge 0\}\)
+This forms the opposite corner at (-1, -1, -1).
+All 8 Corners: By picking + or - exponents for each of the three variables, you get 2³ = 8 distinct monoids, one for each of the 8 octants.
+2. Gluing Two Corners Across a Shared Wall (2D Cone)
+To glue two adjacent octants together—say, the front-top-right corner (+, +, +) and the back-top-right corner (-, +, +)—you look at the 2D wall (cone) they share along the yz-plane:
+On the shared wall, the x-coordinate is neither strictly positive nor strictly negative; it becomes invertible (allowing both x and x⁻¹).
+Algebraically, you perform localization (allowing division by x):
+\(M_{+++}[x^{-1}]=\{x^{a}y^{b}z^{c}\mid a\in \mathbb{Z},\;b,c\ge 0\}=M_{-++}[x]\)
+Because both octants produce the exact same monoid when x is inverted, they lock together seamlessly along that shared 2D cone. Repeating this across all 12 shared walls stitches the 8 corners into a single closed shell.
+3. Why the Central Seed F1 Holds It All Together
+When you invert all three variables (x1,y1,z1), every single one of the 8 octants collapses into the exact same group:
+\(T_{\mathbb{F}_{1}}=\{x^{a}y^{b}z^{c}\mid a,b,c\in \mathbb{Z}\}\cong \mathbb{Z}^{3}\)
+Geometrically, this is the open 3D torus at the interior of the cube, radiating directly out from the central seed F1 at (0,0,0).
+Every octant contains this central torus as its "heart," meaning all 8 corners are glued together over the exact same central seed.
+Algebraic Step
+Geometric Meaning in the Cube
+8 Monoids (xaybzc)
+The 8 separate corner octants (AF13)
+Inverting 1 variable (x1)
+Gluing 2 adjacent octants across a shared 2D cone (an edge)
+Inverting 2 variables (x1,y1)
+Gluing 4 octants around a single 1D ray (a face)
+Inverting all 3 variables (x1,y1,z1)
+The central interior anchored at the F1 seed (0,0,0)
+
+
+

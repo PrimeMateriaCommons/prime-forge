@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-205"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue205"
+
+[[form]]
+id = "issue-205"
+channel = "text"
+surface = "Template workflow that publishes a browser-resident system to GitHub Pages"
+canonical_source = true
+features = ["closed", "label:v0.4", "label:prism-code"]
+
+[metadata]
+number = 205
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/205"
+created_at = "2026-10-21T16:18:25Z"
+updated_at = "2026-10-22T16:59:17Z"
+closed_at = "2026-10-22T15:29:39Z"
+labels = ["v0.4", "prism-code"]
+body = "## Problem\n\nprism-code's system model selects the `github-pages-browser` target (adapter `sha256:59df071a...`, `github-pages-artifact@v4`, `prismpm/browser-resident-application/1`). The template's starter `prismpm.yml` only drives OCI publish, Kubernetes/Compose plan and deploy; it has no Pages path. `prismpm export-browser` exists, and calculator-example deploys its six-file closure, but there is no SDK-owned, reusable way for a template instance to do the same.\n\n## Work\n\n- Add an action command (or a documented reusable workflow in the template) that builds once, runs `export-browser` on the built release, validates the closure against the system manifest, and hands it to `actions/upload-pages-artifact` / `actions/deploy-pages`.\n- Run on `main` pushes and tags only; never on pull requests. Single runner, `timeout-minutes` set, `concurrency` with `cancel-in-progress`.\n- Do not require the OCI sign/promote/push jobs for a Pages-only system.\n\n## Definition of done\n\nA template instance with a browser-resident system model deploys to GitHub Pages from one workflow file that calls the shared action, with no product-specific scripting.\n\n## Acceptance criteria\n\n- prism-code (or calculator-example) deploys through it, and the served files match the build manifest digests.\n- A system manifest that does not name the Pages target is refused before upload.\n- The workflow is one job on one runner and finishes within its timeout on a cold cache.\n\nRelated: #195 (Pages command resource paths), UOR-Foundation/template."

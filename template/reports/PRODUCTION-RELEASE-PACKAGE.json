@@ -1,0 +1,27 @@
+{
+  "artifacts": {
+    "holo_archive": {
+      "digest": "sha256:29633a1d78d35be7cfea5cd506f2bae9ab517b7a7400f2863cdf82bb791de51f",
+      "file": "uor-prism-template-1.0.0.holo",
+      "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/dist/uor-prism-template-1.0.0.holo",
+      "size_bytes": 71506
+    },
+    "npm_tarball": {
+      "digest": "sha256:29633a1d78d35be7cfea5cd506f2bae9ab517b7a7400f2863cdf82bb791de51f",
+      "file": "uor-prism-template-1.0.0.tgz",
+      "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/dist/uor-prism-template-1.0.0.tgz",
+      "size_bytes": 71506
+    }
+  },
+  "governing_adr": "ADR-0011",
+  "manifest_summary": {
+    "empty_set_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "production_ready": true,
+    "spec": "uor/template-cone/v1",
+    "tcb_manifest": "tcb-manifest.json"
+  },
+  "release_tag": "v1.0.0-rc2",
+  "spec": "uor/production-release-package/v1",
+  "status": "QUALIFIED",
+  "timestamp": "2026-11-29T21:51:39.811741548+00:00"
+}

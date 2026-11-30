@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-385"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue385"
+
+[[form]]
+id = "issue-385"
+channel = "text"
+surface = "Text V3 workbench page: forced-colors palette and journey (WCAG 1.4.11; #208 covered only the semantic renderer)"
+canonical_source = true
+features = ["closed", "label:prism-code", "label:kind/feature", "label:triage/needs-information", "label:area/site"]
+
+[metadata]
+number = 385
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/385"
+created_at = "2026-10-27T09:17:51Z"
+updated_at = "2026-11-01T01:20:54Z"
+closed_at = "2026-11-01T01:20:46Z"
+labels = ["prism-code", "kind/feature", "triage/needs-information", "area/site"]
+body = "## Problem\n\nThe Text V3 workbench page that `prismpm build` generates for a `prismpm/text-application/3` application has no forced-colors rule. Its stylesheet is `crates/prismpm/src/workbench/style.css`, shipped as `view/browser/app.css`. That stylesheet's only media queries are `max-width`, `prefers-color-scheme:dark` and `prefers-reduced-motion`; there is no `@media(forced-colors:active)`.\n\n#208 added a forced-colors system palette and forced-palette journeys, but only to the **semantic presentation** renderer (`sdk/browser/semantic-presentation-style.mjs`, `tests/browser-semantic-presentation/browser.mjs`). The workbench path (`crates/prismpm/src/workbench.rs`, `scripts/text-workbench.test.mjs`) does not use that renderer, so it was not covered.\n\nSeen in prism-code (dataflow-policy): the deployed page built at action `35e9f01d` has `app.css` with no forced-colors rule. As a result, the application's WCAG 2.2 1.4.11 requirement (forced-colors legibility) cannot cite SDK evidence: prism-code `src/Quality.lex.tex`, requirement 7, `EvidenceStatus.Pending`; prism-code#16.\n\n## Work\n\n- Add a forced-colors palette to `workbench/style.css`, mirroring #208's: `Canvas`/`CanvasText` on the page; `Field`/`FieldText` on the textarea; `ButtonFace`/`ButtonText` (or `Canvas`/`CanvasText`) and `GrayText` for disabled on the submit button; `LinkText`; and a `Highlight` focus outline. Cover the status region, the `#result` report and the guided-form controls too.\n- Add a forced-palette journey to `scripts/text-workbench.test.mjs`, the same three-engine shape as #208's: emulate `forced-colors: active` and assert the computed system colors on the controls and the focus ring.\n- Plant a defect, for example drop the media block, and show that the journey fails.\n\n## Acceptance criteria\n\n- A generated Text V3 workbench page carries `@media(forced-colors:active)` with system colors on every interactive control and on the focus indicator.\n- The workbench journey fails when the block is removed, and passes when it is restored.\n- prism-code can switch requirement 7's evidence to `Linked` once it binds an SDK built after this lands.\n"

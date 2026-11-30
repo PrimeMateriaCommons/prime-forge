@@ -1,0 +1,94 @@
+\input{adr-common}
+
+\title{Production-Grade Test Harness ADR Series}
+\date{2026-11-25}
+\author{PRIME Engineering Record}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This series converts \code{docs/Test Harness Template.md} into an auditable set
+of architecture decision records. It records engineering decisions for a
+production-grade Rust/Kani, Criterion, differential-replay, and documentation
+harness. It does not assert that the gates are enabled, that a governance
+authority exists, or that the Phase 7 chain has been evaluated.
+\end{abstract}
+
+\section{Purpose}
+
+The template identifies four verification surfaces that fail for different
+reasons. A single green status cannot stand for all four. The ADR series makes
+each surface an explicit decision with its own acceptance criteria, failure
+mode, and self-test.
+
+The ordering is deliberate:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Order & Surface & Proves & Primary failure mode \\
+\midrule
+1 & Kani proofs & Functional properties under bounded model checking & Passing the wrong property \\
+2 & Criterion benchmarks & Performance within a statistical threshold & Gating on runner noise \\
+3 & Differential replay & Rust and Prism agree on the verdict space & Sampling presented as exhaustion \\
+4 & Documentation & Docs match the code that will merge & Docs lag the code by one commit \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Verification precedes performance because benchmarks require a correct build.
+Agreement follows performance because replay is meaningful against a sealed
+artifact. Documentation follows agreement because it must describe final
+behavior. Documentation then gates the merge rather than the build.
+
+\boundaryline
+
+\section{Decision register}
+
+\begin{center}
+\begin{tabular}{lllp{5.4cm}}
+\toprule
+ID & Title & Source phase & Decision in one line \\
+\midrule
+ADR-TH-0001 & Production boundary and source of truth & Locality requirement & All production files stay inside \code{PRIME/}. \\
+ADR-TH-0002 & Four-surface harness architecture & Phase 0 & Local-first, crate-colocated proofs and benches with named baselines. \\
+ADR-TH-0003 & Kani correctness gate & Phase 1 & Pinned Kani, same features locally and in CI, exit-code gating. \\
+ADR-TH-0004 & Criterion statistical gate & Phase 2 & 95\% CI lower bound, 50\% shared-runner threshold, focused PR subset. \\
+ADR-TH-0005 & Differential replay agreement & Phase 3 & All seven codes, zero divergence, digest match, sampled stated honestly. \\
+ADR-TH-0006 & Documentation-before-merge gate & Phase 4 and 7 & Deterministic generation plus required drift, sample, and link checks. \\
+ADR-TH-0007 & Sticky PR report & Phase 5 & One machine-generated, updated comment with four section verdicts. \\
+ADR-TH-0008 & CI/CD topology & Phase 6 & Six required checks; report job is the only PR writer. \\
+ADR-TH-0009 & Gate self-tests & Cross-cutting & No gate is required until a planted defect fails it. \\
+ADR-TH-0010 & Scope, limits, and rollout & Non-goals & The harness verifies itself; it does not produce a chain verdict. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Reading rule}
+
+Each ADR in this directory is a standalone \code{.tex} document that inputs
+\code{adr-common.tex}. Compile an individual record with:
+
+\begin{verbatim}
+pdflatex ADR-TH-0001-production-boundary.tex
+\end{verbatim}
+
+Generated \code{.aux}, \code{.log}, \code{.out}, and \code{.pdf} files are not
+production records. The \code{.tex} decision records are canonical.
+
+\section{Honest boundary}
+
+The harness is the instrument that will be able to produce a current-chain
+verdict after the preconditions exist. It is not itself a verdict. The Phase 7
+statement is unchanged by this ADR series:
+
+\begin{verbatim}
+Current-chain verdict: `NOT_EVALUATED`. This is not `Absent`, `Claimed`, `Witnessed`, or `Impassable`.
+\end{verbatim}
+
+\relatedline{\code{docs/Test Harness Template.md};
+\code{apps/phase7-federation/PHASE7-SUPPLEMENT.md};
+\code{prime-kernel/docs/adr/ADR-0027-prime-kernel-production-test-harness-and-ci-cd-alignment.md}}
+
+\end{document}

@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-507"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue507"
+
+[[form]]
+id = "issue-507"
+channel = "text"
+surface = "Bounded Core-Wasm retains dropped temporary allocations and traps on valid journal replay"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 507
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/507"
+created_at = "2026-11-04T13:24:42Z"
+updated_at = "2026-11-04T13:34:46Z"
+body = "A compiled Text/V4 application can pass native, browser Wasm-adapter, and application-browser acceptance while the actual import-free Core-Wasm guest exhausts its declared memory during a single valid request.\n\nReproduction: afflom/prism-legal commit 575b038768fd56027154e5c4e8a276ebe200d464, pinned workflow run https://github.com/afflom/prism-legal/actions/runs/41676256220 . Native 87 cases, adapter 118 vectors plus unseen inputs, and application-browser tests pass. Full verification traps in holo_run. A direct Node WebAssembly execution of the archive guest reproduces at stored vector index 110 (10,633-byte request), with linear memory exactly 268,435,456 bytes (4096 declared pages). The trap originates in allocate via Vec reserve during model execution.\n\nThe generated GlobalAlloc dealloc is a no-op. Rust-owned temporary values are dropped, but their storage is permanently retained. This is distinct from cumulative caller-owned holo_alloc inputs and returned ABI buffers, which must remain valid. A single replay can exhaust the bound even when simultaneously live values fit comfortably.\n\nProposed generic fix: bounded reuse of dropped Rust allocations for explicitly bounded Core-Wasm generation, preserving import-free execution, declared memory and stack bounds, ABI buffer lifetimes, and v1 generation compatibility. Update the normative allocator contract and conformance fixtures, including actual guest execution under allocation churn, alignment, fragmentation/coalescing, retained ABI outputs, and bound exhaustion. Application behavior remains entirely in LexLean; no legal-specific runtime logic or larger memory cap is proposed. Carry the fix locally with exact dependency provenance pending upstream review."

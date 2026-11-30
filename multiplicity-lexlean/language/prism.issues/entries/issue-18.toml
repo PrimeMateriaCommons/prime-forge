@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-18"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue18"
+
+[[form]]
+id = "issue-18"
+channel = "text"
+surface = "External Dependency: Track lean4-prod fork/upstream closure required by PrismPM release plan"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 18
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/18"
+created_at = "2026-09-20T23:43:30Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nTrack and close lean4-prod generic compiler dependency obligations required by cross-repository release closure when Task 4 requires generic compiler changes.\n\n## Source of truth\n- current/tasks.md Task 12 step 7\n- PrismPM/RELEASE-STATUS.md step 1 dependency closure references\n\n## Required work\n1. Determine whether PrismPM 0.3.0 completion depends on generic lean4-prod changes.\n2. When required, ensure changes are landed in `afflom/lean4-prod` and followed through established upstream issue/fork-PR flow to `auser/lean4-prod`.\n3. Ensure no Prism application/target semantics are proposed as generic compiler functionality.\n4. Bind accepted PrismPM closure to exact lean4-prod release/commit identities and verification evidence.\n5. Because `afflom/lean4-prod` has issues disabled, maintain dependency tracking and closure evidence in PrismPM issues and link to upstream issue IDs.\n\n## Acceptance Criteria\n- Required lean4-prod dependency state is explicit, linked, and closed with immutable evidence.\n- Upstream/fork flow status is visible and auditable from PrismPM release-closure tracking.\n- Unsupported/unmerged upstream dependencies block final release claim.\n\n## Definition of Done\n- lean4-prod dependency obligations (if any) are fully closed or explicitly proven unnecessary, with references anchored in PrismPM release records.\n"

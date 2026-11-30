@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-21"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue21"
+
+[[form]]
+id = "issue-21"
+channel = "text"
+surface = "Gate Closure: Resolve gate-15 HO-12 blocker and publish full-pass source-devcontainer receipt"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 21
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/21"
+created_at = "2026-09-21T00:40:01Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nClose the documented gate-15 failure and produce a complete full-pass receipt for the source-devcontainer release gate sequence.\n\n## Source of truth\n- PrismPM/RELEASE-STATUS.md opening status paragraph (gate 15 failure on former public Hologram dependency)\n\n## Required work\n1. Identify and remediate the exact gate-15 failure condition in current accepted source/lock state.\n2. Re-run complete source-devcontainer gate sequence through full completion with reproducible logs.\n3. Record immutable full-pass receipt and bind it to the accepted source + tool + scope identities.\n4. Ensure remediation does not weaken independent Holo oracle boundary requirements.\n\n## Acceptance Criteria\n- Full gate run passes through gate 15 with no partial-pass substitution.\n- Receipt is digest-bound, replayable, and referenced by release-closure tracking.\n\n## Definition of Done\n- Gate-15 blocker is closed and full-pass receipt is available as accepted release evidence.\n"

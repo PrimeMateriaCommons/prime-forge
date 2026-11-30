@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-654"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue654"
+
+[[form]]
+id = "issue-654"
+channel = "text"
+surface = "Guided build (prism-code 0.7.2): register drops the frame's FR-01 (CM-02 fails), a second build commits off the repos..."
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 654
+state = "open"
+author = "mitchuski"
+url = "https://github.com/UOR-Foundation/prismpm/issues/654"
+created_at = "2026-11-13T11:54:19Z"
+updated_at = "2026-11-13T11:54:19Z"
+body = "Thanks for Prism. We built our first app with the guided flow (`prism_start` → `prism_spec` → `prism_build`, hosted verifier, GitHub Actions, no Docker), and the proof and the holo came through: Lean proved every property (five in the first build, six after we added one), the first holo replays 52 of 52 vectors, and it agrees with our reference checker on 1,764 of 1,764 test inputs. A few things got in the way, in case they help.\n\n**1. The generated register drops the template's frame row, so `bootstrap` fails CM-02.**\nThe repository created from `UOR-Foundation/template` keeps `features/suites/frame.feature` (scenario `@FR-01`) and `crates/conformance/tests/frame.rs` (`frame_fr_01`), but the `model/ids.toml` that `prism_build` writes lists only the app's own rows. The honesty meta-gate then fails:\n\n```\nCM-02: scenario `With a working worker, the page loads and verifies the archive only in that worker before using its identities or guest` in frame names `FR-01`, which is not in the register.\ntest every_id_has_a_scenario_and_a_test_cm_02 ... FAILED\ntest the_meta_gate_is_falsifiable_cm_02 ... FAILED\n```\n\nRestoring the template's `FR-01` row and running `cargo xtask check-model --write` made `bootstrap` pass (https://github.com/mitchuski/scroll-thread-check/commit/7ab65e6). Dropping `TC-01` looks right, since the app replaces the template's sample; `FR-01` belongs to the frame, which stays. The second build (below) wrote the register without `FR-01` again.\n\n**2. A second `prism_build` commits on its own first commit, not on the repository's head.**\nAfter the fix above was pushed, we changed the spec (one new property), proved it, and called `prism_build` again. It wrote the new commit on top of its first commit (`e3651d8`) rather than on `main` (`7ab65e6`), so the push was refused:\n\n```\nCould not get the app onto GitHub: git push failed: ... If you want to integrate the remote changes, use 'git pull' before pushing again.\n```\n\nWe rebased by hand (the only conflict was `model/ids.toml`, item 1 again) and pushed: https://github.com/mitchuski/scroll-thread-check/commit/e09589f. Building on the fetched head, or stopping with a clear message when the head has moved, would keep a maintainer's own commits.\n\n**3. `try-page.yml` fails on any app built from the template.**\n`not ok 5 - a fresh no-holo scaffold renders from the authoritative runtime without staged vendor files` asserts the page matches `/Template contract/`, which an app's own description replaces. It looks like a template-only test that the app repository inherits.\n\n**4. `prism_build` kept reporting the first commit's runs.**\nAfter the item 1 fix was pushed, `prism_build` (with `repository` set) still reported the first commit's runs (`bootstrap.yml ended failure`, `pages.yml ended cancelled`) instead of the new commit's, which had passed. We checked the live holo by hand instead: `prism-code inspect`, `vectors` (52/52) and `check`.\n\nAlso noted, already tracked on your side: `check` rates the holo P0 because the 2026-10-23 format carries no proof, provenance or replay statement (#266, #267, #268, #284). We say so wherever we show the app.\n\nEnvironment: Windows 11, Node 22.20, prism-code 0.7.2, `npx prism-code setup` (no `--local`), Claude Code with the `prism` and `lexlean` MCP servers. App: https://github.com/mitchuski/scroll-thread-check\n"

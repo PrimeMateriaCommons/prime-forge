@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-204"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue204"
+
+[[form]]
+id = "issue-204"
+channel = "text"
+surface = "Generate a command-line interface for text applications"
+canonical_source = true
+features = ["closed", "label:v0.4", "label:prism-code"]
+
+[metadata]
+number = 204
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/204"
+created_at = "2026-10-21T16:18:17Z"
+updated_at = "2026-10-23T01:52:53Z"
+closed_at = "2026-10-23T01:52:53Z"
+labels = ["v0.4", "prism-code"]
+body = "## Problem\n\nA `prismpm/text-application/1` model yields a browser application, a Hologram archive and a Cargo crate, but no CLI. prism-code must ship a CLI with exactly the features of its Pages application (UOR-Foundation/prism-code#17), and AGENTS.md R1/R4 forbid writing that CLI by hand around the generated crate. #186 adds `Foundation.Binary.V1.Model.BinaryProgram` with generated raw-file/stdio CLI adapters; it covers binary programs, not text applications, and it is stacked on #184.\n\n## Work\n\n- Generate a CLI from a text application's entry root (the same `dispatch : Bytes -> Bytes` the browser calls), reusing the #186 adapter rather than a second implementation.\n- Model the CLI surface in source: input from a file argument or stdin, report to stdout, the application's `requestMaximum` enforced before dispatch, `--help` and `--version` from the model's name/version, and a closed exit-code map that the application model declares (for prism-code: accepted 0, rejected 1, error 2, usage 64, I/O 74).\n- Build static binaries for `x86_64-unknown-linux-musl` and `aarch64-unknown-linux-musl` as release artifacts of `prismpm build`.\n- Add the CLI to `application-acceptance`: every acceptance vector is run through the CLI and must produce the same bytes as the Core-Wasm entry.\n\n## Definition of done\n\nA text application project gets a generated CLI from `prismpm build`, verified against the same acceptance vectors as its browser application, with no handwritten dispatch code in the consumer.\n\n## Acceptance criteria\n\n- Calculator text-request and prism-code both build a CLI; all their acceptance vectors pass through it byte-for-byte.\n- Oversized input, unreadable file, invalid flags and closed stdout each fail with a registered diagnostic and exit code, each covered by one negative test.\n- The CLI binaries are listed in the build manifest and SBOM with their digests.\n\nLinked PR: #186 (BinaryProgram and bounded raw CLI adapters). Related: #194."

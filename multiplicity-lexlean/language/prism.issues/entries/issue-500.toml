@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-500"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue500"
+
+[[form]]
+id = "issue-500"
+channel = "text"
+surface = "fix(view): preserve Text/3 submit focus across asynchronous results"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 500
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/500"
+created_at = "2026-11-03T10:43:37Z"
+updated_at = "2026-11-03T13:19:09Z"
+body = "Release qualifier41590749289 failed source-vv ho-oc: scripts/text-workbench.test.mjs:630 expected activeElement.id guided-submit after keyboard submission/result rendering, actual empty string.84/85 component tests passed; portable oracle59/59 and other workbench25/26. Parent verified artifact13223018794 SHA256140b7d6469b1b783324342aef2f0de82ec269f1c77085d5e956855c9f7651dc4.\n\nInvestigate browser scheduling flake versus actual accessibility behavior. Runtime updateControls disables focused submit buttons during busy state; determine causal behavior with a slow response, preserve focus invariant and duplicate-submit refusal, and retain focus-stealing negative control. Do not weaken the test or blindly retry qualification. Coordinate shared runtime overlap with contributor#495/#498 without duplicating Text/4 work. Check source/run/attempt evidence bindings before proposing any same-source retry. Related#464; no release branch change until reviewed."

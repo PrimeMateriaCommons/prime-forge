@@ -1,0 +1,32 @@
+%%% Shared preamble for the PRIME production test harness ADR series.
+%%% Compile each ADR with: pdflatex ADR-TH-0001-production-boundary.tex
+\NeedsTeXFormat{LaTeX2e}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{verbatim}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={PRIME Production Test Harness ADR Series},
+  pdfauthor={PRIME Engineering Record}
+}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\pmctoken}{\texttt{pmc/$\xi$}}
+\newcommand{\statusline}{%
+  \noindent\textbf{Status:} Accepted engineering design. This ADR does not
+  assert that the pipeline is already enabled, that a branch protection rule is
+  configured, or that a governance authority has approved the chain.\par}
+\newcommand{\boundaryline}{%
+  \noindent\textbf{Production boundary:} all source, configuration, baselines,
+  evidence records, generated documentation, and decision records remain inside
+  \code{PRIME/}.\par}
+\newcommand{\relatedline}[1]{\noindent\textbf{Related:} #1\par}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}

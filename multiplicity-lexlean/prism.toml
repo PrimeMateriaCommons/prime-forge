@@ -1,0 +1,9 @@
+manifest_version = 1
+
+[application]
+name = "multiplicity"
+version = "0.1.0"
+description = "Multiplicity Corpus Invariant: Certified Engineering Invariants and Algebraic Conservations"
+
+[model]
+source = "src"

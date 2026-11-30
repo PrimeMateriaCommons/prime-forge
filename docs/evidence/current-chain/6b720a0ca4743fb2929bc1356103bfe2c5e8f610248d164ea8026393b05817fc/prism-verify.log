@@ -1,0 +1,11 @@
+This LexLean has no declare command; the model is lowered here from its semantic snapshot.
+Took the model's semantic snapshot with LexLean as WebAssembly, in 111 ms.
+Asking Lean's kernel, in this process, to check every theorem of the model.
+ok       verify, in 37178 ms
+  model      3 modules; 23 of 23 theorems proved by Lean's kernel in this process
+  contract   16 IDs, 16 scenarios, 0 authorities, 0 claims; 0 violations
+  artifact   app/.prism/build/phase-7-federation-boundary.holo (blake3:f51a12e15db25857eda36453d5f87a51fea1e3128ade5e00ad8795c68bdaae41)
+  vectors    8 of 8 acceptance vectors pass
+  identities verified; assurance level P0
+  reproved   Lean's kernel accepted a proof of all 23 theorems again, from the holo alone
+  sources    LexLean, on the sources the holo carries, writes its snapshot

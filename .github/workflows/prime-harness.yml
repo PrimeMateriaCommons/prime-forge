@@ -1,0 +1,261 @@
+name: PRIME Harness Gates
+
+# Required-check topology (ADR-TH-0008). This comment is part of AC6.2 and is
+# parsed by scripts/check_ci_topology.py.
+#
+# PR opened / synchronize
+#   |
+#   +-- check                 (fast, required, unconditional)
+#   +-- test                  (unit + integration, required, unconditional)
+#   +-- kani                  (required, gated on crates/** + Cargo.*)
+#   +-- bench                 (required, gated on benches/** + crates/** + Cargo.*)
+#   +-- replay                (required, gated on source/replay inputs)
+#   +-- docs                  (required, unconditional on every PR)
+#          |
+#          +-- pr-report      (needs all six; only PR writer; not itself required)
+#
+# Ordering: check and test run first and in parallel. Kani, bench, replay, and
+# docs run in parallel after checkout and tool setup; replay and docs do not
+# depend on Kani or benchmarks. The report is deliberately last and collects
+# evidence artifacts from every surface before posting one sticky comment.
+# Branch protection is configured outside this file; the six required checks
+# are named in scripts/check_ci_topology.py.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  RUST_VERSION: "1.99.1"
+  KANI_VERSION: "0.68.0"
+
+jobs:
+  changes:
+    name: path classification
+    runs-on: ubuntu-latest
+    outputs:
+      kani: ${{ steps.filter.outputs.kani }}
+      bench: ${{ steps.filter.outputs.bench }}
+      replay: ${{ steps.filter.outputs.replay }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Classify changed paths
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            kani:
+              - 'crates/**'
+              - 'Cargo.*'
+              - 'run_tests.py'
+              - 'scripts/**'
+            bench:
+              - 'benches/**'
+              - 'crates/**'
+              - 'Cargo.*'
+              - 'run_tests.py'
+              - 'scripts/**'
+            replay:
+              - 'crates/**'
+              - 'apps/phase7-federation/**'
+              - 'benches/**'
+              - 'run_tests.py'
+              - 'scripts/**'
+
+  check:
+    name: cargo check + clippy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: rust-src, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates -> crates/target
+      - name: Check all harness targets
+        run: cargo check --workspace --all-targets
+      # Two pre-existing style lints in the harness crates are explicitly
+      # allowed rather than silently suppressed by removing -D warnings.
+      - name: Clippy harness crates
+        run: >-
+          cargo clippy -p phase6-audit -p phase7-federation --all-targets --
+          -D warnings -A clippy::collapsible_if -A clippy::if_same_then_else
+
+  test:
+    name: cargo test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: rust-src
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates -> crates/target
+      - name: Harness unit and integration tests
+        run: cargo test -p phase6-audit -p phase7-federation
+
+  kani:
+    name: cargo kani --workspace
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: changes
+    if: ${{ github.event_name != 'pull_request' || needs.changes.outputs.kani == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: rust-src
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates -> crates/target
+      - name: Cache Kani artifacts
+        uses: actions/cache@v4
+        with:
+          path: crates/target/kani
+          key: kani-${{ env.KANI_VERSION }}-${{ env.RUST_VERSION }}-${{ hashFiles('crates/Cargo.lock') }}
+          restore-keys: kani-${{ env.KANI_VERSION }}-${{ env.RUST_VERSION }}-
+      - name: Install Kani
+        run: |
+          cargo install --locked kani-verifier --version ${{ env.KANI_VERSION }}
+          cargo kani setup
+      - name: Kani harnesses
+        run: bash scripts/run-kani-gate.sh
+      - name: Upload Kani evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surface-kani
+          path: evidence/kani.json
+          if-no-files-found: error
+
+  bench:
+    name: focused Criterion gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: changes
+    if: ${{ github.event_name != 'pull_request' || needs.changes.outputs.bench == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: rust-src
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates -> crates/target
+      - name: Focused benchmarks and statistical gate
+        run: bash scripts/run-performance-gate.sh
+      - name: Upload performance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surface-performance
+          path: evidence/performance.json
+          if-no-files-found: error
+
+  replay:
+    name: differential replay identity
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: changes
+    if: ${{ github.event_name != 'pull_request' || needs.changes.outputs.replay == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: rust-src
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates -> crates/target
+      - name: Replay identity gate
+        run: bash scripts/run-replay-gate.sh
+      - name: Upload replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surface-replay
+          path: evidence/replay.json
+          if-no-files-found: error
+
+  docs:
+    name: docs drift + samples + links
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Documentation gate
+        run: bash scripts/run-docs-gate.sh
+      - name: Upload documentation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surface-docs
+          path: evidence/docs.json
+          if-no-files-found: error
+
+  pr-report:
+    name: sticky PR report
+    runs-on: ubuntu-latest
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: [check, test, kani, bench, replay, docs]
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download surface evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: surface-*
+          merge-multiple: true
+          path: evidence
+      - name: Record path-filtered surfaces as noise
+        run: |
+          for surface in kani performance replay docs; do
+            if [ ! -f "evidence/$surface.json" ]; then
+              python3 scripts/write-surface-evidence.py \
+                --surface "$surface" --exit 0 --noise \
+                --output "evidence/$surface.json"
+            fi
+          done
+      - name: Generate four-section report
+        run: bash scripts/pr-report.sh --evidence-dir evidence --output pr-report.md
+      - name: Generate human-readable harness report
+        if: always()
+        run: python3 run_tests.py --profile report-only --evidence-dir evidence --reports-dir reports
+      - name: Upload human-readable reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prime-local-reports
+          path: reports/
+          if-no-files-found: error
+      - name: Publish job summary
+        if: always()
+        run: |
+          if [ -f "reports/TEST_REPORT_LATEST.md" ]; then
+            cat reports/TEST_REPORT_LATEST.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Update one sticky comment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: node scripts/sticky-comment.mjs --apply pr-report.md

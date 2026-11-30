@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-8"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue8"
+
+[[form]]
+id = "issue-8"
+channel = "text"
+surface = "Task 6: Implement OCI product-release graph and registry lifecycle"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 8
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/8"
+created_at = "2026-09-20T23:38:08Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nImplement current/tasks.md Task 6: OCI product-release graph and registry lifecycle.\n\n## Source of truth\n- current/tasks.md, Task 6\n- PrismPM/SPEC.md OCI and release sections\n\n## Required work\n1. Define registered Prism vendor media types only for minimal Prism-owned docs and existing Holo artifact.\n2. Ensure `build --locked` performs complete required gates before verified local root publication.\n3. Bind complete release graph by digest across required artifacts/dependencies.\n4. Attach SBOM/provenance/validation/signature/vuln/license/deployment evidence as subject-correct referrers.\n5. Implement `push/pull/inspect` with graph closure and trust-policy enforcement.\n6. Validate local OCI conformance registry + GHCR lifecycle and failure/race/round-trip cases.\n7. Enforce promotion by attestation over unchanged subject digest.\n\n## Acceptance Criteria\n- Push/pull preserve digest graph and referrer relationships exactly.\n- Registry conformance evidence supports claimed capabilities.\n- Concurrency/interrupt/mutation tests fail safely.\n- Prism artifacts remain discoverable by OCI-native clients.\n\n## Definition of Done\n- Task 6 release graph lifecycle is complete, immutable, and independently verifiable.\n"

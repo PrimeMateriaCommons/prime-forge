@@ -1,0 +1,83 @@
+\begin{lexlean}{Topology}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{pt.titles@1.0.0}
+\importmodule{Core}
+\title{Post Trauma Physics}
+\begin{semanticmodule}
+definition{
+  name: nodeSizeOk,
+  parameters: [n : Nat],
+  result: Bool,
+  body: (n <=? 12),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: mitosisSizeOk,
+  parameters: [n : Nat],
+  result: Bool,
+  body: (n <=? 6),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: surplusTransferAllowed,
+  parameters: [donor : Nat, recipient : Nat, amount : Nat],
+  result: Bool,
+  body: ((650001 <=? donor) && ((650000 <=? (prim subtract donor amount : Nat)) && (recipient <=? 649999))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: node_cap_twelve,
+  parameters: [],
+  statement: ((nodeSizeOk 12) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: node_cap_thirteen,
+  parameters: [],
+  statement: ((nodeSizeOk 13) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: mitosis_six_is_allowed,
+  parameters: [],
+  statement: ((mitosisSizeOk 6) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: mitosis_seven_is_rejected,
+  parameters: [],
+  statement: ((mitosisSizeOk 7) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: surplus_transfer_preserves_donor_floor,
+  parameters: [],
+  statement: ((surplusTransferAllowed 700000 600000 40000) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: surplus_transfer_breaches_donor_floor,
+  parameters: [],
+  statement: ((surplusTransferAllowed 700000 600000 60000) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: surplus_recipient_not_needy,
+  parameters: [],
+  statement: ((surplusTransferAllowed 700000 650000 10000) = false),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

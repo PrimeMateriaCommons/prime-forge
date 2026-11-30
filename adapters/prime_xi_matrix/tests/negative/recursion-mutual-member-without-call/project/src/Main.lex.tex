@@ -1,0 +1,23 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: walkDown,
+  parameters: [number : Nat],
+  result: Nat,
+  body: (match number | Nat.zero => 0 | Nat.succ previous => (settle previous)),
+  mutual: Walk,
+  recursive_argument: number
+}
+
+definition{
+  name: settle,
+  parameters: [number : Nat],
+  result: Nat,
+  body: (match number | Nat.zero => 0 | Nat.succ previous => previous),
+  mutual: Walk,
+  recursive_argument: number
+}
+\end{semanticmodule}
+\end{lexlean}

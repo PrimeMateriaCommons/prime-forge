@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-534"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue534"
+
+[[form]]
+id = "issue-534"
+channel = "text"
+surface = "Expose a versioned lossless source-authoring interface in the installed SDK"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 534
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/534"
+created_at = "2026-11-05T00:08:09Z"
+updated_at = "2026-11-05T00:08:09Z"
+body = "Compression's authority and migration gates now accept an explicit official ModuleReader, but the immutable SDK has no public lossless source read/write/notation command. The internal prismpm-semantic-source conformance executable is not an installed public contract. Checked snapshots are separate linked evidence and may omit explicit default-field presence.\n\nImplement a narrow installed CLI surface using the existing pinned lexlean::sdk::{read_module,write_module,to_notation}. Reuse the official parser/writer; do not add a grammar, host fallback, compiler repin or new SDK family.\n\nThe scoped delivery must define:\n- Public versioned request/result/error and stdio contracts through the normal prismpm command, including complete parsed JSON and explicit versus omitted fields.\n- Closed operation-specific requests, required write value presence, malformed/UTF-8 refusal and configurable transport/resource budgets.\n- Complete staging and bounds checks before successful stdout; output-I/O failure reports an honest non-success/unknown outcome without claiming rollback.\n- Project-free source operations with mandatory existing SDK inventory verification and explicit source/lock/toolchain provenance. Parsing is not linking, checking, snapshot export, proof verification or production acceptance.\n- Mixed data/notation and semantic/core/tooling controls, source read/write/read and to-notation round trips, annotation-loss/default-presence negatives, oversized/resource refusals and installed source independence.\n- Actual immutable SDK amd64/arm64 qualification through the existing coordinated construction/runtime owners. Local CLI or temporary-prefix testing must remain separately labeled.\n\nOwnership search found no overlapping installed source-interface issue/PR. Reuse completed UOR-Foundation/LexLean#93 and #28 API work. PrismPM #520/#530 owns internal audit/helper integration; #532 owns the separate private resource component. Preserve their refs and all release/SDK jobs. Do not use internal conformance source paths as a consumer API.\n\nImplementation will use an isolated branch from current main ecb594bd5640f3cb4bdc567c096c20f03209bd0d and an issue-closing draft PR after independent contract/source review. Coordinate the final native producer plan before construction; no new producer, SDK publication, protection bypass, merge or approval is part of this source task."

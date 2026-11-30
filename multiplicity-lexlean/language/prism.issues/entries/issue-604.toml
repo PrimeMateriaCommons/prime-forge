@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-604"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue604"
+
+[[form]]
+id = "issue-604"
+channel = "text"
+surface = "Prove the delta box cover and rule diff in the checker kernel instead of trusting JavaScript"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:triage/needs-information", "label:area/verify"]
+
+[metadata]
+number = 604
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/604"
+created_at = "2026-11-11T13:36:19Z"
+updated_at = "2026-11-11T13:44:51Z"
+labels = ["kind/feature", "triage/needs-information", "area/verify"]
+body = "Delta checking re-checks only what an edit can change, and its soundness is proved in Lean, but two of its hypotheses are discharged by tested JavaScript. Until they are proved, a delta pass is a tested claim, and a registry or reader cannot accept a delta certificate without re-running a full check.\n\nThe proved part (standard axioms only):\n\n```lean\ntheorem delta_sound_check (pre A B suf : List Rule) (props : List Property) (d : Nat) (los his : List Nat)\n    (boxes : List ((List Nat × List Nat) × List (List Nat)))\n    (hbase : ∀ p ∈ props, ∀ x, inBounds los his x = true → breaks (pre ++ A ++ suf) d p x = false)\n    (hcover : ∀ x, inBounds los his x = true → (∃ r ∈ A ++ B, allHold r.when x = true) →\n      ∃ b ∈ boxes, inBounds b.1.1 b.1.2 x = true)\n    (hcheck : ∀ b ∈ boxes, check (pre ++ B ++ suf) props d b.1.1 b.1.2 b.2 = none) :\n    ∀ p ∈ props, ∀ x, inBounds los his x = true → breaks (pre ++ B ++ suf) d p x = false\n```\n\nThe trusted part, today in the live page's worker:\n\n- **The rule diff** (`deltaBoxes`): compares old and new models; if fields, outcomes, `otherwise` or properties differ it asks for a full check; otherwise it takes the longest common prefix and suffix of the rules, by meaning, and calls the rest `A` (old) and `B` (new). This supplies the split `pre ++ A ++ suf` / `pre ++ B ++ suf`.\n- **The box cover** (`ruleBox`): for each rule of `A ++ B`, intersects each field's interval with its `is`, `=`, `<`, `<=`, `>`, `>=` conditions (`!=` and `is not` do not narrow), and drops empty boxes. This supplies `hcover`.\n\nMeasured on Verdant Resonance (35 rules, 15 properties): delta 1.1 ms median against 26.5 ms full; 120 random edits with 0 disagreements and 0 unsound passes against the full check. That is evidence, not proof.\n\nProposed design, in the lean4-prod subset so it exports and generates like the rest of the kernel:\n\n- `ruleBox : List Nat → List Nat → Rule → Option (List Nat × List Nat)` and `cover : … → List Rule → List (List Nat × List Nat)`, with `cover_sound`: every in-bounds request that some rule of the list matches lies in some box of the cover.\n- `split : List Rule → List Rule → List Rule × List Rule × List Rule × List Rule` (`pre`, `A`, `B`, `suf`) with `split_spec`: `old = pre ++ A ++ suf` and `new = pre ++ B ++ suf`.\n- `deltaCheck old new props d los his : Option (List Nat)`, which computes the split and the cover and runs `check` on each box (cell starts computed per box, as `check` already re-verifies them), and the theorem `deltaCheck_sound`: if every property held on `old` and `deltaCheck` returns `none`, every property holds on `new`. Its proof is `delta_sound_check` with `hcover` from `cover_sound` and the split from `split_spec`.\n- The worker then calls one exported `deltaCheck`; no decision logic stays in JavaScript.\n- The same function is what a delta proof certificate is checked with, by clients and by the registry.\n\nAcceptance criteria:\n\n- `deltaCheck_sound` proved with standard axioms only; `#print axioms` in CI.\n- lean4-prod export and prod-codegen succeed for `deltaCheck` (note UOR-Foundation/PrismPM#602: list-returning helpers that consume another list result currently miscompile, so the cover may need to be written in builder-safe form).\n- The live delta engine's 120-edit comparison, re-run with the generated `deltaCheck`, agrees with the full check on every edit, with no slower median than 2 ms.\n- Planted defects are refused: a cover that drops a `<=` condition's boundary, and a split that misses a changed rule.\n\nContext: the proved checker kernel (`check`, `check_sound`, `checkK_sound`, `delta_sound_check`) is currently in a spike, not yet in PrismPM. This issue proposes that the kernel and this delta layer land in PrismPM together, as the decision-fragment checker library UOR-Foundation/PrismPM#605 (the LexLean reflection proof form) relies on.\n\n"

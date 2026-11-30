@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-262"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue262"
+
+[[form]]
+id = "issue-262"
+channel = "text"
+surface = "STABILITY.md and pre-1.0 versioning policy"
+canonical_source = true
+features = ["closed", "label:kind/documentation", "label:priority/important-soon", "label:area/process"]
+
+[metadata]
+number = 262
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/262"
+created_at = "2026-10-23T12:37:14Z"
+updated_at = "2026-10-23T21:09:05Z"
+closed_at = "2026-10-23T20:12:35Z"
+labels = ["kind/documentation", "priority/important-soon", "area/process"]
+body = "Publish the tier definitions (Experimental, Beta, Stable, Deprecated), the `experimental_` prefix and `--unstable-<feature>` conventions, and the pre-1.0 rule minor = breaking, patch = everything else, with a per-version breaking log.\n\n**Done when:** file merged; release tooling configured to `bump-minor-pre-major`.\n**Precedent:** Deno stability flags; Vercel AI SDK experimental prefix; OpenAI Agents release process; LangChain release policy.\n**Depends on:** none."

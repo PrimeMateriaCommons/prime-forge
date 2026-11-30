@@ -1,0 +1,207 @@
+\begin{lexlean}{Core}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{pt.titles@1.0.0}
+\title{Post Trauma Physics}
+\begin{semanticmodule}
+definition{
+  name: scale,
+  parameters: [],
+  result: Nat,
+  body: 1000000,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: one,
+  parameters: [],
+  result: Nat,
+  body: 1000000,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: eMin,
+  parameters: [],
+  result: Nat,
+  body: 650000,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: eFloor,
+  parameters: [],
+  result: Nat,
+  body: 1000,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: kappaMax,
+  parameters: [],
+  result: Nat,
+  body: 50000,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: cMax,
+  parameters: [],
+  result: Nat,
+  body: 995000,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: floorCapacity,
+  parameters: [e : Nat],
+  result: Nat,
+  body: (if (e <? 1000) then 1000 else e),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: HealthyCapacity,
+  parameters: [e : Nat],
+  result: Prop,
+  body: (650000 <= e)
+}
+
+definition{
+  name: healthyCapacityCheck,
+  parameters: [e : Nat],
+  result: Bool,
+  body: (650000 <=? e),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: healthy_capacity_check_sound,
+  parameters: [e : Nat],
+  statement: (((healthyCapacityCheck e) = true) -> (HealthyCapacity e)),
+  proof: linear_arithmetic{definitions: [HealthyCapacity, healthyCapacityCheck]},
+  axioms: [propext]
+}
+
+definition{
+  name: HealthyCurvature,
+  parameters: [k : Nat],
+  result: Prop,
+  body: (k <= 50000)
+}
+
+definition{
+  name: healthyCurvatureCheck,
+  parameters: [k : Nat],
+  result: Bool,
+  body: (k <=? 50000),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: healthy_curvature_check_sound,
+  parameters: [k : Nat],
+  statement: (((healthyCurvatureCheck k) = true) -> (HealthyCurvature k)),
+  proof: linear_arithmetic{definitions: [HealthyCurvature, healthyCurvatureCheck]},
+  axioms: [propext]
+}
+
+definition{
+  name: weightedComponent,
+  parameters: [x : Nat, e : Nat],
+  result: Nat,
+  body: (prim quotient (prim multiply x 1000000 : Nat) (floorCapacity e) 0 : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: channelCount,
+  parameters: [n : Nat],
+  result: Nat,
+  body: (prim quotient (prim multiply n (prim subtract n 1 : Nat) : Nat) 2 0 : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: seatCap,
+  parameters: [n : Nat],
+  result: Bool,
+  body: (n <=? 12),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: scale_is_one_million,
+  parameters: [],
+  statement: ((scale) = 1000000),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: e_min_is_healthy,
+  parameters: [],
+  statement: ((healthyCapacityCheck 650000) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: e_below_min_is_unhealthy,
+  parameters: [],
+  statement: ((healthyCapacityCheck 649999) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: curvature_at_max_is_healthy,
+  parameters: [],
+  statement: ((healthyCurvatureCheck 50000) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: curvature_above_max_is_unhealthy,
+  parameters: [],
+  statement: ((healthyCurvatureCheck 50001) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: channel_count_twelve,
+  parameters: [],
+  statement: ((channelCount 12) = 66),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: seat_cap_twelve,
+  parameters: [],
+  statement: ((seatCap 12) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: seat_cap_thirteen,
+  parameters: [],
+  statement: ((seatCap 13) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: weighted_component_floor_protects_zero,
+  parameters: [],
+  statement: ((weightedComponent 1 0) = 1000),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

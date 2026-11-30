@@ -1,0 +1,14 @@
+{
+  "app_name": "phase7-federation",
+  "artifact": {
+    "digest": "blake3:ca0a6fdf92224982399b730e607909a97a2a3c5c78b47ce7ff972f4ea9ae4799",
+    "file": "phase7-federation.holo",
+    "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/phase7-federation/dist/phase7-federation.holo",
+    "size_bytes": 330368
+  },
+  "cone_specification": "uor/template-cone/v1",
+  "lock_schema": "uor/template-lock/2",
+  "spec": "uor/app-bundle-receipt/v1",
+  "status": "QUALIFIED",
+  "timestamp": "2026-11-28T21:29:23.022688060+00:00"
+}

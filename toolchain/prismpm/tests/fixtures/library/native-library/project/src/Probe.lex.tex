@@ -1,0 +1,23 @@
+\begin{lexlean}{Probe}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Foundation.Library.V1.Model}
+\title{Natural number}
+\begin{semanticmodule}
+definition{name: identity, parameters: [value : Nat], result: Nat, body: value}
+
+definition{
+  name: acceptance,
+  parameters: [],
+  result: Bool,
+  body: (prim equal (identity 42) 42 : Bool)
+}
+
+definition{
+  name: probeLibrary,
+  parameters: [],
+  result: Foundation.Library.V1.Model::NativeLibrary,
+  body: (record Foundation.Library.V1.Model::NativeLibrary {profile := "prismpm/native-library/1", name := "Library probe", cargoName := "prism-library-probe", cargoVersion := "0.1.0", cargoDescription := "Finite native-library acceptance fixture", cargoRepository := "https://github.com/UOR-Foundation/PrismPM", cargoHomepage := "https://github.com/UOR-Foundation/PrismPM", exportRoots := (cons "LibraryProbe.Probe.acceptance" (cons "LibraryProbe.Probe.identity" (nil String))), acceptanceRoots := (cons "LibraryProbe.Probe.acceptance" (nil String))})
+}
+\end{semanticmodule}
+\end{lexlean}

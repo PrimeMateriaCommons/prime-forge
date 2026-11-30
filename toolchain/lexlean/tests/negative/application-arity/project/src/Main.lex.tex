@@ -1,0 +1,12 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: twice,
+  parameters: [step : (Fn (Nat) Nat), value : Nat],
+  result: Nat,
+  body: (apply step value value)
+}
+\end{semanticmodule}
+\end{lexlean}

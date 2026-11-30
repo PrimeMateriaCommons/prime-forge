@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "sorry_scan": {
+    "passed": true,
+    "files_checked": 9,
+    "violations": []
+  },
+  "wasm_checks": {
+    "passed": true,
+    "details": [
+      {
+        "workspace": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/materia_commons/target/lexlean",
+        "source": "src/MateriaCommons.lex.tex",
+        "exit_code": 0,
+        "stdout": "checked 1 module (source ac17d5d541f6bb558705f4a16b1236cad8219c581408ad4cee2579f46e700432, semantic 50c5ec4e88c08eafe54027fe2fc50d0508667f6809df139363249b5a1191a472)",
+        "ok": true
+      },
+      {
+        "workspace": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/materia_commons/meta-theorem/target/lexlean",
+        "source": "src/MetaTheorem.lex.tex",
+        "exit_code": 0,
+        "stdout": "checked 1 module (source 2cdf6b4e6d6a901f779b6718c18262df3c277bba2912c88fccd628f4b807723e, semantic d7741fd1518e70b76e2b5e236fdd27c1463d12e12ae2849d24053290eb5529ac)",
+        "ok": true
+      },
+      {
+        "workspace": "/run/media/multiplic/AGI/prismagi/mount/multiplicity-lexlean",
+        "source": "src/Multiplicity.lex.tex",
+        "exit_code": 0,
+        "stdout": "checked 1 module (source 51dd379b2279cf5abcce874db17994e039e1c5506a3f2dee5694812b38c4b802, semantic 65a0eafa58235598fe87c9861eb8ce612c53fc93fabc2506d3caf1d78b1499c2)",
+        "ok": true
+      }
+    ]
+  },
+  "cone_model": {
+    "passed": true,
+    "file": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/model/ConeModel.lean",
+    "exit_code": 0,
+    "stdout": "'ConeModel.model_over_approximates_kernel' depends on axioms: [propext, Quot.sound]",
+    "stderr": ""
+  }
+}

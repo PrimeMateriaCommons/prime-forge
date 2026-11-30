@@ -1,0 +1,135 @@
+\input{adr-common}
+
+\title{ADR-TH-0002: Four-Surface Harness Architecture}
+\date{2026-11-25}
+\author{PRIME Engineering Record}
+
+\begin{document}
+\maketitle
+
+\statusline
+\boundaryline
+\relatedline{ADR-TH-0001; ADR-TH-0003; ADR-TH-0004; ADR-TH-0005; ADR-TH-0006}
+
+\section{Context}
+
+The production harness has four independent verification surfaces. They do not
+substitute for one another:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Surface & What it proves & Failure mode & Tool \\
+\midrule
+Kani proofs & Functional correctness under bounded model checking & Passing because the wrong property was proved & \code{cargo kani} \\
+Criterion benchmarks & Performance within threshold & Gate fires on runner noise & Criterion + statistical gate \\
+Differential replay & Rust and Prism agree on the verdict space & Sample presented as exhaustive & Generator + replay harness \\
+Documentation & Docs reflect the code that will merge & Docs lag the code by one commit & Generator + drift gate \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A build that compiles is not proof of a property. A benchmark that is fast is
+not proof of correctness. A replay that agrees on a run is not proof of
+agreement with the sealed artifact unless the digest is checked. Docs that were
+true last commit are not docs for this commit.
+
+\section{Decision drivers}
+
+\begin{enumerate}
+  \item Each surface must fail for an observable, named reason.
+  \item Local execution must precede CI wiring so a gate can be tested before it is required.
+  \item Proofs belong to the crate they exercise, not to a detached test crate.
+  \item Benchmarks need named groups and named baselines to be comparable.
+  \item The merge condition must include documentation, not only compilation and tests.
+\end{enumerate}
+
+\section{Decision}
+
+\subsection{Surface order}
+
+The harness is ordered verification \(\to\) performance \(\to\) agreement
+\(\to\) documentation:
+
+\begin{enumerate}
+  \item Correctness gates run before performance gates.
+  \item Benchmarks compare against a build that already passed correctness gates.
+  \item Replay runs against a sealed artifact whose identity is already fixed.
+  \item Documentation is generated only after final behavior is known, and then blocks merge.
+\end{enumerate}
+
+Documentation gates the merge, not the build. A change that compiles and is
+fast but does not update docs does not merge.
+
+\subsection{Planned canonical layout}
+
+The following locations are the canonical locations for the harness. Their
+presence in this ADR is a design decision, not a claim that they already exist:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Path & Role \\
+\midrule
+\code{crates/phase6-audit/src/proofs.rs} & Kani harnesses for Phase 6 audit \\
+\code{crates/phase6-audit/benches/} & Criterion benches for Phase 6 audit \\
+\code{crates/phase7-federation/src/proofs.rs} & Kani harnesses for Phase 7 judge \\
+\code{crates/phase7-federation/benches/} & Criterion benches for Phase 7 judge \\
+\code{benches/scripts/check_regression.py} & Statistical gate with exit codes 0/1/2 \\
+\code{scripts/generate-docs.sh} & Deterministic documentation generation \\
+\code{scripts/check-doc-drift.sh} & Generated-copy parity gate \\
+\code{docs/adr/test-harness/} & This ADR series \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Kani placement rule}
+
+Proofs follow the crate-colocated pattern: a \code{mod proofs} block in the
+source file it exercises, gated with \code{#[cfg(kani)]}, with
+\code{#[kani::proof]} on each harness, \code{kani::any()} for inputs,
+\code{kani::assume(...)} for preconditions, and \code{assert!(...)} for
+properties. The proof is a unit of the crate, not a separate proof crate.
+
+\subsection{Local gate before CI}
+
+Before any job is required in CI, the following must pass locally:
+
+\begin{verbatim}
+cargo kani --workspace
+cargo bench --no-run
+\end{verbatim}
+
+A gate that cannot be reproduced locally is not yet ready to be required.
+
+\section{Acceptance criteria}
+
+\begin{enumerate}
+  \item \textbf{AC0.1:} Every public function containing \code{assert!} or
+        \code{unwrap()} has a Kani no-panic harness.
+  \item \textbf{AC0.2:} Each of the seven Phase 6 verdict constructors and each
+        of the seven Phase 7 verdict constructors has a harness proving the
+        expected variant for its input class.
+  \item \textbf{AC0.3:} Every benchmark has a \code{benches/<name>.rs} with a
+        Criterion group and a named baseline.
+  \item \textbf{AC0.4:} \code{check_regression.py} exits 0 for no regression,
+        1 for regression, and 2 for configuration error; CI surfaces all three
+        distinctly.
+\end{enumerate}
+
+\section{Consequences}
+
+\begin{itemize}
+  \item Correctness defects are found before performance comparisons are trusted.
+  \item A benchmark regression can be attributed to a named group and baseline.
+  \item Replay identity is fixed before documentation is generated.
+  \item Documentation drift becomes a merge blocker rather than a follow-up task.
+\end{itemize}
+
+\section{Limits}
+
+A harness proving one property does not prove that the property was the right
+one to prove. That remains a review responsibility. This ADR establishes
+placement and ordering, not property completeness.
+
+\end{document}

@@ -1,0 +1,806 @@
+\begin{lexlean}{Phase7}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Bytes}
+\importmodule{Foundation.View.Text.V1.Model}
+\title{Text application model}
+\begin{semanticmodule}
+
+
+structure{
+  name: Evidence,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: pinMap, type: Nat},
+    {name: protocol, type: Nat},
+    {name: witnessFormat, type: Nat},
+    {name: receiptTrust, type: Nat},
+    {name: license, type: Nat},
+    {name: revocation, type: Nat},
+    {name: transparency, type: Nat},
+    {name: crossPin, type: Nat},
+    {name: attestation, type: Nat}
+  ]
+}
+
+structure{
+  name: Package,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: evidence, type: Evidence},
+    {name: phase6Status, type: Nat},
+    {name: pinMapComplete, type: Nat},
+    {name: recheckExecutable, type: Nat},
+    {name: witnessDistinct, type: Nat},
+    {name: consumerAttested, type: Nat},
+    {name: residualDeclared, type: Nat},
+    {name: receiptTrustDeclared, type: Nat},
+    {name: licenseMapped, type: Nat},
+    {name: licenseImpassable, type: Nat},
+    {name: impassableDeclared, type: Nat},
+    {name: revocationDeclared, type: Nat},
+    {name: replayBounded, type: Nat},
+    {name: transparencyDeclared, type: Nat},
+    {name: crossPinTwo, type: Nat},
+    {name: crossPinExplained, type: Nat},
+    {name: attestationLinked, type: Nat},
+    {name: consumerDistinct, type: Nat},
+    {name: silentTrustTransfer, type: Nat},
+    {name: blindRecheck, type: Nat},
+    {name: receiptAsProof, type: Nat},
+    {name: pinDrift, type: Nat},
+    {name: crossingClaimed, type: Nat},
+    {name: readable, type: Nat},
+    {name: malformed, type: Nat},
+    {name: witnessedClaimed, type: Nat},
+    {name: allEvidenceWitnessed, type: Nat}
+  ]
+}
+
+structure{
+  name: TaggedPackage,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: package, type: Package},
+    {name: consumerTag, type: Nat}
+  ]
+}
+
+definition{
+  name: absent,
+  parameters: [status : Nat],
+  result: Bool,
+  body: (status =? 0)
+}
+
+definition{
+  name: witnessed,
+  parameters: [status : Nat],
+  result: Bool,
+  body: (status =? 2)
+}
+
+definition{
+  name: evidenceAbsent,
+  parameters: [evidence : Evidence],
+  result: Bool,
+  body: ((absent (project evidence pinMap)) || ((absent (project evidence protocol)) || ((absent (project evidence witnessFormat)) || ((absent (project evidence receiptTrust)) || ((absent (project evidence license)) || ((absent (project evidence revocation)) || ((absent (project evidence transparency)) || ((absent (project evidence crossPin)) || (absent (project evidence attestation))))))))))
+}
+
+definition{
+  name: cannotRead,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package readable) =? 1))
+}
+
+definition{
+  name: isMalformed,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package malformed) =? 1)
+}
+
+definition{
+  name: badPhase6,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package phase6Status) =? 0) && ((project package crossingClaimed) =? 1))
+}
+
+definition{
+  name: badSilentTransfer,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package silentTrustTransfer) =? 1)
+}
+
+definition{
+  name: badBlindRecheck,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package blindRecheck) =? 1)
+}
+
+definition{
+  name: badReceiptAsProof,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package receiptAsProof) =? 1)
+}
+
+definition{
+  name: badPinDrift,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package pinDrift) =? 1)
+}
+
+definition{
+  name: badPinMap,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package pinMapComplete) =? 1))
+}
+
+definition{
+  name: badRecheck,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package recheckExecutable) =? 1))
+}
+
+definition{
+  name: badWitnessDistinct,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package witnessDistinct) =? 1))
+}
+
+definition{
+  name: badConsumerAttested,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package consumerAttested) =? 1))
+}
+
+definition{
+  name: badResidual,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package residualDeclared) =? 1))
+}
+
+definition{
+  name: badReceiptTrust,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package receiptTrustDeclared) =? 1))
+}
+
+definition{
+  name: badLicenseMapped,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package licenseMapped) =? 1))
+}
+
+definition{
+  name: badImpassableDeclared,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package licenseImpassable) =? 1) && (not ((project package impassableDeclared) =? 1)))
+}
+
+definition{
+  name: badRevocation,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package revocationDeclared) =? 1))
+}
+
+definition{
+  name: badReplay,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package replayBounded) =? 1))
+}
+
+definition{
+  name: badTransparency,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package transparencyDeclared) =? 1))
+}
+
+definition{
+  name: badCrossPinTwo,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package crossPinTwo) =? 1))
+}
+
+definition{
+  name: badCrossPinExplained,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package crossPinExplained) =? 1))
+}
+
+definition{
+  name: badAttestation,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package attestationLinked) =? 1))
+}
+
+definition{
+  name: badWitnessClaim,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package witnessedClaimed) =? 1) && (((not ((project package allEvidenceWitnessed) =? 1)) || (not ((project package consumerDistinct) =? 1))) || ((not ((project package phase6Status) =? 2)) || ((project package licenseImpassable) =? 1))))
+}
+
+definition{
+  name: falsified,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((((evidenceAbsent (project package evidence)) || (badPhase6 package)) || ((badSilentTransfer package) || ((badBlindRecheck package) || (badReceiptAsProof package)))) || (((badPinDrift package) || (badPinMap package)) || ((badRecheck package) || ((badWitnessDistinct package) || (badConsumerAttested package))))) || ((((badResidual package) || (badReceiptTrust package)) || ((badLicenseMapped package) || ((badImpassableDeclared package) || (badRevocation package)))) || (((badReplay package) || ((badTransparency package) || (badCrossPinTwo package))) || ((badCrossPinExplained package) || ((badAttestation package) || (badWitnessClaim package))))))
+}
+
+definition{
+  name: impassableBoundary,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((project package licenseImpassable) =? 1) && ((project package impassableDeclared) =? 1))
+}
+
+definition{
+  name: witnessedCoreA,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package phase6Status) =? 2) && ((project package allEvidenceWitnessed) =? 1)) && (((project package pinMapComplete) =? 1) && ((project package recheckExecutable) =? 1)))
+}
+
+definition{
+  name: witnessedCoreB,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package witnessDistinct) =? 1) && ((project package consumerAttested) =? 1)) && (((project package residualDeclared) =? 1) && ((project package receiptTrustDeclared) =? 1)))
+}
+
+definition{
+  name: witnessedCoreC,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package licenseMapped) =? 1) && ((project package licenseImpassable) =? 0)) && (((project package revocationDeclared) =? 1) && ((project package replayBounded) =? 1)))
+}
+
+definition{
+  name: witnessedCoreD,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package transparencyDeclared) =? 1) && ((project package crossPinTwo) =? 1)) && (((project package crossPinExplained) =? 1) && ((project package attestationLinked) =? 1)))
+}
+
+definition{
+  name: witnessedCoreE,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((((project package consumerDistinct) =? 1) && ((project package silentTrustTransfer) =? 0)) && (((project package blindRecheck) =? 0) && (((project package receiptAsProof) =? 0) && ((project package pinDrift) =? 0))))
+}
+
+definition{
+  name: witnessedCore,
+  parameters: [package : Package],
+  result: Bool,
+  body: (((witnessedCoreA package) && (witnessedCoreB package)) && ((witnessedCoreC package) && ((witnessedCoreD package) && (witnessedCoreE package))))
+}
+
+definition{
+  name: asNat,
+  parameters: [value : Bool],
+  result: Nat,
+  body: (if value then 1 else 0)
+}
+
+definition{
+  name: verdictCode,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  result: Nat,
+  body: (if (unreadableFlag =? 1) then 0 else (if (malformedFlag =? 1) then 4 else (if (absentFlag =? 1) then 5 else (if (failedFlag =? 1) then 1 else (if (impassableFlag =? 1) then 6 else (if (witnessedFlag =? 1) then 3 else 2))))))
+}
+
+definition{
+  name: verdict,
+  parameters: [package : Package],
+  result: Nat,
+  body: (verdictCode (asNat (cannotRead package)) (asNat (isMalformed package)) (asNat (evidenceAbsent (project package evidence))) (asNat (falsified package)) (asNat (impassableBoundary package)) (asNat (witnessedCore package)))
+}
+
+definition{
+  name: verdictText,
+  parameters: [code : Nat],
+  result: Bytes,
+  body: (if (code =? 0) then (prim utf8_encode "phase7 unreadable" : Bytes) else (if (code =? 1) then (prim utf8_encode "phase7 failed" : Bytes) else (if (code =? 2) then (prim utf8_encode "boundary claimed" : Bytes) else (if (code =? 3) then (prim utf8_encode "crossing witnessed" : Bytes) else (if (code =? 4) then (prim utf8_encode "phase7 malformed" : Bytes) else (if (code =? 5) then (prim utf8_encode "phase7 absent" : Bytes) else (if (code =? 6) then (prim utf8_encode "license impassable" : Bytes) else (prim utf8_encode "invalid request" : Bytes))))))))
+}
+
+definition{
+  name: digitAt,
+  parameters: [value : Bytes, offset : Nat],
+  result: Nat,
+  body: (match (prim index value offset : (Option UInt8))
+    | Option.none => 9
+    | Option.some byte => (if (prim equal byte (48 : UInt8) : Bool) then 0 else (if (prim equal byte (49 : UInt8) : Bool) then 1 else (if (prim equal byte (50 : UInt8) : Bool) then 2 else 9))))
+}
+
+definition{
+  name: validDigits,
+  parameters: [value : Bytes, offset : Nat, remaining : Nat],
+  result: Bool,
+  body: (match remaining
+    | Nat.zero => true
+    | Nat.succ rest => (((digitAt value offset) <=? 2) && (validDigits value (offset + 1) rest))),
+  recursive_argument: remaining
+}
+
+definition{
+  name: acceptsLength,
+  parameters: [length : Nat],
+  result: Bool,
+  body: (length =? 35)
+}
+
+definition{
+  name: accepts,
+  parameters: [value : Bytes],
+  result: Bool,
+  body: ((acceptsLength (Foundation.Bytes::byteLength value)) && (validDigits value 0 35))
+}
+
+definition{
+  name: parsePackage,
+  parameters: [value : Bytes],
+  result: Package,
+  body: (record Package {
+    evidence := (record Evidence {
+      pinMap := (digitAt value 0),
+      protocol := (digitAt value 1),
+      witnessFormat := (digitAt value 2),
+      receiptTrust := (digitAt value 3),
+      license := (digitAt value 4),
+      revocation := (digitAt value 5),
+      transparency := (digitAt value 6),
+      crossPin := (digitAt value 7),
+      attestation := (digitAt value 8)
+    }),
+    phase6Status := (digitAt value 9),
+    pinMapComplete := (digitAt value 10),
+    recheckExecutable := (digitAt value 11),
+    witnessDistinct := (digitAt value 12),
+    consumerAttested := (digitAt value 13),
+    residualDeclared := (digitAt value 14),
+    receiptTrustDeclared := (digitAt value 15),
+    licenseMapped := (digitAt value 16),
+    licenseImpassable := (digitAt value 17),
+    impassableDeclared := (digitAt value 18),
+    revocationDeclared := (digitAt value 19),
+    replayBounded := (digitAt value 20),
+    transparencyDeclared := (digitAt value 21),
+    crossPinTwo := (digitAt value 22),
+    crossPinExplained := (digitAt value 23),
+    attestationLinked := (digitAt value 24),
+    consumerDistinct := (digitAt value 25),
+    silentTrustTransfer := (digitAt value 26),
+    blindRecheck := (digitAt value 27),
+    receiptAsProof := (digitAt value 28),
+    pinDrift := (digitAt value 29),
+    crossingClaimed := (digitAt value 30),
+    readable := (digitAt value 31),
+    malformed := (digitAt value 32),
+    witnessedClaimed := (digitAt value 33),
+    allEvidenceWitnessed := (digitAt value 34)
+  })
+}
+
+definition{
+  name: dispatch,
+  parameters: [value : Bytes],
+  result: Bytes,
+  body: (if (accepts value) then (verdictText (verdict (parsePackage value))) else (prim utf8_encode "invalid request" : Bytes))
+}
+
+definition{
+  name: federatedVerdict,
+  parameters: [tagged : TaggedPackage],
+  result: Nat,
+  body: (verdict (project tagged package))
+}
+
+definition{
+  name: breaksAbsent,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((evidenceAbsent (project package evidence)) && (not (falsified package)))
+}
+
+theorem{
+  name: absentEvidenceIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksAbsent package) = false),
+  proof: simplify{
+    definitions: [absent, badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksAbsent, evidenceAbsent, falsified, witnessed]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksSilentTransfer,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badSilentTransfer package) && (not (falsified package)))
+}
+
+theorem{
+  name: silentTrustTransferIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksSilentTransfer package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksSilentTransfer, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksBlindRecheck,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badBlindRecheck package) && (not (falsified package)))
+}
+
+theorem{
+  name: blindRecheckIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksBlindRecheck package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksBlindRecheck, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksReceiptAsProof,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badReceiptAsProof package) && (not (falsified package)))
+}
+
+theorem{
+  name: receiptAsProofIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksReceiptAsProof package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksReceiptAsProof, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksPinDrift,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badPinDrift package) && (not (falsified package)))
+}
+
+theorem{
+  name: pinDriftIsNotPortability,
+  parameters: [package : Package],
+  statement: ((breaksPinDrift package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksPinDrift, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksPremature,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badPhase6 package) && (not (falsified package)))
+}
+
+theorem{
+  name: prematureFederationIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksPremature package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksPremature, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksImpassable,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badImpassableDeclared package) && (not (falsified package)))
+}
+
+theorem{
+  name: licenseImpassableUndeclaredIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksImpassable package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksImpassable, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksRevocation,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badRevocation package) && (not (falsified package)))
+}
+
+theorem{
+  name: revocationIslandIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksRevocation package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksRevocation, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksReplay,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badReplay package) && (not (falsified package)))
+}
+
+theorem{
+  name: replayWindowIsBounded,
+  parameters: [package : Package],
+  statement: ((breaksReplay package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksReplay, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksTransparency,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badTransparency package) && (not (falsified package)))
+}
+
+theorem{
+  name: hiddenTransparencyAbsenceIsFalsified,
+  parameters: [package : Package],
+  statement: ((breaksTransparency package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksTransparency, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksWitnessClaim,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((badWitnessClaim package) && (not (falsified package)))
+}
+
+theorem{
+  name: witnessedClaimNeedsAllWitnessed,
+  parameters: [package : Package],
+  statement: ((breaksWitnessClaim package) = false),
+  proof: simplify{
+    definitions: [badAttestation, badBlindRecheck, badConsumerAttested, badCrossPinExplained, badCrossPinTwo, badImpassableDeclared, badLicenseMapped, badPhase6, badPinDrift, badPinMap, badReceiptAsProof, badReceiptTrust, badRecheck, badReplay, badResidual, badRevocation, badSilentTransfer, badTransparency, badWitnessClaim, badWitnessDistinct, breaksWitnessClaim, falsified]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: licenseImpassableField,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((project package licenseImpassable) =? 1)
+}
+
+definition{
+  name: phase6NotWitnessed,
+  parameters: [package : Package],
+  result: Bool,
+  body: (not ((project package phase6Status) =? 2))
+}
+
+definition{
+  name: breaksWitnessedSoundness,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((witnessedCore package) && ((licenseImpassableField package) || (phase6NotWitnessed package)))
+}
+
+theorem{
+  name: witnessedVerdictIsSound,
+  parameters: [package : Package],
+  statement: ((breaksWitnessedSoundness package) = false),
+  proof: simplify{
+    definitions: [breaksWitnessedSoundness, licenseImpassableField, phase6NotWitnessed, witnessedCore, witnessedCoreA, witnessedCoreB, witnessedCoreC, witnessedCoreD, witnessedCoreE]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksWitnessedAllWitnessed,
+  parameters: [package : Package],
+  result: Bool,
+  body: ((witnessedCore package) && (not ((project package allEvidenceWitnessed) =? 1)))
+}
+
+theorem{
+  name: witnessedVerdictNeedsAllWitnessed,
+  parameters: [package : Package],
+  statement: ((breaksWitnessedAllWitnessed package) = false),
+  proof: simplify{
+    definitions: [breaksWitnessedAllWitnessed, witnessedCore, witnessedCoreA, witnessedCoreB, witnessedCoreC, witnessedCoreD, witnessedCoreE]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: verdictUsesSelector,
+  parameters: [package : Package],
+  statement: ((verdict package) = (verdictCode (asNat (cannotRead package)) (asNat (isMalformed package)) (asNat (evidenceAbsent (project package evidence))) (asNat (falsified package)) (asNat (impassableBoundary package)) (asNat (witnessedCore package)))),
+  proof: reflexivity{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: verdictCodesAreExhaustive,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  statement: (((verdictCode unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) <=? 6) = true),
+  proof: linear_arithmetic{definitions: [verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: verdictIsDeterministic,
+  parameters: [package : Package],
+  statement: ((verdict package) = (verdict package)),
+  proof: reflexivity{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: federationIsSafe,
+  parameters: [package : Package, tag : Nat],
+  statement: ((federatedVerdict (record TaggedPackage {package := package, consumerTag := tag})) = (verdict package)),
+  proof: simplify{
+    definitions: [federatedVerdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUnreadableVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: ((unreadableFlag =? 1) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) =? 0)))
+}
+
+theorem{
+  name: unreadableIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksUnreadableVerdict unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksUnreadableVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksMalformedVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: (((not (unreadableFlag =? 1)) && (malformedFlag =? 1)) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) =? 4)))
+}
+
+theorem{
+  name: malformedIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksMalformedVerdict unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksMalformedVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksAbsentVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: ((((not (unreadableFlag =? 1)) && (not (malformedFlag =? 1))) && (absentFlag =? 1)) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) =? 5)))
+}
+
+theorem{
+  name: absentIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksAbsentVerdict unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksAbsentVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksFailureVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: (((((not (unreadableFlag =? 1)) && (not (malformedFlag =? 1))) && (not (absentFlag =? 1))) && (failedFlag =? 1)) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) =? 1)))
+}
+
+theorem{
+  name: failedIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksFailureVerdict unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksFailureVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksImpassableVerdict,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  result: Bool,
+  body: ((((((not (unreadableFlag =? 1)) && (not (malformedFlag =? 1))) && (not (absentFlag =? 1))) && (not (failedFlag =? 1))) && (impassableFlag =? 1)) && (not ((verdictCode unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) =? 6)))
+}
+
+theorem{
+  name: impassableIsRefused,
+  parameters: [unreadableFlag : Nat, malformedFlag : Nat, absentFlag : Nat, failedFlag : Nat, impassableFlag : Nat, witnessedFlag : Nat],
+  statement: ((breaksImpassableVerdict unreadableFlag malformedFlag absentFlag failedFlag impassableFlag witnessedFlag) = false),
+  proof: linear_arithmetic{definitions: [breaksImpassableVerdict, verdictCode]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: acceptsExactlyThirtyFiveBytes,
+  parameters: [length : Nat],
+  statement: (((acceptsLength length) = true) <-> (length = 35)),
+  proof: simplify{
+    definitions: [Nat.beq_eq, acceptsLength]
+  },
+  axioms: [propext]
+}
+
+definition{
+  name: application,
+  parameters: [],
+  result: Foundation.View.Text.V1.Model::TextApplication,
+  body: (record Foundation.View.Text.V1.Model::TextApplication {
+    profile := "prismpm/text-application/1",
+    name := "Phase 7 federation boundary",
+    cargoName := "phase7-federation",
+    cargoVersion := "0.1.0",
+    cargoDescription := "Judges a Phase 7 federation package projection; it never crosses a pin itself.",
+    cargoRepository := "https://github.com/UOR-Foundation/template",
+    cargoHomepage := "https://github.com/UOR-Foundation/template",
+    libraryRoots := (cons "Phase7Federation.Phase7.dispatch" (nil String)),
+    acceptanceVectors := (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "11111111111111111011111111000010000" : Bytes), response := (prim utf8_encode "phase7 unreadable" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "11111111111111111011111111010011000" : Bytes), response := (prim utf8_encode "phase7 failed" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "11111111111111111011111111000011000" : Bytes), response := (prim utf8_encode "boundary claimed" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "22222222221111111011111111000011011" : Bytes), response := (prim utf8_encode "crossing witnessed" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "11111111111111111011111111000011100" : Bytes), response := (prim utf8_encode "phase7 malformed" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "01111111111111111011111111000011000" : Bytes), response := (prim utf8_encode "phase7 absent" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "11111111111111111111111111000011000" : Bytes), response := (prim utf8_encode "license impassable" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "11111" : Bytes), response := (prim utf8_encode "invalid request" : Bytes)}) (nil Foundation.View.Text.V1.Model::AcceptanceVector))))))))),
+    entryRoot := "Phase7Federation.Phase7.dispatch",
+    coreContract := "hologram:guest/core-wasm@1",
+    requestMaximum := (4096 : UInt32),
+    responseMaximum := (16384 : UInt32),
+    guestAllocationMaximum := (4097 : UInt32),
+    capabilitiesEmpty := true,
+    fatArchive := true,
+    primaryLayer := (0 : UInt8),
+    viewLayer := (1 : UInt8),
+    view := (record Foundation.View.Text.V1.Model::TextView {title := "Phase 7 federation boundary", heading := "Phase 7 federation boundary", inputLabel := "Package vector (35 digits)", submitLabel := "Judge", outputLabel := "Verdict", inputError := "Enter exactly thirty-five digits in the range 0 to 2.", responseError := "The verdict could not be displayed."})
+  })
+}
+
+\end{semanticmodule}
+\end{lexlean}

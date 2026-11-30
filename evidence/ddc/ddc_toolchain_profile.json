@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-29T19:34:08Z",
+  "preserved_line": "Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.",
+  "pipeline_alpha": {
+    "name": "PRIME-InTree",
+    "root": "/run/media/multiplic/AGI/prismagi/mount/PRIME",
+    "commit": "35c17081e6b6acd910ce412daa260ee8b442df9a",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+  },
+  "pipeline_beta": {
+    "name": "PHASE_MIRROR-Subsystem",
+    "root": "/run/media/multiplic/AGI/prismagi/mount/PHASE MIRROR",
+    "commit": "e28ca2f396219b1e4f9e6982db7c8b677b7b7875",
+    "lexlean_sha256": "f943d51f5684760c8a904156904823058a7f2d94281373fc5d59454659bf023c",
+    "prismpm_sha256": "8cf7e3493b07e0e0b8bd4d9e0719702384259539a3861b21609f15b9c4a5f49b"
+  },
+  "run_state": "DDC_HARNESS_PREPARED_EXECUTION_STAGED",
+  "g2_status": "UNMET"
+}

@@ -1,0 +1,5 @@
+  -> Commutativity and Associativity verified.
+  -> Flat set union hash verified (not tree nested).
+  -> Fail-closed refusal verified on composition violation.
+  -> Refusal verified on unsupported composition rule.
+All Milestone T5 Composition Rule acceptance tests PASSED.

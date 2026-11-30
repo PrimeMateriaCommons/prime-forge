@@ -1,0 +1,25 @@
+[package]
+name = "pirtm-gateway"
+version = "0.1.0"
+edition = "2021"
+description = "Gateway Verification Boundary, Exact Rational Substrate, and Hybrid-Quantum Calculator Engine (ADR-0201 to ADR-0205)"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[[bin]]
+name = "pirtm-gateway"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["unbounded_depth"] }
+jsonschema = { version = "=0.50.1", default-features = false }
+sha2 = "0.10"
+pirtm-contractivity = { path = "../pirtm-contractivity" }
+pirtm-lawfulness = { path = "../pirtm-lawfulness" }
+pirtm-multiplicity-moc = { path = "../pirtm-multiplicity-moc" }
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

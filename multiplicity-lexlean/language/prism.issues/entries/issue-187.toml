@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-187"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue187"
+
+[[form]]
+id = "issue-187"
+channel = "text"
+surface = "CI hogs the organization's shared Actions concurrency: other repos' jobs stay queued for hours (missing timeouts / co..."
+canonical_source = true
+features = ["closed", "label:v0.4", "label:ci"]
+
+[metadata]
+number = 187
+state = "closed"
+author = "Casey-allard"
+url = "https://github.com/UOR-Foundation/prismpm/issues/187"
+created_at = "2026-10-10T16:41:50Z"
+updated_at = "2026-10-21T22:34:58Z"
+closed_at = "2026-10-21T22:34:58Z"
+labels = ["v0.4", "ci"]
+body = "## Problem\n\nGitHub Actions concurrency is shared across the whole UOR-Foundation organization. When PrismPM's workflows run long or in parallel, they hold every org-wide job slot, and **every other repository's CI waits in `queued`** until they finish.\n\nMeasured on 2026-10-10 (UTC):\n- From about **16:12Z**, every new CI job in `uor-r4` sat in `queued`. Four runs were stuck there, blocking PR merges for three separate teams. `LexLean` had 3 queued as well. GitHub Actions reported fully operational.\n- At the same time PrismPM had **15 jobs running across 6 workflows**, plus 1 in `compression`:\n  - `Verification & Validation` on `work/m0-qualification-timings`, **running since 10:42Z** (still running at 16:41Z, about 6 h);\n  - `Native binary-package qualification` and `Parallel CI Gates` on `work/binary-program-prerequisite`, since 15:34Z;\n  - `Reproducibility Gate` and `Review native golden source records` on `fix/m0-prismpm-main-replay-revert`, since 15:45Z.\n\n## Why it happens\n\nThe workflow files (read 2026-10-10) set no `timeout-minutes` on several workflows. GitHub's default job timeout is **6 hours**, so a stalled job holds its slot for up to 6 h. Several workflows also lack a `concurrency` group that would cancel superseded runs:\n\n| workflow | `concurrency` | `cancel-in-progress: true` | `timeout-minutes` |\n|---|---|---|---|\n| `vv.yml` | no | no | no |\n| `bootstrap.yml` | no | no | no |\n| `sdk.yml` | no | no | no |\n| `ci-parallel.yml` (7 jobs) | yes | no | no |\n| `reproducibility.yml` | yes | no | no |\n| `honesty.yml` | yes | no | no |\n| `release.yml` (8 jobs) | yes | no | yes |\n| `sdk-candidate.yml` | yes | no | yes |\n| `native-golden.yml`, `osv-input-qualification.yml` | yes | yes | yes |\n\n## Suggested fixes (cheapest first)\n\n1. **Add `timeout-minutes` to every job**, sized to the job's normal duration plus margin (for example 30–60 for the gates, more only where measured). A hung job then frees its slot in minutes, not 6 hours.\n2. **Add `concurrency` with `cancel-in-progress: true`** to PR and branch workflows (`group: ${{ github.workflow }}-${{ github.ref }}`), so a new push replaces the previous run instead of stacking.\n3. **Cap fan-out.** For `ci-parallel.yml` and `release.yml` matrices, set `strategy.max-parallel` (for example 2–3), so one workflow cannot take most of the org's slots.\n4. **Restrict who can start heavy runs.** Put the long qualification and V&V workflows behind `workflow_dispatch` with an environment that needs approval, or limit them to protected branches, so ad-hoc runs on work branches don't occupy the org.\n5. **Longer term (org level):** give heavy repositories their own runners (a self-hosted runner, or a larger-runner group assigned to PrismPM), or raise the plan's concurrency limit. Another option is a separate organization for the heavy CI. Then one repository's load cannot stall the others.\n\n## Requested\n\nAt minimum, fixes 1 and 2 on `vv.yml`, `ci-parallel.yml`, `reproducibility.yml`, `bootstrap.yml` and `sdk.yml`. Please also cancel the `Verification & Validation` run that has held its slot since 10:42Z if it is not making progress.\n\nFiled on behalf of the `uor-r4` maintainer (whose CI and merges are blocked by this). Happy to help with a PR for the workflow changes if that is welcome.\n"

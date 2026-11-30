@@ -1,0 +1,39 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: Even,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: zero, fields: []}, {name: next, fields: [Odd]}],
+  mutual: Parity
+}
+
+inductive{
+  name: Odd,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: next, fields: [Even]}],
+  mutual: Parity
+}
+
+definition{
+  name: evenDepth,
+  parameters: [value : Even],
+  result: Nat,
+  body: (match value | Even.zero => 0 | Even.next odd => (oddDepth odd)),
+  mutual: Parity,
+  recursive_argument: value
+}
+
+definition{
+  name: oddDepth,
+  parameters: [value : Odd],
+  result: Nat,
+  body: (match value | Odd.next even => (evenDepth even)),
+  mutual: Parity,
+  recursive_argument: value
+}
+\end{semanticmodule}
+\end{lexlean}

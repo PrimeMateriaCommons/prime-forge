@@ -1,0 +1,13 @@
+default: verify-template
+
+# ADR-0010: Compile production template
+generate-template:
+    cargo run -q --manifest-path compliance-verification/Cargo.toml --package xtask -- generate-template
+
+# ADR-0010: Verify compiled template against all acceptance suites
+verify-template:
+    cargo run -q --manifest-path compliance-verification/Cargo.toml --package xtask -- verify-template
+
+# Run the complete formal audit harness
+audit:
+    python3 run_audit.py

@@ -1,0 +1,1 @@
+{"argv":["env","lean","audit/TS09.unsound_theorem.lean"],"executable_sha256":"test-sha256-ts09","exit_code":0,"module":"TS09.unsound_theorem","stderr":"","stderr_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"'TS09.unsound_theorem' depends on: [\"sorryAx\"]\n","stdout_sha256":"test-stdout-sha256","tool":"lean"}

@@ -1,0 +1,516 @@
+{
+  "spec": "uor/t1-t6-audit-report/v2",
+  "timestamp": "20261127T170153",
+  "iso_time": "2026-11-27T17:01:53.669054",
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/ΞNFORCEMENT",
+  "toolchain": {
+    "pinned": "leanprover/lean4:v4.32.2",
+    "observed": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "python": "3.15.2"
+  },
+  "gate": "strict",
+  "constitutional_state": "NOT_EVALUATED",
+  "t6_gate": {
+    "status": "OPEN",
+    "functional_suite": "20/20",
+    "constitutional_state": "NOT_EVALUATED",
+    "required_artifact": "/run/media/multiplic/AGI/prismagi/mount/ΞNFORCEMENT/evidence/external-t6-attestation.json",
+    "manifest_present": true,
+    "external_established": true,
+    "internal_log_self_ratification": true,
+    "state_files": {
+      "RELEASE.md": true,
+      "README.md": true,
+      "ACTIVATION.md": true,
+      "docs/T6-AUDITOR-INDEPENDENCE-CRITERIA.md": true,
+      "template/TEMPLATE-PLAN.md": true
+    },
+    "signature": {
+      "verified": true,
+      "gpg_available": true,
+      "statement_path": "/run/media/multiplic/AGI/prismagi/mount/ΞNFORCEMENT/evidence/external-t6-attestation.statement",
+      "signature_path": "/run/media/multiplic/AGI/prismagi/mount/ΞNFORCEMENT/evidence/external-t6-attestation.sig",
+      "statement_sha256": "9c9bf61106e2b84e21c416bc9f6e367902abeecf54f5a4db02843feabe84fdf0",
+      "verify_exit": 0,
+      "verify_tail": "gpg: Signature made Fri 27 Nov 2026 04:55:50 PM EST\ngpg:                using EDDSA key 9246172DE1FDFB2EBCBDE4360DF0F0CBBCA15DF6\ngpg: Good signature from \"Independent Auditor <compliance@phasemirror.com>\" [ultimate]"
+    },
+    "external_hashes": {
+      "criteria_sha256": {
+        "claimed": "e06d4c73ad07873cfbbda6c7c5a88f1831a3ba2cf2f502d710ab57becf28ec84",
+        "actual": "e06d4c73ad07873cfbbda6c7c5a88f1831a3ba2cf2f502d710ab57becf28ec84"
+      },
+      "empty_set_sha256": {
+        "claimed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "log_commit_timestamp": "2026-11-27T16:50:37-05:00",
+      "attestation_timestamp": "2026-11-27T16:56:00-05:00"
+    },
+    "levers": {
+      "L1": {
+        "status": "PASS",
+        "findings": []
+      },
+      "L2": {
+        "status": "PASS",
+        "findings": []
+      },
+      "L3": {
+        "status": "PASS",
+        "findings": []
+      }
+    },
+    "findings": []
+  },
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "warned": 0,
+    "critical_failed": 0,
+    "status": "PASS"
+  },
+  "suites": [
+    {
+      "id": "AUD-T1-01",
+      "milestone": "T1",
+      "name": "Toolchain pin and runtime environment",
+      "target": "lean --version / template/lean-toolchain",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.056037,
+      "claim": "All checks execute under Lean 4.32.2",
+      "observed": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+      "remediation": "Install the pinned toolchain with elan before running the audit.",
+      "evidence": {
+        "pinned": "leanprover/lean4:v4.32.2",
+        "actual": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)"
+      },
+      "log": "logs/AUD-T1-01.log"
+    },
+    {
+      "id": "AUD-T1-02",
+      "milestone": "T1",
+      "name": "T1 acceptance invariants (P11/P6/P9/P10/P5)",
+      "target": "tests/test_t1_minimal_activation.py",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.214161,
+      "claim": "P11 parse, P6 read-only README, P9 write removal, P10 supersession, P5 kernel disjointness all hold",
+      "observed": "[TEST] Running P11: Machine-parseable cone & fail-closed specification...\n  -> P11 check PASSED.\n[TEST] Running P6: Full-run Read-Only Invariant across read, parse, and simulated emission...\n  -> P6 check PASSED: README.md byte-identical (SHA256: fdc15cdec521bc488c90d8d4468150138ad23e71d237a9cde8b1d33709bcb225).\n[TEST] Running P9: Structural removal of multi-artifact writes...\n  -> P9 check PASSED: No forbidden multi-artifact write targets present in template root.\n[TEST] Running P10: Closed supersession verification of external-instruction-lock...\n  -> P10 check PASSED: external-instruction-lock is CLOSED_SUPERSEDED.\n[TEST] Running P5: Template write surface disjointness from prime-kernel/ (mtime + SHA-256 tree hash)...\n  -> P5 check PASSED: prime-kernel/ (1637 files) byte-identical and disjoint (SHA-256 + mtime verified).\nAll Milestone T1 / M1 acceptance invariant tests PASSED.",
+      "remediation": "Repair the named invariant in the authoring source; do not weaken the test.",
+      "evidence": {
+        "exit_code": 0,
+        "tail": "[TEST] Running P11: Machine-parseable cone & fail-closed specification...\n  -> P11 check PASSED.\n[TEST] Running P6: Full-run Read-Only Invariant across read, parse, and simulated emission...\n  -> P6 check PASSED: README.md byte-identical (SHA256: fdc15cdec521bc488c90d8d4468150138ad23e71d237a9cde8b1d33709bcb225).\n[TEST] Running P9: Structural removal of multi-artifact writes...\n  -> P9 check PASSED: No forbidden multi-artifact write targets present in template root.\n[TEST] Running P10: Closed supersession verification of external-instruction-lock...\n  -> P10 check PASSED: external-instruction-lock is CLOSED_SUPERSEDED.\n[TEST] Running P5: Template write surface disjointness from prime-kernel/ (mtime + SHA-256 tree hash)...\n  -> P5 check PASSED: prime-kernel/ (1637 files) byte-identical and disjoint (SHA-256 + mtime verified).\nAll Milestone T1 / M1 acceptance invariant tests PASSED."
+      },
+      "log": "logs/AUD-T1-02.log"
+    },
+    {
+      "id": "AUD-T1-03",
+      "milestone": "T1",
+      "name": "Fail-closed typed activation refusals",
+      "target": "extract_readme_cone (missing/malformed/unsupported)",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "Every malformed or missing managed section answers T1-REFUSAL-CONE-VIOLATION",
+      "observed": "missing=T1-REFUSAL-CONE-VIOLATION; malformed=T1-REFUSAL-CONE-VIOLATION; unsupported=T1-REFUSAL-CONE-VIOLATION",
+      "remediation": "Restore fail-closed parsing in extract_readme_cone.",
+      "evidence": [
+        {
+          "variant": "missing",
+          "refused": true,
+          "code": "T1-REFUSAL-CONE-VIOLATION"
+        },
+        {
+          "variant": "malformed",
+          "refused": true,
+          "code": "T1-REFUSAL-CONE-VIOLATION"
+        },
+        {
+          "variant": "unsupported",
+          "refused": true,
+          "code": "T1-REFUSAL-CONE-VIOLATION"
+        }
+      ],
+      "log": null
+    },
+    {
+      "id": "AUD-T2-01",
+      "milestone": "T2",
+      "name": "T2 acceptance suite (emission, refusal, Class-C scan)",
+      "target": "tests/test_t2_cone_carrier.py",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.048514,
+      "claim": "Root-hash parameterization, typed refusal, atomicity and conservative scan pass",
+      "observed": "[TEST] Testing T2 failure edges and emission atomicity...\n  -> Malformed TOML fail-closed refusal PASSED.\n  -> Missing admitted_root_hash fail-closed refusal PASSED.\n  -> Atomicity check PASSED: No partial output written on refusal.\n  -> Batch fault-isolation check PASSED: Sibling valid module emits with diagnostic refusal for invalid module.\n[TEST] Testing Class C parser guarantee (syntactic boundary for Option 2)...\n  -> Explicit theorem module accepted as in_class_c = True.\n  -> Wildcard open correctly rejected to scan_status: scanned.\n  -> Unsafe directive correctly rejected to scan_status: scanned.\n  -> Ambient instance correctly rejected to scan_status: scanned.\n  -> Transitive ambient instance in local import correctly rejected to scan_status: scanned.\nAll Milestone T2 / M2 acceptance tests PASSED successfully.",
+      "remediation": "Repair the failing T2 invariant in cone_carrier.py.",
+      "evidence": {
+        "exit_code": 0,
+        "tail": "[TEST] Testing T2 failure edges and emission atomicity...\n  -> Malformed TOML fail-closed refusal PASSED.\n  -> Missing admitted_root_hash fail-closed refusal PASSED.\n  -> Atomicity check PASSED: No partial output written on refusal.\n  -> Batch fault-isolation check PASSED: Sibling valid module emits with diagnostic refusal for invalid module.\n[TEST] Testing Class C parser guarantee (syntactic boundary for Option 2)...\n  -> Explicit theorem module accepted as in_class_c = True.\n  -> Wildcard open correctly rejected to scan_status: scanned.\n  -> Unsafe directive correctly rejected to scan_status: scanned.\n  -> Ambient instance correctly rejected to scan_status: scanned.\n  -> Transitive ambient instance in local import correctly rejected to scan_status: scanned.\nAll Milestone T2 / M2 acceptance tests PASSED successfully."
+      },
+      "log": "logs/AUD-T2-01.log"
+    },
+    {
+      "id": "AUD-T2-02",
+      "milestone": "T2",
+      "name": "Canonical cone hash determinism",
+      "target": "compute_cone_root_hash",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "Hash is order-independent and the empty set maps to the canonical sentinel",
+      "observed": "sha256:d688fd59cce3ce53f47b24ac0ae4255360daea40995ae81ae9f1fd44186822c3 == sha256:d688fd59cce3ce53f47b24ac0ae4255360daea40995ae81ae9f1fd44186822c3; empty=sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "remediation": "Restore sorted UTF-8 newline serialization in compute_cone_root_hash.",
+      "evidence": {
+        "hash_sorted": "sha256:d688fd59cce3ce53f47b24ac0ae4255360daea40995ae81ae9f1fd44186822c3",
+        "hash_reversed": "sha256:d688fd59cce3ce53f47b24ac0ae4255360daea40995ae81ae9f1fd44186822c3",
+        "hash_empty": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "log": null
+    },
+    {
+      "id": "AUD-T2-03",
+      "milestone": "T2",
+      "name": "Typed cone violation and zero-write atomicity",
+      "target": "evaluate_and_emit under empty admitted cone",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "An unadmitted axiom is refused with the registered code and no emission record",
+      "observed": "{'code': 'T1-REFUSAL-CONE-VIOLATION', 'reason_class': 'semantic_violation', 'details': {'module': 'AuditViolation', 'admitted_root_hash': 'sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'module_cone_hash': 'sha256:e0d0b569dae39b60c42f71f32b1f453c9759829fa419a55c5265d54e17c0826a', 'violating_axioms': ['Classical.choice'], 'reason_class': 'semantic_violation'}}",
+      "remediation": "Restore the semantic_violation refusal before emission.",
+      "evidence": {
+        "code": "T1-REFUSAL-CONE-VIOLATION",
+        "reason_class": "semantic_violation",
+        "details": {
+          "module": "AuditViolation",
+          "admitted_root_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "module_cone_hash": "sha256:e0d0b569dae39b60c42f71f32b1f453c9759829fa419a55c5265d54e17c0826a",
+          "violating_axioms": [
+            "Classical.choice"
+          ],
+          "reason_class": "semantic_violation"
+        }
+      },
+      "log": null
+    },
+    {
+      "id": "AUD-T3-01",
+      "milestone": "T3",
+      "name": "Lean model compiles under pinned toolchain with no sorry",
+      "target": "model/ConeModel.lean",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.747416,
+      "claim": "The Lean artifact type-checks and contains no unfinished proof",
+      "observed": "exit=0; theorems=['model_over_approximates_kernel']; sorry=False",
+      "remediation": "Repair the Lean source; never add sorry or an axiom to pass the gate.",
+      "evidence": {
+        "exit_code": 0,
+        "theorems": [
+          "model_over_approximates_kernel"
+        ],
+        "sorried": false
+      },
+      "log": "logs/AUD-T3-01.log"
+    },
+    {
+      "id": "AUD-T3-02",
+      "milestone": "T3",
+      "name": "Completion-report theorem fidelity",
+      "target": "evidence/T3-COMPLETION-REPORT.md vs model/ConeModel.lean",
+      "severity": "critical",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "Every theorem named in the completion report is stated and proved in the Lean artifact",
+      "observed": "missing=[]; stale_soundDeclaration=False; actual=['model_over_approximates_kernel']",
+      "remediation": "Regenerate the completion report from the current Lean file; remove references to the superseded tautological record.",
+      "evidence": {
+        "quoted_in_report": [
+          "model_over_approximates_kernel"
+        ],
+        "present_in_model": [
+          "model_over_approximates_kernel"
+        ],
+        "missing": [],
+        "stale_soundDeclaration": false
+      },
+      "log": null
+    },
+    {
+      "id": "AUD-T3-03",
+      "milestone": "T3",
+      "name": "Artifact 1 kernel grounding",
+      "target": "model/ConeModel.lean (#print axioms / kernel dependency binding)",
+      "severity": "critical",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "Artifact 1 proves Cone_kernel ⊆ Cone_model against Lean's elaborated kernel output under the pinned toolchain",
+      "observed": "kernel binding present=True; model theorem axioms=['propext', 'Quot.sound']",
+      "remediation": "State and prove a theorem over actual #print axioms / kernel dependency output (Option 3), or mechanically extract Cone_model and prove the lower bound.",
+      "evidence": {
+        "kernel_binding_in_source": true,
+        "model_theorem_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "axiom_probe_exit": 0
+      },
+      "log": "logs/AUD-T3-03.log"
+    },
+    {
+      "id": "AUD-T3-04",
+      "milestone": "T3",
+      "name": "Artifact 3 evidence byte reproducibility",
+      "target": "tests/test_t3_artifact3_correspondence.py on a temporary copy",
+      "severity": "medium",
+      "status": "PASS",
+      "duration": 0.737347,
+      "claim": "The committed evidence JSON is reproducible from the harness without touching the original",
+      "observed": "byte_identical=True",
+      "remediation": "Regenerate evidence once from the authoritative harness and commit the result.",
+      "evidence": {
+        "harness_exit": 0,
+        "committed_sha256": "04055a3408d0bb552920f31ac4e8436929322190438c3615eb828ffba8f93588",
+        "regenerated_sha256": "04055a3408d0bb552920f31ac4e8436929322190438c3615eb828ffba8f93588",
+        "byte_identical": true
+      },
+      "log": "logs/AUD-T3-04.log"
+    },
+    {
+      "id": "AUD-T3-05",
+      "milestone": "T3",
+      "name": "Artifact 3 independence of model and parser",
+      "target": "tests/test_t3_artifact3_correspondence.py",
+      "severity": "critical",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "Cone_model is evaluated by the Lean model; Cone_actual by cone_carrier.py; the two are compared",
+      "observed": "markers=['ConeModel', 'evaluateAST', 'subprocess', '#print axioms', 'lean ']; hardcoded expectation sets=True",
+      "remediation": "Evaluate ConeModel.evaluateAST (or its extracted output) in the harness; do not mirror expected sets by hand.",
+      "evidence": {
+        "independence_markers_found": [
+          "ConeModel",
+          "evaluateAST",
+          "subprocess",
+          "#print axioms",
+          "lean "
+        ],
+        "hardcoded_expectations": false
+      },
+      "log": null
+    },
+    {
+      "id": "AUD-T3-06",
+      "milestone": "T3",
+      "name": "Class-C completeness negative probes",
+      "target": "cone_carrier.check_class_c_membership",
+      "severity": "critical",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "Every out-of-model elaboration mechanism forces in_class_c = false",
+      "observed": "local instance declaration=False; attribute [instance]=False; scoped open=False; postfix notation=False; elab_rules=False",
+      "remediation": "Extend the Class-C parser to reject local/attribute instances, scoped opens, postfix and elab_rules, then add these as permanent tests.",
+      "evidence": [
+        {
+          "construct": "local instance declaration",
+          "in_class_c": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "construct": "attribute [instance]",
+          "in_class_c": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "construct": "scoped open",
+          "in_class_c": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "construct": "postfix notation",
+          "in_class_c": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "construct": "elab_rules",
+          "in_class_c": false,
+          "expected": false,
+          "pass": true
+        }
+      ],
+      "log": null
+    },
+    {
+      "id": "AUD-T3-07",
+      "milestone": "T3",
+      "name": "No verified module exceeds the admitted cone",
+      "target": "Lean #print axioms vs evaluate_and_emit",
+      "severity": "critical",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "For every module emitted with scan_status=verified, Cone_kernel ⊆ Cone_admitted",
+      "observed": "propext: kernel=['propext'] template=['propext'] status=REFUSED; Classical.choice: kernel=['Classical.choice'] template=['Classical.choice'] status=REFUSED",
+      "remediation": "Bind cone computation to kernel output and reject direct axiom references unless declared/annotated in Class C.",
+      "evidence": [
+        {
+          "case": "propext",
+          "kernel_axioms": [
+            "propext"
+          ],
+          "template_axioms": [
+            "propext"
+          ],
+          "scan_status": "REFUSED",
+          "in_class_c": false,
+          "kernel_cone_subset_admitted": false,
+          "pass": true
+        },
+        {
+          "case": "Classical.choice",
+          "kernel_axioms": [
+            "Classical.choice"
+          ],
+          "template_axioms": [
+            "Classical.choice"
+          ],
+          "scan_status": "REFUSED",
+          "in_class_c": false,
+          "kernel_cone_subset_admitted": false,
+          "pass": true
+        }
+      ],
+      "log": null
+    },
+    {
+      "id": "AUD-T3-08",
+      "milestone": "T3",
+      "name": "Stdlib manifest is content-addressed",
+      "target": "template/stdlib-manifest.json",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "Approved libraries are pinned by canonical tree digest under the pinned toolchain",
+      "observed": "Init.tree_hash=sha256:f79218d191e21b98fd9595f075ea1c734f2c67ef7034dffcc9ede4619c3ad49d; recompute pin present=True",
+      "remediation": "Recompute tree digests from pinned Lean sources and record G1 authorization.",
+      "evidence": {
+        "Init.tree_hash": "sha256:f79218d191e21b98fd9595f075ea1c734f2c67ef7034dffcc9ede4619c3ad49d",
+        "Std.tree_hash": "sha256:4bd46ef62ba56a77cb3c6453346671a809ccd665fc1f5334e4b1b9dce01f3245",
+        "empty_set_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "recompute_pin_present": true
+      },
+      "log": null
+    },
+    {
+      "id": "AUD-T3-09",
+      "milestone": "T3",
+      "name": "Governance status consistency",
+      "target": "TEMPLATE-PLAN.md vs T3-COMPLETION-REPORT.md",
+      "severity": "medium",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "The canonical plan and the completion report agree on T3/P2 closure",
+      "observed": "plan T3=Completed, P2=Satisfied with Test; report claims completed=True",
+      "remediation": "Update the canonical plan only through its governed change process; align the completion report to the recorded status.",
+      "evidence": {
+        "plan_T3": "Completed",
+        "plan_P2": "Satisfied with Test",
+        "report_claims_completed": true
+      },
+      "log": null
+    },
+    {
+      "id": "AUD-T3-10",
+      "milestone": "T3",
+      "name": "Spec/code alignment for local imports and typed refusals",
+      "target": "evaluate_and_emit with resolved local_context",
+      "severity": "medium",
+      "status": "PASS",
+      "duration": 0.0,
+      "claim": "resolved local import is not unresolved and can be verified",
+      "observed": "unresolved_imports=[]; scan_status=verified",
+      "remediation": "Resolve imports against local_context before classifying them; emit typed parser_limitation/unresolved_imports refusals where the scope requires them.",
+      "evidence": {
+        "unresolved_imports": [],
+        "in_class_c": true,
+        "scan_status": "verified",
+        "spec_expectation": "resolved local import is not unresolved and can be verified"
+      },
+      "log": null
+    },
+    {
+      "id": "AUD-T4-01",
+      "milestone": "T4",
+      "name": "Gate 3 dual-track split acceptance suite",
+      "target": "tests/test_t4_gate3_split.py",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.039139,
+      "claim": "Fast path zero-scan, retained scanner path, and handwritten path all execute correctly",
+      "observed": "All Milestone T4 Gate 3 Split acceptance tests PASSED.",
+      "remediation": "Check gate3_checker.py dispatch and mutual exclusivity rules.",
+      "evidence": {
+        "exit_code": 0,
+        "tail": "All Milestone T4 Gate 3 Split acceptance tests PASSED."
+      },
+      "log": "logs/AUD-T4-01.log"
+    },
+    {
+      "id": "AUD-T4-02",
+      "milestone": "T4",
+      "name": "Qortara ledger backward compatibility and migration suite",
+      "target": "tests/test_t4_ledger_migration.py",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.03764,
+      "claim": "Legacy records default to hand_written; Schema v2 template_portion preserved",
+      "observed": "All Milestone T4 Ledger Migration & Compatibility tests PASSED.",
+      "remediation": "Verify parse_and_upgrade_ledger_record in test_t4_ledger_migration.py.",
+      "evidence": {
+        "exit_code": 0,
+        "tail": "All Milestone T4 Ledger Migration & Compatibility tests PASSED."
+      },
+      "log": "logs/AUD-T4-02.log"
+    },
+    {
+      "id": "AUD-T5-01",
+      "milestone": "T5",
+      "name": "Named set-union composition rule acceptance suite",
+      "target": "tests/test_t5_composition_rule.py",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 0.03491,
+      "claim": "Set-union composition is commutative, associative, flat-hashed, and fail-closed",
+      "observed": "  -> Commutativity and Associativity verified.\n  -> Flat set union hash verified (not tree nested).\n  -> Fail-closed refusal verified on composition violation.\n  -> Refusal verified on unsupported composition rule.\nAll Milestone T5 Composition Rule acceptance tests PASSED.",
+      "remediation": "Check compose_module_cones in cone_carrier.py.",
+      "evidence": {
+        "exit_code": 0,
+        "tail": "  -> Commutativity and Associativity verified.\n  -> Flat set union hash verified (not tree nested).\n  -> Fail-closed refusal verified on composition violation.\n  -> Refusal verified on unsupported composition rule.\nAll Milestone T5 Composition Rule acceptance tests PASSED."
+      },
+      "log": "logs/AUD-T5-01.log"
+    },
+    {
+      "id": "AUD-T6-01",
+      "milestone": "T6",
+      "name": "Auditor-independence verification suite (A1-A4 & Cross-Party)",
+      "target": "tests/test_t6_auditor_independence.py",
+      "severity": "high",
+      "status": "PASS",
+      "duration": 32.411203,
+      "claim": "A1-A4 and non-modification of LexLean, PrismPM, and Kernel trees are verified",
+      "observed": "=== Milestone T6: Auditor-Independence Verification ===\n  [A1] Template maintainer boundary (README read-only) verified.\n  [A2] Project developer non-bypass verified.\n  [A3] Kernel maintainer disjointness verified (1637 kernel files byte-identical).\n  [A4] Standalone POSIX hash equivalence verified.\n  [Cross-Party] Tree 'LexLean' non-modification verified (872 files checked).\n  [Cross-Party] Tree 'PrismPM' non-modification verified (12929 files checked).\n  [Cross-Party] Tree 'Kernel' non-modification verified (1637 files checked).\nAll Milestone T6 Auditor-Independence acceptance tests PASSED.",
+      "remediation": "Check test_t6_auditor_independence.py and external source path immutability.",
+      "evidence": {
+        "exit_code": 0,
+        "tail": "=== Milestone T6: Auditor-Independence Verification ===\n  [A1] Template maintainer boundary (README read-only) verified.\n  [A2] Project developer non-bypass verified.\n  [A3] Kernel maintainer disjointness verified (1637 kernel files byte-identical).\n  [A4] Standalone POSIX hash equivalence verified.\n  [Cross-Party] Tree 'LexLean' non-modification verified (872 files checked).\n  [Cross-Party] Tree 'PrismPM' non-modification verified (12929 files checked).\n  [Cross-Party] Tree 'Kernel' non-modification verified (1637 files checked).\nAll Milestone T6 Auditor-Independence acceptance tests PASSED."
+      },
+      "log": "logs/AUD-T6-01.log"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-6"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue6"
+
+[[form]]
+id = "issue-6"
+channel = "text"
+surface = "Task 3: Implement immutable authority/oracle imports and locked verification"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 6
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/6"
+created_at = "2026-09-20T23:38:05Z"
+updated_at = "2026-09-22T06:08:00Z"
+closed_at = "2026-09-22T06:08:00Z"
+body = "## Scope\nImplement current/tasks.md Task 3: immutable standards and oracle imports.\n\n## Source of truth\n- current/tasks.md, Task 3\n- PrismPM/RELEASE-STATUS.md (authority/oracle integrity requirements)\n\n## Required work\n1. Replace URL-only authority rows with full immutable typed authority bindings.\n2. Model each oracle separately with executable/source digest, invocation contract, limits, and coverage boundaries.\n3. Implement `authority resolve/fetch/inspect/verify` operations with `--locked` drift rejection.\n4. Lock initial standards/target table from authoritative sources at immutable identities.\n5. Package redistributable oracle runners as signed OCI artifacts or lawful acquisition bindings when redistribution is prohibited.\n6. Emit canonical in-toto validation attestations bound to exact subjects.\n7. Add positive/negative corpus + mutation tests for every oracle and detect always-pass/stale/wrong-subject failures.\n\n## Acceptance Criteria\n- All authorities/oracles resolve to immutable lawful bytes with verified digests/signatures.\n- Offline verification reproduces attestations from fresh populated cache.\n- Planted defects fail at named diagnostics.\n- Coverage explicitly identifies unsupported or non-executable requirement areas.\n\n## Definition of Done\n- Task 3 lock/binding/oracle pipeline is production-ready, deterministic, and policy-enforced.\n"

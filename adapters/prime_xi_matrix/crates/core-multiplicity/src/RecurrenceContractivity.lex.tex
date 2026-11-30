@@ -1,0 +1,140 @@
+\begin{lexlean}{RecurrenceContractivity}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: RecurrenceState,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: contractive, fields: []}, {name: nonContractive, fields: [Nat]}]
+}
+
+definition{
+  name: minVal,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (if (a <=? b) then a else b),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: tensorComposeEpsilon,
+  parameters: [eps1 : Nat, eps2 : Nat],
+  result: Nat,
+  body: (minVal eps1 eps2),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: tensorComposeDelta,
+  parameters: [delta1 : Nat, delta2 : Nat],
+  result: Nat,
+  body: (prim multiply delta1 delta2 : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkContractivity,
+  parameters: [radius : Nat, margin : Nat],
+  result: Bool,
+  body: ((radius + margin) <=? 1000),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkWeylPerturbation,
+  parameters: [base_radius : Nat, perturbation : Nat, margin : Nat],
+  result: Bool,
+  body: ((base_radius + (perturbation + margin)) <=? 1000),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: stabilityMargin,
+  parameters: [base_radius : Nat, perturbation : Nat],
+  result: Nat,
+  body: (if ((base_radius + perturbation) <=? 1000) then (prim subtract 1000 (base_radius + perturbation) : Nat) else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateRecurrence,
+  parameters: [base_radius : Nat, perturbation : Nat, margin : Nat],
+  result: RecurrenceState,
+  body: (if (checkWeylPerturbation base_radius perturbation margin) then (ctor RecurrenceState.contractive) else (ctor RecurrenceState.nonContractive 1)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: recurrenceStep,
+  parameters: [state : Nat, delta_factor : Nat],
+  result: Nat,
+  body: (prim multiply state delta_factor : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: min_val_ordered,
+  parameters: [],
+  statement: ((minVal 50 100) = 50),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: min_val_reverse,
+  parameters: [],
+  statement: ((minVal 100 50) = 50),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: tensor_compose_epsilon_selects_min,
+  parameters: [],
+  statement: ((tensorComposeEpsilon 50 100) = 50),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: weyl_nominal_is_contractive,
+  parameters: [],
+  statement: ((evaluateRecurrence 800 50 50) = (ctor RecurrenceState.contractive)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: weyl_perturbation_breach_rejects,
+  parameters: [],
+  statement: ((evaluateRecurrence 920 100 50) = (ctor RecurrenceState.nonContractive 1)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: stability_margin_nominal,
+  parameters: [],
+  statement: ((stabilityMargin 800 50) = 150),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: stability_margin_breached,
+  parameters: [],
+  statement: ((stabilityMargin 950 100) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: recurrence_step_zero_input,
+  parameters: [],
+  statement: ((recurrenceStep 0 800) = 0),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

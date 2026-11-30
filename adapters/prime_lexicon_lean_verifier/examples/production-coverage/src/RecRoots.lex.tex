@@ -1,0 +1,45 @@
+\begin{lexlean}{RecRoots}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Syntax}
+\importmodule{Recur}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: roseTotal,
+  parameters: [n : Nat],
+  result: Nat,
+  body: (Recur::roseSize [Nat] (ctor Syntax::Rose.node [Nat] n (cons (ctor Syntax::Rose.node [Nat] 1 (nil (Syntax::Rose Nat))) (nil (Syntax::Rose Nat))))),
+  executable: true,
+  production: {effects: [allocation, overflow, recursion], targets: [rust-std]}
+}
+
+definition{
+  name: syntaxTotal,
+  parameters: [e : Syntax::Expr],
+  result: Nat,
+  body: (Recur::exprSize e),
+  executable: true,
+  production: {effects: [allocation, overflow, recursion], targets: [rust-std]}
+}
+
+definition{
+  name: wellFounded,
+  parameters: [a : Nat, b : Nat],
+  result: (Nat * (Nat * Nat)),
+  body: ((Recur::countdown a 0), ((Recur::reduce a b), (Recur::search a 0 b))),
+  axioms: [Quot.sound, propext],
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: rewrite,
+  parameters: [t : Syntax::Term],
+  result: (Syntax::Term * Syntax::Term),
+  body: ((Recur::reassociate t), (Recur::prune t)),
+  axioms: [Quot.sound, propext],
+  executable: true,
+  production: {effects: [allocation, recursion], targets: [rust-std]}
+}
+\end{semanticmodule}
+\end{lexlean}

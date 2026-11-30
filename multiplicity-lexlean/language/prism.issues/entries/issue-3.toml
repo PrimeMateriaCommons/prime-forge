@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-3"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue3"
+
+[[form]]
+id = "issue-3"
+channel = "text"
+surface = "Release Blocker: Complete PrismPM v0.3.0 SDK and ecosystem acceptance closure"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 3
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/3"
+created_at = "2026-09-20T14:19:33Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Context\nPrismPM documents that 0.3.0 is not yet publicly accepted and defines explicit outstanding release acceptance steps (including SDK closure, oracle integrity, Foundry binding, and ecosystem-release manifest completion).\n\nAuthoritative references:\n- `PrismPM/RELEASE-STATUS.md` (Remaining release acceptance steps 1-6)\n- `PrismPM/README.md` (0.3.0 not released; atomic acceptance contract)\n- `PrismPM/CHANGELOG.md` (Unreleased 0.3.0 scope)\n- `current/tasks.md` workspace acceptance dependency\n\nCurrent baseline analyzed:\n- PrismPM main at `2772411ed127`\n\n## Required work (no deferral, no narrowed implementation)\n1. Complete modeled archive-codec replacement acceptance and verify full public dependency closure:\n   - preserve independent Holo oracle acceptance as independent oracle (not authority)\n   - verify generic compiler release packages + publishing identities including LexLean 0.3.0 and lean4-prod fork/upstream changes\n2. Reproduce complete PrismPM dependency closure and all package/source/image checks:\n   - golden artifacts\n   - Calculator regressions\n   - source/package/image integrity checks\n3. Execute every PrismPM release gate twice without cleanup and bind acceptance to shipped digests:\n   - publish and independently verify OCI SDK/runtime/adapters/oracles/native packages\n   - both platform inventories verified and immutable\n4. Bind Foundry to the verified SDK and complete authorized functional-core publication and independent Pages verification.\n5. Bind template and calculator locks/workflows to immutable public artifacts and regenerate source projections with full local+CI acceptance:\n   - includes production release/deploy/rollback/recovery/Pages checks\n6. Verify complete `prismpm/ecosystem-release/2` manifest, then date changelog, tag releases, and claim completion.\n\n## Acceptance criteria\n- All six `RELEASE-STATUS.md` remaining acceptance steps are complete with committed evidence.\n- OCI SDK and related package identities are published, signed/attested per policy, and independently reproducible.\n- Authoritative sources/oracles are imported with immutable lock + digest/signature verification and stale-evidence checks.\n- Foundry and calculator/template downstream verifications succeed against those exact immutable release identities.\n- `prismpm/ecosystem-release/2` manifest verifies end-to-end with no exceptions/waivers.\n- Version 0.3.0 status updates from \"under verification\" to accepted release with complete release receipts.\n\n## Definition of Done\n- Issue closes only when:\n  - all RELEASE-STATUS remaining steps are marked complete with linked evidence artifacts,\n  - release tags/notes/changelog reflect final accepted identities,\n  - downstream repos can replay verification from immutable artifacts without source-only shortcuts,\n  - no diagnostic boundary or oracle coverage gaps remain for production acceptance.\n"

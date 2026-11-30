@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "manifest": {
+    "passed": true,
+    "details": [
+      {
+        "workspace": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/materia_commons/target/lexlean",
+        "command": "npx prism-code manifest",
+        "exit_code": 0,
+        "stdout": "materia-commons 0.1.0 from prism.toml\ncapabilities: none granted\nvariables: none",
+        "ok": true
+      },
+      {
+        "workspace": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/materia_commons/meta-theorem/target/lexlean",
+        "command": "npx prism-code manifest",
+        "exit_code": 0,
+        "stdout": "meta-theorem 0.1.0 from prism.toml\ncapabilities: none granted\nvariables: none",
+        "ok": true
+      },
+      {
+        "workspace": "/run/media/multiplic/AGI/prismagi/mount/multiplicity-lexlean",
+        "command": "npx prism-code manifest",
+        "exit_code": 0,
+        "stdout": "multiplicity 0.1.0 from prism.toml\ncapabilities: none granted\nvariables: none",
+        "ok": true
+      }
+    ]
+  },
+  "lock": {
+    "passed": true,
+    "details": [
+      {
+        "lock": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/materia_commons/target/lexlean/lexlean.lock",
+        "size_bytes": 2695,
+        "ok": true
+      },
+      {
+        "lock": "/run/media/multiplic/AGI/prismagi/mount/PRIME/template/materia_commons/meta-theorem/target/lexlean/lexlean.lock",
+        "size_bytes": 2695,
+        "ok": true
+      },
+      {
+        "lock": "/run/media/multiplic/AGI/prismagi/mount/multiplicity-lexlean/lexlean.lock",
+        "size_bytes": 2695,
+        "ok": true
+      }
+    ]
+  },
+  "isolation": {
+    "passed": true,
+    "bleed": []
+  }
+}

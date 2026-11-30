@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-443"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue443"
+
+[[form]]
+id = "issue-443"
+channel = "text"
+surface = "Module: prism.containers, contract and code ownership"
+canonical_source = true
+features = ["open", "label:kind/api-change", "label:priority/critical-urgent", "label:area/engine", "label:area/runtime-js", "label:stability/experimental", "label:module/containers"]
+
+[metadata]
+number = 443
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/443"
+created_at = "2026-11-01T19:14:24Z"
+updated_at = "2026-11-12T10:02:30Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/engine", "area/runtime-js", "stability/experimental", "module/containers"]
+body = "Part of the nine-module architecture in #440. This issue holds the contract and code ownership of `containers`. M2 defines the contract; the issues listed below own the implementation.\n\n**Purpose:** Running images. One run of an image is a container, with Docker's states, an exit code and its output.\n\n**Docker equivalent:** Containers\n\n**API surface:** `prism.containers.run`, `create`, `start`, `stop`, `logs`, `list`, `inspect`, `remove`, `dispatch`\n\n**Prism difference:** `run` refuses an image that fails `check`. Any bypass is explicit and recorded on the container.\n\n**Code that moves here**\n\n- Rust (`crates/prismpm/src`): `lifecycle`, `operations`\n- JavaScript (`sdk/npm/prism-code/src`): `containers`, `core`\n\nThis map follows the agreed design in [`docs/proposals/440-nine-modules.md`](https://github.com/UOR-Foundation/PrismPM/blob/main/docs/proposals/440-nine-modules.md), under Code ownership. A file that will split keeps its current owner until it does. Confirm each row when the code moves.\n\n**May depend on:** `errors`, `verify`, `images`, `networks`, `volumes`\n\n**Implemented by:** #347 (namespace), #348 (lifecycle), #282 (run gate), #350 (`stop`, `logs`, `list`), #313 (`plan` and `deploy` shape), #297 (streaming)\n\n**Done when:** Every verb above works in the SDK and the CLI with tests, including `stop` and `logs` once #350 lands; a refused image never instantiates. Each public capability and diagnostic is registered in `model/*.toml` and covered by conformance fixtures.\n\n**Depends on:** #440.\n\nPart of the Prism SDK v1.0 roadmap: https://github.com/orgs/UOR-Foundation/projects/12\n"

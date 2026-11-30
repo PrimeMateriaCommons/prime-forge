@@ -1,0 +1,18 @@
+[package]
+name = "prime-cert-checker"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Standalone TCB Certificate Checker for PRIME applications (ADR-0041)"
+
+[dependencies]
+prime-core = { path = "../prime-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+clap = { workspace = true }
+
+[[bin]]
+name = "prime-cert-checker"
+path = "src/main.rs"

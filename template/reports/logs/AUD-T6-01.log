@@ -1,0 +1,9 @@
+=== Milestone T6: Auditor-Independence Verification ===
+  [A1] Template maintainer boundary (README read-only) verified.
+  [A2] Project developer non-bypass verified.
+  [A3] Kernel maintainer disjointness verified (1637 kernel files byte-identical).
+  [A4] Standalone POSIX hash equivalence verified.
+  [Cross-Party] Tree 'LexLean' non-modification verified (872 files checked).
+  [Cross-Party] Tree 'PrismPM' non-modification verified (12929 files checked).
+  [Cross-Party] Tree 'Kernel' non-modification verified (1637 files checked).
+All Milestone T6 Auditor-Independence acceptance tests PASSED.

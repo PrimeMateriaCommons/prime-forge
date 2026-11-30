@@ -1,0 +1,39 @@
+%%% Shared preamble for the PRIME advisory-model ADR series.
+%%% Compile each ADR with: pdflatex ADR-AM-0001-advisory-model-boundary.tex
+\NeedsTeXFormat{LaTeX2e}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{verbatim}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={PRIME Advisory Model ADR Series},
+  pdfauthor={PRIME Engineering Record}
+}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\pmctoken}{\texttt{pmc/$\xi$}}
+\newcommand{\statusline}{%
+  \noindent\textbf{Status:} Accepted engineering design. This ADR does not
+  assert that the model is deployed, that any gate is enabled, or that a
+  governance authority has approved the chain.\par}
+\newcommand{\boundaryline}{%
+  \noindent\textbf{Production boundary:} all source, configuration, baselines,
+  evidence records, generated documentation, and decision records remain inside
+  \code{PRIME/}.\par}
+\newcommand{\advisoryline}{%
+  \noindent\textbf{Advisory boundary:} model output is a draft. It is not a
+  verdict, proof, attestation, or authorization.\par}
+\newcommand{\authorityline}{%
+  \noindent\textbf{Last word:} \code{prime-kernel}, LexLean, \code{gate-scanner},
+  the Sentinel Gate, the phase audits, and the Phase 7 judge remain
+  authoritative over every model suggestion.\par}
+\newcommand{\relatedline}[1]{\noindent\textbf{Related:} #1\par}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}

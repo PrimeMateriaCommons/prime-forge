@@ -1,0 +1,14 @@
+{
+  "app_name": "dataflow-policy",
+  "artifact": {
+    "digest": "blake3:2d1d49b9d13b8165cd26cdeda85dfe93a8a0c4a111905adbe1d9ea4886ce5b13",
+    "file": "dataflow-policy.holo",
+    "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/dataflow-policy/dist/dataflow-policy.holo",
+    "size_bytes": 264004
+  },
+  "cone_specification": "uor/template-cone/v1",
+  "lock_schema": "uor/template-lock/2",
+  "spec": "uor/app-bundle-receipt/v1",
+  "status": "QUALIFIED",
+  "timestamp": "2026-11-28T21:29:23.167968443+00:00"
+}

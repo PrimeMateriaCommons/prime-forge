@@ -1,0 +1,20 @@
+{
+  "schema": "prism/report/1",
+  "ok": true,
+  "command": "check",
+  "durationMs": 13843,
+  "summary": {
+    "modulesChecked": 3,
+    "lexiconEntriesBound": 20,
+    "theoremsDeclared": 23,
+    "theoremsVerified": 23,
+    "contractViolations": 0,
+    "contractRoot": ".",
+    "spec": "template/2",
+    "idsRegistered": 16,
+    "scenarios": 16,
+    "authorities": 0,
+    "claims": 0
+  },
+  "diagnostics": []
+}

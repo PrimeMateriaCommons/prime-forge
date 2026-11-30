@@ -1,0 +1,1635 @@
+# model/ids.toml --- the LexLean conformance ID register (R1).
+#
+# Every row is copied byte-for-byte from the SPEC.md §31 table; `cargo xtask
+# validate-spec-links` fails if the two ever disagree (RP-07). CONFORMANCE.md
+# is generated from this file by `just model-write` and compared by the model
+# gate. Every ID is honesty level `build` (§27.3): constructed here and
+# validated against its oracle.
+
+spec = "lexlean/ids/1"
+
+[[id]]
+id = "RP-01"
+level = "build"
+suite = "repository"
+statement = "The repository, crate, executable, metadata, and licenses have the exact LexLean identity specified."
+
+[[id]]
+id = "RP-02"
+level = "build"
+suite = "repository"
+statement = "The repository is derived from the pinned UOR template commit and contains no inherited domain-specific claim logic."
+
+[[id]]
+id = "RP-03"
+level = "build"
+suite = "repository"
+statement = "The completed repository has the required file and crate layout."
+
+[[id]]
+id = "RP-04"
+level = "build"
+suite = "repository"
+statement = "Only the lexlean crate is shipped and no shipped crate depends on repository-only tooling."
+
+[[id]]
+id = "RP-05"
+level = "build"
+suite = "repository"
+statement = "The just vv recipe runs every normative acceptance gate in the specified order."
+
+[[id]]
+id = "RP-06"
+level = "build"
+suite = "repository"
+statement = "CONFORMANCE.md and ERRORS.md are exact generated views of model files."
+
+[[id]]
+id = "RP-07"
+level = "build"
+suite = "repository"
+statement = "The specification conformance table and model register are bijective and text-consistent."
+
+[[id]]
+id = "RP-08"
+level = "build"
+suite = "repository"
+statement = "Repository source contains no unsanctioned deferral marker, stub, placeholder, ignored capability, or disabling feature."
+
+[[id]]
+id = "RP-09"
+level = "build"
+suite = "repository"
+statement = "The shipped crate forbids unsafe Rust and the audit proves the prohibition is active."
+
+[[id]]
+id = "RP-10"
+level = "build"
+suite = "repository"
+statement = "The embedded compiler-semantics ID equals a clean recomputation from normative language and schema inputs."
+
+[[id]]
+id = "RP-11"
+level = "build"
+suite = "repository"
+statement = "Every public README capability claim is tied to a registered model ID and honesty level."
+
+[[id]]
+id = "RP-12"
+level = "build"
+suite = "repository"
+statement = "A release is refused unless the complete release criterion and all required artifacts are satisfied."
+
+[[id]]
+id = "CF-01"
+level = "build"
+suite = "configuration-lock"
+statement = "Project configuration accepts exactly the project/1 schema and rejects unknown or missing fields."
+
+[[id]]
+id = "CF-02"
+level = "build"
+suite = "configuration-lock"
+statement = "Every operational limit is explicit, positive, parsed with checked arithmetic, and has no hidden default."
+
+[[id]]
+id = "CF-03"
+level = "build"
+suite = "configuration-lock"
+statement = "Configured paths resolve within the project under the specified UTF-8 and nonsymlink rules."
+
+[[id]]
+id = "CF-04"
+level = "build"
+suite = "configuration-lock"
+statement = "Project discovery selects the nearest valid regular lexlean.toml and stops at the filesystem root."
+
+[[id]]
+id = "CF-05"
+level = "build"
+suite = "configuration-lock"
+statement = "Entrypoint, explicit-file, and all-module selections are mutually exclusive and canonicalized as specified."
+
+[[id]]
+id = "CF-06"
+level = "build"
+suite = "configuration-lock"
+statement = "Builtin, path, and exact-commit HTTPS Git lexicon sources obey their disjoint schemas."
+
+[[id]]
+id = "CF-07"
+level = "build"
+suite = "configuration-lock"
+statement = "The lock file is canonical, comment-free, sorted, generated, and exact-byte checkable."
+
+[[id]]
+id = "CF-08"
+level = "build"
+suite = "configuration-lock"
+statement = "The lock contains the complete exact transitive lexicon package closure including lexlean.core."
+
+[[id]]
+id = "CF-09"
+level = "build"
+suite = "configuration-lock"
+statement = "Package tree digests use the specified length-framed sorted-file algorithm and reject special files."
+
+[[id]]
+id = "CF-10"
+level = "build"
+suite = "configuration-lock"
+statement = "A changed config, package, workspace pin, or digest makes lock checking fail rather than silently refresh."
+
+[[id]]
+id = "CF-11"
+level = "build"
+suite = "configuration-lock"
+statement = "Check, build, format, and verify resolve only locked locally available dependencies."
+
+[[id]]
+id = "CF-12"
+level = "build"
+suite = "configuration-lock"
+statement = "Network package acquisition occurs only through lock --allow-network and only for an exact configured commit."
+
+[[id]]
+id = "CF-13"
+level = "build"
+suite = "configuration-lock"
+statement = "The Lake workspace contains exactly one supported Lake configuration and the recorded workspace files match."
+
+[[id]]
+id = "CF-14"
+level = "build"
+suite = "configuration-lock"
+statement = "Language 1.0 accepts only leanprover/lean4:v4.32.1 for verification."
+
+[[id]]
+id = "CF-15"
+level = "build"
+suite = "configuration-lock"
+statement = "Duplicate logical modules and case-folded path or module collisions are rejected."
+
+[[id]]
+id = "CF-16"
+level = "build"
+suite = "configuration-lock"
+statement = "Language 1.1 has a parallel exact builtin closure and rejects a language-1.0 lock or package without altering language-1.0 identities."
+
+[[id]]
+id = "CF-17"
+level = "build"
+suite = "configuration-lock"
+statement = "Language 1.2 declaration support accepts language 1.2 and rejects unsupported or malformed language versions."
+
+[[id]]
+id = "CF-18"
+level = "build"
+suite = "configuration-lock"
+statement = "Lockfile v2 schema migration validates 1.2 locks while preserving exact byte-stability for language 1.0 and 1.1 projects."
+
+[[id]]
+id = "LX-01"
+level = "build"
+suite = "lexical-closure"
+statement = "Source decoding and line normalization enforce valid UTF-8, LF, final LF, and forbidden-scalar rules."
+
+[[id]]
+id = "LX-02"
+level = "build"
+suite = "lexical-closure"
+statement = "Non-NFC source is diagnosed and canonical formatting rewrites it without semantic change."
+
+[[id]]
+id = "LX-03"
+level = "build"
+suite = "lexical-closure"
+statement = "Raw percent, comments, tabs, trailing spaces, and non-ASCII whitespace are rejected."
+
+[[id]]
+id = "LX-04"
+level = "build"
+suite = "lexical-closure"
+statement = "The primitive scanner recognizes exactly the specified atom classes and records exact spans."
+
+[[id]]
+id = "LX-05"
+level = "build"
+suite = "lexical-closure"
+statement = "Core braces, controls, punctuation, and grammar tokens receive glossary coverage rather than TeX trust."
+
+[[id]]
+id = "LX-06"
+level = "build"
+suite = "lexical-closure"
+statement = "An undeclared prose word is rejected with an exact unknown-atom diagnostic."
+
+[[id]]
+id = "LX-07"
+level = "build"
+suite = "lexical-closure"
+statement = "An undeclared symbol or control sequence is rejected with an exact unknown-atom diagnostic."
+
+[[id]]
+id = "LX-08"
+level = "build"
+suite = "lexical-closure"
+statement = "Lexical analysis builds all valid form edges without greedy import-order selection."
+
+[[id]]
+id = "LX-09"
+level = "build"
+suite = "lexical-closure"
+statement = "Every accepted non-whitespace source atom is covered exactly once in the selected path."
+
+[[id]]
+id = "LX-10"
+level = "build"
+suite = "lexical-closure"
+statement = "A local identifier is accepted only when introduced by a binder and every later occurrence resolves by scope."
+
+[[id]]
+id = "LX-11"
+level = "build"
+suite = "lexical-closure"
+statement = "TeX macro definition, expansion, file access, and execution controls are rejected even if a package declares them."
+
+[[id]]
+id = "LX-12"
+level = "build"
+suite = "lexical-closure"
+statement = "Qualified lexeme and document-reference controls select only existing closed entries or declarations."
+
+[[id]]
+id = "LX-13"
+level = "build"
+suite = "lexical-closure"
+statement = "Lexical or semantic ambiguity is rejected and no priority or heuristic chooses a candidate."
+
+[[id]]
+id = "LX-14"
+level = "build"
+suite = "lexical-closure"
+statement = "Canonical formatting chooses safe canonical forms and proves linked-IR preservation."
+
+[[id]]
+id = "GL-01"
+level = "build"
+suite = "lexicon"
+statement = "Lexicon packages obey the exact package layout, schema, ID-to-path rule, and exact imports."
+
+[[id]]
+id = "GL-02"
+level = "build"
+suite = "lexicon"
+statement = "Entry files obey the exact entry schema and category-specific field rules."
+
+[[id]]
+id = "GL-03"
+level = "build"
+suite = "lexicon"
+statement = "Forms obey channel, feature, canonical-source, safety, and explicit-inflection requirements."
+
+[[id]]
+id = "GL-04"
+level = "build"
+suite = "lexicon"
+statement = "Every entry uses one fixed frame and packages cannot add grammar productions."
+
+[[id]]
+id = "GL-05"
+level = "build"
+suite = "lexicon"
+statement = "Denotations are exactly core, Lean, document, or acyclic defined values."
+
+[[id]]
+id = "GL-06"
+level = "build"
+suite = "lexicon"
+statement = "Every semantic entry has a valid canonical LSE signature with scoped binders and universes."
+
+[[id]]
+id = "GL-07"
+level = "build"
+suite = "lexicon"
+statement = "Every canonical render uses valid LRE with complete slot use and no raw TeX."
+
+[[id]]
+id = "GL-08"
+level = "build"
+suite = "lexicon"
+statement = "Only the core renderer-token registry can authorize emitted LaTeX controls and glyphs."
+
+[[id]]
+id = "GL-09"
+level = "build"
+suite = "lexicon"
+statement = "Package import cycles and excessive import depth are rejected."
+
+[[id]]
+id = "GL-10"
+level = "build"
+suite = "lexicon"
+statement = "Defined-denotation cycles and document-definition cycles are rejected."
+
+[[id]]
+id = "GL-11"
+level = "build"
+suite = "lexicon"
+statement = "A document denotation must resolve to an available declaration with a matching signature."
+
+[[id]]
+id = "GL-12"
+level = "build"
+suite = "lexicon"
+statement = "Every used external Lean entry is checked by a generated interface probe during verification."
+
+[[id]]
+id = "GL-13"
+level = "build"
+suite = "lexicon"
+statement = "Duplicate packages, entries, forms, and qualified IDs are rejected while same-surface overloads remain explicit candidates."
+
+[[id]]
+id = "GL-14"
+level = "build"
+suite = "lexicon"
+statement = "Cases and induction are available only through a complete validated eliminator descriptor."
+
+[[id]]
+id = "GL-15"
+level = "build"
+suite = "lexicon"
+statement = "Glossary files reject free description, documentation, note, meaning, and unknown prose fields."
+
+[[id]]
+id = "GL-16"
+level = "build"
+suite = "lexicon"
+statement = "Package and entry bytes participate in lock and semantic closure hashes exactly as specified."
+
+[[id]]
+id = "GL-17"
+level = "build"
+suite = "lexicon"
+statement = "Language 1.2 resolves the exact 1.2 builtin package closure and enforces 1.2 lexicon semantics."
+
+[[id]]
+id = "GL-18"
+level = "build"
+suite = "lexicon"
+statement = "Cross-version package, lexicon, and lock combinations fail closed before backend execution."
+
+[[id]]
+id = "GR-01"
+level = "build"
+suite = "grammar"
+statement = "A source module parses only under the exact structural grammar and environment set."
+
+[[id]]
+id = "GR-02"
+level = "build"
+suite = "grammar"
+statement = "Glossary imports, module imports, title, and blocks obey exact header order and cardinality."
+
+[[id]]
+id = "GR-03"
+level = "build"
+suite = "grammar"
+statement = "Sections nest within the configured scope limit and section parameters introduce explicit inherited context."
+
+[[id]]
+id = "GR-04"
+level = "build"
+suite = "grammar"
+statement = "Titles and headings accept only bounded concept phrases and cannot encode an unproved proposition."
+
+[[id]]
+id = "GR-05"
+level = "build"
+suite = "grammar"
+statement = "Only parenthesized and display control delimiters create math islands; dollar math is rejected."
+
+[[id]]
+id = "GR-06"
+level = "build"
+suite = "grammar"
+statement = "Dynamic mathematical operators obey declared precedence, associativity, and explicit grouping."
+
+[[id]]
+id = "GR-07"
+level = "build"
+suite = "grammar"
+statement = "Mathematical juxtaposition is never interpreted as implicit multiplication or application."
+
+[[id]]
+id = "GR-08"
+level = "build"
+suite = "grammar"
+statement = "Universal, existential, unique-existential, conditional, and connective proposition forms have the specified compositional semantics."
+
+[[id]]
+id = "GR-09"
+level = "build"
+suite = "grammar"
+statement = "Proposition precedence and associativity produce the specified parse or an ambiguity error."
+
+[[id]]
+id = "GR-10"
+level = "build"
+suite = "grammar"
+statement = "Articles, plural forms, capitalization, and inflections are explicit lexicon data rather than inferred language rules."
+
+[[id]]
+id = "GR-11"
+level = "build"
+suite = "grammar"
+statement = "A component with no complete grammar parse fails with a bounded structured diagnostic."
+
+[[id]]
+id = "GR-12"
+level = "build"
+suite = "grammar"
+statement = "Distinct surviving parses fail as ambiguity while semantically identical canonical IR alternatives collapse."
+
+[[id]]
+id = "GR-13"
+level = "build"
+suite = "grammar"
+statement = "Free expository paragraphs and opaque text nodes are rejected."
+
+[[id]]
+id = "GR-14"
+level = "build"
+suite = "grammar"
+statement = "Definition and theorem-like components enforce exact sentence, policy, and proof cardinalities."
+
+[[id]]
+id = "GR-15"
+level = "build"
+suite = "grammar"
+statement = "Explicit module imports form an acyclic graph and selected builds include their transitive closure."
+
+[[id]]
+id = "GR-16"
+level = "build"
+suite = "grammar"
+statement = "A same-module declaration cannot reference a later declaration."
+
+[[id]]
+id = "SM-01"
+level = "build"
+suite = "semantic-ir"
+statement = "Compiler phases execute in the required order and no backend receives an unlinked or ambiguous program."
+
+[[id]]
+id = "SM-02"
+level = "build"
+suite = "semantic-ir"
+statement = "Every global and local reference has one closed typed reference variant and one stable identity."
+
+[[id]]
+id = "SM-03"
+level = "build"
+suite = "semantic-ir"
+statement = "Term IR contains only the specified closed variants and represents every accepted semantic term."
+
+[[id]]
+id = "SM-04"
+level = "build"
+suite = "semantic-ir"
+statement = "Proof IR contains only the specified closed variants and represents every accepted proof form."
+
+[[id]]
+id = "SM-05"
+level = "build"
+suite = "semantic-ir"
+statement = "Conservative signature elaboration checks arity, binders, categories, and expected types without claiming Lean kernel equivalence."
+
+[[id]]
+id = "SM-06"
+level = "build"
+suite = "semantic-ir"
+statement = "Omitted implicit binders are recorded as controlled application metadata and user holes are rejected."
+
+[[id]]
+id = "SM-07"
+level = "build"
+suite = "semantic-ir"
+statement = "Document-entry signatures and generated declaration signatures are compared canonically before rendering."
+
+[[id]]
+id = "SM-08"
+level = "build"
+suite = "semantic-ir"
+statement = "Module, component, local, and hypothesis name generation is deterministic and collision checked."
+
+[[id]]
+id = "SM-09"
+level = "build"
+suite = "semantic-ir"
+statement = "Linked IR has stable schema-tagged canonical JSON with alpha-safe binder serialization."
+
+[[id]]
+id = "SM-10"
+level = "build"
+suite = "semantic-ir"
+statement = "Source ID and semantic ID use exactly the specified framed hash inputs."
+
+[[id]]
+id = "SM-11"
+level = "build"
+suite = "semantic-ir"
+statement = "Linked project result sets contain every selected module and imported module exactly once in stable order."
+
+[[id]]
+id = "SM-12"
+level = "build"
+suite = "semantic-ir"
+statement = "No semantic IR node can contain opaque prose, raw backend text, or an unknown extension."
+
+[[id]]
+id = "SM-13"
+level = "build"
+suite = "semantic-ir"
+statement = "Inherited section parameters are represented explicitly and emitted only on declarations that use them."
+
+[[id]]
+id = "SM-14"
+level = "build"
+suite = "semantic-ir"
+statement = "A numeral without a unique expected type is rejected rather than defaulted."
+
+[[id]]
+id = "SM-15"
+level = "build"
+suite = "semantic-ir"
+statement = "A native core module is closed typed DAG data shared by both backends, carries explicit declaration policies, and accepts no backend source text."
+
+[[id]]
+id = "SM-16"
+level = "build"
+suite = "semantic-ir"
+statement = "The language-1.1 semantic snapshot contains every closed declaration, term, recursion, match, instance, proof variant, and exact theorem axiom policy without paths or backend text."
+
+[[id]]
+id = "SM-17"
+level = "build"
+suite = "semantic-ir"
+statement = "Language 1.1 has distinct mathematical Int, fixed-width signed and unsigned integer, UTF-8 string, byte-sequence, Option, and Result semantic types with canonical literals."
+
+[[id]]
+id = "SM-18"
+level = "build"
+suite = "semantic-ir"
+statement = "Portable arithmetic, conversion, bitwise, bounded-shift, collection, UTF-8, byte-order, split/join, and decimal operations form one closed typed primitive vocabulary."
+
+[[id]]
+id = "SM-19"
+level = "build"
+suite = "semantic-ir"
+statement = "Portable semantic operations generate deterministic Lean 4.32.1 definitions that elaborate and replay with exact declared computational axiom policies."
+
+[[id]]
+id = "SM-20"
+level = "build"
+suite = "semantic-ir"
+statement = "Noncanonical, out-of-range, invalid-byte, ill-typed, and unbounded fixed-width values fail before either backend runs."
+
+[[id]]
+id = "SM-21"
+level = "build"
+suite = "semantic-ir"
+statement = "Structural recursion admits byte/list values and closed Option and Result inductives while preserving termination and exhaustiveness checks."
+
+[[id]]
+id = "SM-22"
+level = "build"
+suite = "semantic-ir"
+statement = "The public owned snapshot DTO and schemas cover every portable type, literal, primitive, and explicit definition axiom policy without backend text."
+
+[[id]]
+id = "SM-23"
+level = "build"
+suite = "semantic-ir"
+statement = "Language 1.2 semantic modules use the versioned module and snapshot schemas and accept the typed nonrecursive let term, which language 1.1 rejects before either backend runs."
+
+[[id]]
+id = "SM-24"
+level = "build"
+suite = "semantic-ir"
+statement = "Language 1.2 product types, pairs, projections, and product matches are typed, snapshotted under the v2 schemas, and give identical semantic IDs from distinct roots."
+
+[[id]]
+id = "SM-25"
+level = "build"
+suite = "semantic-ir"
+statement = "Language 1.2 function types, lambdas with exact explicit captures, full applications, and definition references are typed, lowered to fixed Lean, and verified."
+
+[[id]]
+id = "SM-26"
+level = "build"
+suite = "semantic-ir"
+statement = "Language 1.2 snapshots carry a deterministic alpha identity per definition that alpha-equivalent definitions share and any other change alters."
+
+[[id]]
+id = "SM-27"
+level = "build"
+suite = "semantic-ir"
+statement = "Language 1.2 snapshots carry complete recursion evidence (mutual labels, decreasing arguments, measures, and evidence bindings), and changing an evidence binding changes the semantic and alpha identities."
+
+[[id]]
+id = "SM-28"
+level = "build"
+suite = "semantic-ir"
+statement = "Language 1.2 finite maps and sets over closed ordered key types, their literals, and their primitive operations are typed, lowered to the fixed ordered-collection runtime, and verified."
+
+[[id]]
+id = "SM-29"
+level = "build"
+suite = "semantic-ir"
+statement = "Reordered equivalent map, set, and graph literals link to byte-identical semantic data and generated Lean, LaTeX, and lexicon-closure artifacts, while duplicate keys, non-literal literal keys, and key types without a canonical order are rejected."
+
+[[id]]
+id = "SM-30"
+level = "build"
+suite = "semantic-ir"
+statement = "Language 1.2 graph literals reference only declared nodes, a graph's nodes are its keys and every successor, and successor, reachability, and topological-order queries are deterministic, bounded by the node count, and report a cycle as none."
+
+[[id]]
+id = "DF-01"
+level = "build"
+suite = "declarations"
+statement = "A valid type-definition sentence emits one nonrecursive sort-valued Lean def linked to its document entry."
+
+[[id]]
+id = "DF-02"
+level = "build"
+suite = "declarations"
+statement = "A valid term-definition sentence emits one nonrecursive explicitly typed Lean def."
+
+[[id]]
+id = "DF-03"
+level = "build"
+suite = "declarations"
+statement = "A valid predicate-definition sentence emits one nonrecursive Prop-valued Lean def."
+
+[[id]]
+id = "DF-04"
+level = "build"
+suite = "declarations"
+statement = "Self recursion, mutual recursion, and later-declaration references are rejected."
+
+[[id]]
+id = "DF-05"
+level = "build"
+suite = "declarations"
+statement = "A definition's self head, explicit arguments, and signature order are checked exactly."
+
+[[id]]
+id = "DF-06"
+level = "build"
+suite = "declarations"
+statement = "Every generated definition and theorem-like declaration carries one explicit axiom policy."
+
+[[id]]
+id = "DF-07"
+level = "build"
+suite = "declarations"
+statement = "Theorem, lemma, and corollary each emit Lean theorem declarations while retaining distinct document metadata."
+
+[[id]]
+id = "DF-08"
+level = "build"
+suite = "declarations"
+statement = "Author-defined axioms, opaque declarations, and proofless theorem-like components are rejected."
+
+[[id]]
+id = "DF-09"
+level = "build"
+suite = "declarations"
+statement = "Every theorem-like component contains exactly one nonempty structured proof."
+
+[[id]]
+id = "DF-10"
+level = "build"
+suite = "declarations"
+statement = "Generated declarations preserve source order and every document reference respects that order."
+
+[[id]]
+id = "DF-11"
+level = "build"
+suite = "declarations"
+statement = "Language 1.1 checks and lowers generic structures, classes, instances, inductives, definitions, structural recursion, matches, Boolean validators, and closed proofs from semantic source data."
+
+[[id]]
+id = "DF-12"
+level = "build"
+suite = "declarations"
+statement = "Language 1.2 inductives admit uniform, strictly positive self, nested, and mutual recursion with a buildable base case, all checked before either backend runs."
+
+[[id]]
+id = "DF-13"
+level = "build"
+suite = "declarations"
+statement = "Language 1.2 structural recursion and induction over a recursive inductive use exactly its direct recursive fields, across modules, with one induction hypothesis per recursive field."
+
+[[id]]
+id = "DF-14"
+level = "build"
+suite = "declarations"
+statement = "Language 1.2 generic definitions and theorems take explicit type parameters, every use supplies exactly their type arguments, recursion is never polymorphic, and every written type mentions only declared parameters."
+
+[[id]]
+id = "DF-15"
+level = "build"
+suite = "declarations"
+statement = "An executable language-1.2 definition forms only non-escaping closures and calls only executable definitions; every violation fails before either backend runs."
+
+[[id]]
+id = "DF-16"
+level = "build"
+suite = "declarations"
+statement = "Language 1.2 mutual definition groups recurse structurally over one recursive family, including nested and mutual inductives, and every call between members passes a structurally smaller family binder."
+
+[[id]]
+id = "DF-17"
+level = "build"
+suite = "declarations"
+statement = "Language 1.2 well-founded definitions carry a binder-free natural-number measure and, per recursive call site, a prior theorem stating exactly that call's decrease obligation; linking checks the statements and Lean checks the proofs."
+
+[[id]]
+id = "DF-18"
+level = "build"
+suite = "declarations"
+statement = "Language 1.2 state threading is explicit: ordered folds and bounded iteration pass the state through a direct closure, executable definitions may use them, and every iteration carries a natural-number bound."
+
+[[id]]
+id = "PF-01"
+level = "build"
+suite = "proofs"
+statement = "Assume and exact-style simple proof sentences create scoped introductions and exact proof nodes."
+
+[[id]]
+id = "PF-02"
+level = "build"
+suite = "proofs"
+statement = "Simple Apply is accepted only when its declared signature yields exactly one residual premise."
+
+[[id]]
+id = "PF-03"
+level = "build"
+suite = "proofs"
+statement = "Structured apply requires every numbered residual premise exactly once and in signature order."
+
+[[id]]
+id = "PF-04"
+level = "build"
+suite = "proofs"
+statement = "Reflexivity lowers only to pinned Lean rfl and closes the current goal."
+
+[[id]]
+id = "PF-05"
+level = "build"
+suite = "proofs"
+statement = "Witness steps supply the next existential witness with no implicit search."
+
+[[id]]
+id = "PF-06"
+level = "build"
+suite = "proofs"
+statement = "Left and right alternative steps select only the corresponding disjunction constructor."
+
+[[id]]
+id = "PF-07"
+level = "build"
+suite = "proofs"
+statement = "Have establishes a nested proposition before introducing its fresh hypothesis into subsequent scope."
+
+[[id]]
+id = "PF-08"
+level = "build"
+suite = "proofs"
+statement = "Rewrite applies every explicitly directed rule strictly in source order at exactly one target."
+
+[[id]]
+id = "PF-09"
+level = "build"
+suite = "proofs"
+statement = "Simplify lowers to simp only with exactly the listed rules and target."
+
+[[id]]
+id = "PF-10"
+level = "build"
+suite = "proofs"
+statement = "Constructor requires the exact ordered branch count and every branch closes."
+
+[[id]]
+id = "PF-11"
+level = "build"
+suite = "proofs"
+statement = "Cases requires a validated descriptor, every constructor once, and exact branch binders."
+
+[[id]]
+id = "PF-12"
+level = "build"
+suite = "proofs"
+statement = "Induction requires a validated descriptor, every constructor once, and exact field and induction-hypothesis binders."
+
+[[id]]
+id = "PF-13"
+level = "build"
+suite = "proofs"
+statement = "Calculation chains use one declared relation, at least one step, and exact endpoint proofs."
+
+[[id]]
+id = "PF-14"
+level = "build"
+suite = "proofs"
+statement = "Proof locals, hypotheses, premise scopes, and case scopes cannot capture or leak."
+
+[[id]]
+id = "PF-15"
+level = "build"
+suite = "proofs"
+statement = "Every proof and nested branch must close all goals and rejects steps after closure."
+
+[[id]]
+id = "PF-16"
+level = "build"
+suite = "proofs"
+statement = "Raw tactics, custom proof nodes, unrestricted automation, and proof holes are rejected."
+
+[[id]]
+id = "PF-17"
+level = "build"
+suite = "proofs"
+statement = "native_decide is never accepted or generated."
+
+[[id]]
+id = "PF-18"
+level = "build"
+suite = "proofs"
+statement = "Lean proof failures remap to the smallest originating LexLean proof or statement span."
+
+[[id]]
+id = "PF-19"
+level = "build"
+suite = "proofs"
+statement = "The language-1.2 linear_arithmetic proof form names only the prior document definitions it unfolds, lowers to one fixed omega script, proves true linear obligations, and is refused by Lean on a false one."
+
+[[id]]
+id = "LN-01"
+level = "build"
+suite = "lean-backend"
+statement = "Each generated Lean file has the exact module, import, option, namespace, declaration, and end structure."
+
+[[id]]
+id = "LN-02"
+level = "build"
+suite = "lean-backend"
+statement = "Imports are explicit, deduplicated, sorted, and every external global is fully qualified."
+
+[[id]]
+id = "LN-03"
+level = "build"
+suite = "lean-backend"
+statement = "Generated Lean contains no comments, documentation, prose-bearing strings, or copied source prose."
+
+[[id]]
+id = "LN-04"
+level = "build"
+suite = "lean-backend"
+statement = "Generated Lean contains no sorry, admit, axiom, opaque, unsafe, native_decide, or placeholder declaration."
+
+[[id]]
+id = "LN-05"
+level = "build"
+suite = "lean-backend"
+statement = "Every linked term and proof variant has one defined Lean lowering and missing lowering is a hard error."
+
+[[id]]
+id = "LN-06"
+level = "build"
+suite = "lean-backend"
+statement = "Leading universal binders become deterministic declaration parameters with complete source mapping."
+
+[[id]]
+id = "LN-07"
+level = "build"
+suite = "lean-backend"
+statement = "All document definitions emit def and never alternate declaration forms."
+
+[[id]]
+id = "LN-08"
+level = "build"
+suite = "lean-backend"
+statement = "Proof lowering uses only the fixed pinned Lean forms enumerated by the specification."
+
+[[id]]
+id = "LN-09"
+level = "build"
+suite = "lean-backend"
+statement = "Lean formatting is byte-deterministic with fixed indentation, LF, and final LF."
+
+[[id]]
+id = "LN-10"
+level = "build"
+suite = "lean-backend"
+statement = "Every non-whitespace generated Lean token has a source, glossary, IR, or synthetic-core mapping."
+
+[[id]]
+id = "LN-11"
+level = "build"
+suite = "lean-backend"
+statement = "The generated-source audit tokenizes and rejects prose-bearing or forbidden Lean tokens before verification."
+
+[[id]]
+id = "LN-12"
+level = "build"
+suite = "lean-backend"
+statement = "Generated file paths and module names exactly mirror the configured module prefix and source module."
+
+[[id]]
+id = "TX-01"
+level = "build"
+suite = "latex-pdf"
+statement = "Canonical LaTeX is rendered solely from linked IR and never copies source text or controls."
+
+[[id]]
+id = "TX-02"
+level = "build"
+suite = "latex-pdf"
+statement = "Every module uses the exact canonical LaTeX preamble and no host or timestamp metadata."
+
+[[id]]
+id = "TX-03"
+level = "build"
+suite = "latex-pdf"
+statement = "Statements use only canonical controlled proposition and definition renderings."
+
+[[id]]
+id = "TX-04"
+level = "build"
+suite = "latex-pdf"
+statement = "Proof prose is generated from proof IR using fixed core lexical forms."
+
+[[id]]
+id = "TX-05"
+level = "build"
+suite = "latex-pdf"
+statement = "Titles, sections, parameters, environments, numbering, and labels follow the exact document rules."
+
+[[id]]
+id = "TX-06"
+level = "build"
+suite = "latex-pdf"
+statement = "Every visible LaTeX word, symbol, punctuation mark, and control has complete coverage."
+
+[[id]]
+id = "TX-07"
+level = "build"
+suite = "latex-pdf"
+statement = "Non-core lexicons cannot inject a raw TeX control or unclassified output segment."
+
+[[id]]
+id = "TX-08"
+level = "build"
+suite = "latex-pdf"
+statement = "Canonical LaTeX bytes are deterministic, LF-normalized, and final-LF terminated."
+
+[[id]]
+id = "TX-09"
+level = "build"
+suite = "latex-pdf"
+statement = "An enabled external PDF provider runs without a shell in an isolated directory with exact hashes and resources."
+
+[[id]]
+id = "TX-10"
+level = "build"
+suite = "latex-pdf"
+statement = "The PDF recipe ID and actual PDF hash use the specified independent content records."
+
+[[id]]
+id = "TX-11"
+level = "build"
+suite = "latex-pdf"
+statement = "PDF success or failure never changes mathematical verification authority."
+
+[[id]]
+id = "TX-12"
+level = "build"
+suite = "latex-pdf"
+statement = "The publishable document is the canonical renderer output rather than unchecked source bytes."
+
+[[id]]
+id = "AR-01"
+level = "build"
+suite = "artifacts"
+statement = "Diagnostics use the canonical schema, exact spans, stable sorting, and registered codes."
+
+[[id]]
+id = "AR-02"
+level = "build"
+suite = "artifacts"
+statement = "Source maps contain complete module, source, artifact, node, and range records."
+
+[[id]]
+id = "AR-03"
+level = "build"
+suite = "artifacts"
+statement = "Lean diagnostics remap by the specified smallest-enclosing mapping algorithm."
+
+[[id]]
+id = "AR-04"
+level = "build"
+suite = "artifacts"
+statement = "Coverage files record every required source and output token with no gap or overlap."
+
+[[id]]
+id = "AR-05"
+level = "build"
+suite = "artifacts"
+statement = "All compound hashes use the specified length-prefixed frame function."
+
+[[id]]
+id = "AR-06"
+level = "build"
+suite = "artifacts"
+statement = "Compiler-semantics identity is recomputed from the exact normative language, schema, backend, and parser inputs."
+
+[[id]]
+id = "AR-07"
+level = "build"
+suite = "artifacts"
+statement = "Source IDs are independent of absolute checkout location and include exact normalized inputs."
+
+[[id]]
+id = "AR-08"
+level = "build"
+suite = "artifacts"
+statement = "Semantic IDs are platform independent and include linked IR, lexicon closure, language semantics, and toolchain ID."
+
+[[id]]
+id = "AR-09"
+level = "build"
+suite = "artifacts"
+statement = "Successful builds publish only the fixed content-addressed build-ID layout."
+
+[[id]]
+id = "AR-10"
+level = "build"
+suite = "artifacts"
+statement = "Build manifests enumerate every input and output with stable paths, sizes, and hashes."
+
+[[id]]
+id = "AR-11"
+level = "build"
+suite = "artifacts"
+statement = "Normative JSON obeys the restricted canonical JSON format and hash/file newline distinction."
+
+[[id]]
+id = "AR-12"
+level = "build"
+suite = "artifacts"
+statement = "Concurrent and failed builds preserve atomic content-addressed artifacts and never overwrite unexplained bytes."
+
+[[id]]
+id = "AR-13"
+level = "build"
+suite = "artifacts"
+statement = "Two clean builds in different absolute directories produce byte-identical platform-independent artifacts."
+
+[[id]]
+id = "AR-14"
+level = "build"
+suite = "artifacts"
+statement = "Platform-independent build evidence is distinguished from platform-bound oleans, process records, PDF bytes, and attestations."
+
+[[id]]
+id = "VR-01"
+level = "build"
+suite = "verification"
+statement = "Verification runs every specified stage in order and exposes no stage-suppression option."
+
+[[id]]
+id = "VR-02"
+level = "build"
+suite = "verification"
+statement = "Lean, Lake, and leanchecker versions and executable hashes are checked and recorded before use."
+
+[[id]]
+id = "VR-03"
+level = "build"
+suite = "verification"
+statement = "Lean execution uses the pinned Lake environment and never updates or fetches workspace dependencies."
+
+[[id]]
+id = "VR-04"
+level = "build"
+suite = "verification"
+statement = "Every used external interface is elaborated in the unique reserved probe module."
+
+[[id]]
+id = "VR-05"
+level = "build"
+suite = "verification"
+statement = "Generated modules compile in topological order and produce one required olean each."
+
+[[id]]
+id = "VR-06"
+level = "build"
+suite = "verification"
+statement = "Verification neither requests nor includes ilean artifacts."
+
+[[id]]
+id = "VR-07"
+level = "build"
+suite = "verification"
+statement = "A Lean warning, unknown informational message, overflow, or missing output fails verification."
+
+[[id]]
+id = "VR-08"
+level = "build"
+suite = "verification"
+statement = "Every generated module is replayed by a separate leanchecker process and every replay must succeed."
+
+[[id]]
+id = "VR-09"
+level = "build"
+suite = "verification"
+statement = "The reserved audit module family audits one generated module per process and prints axioms for every declaration in its native Lean environment exactly once."
+
+[[id]]
+id = "VR-10"
+level = "build"
+suite = "verification"
+statement = "The axiom parser accepts only the pinned exact output forms and rejects missing, duplicate, extra, or malformed records."
+
+[[id]]
+id = "VR-11"
+level = "build"
+suite = "verification"
+statement = "None, allow-subset, and exact axiom policies are enforced exactly and recorded per declaration."
+
+[[id]]
+id = "VR-12"
+level = "build"
+suite = "verification"
+statement = "Child process output is normalized with the exact path and line rules before hashing."
+
+[[id]]
+id = "VR-13"
+level = "build"
+suite = "verification"
+statement = "A verified directory contains the complete fixed source, map, coverage, olean, probe, audit, and process artifact set, and, exactly when a production root exists, the eligibility reports, the extraction module, its process record, and the compiler input."
+
+[[id]]
+id = "VR-14"
+level = "build"
+suite = "verification"
+statement = "The attestation ID is computed over the canonical body with its ID field removed."
+
+[[id]]
+id = "VR-15"
+level = "build"
+suite = "verification"
+statement = "Any failed verification stage removes staging and produces no verified artifact or verified status."
+
+[[id]]
+id = "VR-16"
+level = "build"
+suite = "verification"
+statement = "Axioms flowing from imported theorems remain subject to the generated declaration's policy."
+
+[[id]]
+id = "VR-17"
+level = "build"
+suite = "verification"
+statement = "Lean workspace configuration and manifest hashes must match the lock and all dependencies must be locally available."
+
+[[id]]
+id = "VR-18"
+level = "build"
+suite = "verification"
+statement = "Check and build results never claim verified or kernel-checked status."
+
+[[id]]
+id = "VR-19"
+level = "build"
+suite = "verification"
+statement = "The native Atlas source graph is self-contained: every generated Atlas module publicly depends only on Init and the generated graph, its only backend-support import is Lean, and no independently authored Atlas implementation exists."
+
+[[id]]
+id = "CL-01"
+level = "build"
+suite = "cli-api"
+statement = "Global options and upward project discovery obey the exact CLI contract."
+
+[[id]]
+id = "CL-02"
+level = "build"
+suite = "cli-api"
+statement = "Init creates the complete canonical skeleton only in an absent or empty destination and never overwrites."
+
+[[id]]
+id = "CL-03"
+level = "build"
+suite = "cli-api"
+statement = "Lock check, local update, and explicit network acquisition obey their exact mutually exclusive behavior."
+
+[[id]]
+id = "CL-04"
+level = "build"
+suite = "cli-api"
+statement = "Check runs through linked IR and emits no build artifacts."
+
+[[id]]
+id = "CL-05"
+level = "build"
+suite = "cli-api"
+statement = "Build emits the fixed build-ID artifact set without running Lean or claiming verification."
+
+[[id]]
+id = "CL-06"
+level = "build"
+suite = "cli-api"
+statement = "Verify runs the complete fixed verification pipeline and accepts no output or suppression option."
+
+[[id]]
+id = "CL-07"
+level = "build"
+suite = "cli-api"
+statement = "Format and format-check are idempotent and preserve linked IR."
+
+[[id]]
+id = "CL-08"
+level = "build"
+suite = "cli-api"
+statement = "Clean removes only the validated configured build root and no source or external cache."
+
+[[id]]
+id = "CL-09"
+level = "build"
+suite = "cli-api"
+statement = "Explain prints exactly one registered diagnostic entry and rejects unknown codes."
+
+[[id]]
+id = "CL-10"
+level = "build"
+suite = "cli-api"
+statement = "All, explicit-files, and entrypoint selections return sorted project result sets including import closure."
+
+[[id]]
+id = "CL-11"
+level = "build"
+suite = "cli-api"
+statement = "Every command maps failures to the exact documented exit code."
+
+[[id]]
+id = "CL-12"
+level = "build"
+suite = "cli-api"
+statement = "Human and canonical-JSON output modes obey exact stream, color, and cardinality rules."
+
+[[id]]
+id = "CL-13"
+level = "build"
+suite = "cli-api"
+statement = "The public Engine exposes exactly the stable load, lock, check, snapshot, build, verify, and format entry points."
+
+[[id]]
+id = "CL-14"
+level = "build"
+suite = "cli-api"
+statement = "Every public multi-module operation returns a ProjectResultSet or VerifiedProject rather than a singular unit."
+
+[[id]]
+id = "CL-15"
+level = "build"
+suite = "cli-api"
+statement = "Public requests cannot override backends, toolchain, verification stages, limits, policies, or fixed artifact sets."
+
+[[id]]
+id = "CL-16"
+level = "build"
+suite = "cli-api"
+statement = "Every public failure is a LexLeanError and malformed user input cannot panic."
+
+[[id]]
+id = "CL-17"
+level = "build"
+suite = "cli-api"
+statement = "Environment variables cannot alter semantic project configuration."
+
+[[id]]
+id = "CL-18"
+level = "build"
+suite = "cli-api"
+statement = "Version output reports compiler, language, semantics ID, and Lean toolchain exactly."
+
+[[id]]
+id = "CL-19"
+level = "build"
+suite = "cli-api"
+statement = "Snapshot returns a stable owned canonical semantic envelope without writing artifacts or invoking a backend."
+
+[[id]]
+id = "CL-20"
+level = "build"
+suite = "cli-api"
+statement = "Language-1.1 init creates and verifies a declarative Lake workspace containing no source Lean module."
+
+[[id]]
+id = "CL-21"
+level = "build"
+suite = "cli-api"
+statement = "Native diagnostics distinguish package-import cycles and unqualified cross-package term ambiguities without changing diagnostic wire bytes."
+
+[[id]]
+id = "SE-01"
+level = "build"
+suite = "security"
+statement = "Source, package, workspace, resource, and output paths are confined and symlinks are rejected."
+
+[[id]]
+id = "SE-02"
+level = "build"
+suite = "security"
+statement = "Special files, duplicate filesystem identities, and case-fold collisions are rejected before processing."
+
+[[id]]
+id = "SE-03"
+level = "build"
+suite = "security"
+statement = "All child processes use direct executable and argv invocation with no shell."
+
+[[id]]
+id = "SE-04"
+level = "build"
+suite = "security"
+statement = "No command except lock --allow-network may perform package network acquisition."
+
+[[id]]
+id = "SE-05"
+level = "build"
+suite = "security"
+statement = "Child environments use the specified deterministic allow-list and recorded normalization."
+
+[[id]]
+id = "SE-06"
+level = "build"
+suite = "security"
+statement = "Every configured parser, graph, IR, diagnostic, child-output, and timeout limit is enforced with checked arithmetic."
+
+[[id]]
+id = "SE-07"
+level = "build"
+suite = "security"
+statement = "Temporary data uses confined owner-only staging and is removed after atomic publication or failure."
+
+[[id]]
+id = "SE-08"
+level = "build"
+suite = "security"
+statement = "External executables and PDF resources are hash-checked before use."
+
+[[id]]
+id = "SE-09"
+level = "build"
+suite = "security"
+statement = "PDF execution receives only canonical TeX and declared resources in an isolated working directory."
+
+[[id]]
+id = "SE-10"
+level = "build"
+suite = "security"
+statement = "Internal invariant failures use LLI9001 and exit 70 without misclassifying user input."
+
+[[id]]
+id = "SE-11"
+level = "build"
+suite = "security"
+statement = "Diagnostics and process records do not expose secret environment values or arbitrary unrelated file contents."
+
+[[id]]
+id = "SE-12"
+level = "build"
+suite = "security"
+statement = "Git lexicon acquisition accepts only an exact 40-hex commit over HTTPS and rejects submodules and LFS indirection."
+
+[[id]]
+id = "EX-01"
+level = "build"
+suite = "examples"
+statement = "The committed nat-add-zero example formats, locks, checks, builds, and verifies with an empty axiom set."
+
+[[id]]
+id = "EX-02"
+level = "build"
+suite = "examples"
+statement = "Changing the example proposition while retaining the old proof causes remapped Lean verification failure."
+
+[[id]]
+id = "EX-03"
+level = "build"
+suite = "examples"
+statement = "Replacing a title concept with an undeclared word causes lexical-closure failure."
+
+[[id]]
+id = "EX-04"
+level = "build"
+suite = "examples"
+statement = "Adding an indistinguishable same-surface entry causes ambiguity rather than priority selection."
+
+[[id]]
+id = "EX-05"
+level = "build"
+suite = "examples"
+statement = "An axiom-dependent fixture fails an insufficient declaration policy and records the observed excess."
+
+[[id]]
+id = "EX-06"
+level = "build"
+suite = "examples"
+statement = "Two clean example builds in distinct paths have byte-identical platform-independent artifacts."
+
+[[id]]
+id = "EX-07"
+level = "build"
+suite = "examples"
+statement = "The negative fixture suite covers every required rejection class and prescribed diagnostic family."
+
+[[id]]
+id = "EX-08"
+level = "build"
+suite = "examples"
+statement = "Every example directory is discovered automatically and must satisfy the full example gate."
+
+[[id]]
+id = "PD-01"
+level = "build"
+suite = "production"
+statement = "The closed production registry fixes the language-1.2 targets, effects, and the disposition of every semantic construct kind, and every construct the eligibility analysis can classify has exactly one registry row."
+
+[[id]]
+id = "PD-02"
+level = "build"
+suite = "production"
+statement = "Formal-only theorems, propositions, and non-executable definitions coexist with eligible executable production roots, and a module that declares no production root is never analysed for production."
+
+[[id]]
+id = "PD-03"
+level = "build"
+suite = "production"
+statement = "A production root's runtime closure contains exactly its transitive computational dependencies across modules at their type instantiations, and its termination evidence is recorded as erased and never realized."
+
+[[id]]
+id = "PD-04"
+level = "build"
+suite = "production"
+statement = "Production eligibility depends on the declared target: a construct that requires heap allocation is an admitted effect on a target with allocation and makes the root ineligible on a target without it."
+
+[[id]]
+id = "PD-05"
+level = "build"
+suite = "production"
+statement = "A production root fails with LLT4005 before any backend runs when it declares type parameters or is not declared executable, when its boundary holds a universe, proposition, type parameter, or function, directly or in a named type's fields, or when its closure reaches a formal-only construct, a literal outside the target width, unavailable allocation, or an effect the root does not admit."
+
+[[id]]
+id = "PD-06"
+level = "build"
+suite = "production"
+statement = "Every production root's eligibility report is a deterministic, schema-valid build artifact recording its runtime closure, realized types, erased dependencies, constructs, and per-target effects with their sources."
+
+[[id]]
+id = "PD-07"
+level = "build"
+suite = "production"
+statement = "The eligibility analysis classifies every semantic construct by an explicit exhaustive match, and the exhaustiveness audit rejects a planted wildcard arm, rest pattern, implicit-default binding form, or unnamed IR variant."
+
+[[id]]
+id = "NE-01"
+level = "build"
+suite = "extraction"
+statement = "Verifying a project with production roots extracts every root through Lean's compiler front end into one canonical compiler input whose bytes and ID are schema-valid, recorded in the attestation, and identical from distinct project directories, and a project without a production root publishes none."
+
+[[id]]
+id = "NE-02"
+level = "build"
+suite = "extraction"
+statement = "Each root's extracted closure is exactly its computational dependencies, equals its production-eligibility closure, carries its runtime members and monomorphization instances, names every constant its code uses, marks recursion from the use graph, and records proof-only dependencies as erased and never as runtime members."
+
+[[id]]
+id = "NE-03"
+level = "build"
+suite = "extraction"
+statement = "An unknown root, an opaque, axiomatic, unsafe, partial, or noncomputable dependency, an external implementation, an unresolved external, an unsupported compiler form, and a malformed, noisy, or foreign extraction record fail closed with LLV7011."
+
+[[id]]
+id = "NE-04"
+level = "build"
+suite = "extraction"
+statement = "Every constant the extraction adapter uses is registered exactly once, as a call with its exact signature and pinned source identity, a type with its exact constructors, or plumbing; each extraction compares every signature structurally and the adapter's constants with the registry under pinned Lean, the adapter runs no LCNF pass, and drift of a signature, a constructor list, the adapter's constants, its output, or the Lean identity fails with LLV7012."
+
+[[id]]
+id = "NE-05"
+level = "build"
+suite = "extraction"
+statement = "A dependency dropped from Lean's extracted facts or from the production-eligibility closure fails extraction with LLV7011 before any compiler input is published."
+
+[[id]]
+id = "NE-06"
+level = "build"
+suite = "extraction"
+statement = "A proof-only dependency presented as a runtime closure member fails extraction with LLV7011 before any compiler input is published."
+
+[[id]]
+id = "TC-01"
+level = "build"
+suite = "calculus"
+statement = "Hand-constructed target programs have canonical bytes and a SHA-256 content identity, alpha-equivalent programs canonicalize to identical bytes and identity, an ill-typed program has neither, and every committed fixture validates against the target schemas."
+
+[[id]]
+id = "TC-02"
+level = "build"
+suite = "calculus"
+statement = "Every malformed target program or violated static rule fails closed with LLB6005, and an invalid program has neither a canonical form nor a rendering."
+
+[[id]]
+id = "TC-03"
+level = "build"
+suite = "calculus"
+statement = "The calculus denotation is a kernel-checked LexLean definition that charges every evaluator operation, Lean's kernel reduces every kernel-reducible fixture to its expected outcome with its exact step count, no fixture program is stuck on its stated arguments or on seeded random well-typed arguments at any sampled fuel, and a wrong expected outcome is rejected by Lean."
+
+[[id]]
+id = "TC-04"
+level = "build"
+suite = "calculus"
+statement = "Lean's evaluator, running the published calculus sources compiled again by pinned Lean, reproduces every fixture's expected outcome and step count, including fixtures a reflexivity proof cannot decide, and the comparison refuses a fixture stated one step off."
+
+[[id]]
+id = "TC-05"
+level = "build"
+suite = "calculus"
+statement = "Every realization library template has a fixture whose outcome the kernel proves equal to the value LexLean's own collection primitive computes, committed instances equal their templates, and a mutated template is rejected by Lean."
+
+[[id]]
+id = "TC-06"
+level = "build"
+suite = "calculus"
+statement = "Every runtime construct of the production registry has exactly one realization row naming existing calculus elements and requires allocation exactly when its realization does, and the fixtures exercise every calculus type, literal, expression, shape, primitive, and template, and every fixed-width primitive at every width it admits."
+
+[[id]]
+id = "TC-07"
+level = "build"
+suite = "calculus"
+statement = "Every fixture with an observable outcome renders to a safe Rust library crate in rust-std, and in rust-core exactly when it needs no heap, that the pinned rustc compiles with warnings denied, that prints exactly the denotation's value or overflow, and whose counted work never exceeds the denotation's steps; planted value and work discrepancies are detected."
+
+[[id]]
+id = "GN-01"
+level = "build"
+suite = "gnaf"
+statement = "Every committed GNAF request and fixture is canonical, validates against the GNAF schemas whose calculus definitions are the target program schema's, and states its components' universe identity; a malformed request, an invalid reference, plan, or realized program, a reference without a value on a domain argument, or a wrong universe identity fails closed with LLB6006, and a machine or request beyond the host's capacity fails closed with LLS8002."
+
+[[id]]
+id = "GN-02"
+level = "build"
+suite = "gnaf"
+statement = "The GNAF model is a kernel-checked LexLean definition, Lean's kernel reduces the universe, the system statuses, and the answer of every committed request to what the host transcription computes, and a wrong answer, an answer computed from a universe with a system omitted, a tie with a member dropped, and a universe with a system omitted are rejected by Lean."
+
+[[id]]
+id = "GN-03"
+level = "build"
+suite = "gnaf"
+statement = "Candidate membership is the grammar's expansion, which a kernel-checked theorem proves equal to the grammar's well-formed selectors for every grammar, independent of evaluation and fixed by a universe identity before any optimizer, and optimizer-defined, discovered, cached, and internal-plan universes and missing, self-referential, or optimizer-citing completeness evidence are rejected."
+
+[[id]]
+id = "GN-04"
+level = "build"
+suite = "gnaf"
+statement = "Every action a system performs is charged by steps, every admitted preparation action by a positive constant for each plan that needs it or by a prepared artifact bound in the common initial state, operands are charged by weight, and a request fits the capacity its machine binds; hidden zero-cost, free, undeclared, duplicated, unaccounted, unbound, stray, unit-cost, over-capacity, and unrealizable actions are rejected, and a plan's preparation enters exactly the cost of the systems that can run it."
+
+[[id]]
+id = "GN-05"
+level = "build"
+suite = "gnaf"
+statement = "Scalar claims require the total step order and Pareto claims the componentwise steps-and-size order, a scalar claim over the partial order, a vector claim over the total order, the restricted-universe alias, an undecided claim class, and a scope beyond the grammar universe are rejected, equal-cost systems are all kept, a frontier answer has incomparable members, and GNAF-VEC-02 posed over the calculus has a frontier of exactly three of four systems for which no omission is certified and whose componentwise minima no system attains."
+
+[[id]]
+id = "GN-06"
+level = "build"
+suite = "gnaf"
+statement = "Complete-system cost includes selection and counts only the code a system can run, the system argmin differs from the best internal plan and from the per-input plan envelope that no system attains, an inadmissible system is excluded, and an unresolved system makes the answer incomplete rather than being removed."
+
+[[id]]
+id = "GN-07"
+level = "build"
+suite = "gnaf"
+statement = "The authority's GNAF-VEC-01, GNAF-VEC-02, GNAF-VEC-04, GNAF-VEC-17, GNAF-REJ-14, and GNAF-REJ-29 vectors are kernel-checked theorems over the argmin and frontier the answers are computed by, stated with the authority's numbers, and the authority is vendored with a recomputed SHA-256, cited by revision, and claimed some-true."
+
+[[id]]
+id = "GN-08"
+level = "build"
+suite = "gnaf"
+statement = "The GNAF dependency manifest names the authority's revision and SHA-256, every kind, operation, machine, cost, proof, interchange, and address profile with its role, every restriction of the admitted universe, and exactly the claim classes the model answers, and equals its generator."

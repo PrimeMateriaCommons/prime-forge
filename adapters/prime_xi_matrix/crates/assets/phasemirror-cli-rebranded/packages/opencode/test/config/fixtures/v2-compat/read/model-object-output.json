@@ -1,0 +1,4 @@
+{
+  "$schema": "https://phasemirror.ai/config.json",
+  "model": "anthropic/claude-sonnet"
+}

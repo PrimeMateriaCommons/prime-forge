@@ -1,0 +1,70 @@
+# Build and dependency output.
+**/target/
+**/__pycache__/
+*.pyc
+**/.lake/
+**/.lexlean/
+**/.prism/cache/
+**/.prism/site/
+
+# Nested repositories are not part of this tree.
+**/.git/
+
+# Machine-local Prism state and editor noise.
+**/session.json
+.DS_Store
+*.swp
+*~
+
+# LaTeX build artifacts for the ADR series.
+docs/adr/test-harness/*.aux
+docs/adr/test-harness/*.log
+docs/adr/test-harness/*.out
+docs/adr/test-harness/*.toc
+docs/adr/test-harness/*.pdf
+docs/adr/test-harness/*.fdb_latexmk
+docs/adr/test-harness/*.fls
+docs/adr/test-harness/*.synctex.gz
+
+# Local harness evidence and timestamped report archive. The LATEST reports are
+# kept so a commit carries the current human-readable gate result.
+reports/evidence/
+reports/*_20*.md
+reports/*_20*.json
+/packages/
+
+# IDE and workspace state
+.vscode/
+*.code-workspace
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Build and distribution directories in apps
+apps/**/dist/
+apps/**/target/
+
+# Ignore large binary and build artifacts (>100 MB)
+# Git object packs (already ignored by default, but explicit for safety)
+.git/objects/pack/*.pack
+
+# Distribution bundles
+/dist/**
+
+# Adapter build artifacts
+/adapters/**/target/**
+
+# Crates build artifacts
+/crates/target/**
+
+# Packages build artifacts
+/packages/**/target/**
+
+# Toolchain build artifacts
+/toolchain/**/target/**
+
+# Phase‑mirror generated packages (large model files)
+/apps/phase-mirror/packages/**/crates/**/models/**
+
+# Any large binary blobs in docs LFS (if present)
+/docs/.git/lfs/objects/**

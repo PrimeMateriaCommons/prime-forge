@@ -1,0 +1,29 @@
+{
+  "kind": "Claimed",
+  "findings": [],
+  "evidence_statuses": {
+    "cross_pin_results": "claimed",
+    "federation_attestation": "claimed",
+    "license_boundary": "claimed",
+    "pin_map": "claimed",
+    "receipt_trust": "claimed",
+    "recheck_protocol": "claimed",
+    "revocation_plan": "claimed",
+    "transparency_status": "claimed",
+    "witness_format": "claimed"
+  },
+  "assessment": {
+    "phase6": "closed",
+    "pin_map": "established",
+    "recheck": "established",
+    "consumer_witness": "established",
+    "receipt_trust": "established",
+    "license": "established",
+    "revocation": "established",
+    "transparency": "established",
+    "cross_pin": "established",
+    "attestation": "established",
+    "crossing": "boundary claimed; crossing not witnessed"
+  },
+  "sentence": "The pin-boundary map, re-check protocol R and declarations exist under birth pin aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, but no second-party crossing was witnessed: cross-pin verdicts closed claimed were produced by the producer side only, so the consumer verifier's correctness and receipt soundness remain assumed rather than established. receipt types Poseidon2Zk [Poseidon2 soundness is assumed, not kernel-checked, assumed]; Sha256Contractivity [SHA-256 collision resistance is assumed, not kernel-checked, assumed] carry declared trust License boundary: passable mapped; revocation: cross-pin propagation declared; transparency: log status explicit. The Thompson residual from Phase 6 remains and is not addressed by the crossing."
+}

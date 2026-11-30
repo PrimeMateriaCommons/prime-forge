@@ -1,0 +1,41 @@
+\begin{lexlean}{Publication}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Release}
+\importmodule{Production.PublicationAdmission.LinkageV1}
+\importmodule{Production.PublicationAdmission.V1}
+\title{Boolean}
+\begin{semanticmodule}
+definition{
+  name: requiredProof,
+  parameters: [],
+  result: Production.PublicationAdmission.LinkageV1::ProofRequirement,
+  body: (record Production.PublicationAdmission.LinkageV1::ProofRequirement {theorem := (record Production.PublicationAdmission.LinkageV1::PublicationMember {module := "Release", name := "releaseBSystemReleaseReady"})}),
+  axioms: []
+}
+
+definition{
+  name: requiredExecution,
+  parameters: [],
+  result: Production.PublicationAdmission.LinkageV1::ExecutionRequirement,
+  body: (record Production.PublicationAdmission.LinkageV1::ExecutionRequirement {oracle := "unicode-normalization-17.0.0", input := (ctor Production.PublicationAdmission.LinkageV1::PublicationInputSelector.Target), suite := 0x1885ce2b3409b4f2b4a569c378d243f4a75e22fc10d59a69a69a1cacc16dda9e}),
+  axioms: []
+}
+
+definition{
+  name: requiredAssessment,
+  parameters: [],
+  result: Production.PublicationAdmission.LinkageV1::AssessmentRequirement,
+  body: (record Production.PublicationAdmission.LinkageV1::AssessmentRequirement {criterion := "Inspect this fixture release against its declared target and record a signed assessment.", subject := "The exact fixture browser release; no assessment is asserted here."}),
+  axioms: []
+}
+
+definition{
+  name: publicationClosure,
+  parameters: [],
+  result: Production.PublicationAdmission.LinkageV1::PublicationClosure,
+  body: (record Production.PublicationAdmission.LinkageV1::PublicationClosure {system := (record Production.PublicationAdmission.LinkageV1::PublicationMember {module := "Release", name := "systemModelB"}), target := "pages", declaration := (record Production.PublicationAdmission.V1::PublicationDeclaration {stage := "oc10-linkage-fixture", policy := 0x42dfe4962bf858fd5a54a2dea724bfde1e3bf1ab9438c8d7a11371a3be5dc937, target := (record Production.PublicationAdmission.V1::PublicationTarget {url := "https://example.invalid/oc10-fixture/", publisher := "fixture-publisher", environment := "fixture", adapter := 0x59df071a35deca05e62224e43b82d7bc9b5c649f989a3424fd704123633a539e}), clock := 0x6c562955227faf9ea66b5fc291c811287ed91935a549ce78a5a0a64aecfbf12f, clockAuthority := 0xdb2def9ed3f1a95ee2ffa67c11d834045a6d385d9a2bbe05b89c0d7c6c2045f3, trustAuthority := 0x996c3b6070a6e435c66f06302b7a28a58faf6a274cfa6f6d48024a4919fa7a61, decisionAuthority := 0xe7aaaac4a683302c910dbd9686ac17bd8da618fd8dca160e00236405c1998a6e, refAuthority := 0xfa834a9e2dda619cec4161e12af2ec1a2cf86c4390bc40c53bdd1131594e7392, deploymentAuthority := 0x03d459f24430f42c43afa9ca00c40e71832bee15f8f7d9a7fa23c3c1452a1018, integrityAuthority := 0x398f581f81f62115d3f691d1e205509d9492a441e0c7bb17c38f716dc2e233c6, minimumTrust := (ctor Production.PublicationAdmission.V1::PublicationTrust.Accepted), refKind := (ctor Production.PublicationAdmission.V1::PublicationRefKind.ProtectedBranch), obligations := (record Production.PublicationAdmission.V1::PublicationObligations {chunks := (cons (record Production.PublicationAdmission.V1::PublicationObligationChunk {items := (cons (record Production.PublicationAdmission.V1::PublicationObligation {id := 1, moment := (ctor Production.PublicationAdmission.V1::PublicationMoment.PrePublication), assurance := (ctor Production.PublicationAdmission.V1::PublicationAssurance.SourceProof), authority := 0x2066c7c712639520de5e61aae830bd121724160a4528b7a3c5194068ae010af0, scope := 0xccff2977455ed193b87bec4734283d901336c0b5dfd5e0a36ecf65748f36a85e}) (cons (record Production.PublicationAdmission.V1::PublicationObligation {id := 2, moment := (ctor Production.PublicationAdmission.V1::PublicationMoment.PrePublication), assurance := (ctor Production.PublicationAdmission.V1::PublicationAssurance.Oracle), authority := 0x716629a10efb24ec1f7a3aa9f4a355d5620ed38ecc7266804e10317c29795658, scope := 0xaf7a5a9749bdc75e88034a0d2cf181362d144db67fb04e110feb3cc6ce9fffc2}) (cons (record Production.PublicationAdmission.V1::PublicationObligation {id := 3, moment := (ctor Production.PublicationAdmission.V1::PublicationMoment.DeploymentOnly), assurance := (ctor Production.PublicationAdmission.V1::PublicationAssurance.HumanAssessment), authority := 0x655899b3991caef06f9b2c909d8c61e8430f0c3f7b2419bd1cc91c6895628c2d, scope := 0x2e4fe7d118aca53f111f179b73aaf45f555c61cb4d0bb4c1b9c9e9cec6ee53d0}) (nil Production.PublicationAdmission.V1::PublicationObligation))))}) (nil Production.PublicationAdmission.V1::PublicationObligationChunk))})}), services := (record Production.PublicationAdmission.LinkageV1::PublicationServices {chunks := (cons (record Production.PublicationAdmission.LinkageV1::PublicationServicesChunk {entries := (cons (record Production.PublicationAdmission.LinkageV1::PublicationService {id := "fixture-calculator", components := (record Production.PublicationAdmission.LinkageV1::PublicationIds {chunks := (cons (record Production.PublicationAdmission.LinkageV1::PublicationIdsChunk {entries := (cons "browser-application" (nil String))}) (nil Production.PublicationAdmission.LinkageV1::PublicationIdsChunk))})}) (nil Production.PublicationAdmission.LinkageV1::PublicationService))}) (nil Production.PublicationAdmission.LinkageV1::PublicationServicesChunk))}), controls := (record Production.PublicationAdmission.LinkageV1::PublicationIds {chunks := (cons (record Production.PublicationAdmission.LinkageV1::PublicationIdsChunk {entries := (cons "application-acceptance" (cons "artifact-closure" (cons "source-proof" (cons "spdx" (nil String)))))}) (nil Production.PublicationAdmission.LinkageV1::PublicationIdsChunk))}), requirements := (record Production.PublicationAdmission.LinkageV1::PublicationRequirements {chunks := (cons (record Production.PublicationAdmission.LinkageV1::PublicationRequirementsChunk {entries := (cons (record Production.PublicationAdmission.LinkageV1::PublicationRequirement {obligation := 1, member := (record Production.PublicationAdmission.LinkageV1::PublicationMember {module := "Publication", name := "requiredProof"}), requirement := (ctor Production.PublicationAdmission.LinkageV1::PublicationRequirementValue.Proof (requiredProof))}) (cons (record Production.PublicationAdmission.LinkageV1::PublicationRequirement {obligation := 2, member := (record Production.PublicationAdmission.LinkageV1::PublicationMember {module := "Publication", name := "requiredExecution"}), requirement := (ctor Production.PublicationAdmission.LinkageV1::PublicationRequirementValue.Execution (requiredExecution))}) (cons (record Production.PublicationAdmission.LinkageV1::PublicationRequirement {obligation := 3, member := (record Production.PublicationAdmission.LinkageV1::PublicationMember {module := "Publication", name := "requiredAssessment"}), requirement := (ctor Production.PublicationAdmission.LinkageV1::PublicationRequirementValue.Assessment (requiredAssessment))}) (nil Production.PublicationAdmission.LinkageV1::PublicationRequirement))))}) (nil Production.PublicationAdmission.LinkageV1::PublicationRequirementsChunk))})}),
+  axioms: []
+}
+\end{semanticmodule}
+\end{lexlean}

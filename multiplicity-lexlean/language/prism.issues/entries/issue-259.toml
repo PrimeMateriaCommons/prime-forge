@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-259"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue259"
+
+[[form]]
+id = "issue-259"
+channel = "text"
+surface = "M7 Runtimes and plugins · Overview"
+canonical_source = true
+features = ["open", "label:tracking", "label:kind/feature", "label:priority/critical-urgent", "label:area/process"]
+
+[metadata]
+number = 259
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/259"
+created_at = "2026-10-23T12:37:00Z"
+updated_at = "2026-10-27T01:55:45Z"
+labels = ["tracking", "kind/feature", "priority/critical-urgent", "area/process"]
+body = "**Purpose:** widen the runtime and extension surface after 1.0.\n\n**Ships:** Python runtime `prism-code`; verifier plugins; host plugins; ML-BOM for model inputs; dated support windows and backport labels; SDK contracts (holo format, predicates, spec package) described in LexLean (Stretch; full self-hosting is post-1.0 and depends on LexLean #27).\n\n**Done when:** Python passes conformance; the first backport merges under the support policy.\n\n**Window:** 11 to 25 Nov 2026 · version v1.1 (post-1.0)"

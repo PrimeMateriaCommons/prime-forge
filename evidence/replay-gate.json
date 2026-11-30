@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "cases": 90,
+    "divergence_count": 0,
+    "histogram": {
+      "0": 18,
+      "1": 18,
+      "2": 1,
+      "3": 1,
+      "4": 2,
+      "5": 49,
+      "6": 1
+    },
+    "selector_probes": {
+      "boundary-claimed": {
+        "code": 2,
+        "expected_text": "boundary claimed"
+      },
+      "crossing-witnessed": {
+        "code": 3,
+        "expected_text": "crossing witnessed"
+      },
+      "license-impassable": {
+        "code": 6,
+        "expected_text": "license impassable"
+      }
+    },
+    "source": "/run/media/multiplic/AGI/prismagi/mount/prime-forge/reports/evidence/20261129T200015/cases.jsonl"
+  },
+  "errors": [],
+  "expected": {
+    "cases": 90,
+    "divergence_count": 0,
+    "histogram": {
+      "0": 18,
+      "1": 18,
+      "2": 1,
+      "3": 1,
+      "4": 2,
+      "5": 49,
+      "6": 1
+    },
+    "history_sha256": "ec6073b2e92f9206909adaaac7e4229b09e9d923dd76a0c5172e0cddcc47edff",
+    "holo_blake3": "f51a12e15db25857eda36453d5f87a51fea1e3128ade5e00ad8795c68bdaae41",
+    "recording_sha256": "9b7888cd98a0abfce77f84ddc2ff1e1e4d6f72bd1a2f91c09d670ab558c168be",
+    "scope": "90 sampled cases, all seven codes covered",
+    "selector_probes": [
+      {
+        "code": 2,
+        "expected_text": "boundary claimed",
+        "name": "boundary-claimed",
+        "vector": "11111111111111111011111111000011000"
+      },
+      {
+        "code": 3,
+        "expected_text": "crossing witnessed",
+        "name": "crossing-witnessed",
+        "vector": "22222222221111111011111111000011011"
+      },
+      {
+        "code": 6,
+        "expected_text": "license impassable",
+        "name": "license-impassable",
+        "vector": "11111111111111111111111111000011000"
+      }
+    ]
+  },
+  "not_established": [
+    "exhaustive coverage of 3^35 selectors",
+    "generation-level DDC",
+    "receipt soundness",
+    "boundary crossing",
+    "current-chain evaluation"
+  ],
+  "observed_holo_blake3": "f51a12e15db25857eda36453d5f87a51fea1e3128ade5e00ad8795c68bdaae41",
+  "schema": "prime/replay-identity-check/1",
+  "scope": "90 sampled cases, all seven codes covered",
+  "statement": {
+    "events": 90,
+    "guest_sha256": "9affe6f563b7ed2ec85940ebcbdb86403a505010b3e63d48ab6486b7cbf939cb",
+    "history_sha256": "ec6073b2e92f9206909adaaac7e4229b09e9d923dd76a0c5172e0cddcc47edff",
+    "model_sha256": "17e96ad939b0974f5ce7c50d6e60984a31d5cdcd482afcaedf40c7a5c8e6594e"
+  },
+  "verdict": "pass"
+}

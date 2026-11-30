@@ -1,0 +1,16 @@
+{
+  "spec": "uor/multiplicity-domain-signoff/v1",
+  "governing_adr": "ADR-0009",
+  "date": "2026-11-28",
+  "domain": "Non-Tradeable Invariant Hard Constraints (Appendix E)",
+  "signoff_authority": "Domain Owner (Designated Formal Observer)",
+  "anti_collusion_verified": true,
+  "ratifications": {
+    "hard_constraints_module": "model/HardConstraints.lean",
+    "zero_tradeoff_enforced": true,
+    "non_erasure_kani_harness": "harnesses/non_erasure_kani/",
+    "tcb_manifest": "evidence/multiplicity-tcb-manifest.json",
+    "gate3_dual_track_verified": true
+  },
+  "status": "RATIFIED"
+}

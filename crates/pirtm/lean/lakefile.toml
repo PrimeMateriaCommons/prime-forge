@@ -1,0 +1,40 @@
+name = "PIRTM"
+version = "0.1.0"
+description = "Proof-Informed Runtime Type Model - Lean 4 Formal Verification"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/prime-toolchain/prime-toolchain"
+
+lean_version = "4.14.0-rc2"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[require]]
+name = "aeneas"
+scope = "leanprover-community"
+rev = "v0.3.0"
+
+[[lean_lib]]
+name = "PIRTM"
+src_dir = "."
+default = true
+library = "PIRTM"
+modules = [
+  "PIRTM.Core.Types",
+  "PIRTM.Core.Expr",
+  "PIRTM.Core.Registry",
+  "PIRTM.Core.CRMF",
+  "PIRTM.Invariants.WitnessBijection",
+  "PIRTM.Invariants.EnvelopeIntegrity",
+  "PIRTM.Invariants.SignatureValidity",
+  "PIRTM.Invariants.ContractivityBound",
+]
+
+[[lean_test]]
+name = "PIRTMTests"
+src_dir = "."
+modules = [
+  "PIRTM.Tests.Invariants",
+]

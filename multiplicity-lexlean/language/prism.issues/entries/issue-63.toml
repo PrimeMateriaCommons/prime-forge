@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-63"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue63"
+
+[[form]]
+id = "issue-63"
+channel = "text"
+surface = "Support explicit reviewed SDK v1-to-v2 lock migration"
+canonical_source = true
+features = ["open", "label:module/images"]
+
+[metadata]
+number = 63
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/63"
+created_at = "2026-10-01T15:23:48Z"
+updated_at = "2026-11-01T19:15:35Z"
+labels = ["module/images"]
+body = "## Observed gap\nhologram-live H04/H70 consumes a legacy SDK lock. The public v1 lock update changes the image and standards digest but retains the old inventory, including sdk-manifest; execution then correctly rejects it. Running a newer SDK against the historical lock also correctly fails normal inventory matching. The v2 update proposal cannot express migration. SPEC section 12 prohibits silent promotion and retains legacy behavior.\n\n## Acceptance criteria\n- Add an explicit public migration operation with a registered, closed, versioned review proposal. Preserve normal execution inventory enforcement and historical contracts.\n- Read the canonical regular historical v1 lock as evidence, independently validate the updater tooling, and capture both exact target OCI children and inventories through SDK-owned capture. Never manufacture or reuse stale target hashes.\n- Bind complete old/new evidence and every structural change. Applying the proposal must reconstruct exactly the canonical v2 lock; no project files are changed by proposing migration.\n- Reject malformed/symlink/noncanonical historical locks, substituted children, missing/swapped platforms, changed inventories and incorrect standards. Retain explicit compatibility, generated-output and security review requirements.\n- Verify real target capture, no mutation, exact replay and native inventory admission/rejection. Unit/synthetic capture tests must not claim released SDK acceptance.\n- Correctly register command/schema/diagnostic behavior and conformance fixtures; qualify the installed SDK contract for downstream use.\n\n## Definition of done\nAll criteria pass in the pinned development/SDK environment, independent adversarial review is resolved, CI passes and the change is consumed through immutable qualified SDK acquisition by hologram-live. No consumer-side lock fabrication or inventory bypass. Related: afflom/hologram-live#5 and afflom/hologram-live#71."

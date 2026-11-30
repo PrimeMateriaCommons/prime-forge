@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-442"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue442"
+
+[[form]]
+id = "issue-442"
+channel = "text"
+surface = "Module: prism.images, contract and code ownership"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/engine", "label:area/holo-format", "label:stability/experimental", "label:module/images"]
+
+[metadata]
+number = 442
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/442"
+created_at = "2026-11-01T19:14:22Z"
+updated_at = "2026-11-12T11:33:41Z"
+closed_at = "2026-11-12T11:33:41Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/engine", "area/holo-format", "stability/experimental", "module/images"]
+body = "Part of the nine-module architecture in #440. This issue holds the contract and code ownership of `images`. M2 defines the contract; the issues listed below own the implementation.\n\n**Purpose:** Everything about an image: building it, storing it locally, and moving it through registries. A holo is an image that carries its own proof.\n\n**Docker equivalent:** Images\n\n**API surface:** `prism.images.build`, `pull`, `push`, `tag`, `list`, `inspect`, `remove`, `verify`\n\n**Prism difference:** `pull` verifies before it writes anything, and `.holo` stays the file format.\n\n**Code that moves here**\n\n- Rust (`crates/prismpm/src`): `controller`, `config`, `holo` (model document, projection, composition), `application_build`, `library_build`, `browser_build`, `browser_oracle`, `lean_project`, `exporter`, `verification` (export chain), `release_verification`, `library_verification`, `acceptance`, `supply_chain` (evidence, scanning, promotion), `upstream_conformance`, `system` (to be renamed), `deployment`, `design`, `features`, `workbench`, `threat_model`, `lock_command`, `oci`, `text_cli`, `binary_cli`, `sdk` (project inputs, lock proposals), `attest` (the command that writes the section)\n- JavaScript (`sdk/npm/prism-code/src`): `closure`, `view`, `inspect`, `export`, `docker`, `oci-manifest`, `oci-reference`, `oci-registry`, `oci-store`, `push-pull*`, `provenance`, `attest-cli`\n\nThis map follows the agreed design in [`docs/proposals/440-nine-modules.md`](https://github.com/UOR-Foundation/PrismPM/blob/main/docs/proposals/440-nine-modules.md), under Code ownership. A file that will split keeps its current owner until it does. Confirm each row when the code moves.\n\n**May depend on:** `errors`, `auth`, `verify`\n\n**Implemented by:** #347 (namespace), #349 (`images`, `tag`, `rmi`), #292 (push and pull), #314 (`export --oci`), #264 and #265 (locks), #268 (provenance at build)\n\n**Done when:** Every verb above works in the SDK and the CLI with tests, and `pull` refuses a failing image before writing a byte. Each public capability and diagnostic is registered in `model/*.toml` and covered by conformance fixtures.\n\n**Depends on:** #440.\n\nPart of the Prism SDK v1.0 roadmap: https://github.com/orgs/UOR-Foundation/projects/12\n"

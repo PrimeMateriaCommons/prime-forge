@@ -1,0 +1,202 @@
+$ cargo check --workspace --all-targets
+cargo clippy -p phase6-audit -p phase7-federation --all-targets -- -D warnings -A clippy::collapsible_if -A clippy::if_same_then_else
+exit_code: 0
+duration_seconds: 0.521
+
+--- stdout ---
+
+
+--- stderr ---
+warning: field `modules_scanned` is never read
+  --> oscal-gen/src/main.rs:39:5
+   |
+38 | struct ScanReport {
+   |        ---------- field in this struct
+39 |     modules_scanned: usize,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `ScanReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: multiple fields are never read
+  --> oscal-gen/src/main.rs:47:5
+   |
+45 | struct GateScanModuleResult {
+   |        -------------------- fields in this struct
+46 |     module: String,
+47 |     lexlean_verdict: String,
+   |     ^^^^^^^^^^^^^^^
+48 |     scanner_verdict: String,
+49 |     observed_cone: Vec<String>,
+   |     ^^^^^^^^^^^^^
+50 |     declared_extensions: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^
+51 |     forbidden_matches: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+52 |     over_broad_declarations: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+53 |     over_declared: Vec<String>,
+   |     ^^^^^^^^^^^^^
+54 |     unknown_constants: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+55 |     minimal_declaration: bool,
+   |     ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `GateScanModuleResult` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: field `lexlean_fail` is never read
+  --> oscal-gen/src/main.rs:66:5
+   |
+60 | struct ScanSummary {
+   |        ----------- field in this struct
+...
+66 |     lexlean_fail: usize,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `ScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> phase5-audit/bin/phase5-audit.rs:29:5
+   |
+27 | struct GateScanModuleResult {
+   |        -------------------- fields in this struct
+28 |     module: String,
+29 |     lexlean_verdict: String,
+   |     ^^^^^^^^^^^^^^^
+30 |     scanner_verdict: String,
+   |     ^^^^^^^^^^^^^^^
+31 |     observed_cone: Vec<String>,
+32 |     declared_extensions: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^
+33 |     forbidden_matches: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+34 |     unknown_constants: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+35 |     over_broad_declarations: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+36 |     over_declared: Vec<String>,
+   |     ^^^^^^^^^^^^^
+37 |     minimal_declaration: bool,
+   |     ^^^^^^^^^^^^^^^^^^^
+38 |     witness: String,
+   |     ^^^^^^^
+   |
+   = note: `GateScanModuleResult` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `summary` is never read
+  --> phase5-audit/bin/phase5-audit.rs:44:5
+   |
+42 | struct GateScanReport {
+   |        -------------- field in this struct
+43 |     results: Vec<GateScanModuleResult>,
+44 |     summary: GateScanSummary,
+   |     ^^^^^^^
+   |
+   = note: `GateScanReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `lexlean_ok`, and `lexlean_fail` are never read
+  --> phase5-audit/bin/phase5-audit.rs:49:5
+   |
+48 | struct GateScanSummary {
+   |        --------------- fields in this struct
+49 |     certified: usize,
+   |     ^^^^^^^^^
+50 |     gate3_partial: usize,
+   |     ^^^^^^^^^^^^^
+51 |     rejected: usize,
+   |     ^^^^^^^^
+52 |     unknown_escalated: usize,
+   |     ^^^^^^^^^^^^^^^^^
+53 |     lexlean_ok: usize,
+   |     ^^^^^^^^^^
+54 |     lexlean_fail: usize,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: `oscal-gen` (bin "oscal-gen" test) generated 3 warnings
+warning: `oscal-gen` (bin "oscal-gen") generated 3 warnings (3 duplicates)
+warning: `phase5-audit` (bin "phase5-audit") generated 3 warnings
+warning: multiple fields are never read
+  --> phase4-audit/bin/phase4-audit.rs:30:5
+   |
+28 | struct GateScanModuleResult {
+   |        -------------------- fields in this struct
+29 |     module: String,
+30 |     lexlean_verdict: String,
+   |     ^^^^^^^^^^^^^^^
+...
+33 |     declared_extensions: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^
+34 |     forbidden_matches: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+35 |     unknown_constants: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^
+36 |     over_broad_declarations: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+37 |     over_declared: Vec<String>,
+   |     ^^^^^^^^^^^^^
+38 |     minimal_declaration: bool,
+   |     ^^^^^^^^^^^^^^^^^^^
+39 |     witness: String,
+   |     ^^^^^^^
+   |
+   = note: `GateScanModuleResult` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `summary` is never read
+  --> phase4-audit/bin/phase4-audit.rs:45:5
+   |
+43 | struct GateScanReport {
+   |        -------------- field in this struct
+44 |     results: Vec<GateScanModuleResult>,
+45 |     summary: GateScanSummary,
+   |     ^^^^^^^
+   |
+   = note: `GateScanReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `lexlean_ok`, and `lexlean_fail` are never read
+  --> phase4-audit/bin/phase4-audit.rs:50:5
+   |
+49 | struct GateScanSummary {
+   |        --------------- fields in this struct
+50 |     certified: usize,
+   |     ^^^^^^^^^
+51 |     gate3_partial: usize,
+   |     ^^^^^^^^^^^^^
+52 |     rejected: usize,
+   |     ^^^^^^^^
+53 |     unknown_escalated: usize,
+   |     ^^^^^^^^^^^^^^^^^
+54 |     lexlean_ok: usize,
+   |     ^^^^^^^^^^
+55 |     lexlean_fail: usize,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: `phase5-audit` (bin "phase5-audit" test) generated 3 warnings (3 duplicates)
+warning: `phase4-audit` (bin "phase4-audit") generated 3 warnings
+warning: `phase4-audit` (bin "phase4-audit" test) generated 3 warnings (3 duplicates)
+warning: unused import: `num_rational::BigRational`
+  --> pirtm/src/envelope.rs:57:9
+   |
+57 |     use num_rational::BigRational;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `pirtm` (lib test) generated 1 warning (run `cargo fix --lib -p pirtm --tests` to apply 1 suggestion)
+warning: unused import: `TrustChainDeclaration`
+   --> phase4-audit/src/preservation_package.rs:191:63
+    |
+191 |     use crate::trust_chain::{default_trust_chain_declaration, TrustChainDeclaration};
+    |                                                               ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `phase4-audit` (lib test) generated 1 warning (run `cargo fix --lib -p phase4-audit --tests` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s

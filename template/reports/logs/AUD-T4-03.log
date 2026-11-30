@@ -1,0 +1,4 @@
+Benchmarks completed successfully. Verdict: PASS
+Reports saved to reports/BENCHMARK_REPORT_LATEST.md and .json
+/run/media/multiplic/AGI/prismagi/mount/PRIME/template/benchmark_scaling.py:200: SyntaxWarning: "\p" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  

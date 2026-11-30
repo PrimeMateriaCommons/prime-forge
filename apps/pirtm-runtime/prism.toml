@@ -1,0 +1,10 @@
+[application]
+name = "pirtm-runtime"
+version = "0.1.0"
+description = "PRIME application pirtm-runtime"
+
+[model]
+source = "app/src"
+watch = ["app/src/**/*.lex.tex", "app/language/**/*.toml", "app/lexlean.toml", "app/view/**", "model/**/*.toml", "features/**/*.feature"]
+
+[capabilities]

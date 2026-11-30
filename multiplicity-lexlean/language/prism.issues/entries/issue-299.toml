@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-299"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue299"
+
+[[form]]
+id = "issue-299"
+channel = "text"
+surface = "Docs site (Mintlify, Diátaxis)"
+canonical_source = true
+features = ["open", "label:kind/documentation", "label:priority/critical-urgent", "label:area/docs"]
+
+[metadata]
+number = 299
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/299"
+created_at = "2026-10-23T12:40:09Z"
+updated_at = "2026-10-23T12:40:12Z"
+labels = ["kind/documentation", "priority/critical-urgent", "area/docs"]
+body = "Three tabs (Docs, Reference, Changelog), groups: Get started, Concepts, Guides, Reference, Examples, Changelog, Migration, plus `llms.txt`. Version per major only.\n\n**Done when:** a reference entry and example exist for every public item; quickstart and one how-to per key scenario published.\n**Precedent:** Diátaxis; Docker's Get started / Guides / Manuals / Reference; Mintlify (Anthropic, Lovable, MCP spec); Docusaurus \"version per major\" guidance.\n**Depends on:** Vocabulary page."

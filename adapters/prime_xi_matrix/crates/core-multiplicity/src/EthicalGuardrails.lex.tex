@@ -1,0 +1,71 @@
+\begin{lexlean}{EthicalGuardrails}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: DispatchVerdict,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: committed, fields: [Nat, Nat]},
+    {name: rejEnergyCeiling, fields: [Nat]},
+    {name: rejFairnessFloor, fields: [Nat]}
+  ]
+}
+
+definition{
+  name: checkEnergyCeiling,
+  parameters: [curr_e : Nat, cost : Nat, e_max : Nat],
+  result: Bool,
+  body: ((curr_e + cost) <=? e_max),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: checkFairnessFloor,
+  parameters: [curr_f : Nat, drain : Nat, f_min : Nat],
+  result: Bool,
+  body: (if (curr_f <? drain) then false else (f_min <=? (prim subtract curr_f drain : Nat))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateDispatch,
+  parameters: [curr_e : Nat, curr_f : Nat, cost : Nat, drain : Nat, e_max : Nat, f_min : Nat],
+  result: DispatchVerdict,
+  body: (if (not (checkEnergyCeiling curr_e cost e_max)) then (ctor DispatchVerdict.rejEnergyCeiling (curr_e + cost)) else (if (not (checkFairnessFloor curr_f drain f_min)) then (ctor DispatchVerdict.rejFairnessFloor (if (curr_f <? drain) then 0 else (prim subtract curr_f drain : Nat))) else (ctor DispatchVerdict.committed (curr_e + cost) (prim subtract curr_f drain : Nat)))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: nominal_dispatch_committed,
+  parameters: [],
+  statement: ((evaluateDispatch 100 200 50 20 200 100) = (ctor DispatchVerdict.committed 150 180)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: energy_breach_rejected,
+  parameters: [],
+  statement: ((evaluateDispatch 180 200 50 20 200 100) = (ctor DispatchVerdict.rejEnergyCeiling 230)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: fairness_breach_rejected,
+  parameters: [],
+  statement: ((evaluateDispatch 100 110 50 20 200 100) = (ctor DispatchVerdict.rejFairnessFloor 90)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: fairness_underflow_rejected,
+  parameters: [],
+  statement: ((evaluateDispatch 100 10 50 20 200 100) = (ctor DispatchVerdict.rejFairnessFloor 0)),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

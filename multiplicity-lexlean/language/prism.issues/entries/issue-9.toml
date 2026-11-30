@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-9"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue9"
+
+[[form]]
+id = "issue-9"
+channel = "text"
+surface = "Task 7: Complete controller/CLI lifecycle and Docker-simple UX"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 9
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/9"
+created_at = "2026-09-20T23:38:10Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nImplement current/tasks.md Task 7: Docker-simple local path and full controller lifecycle UX.\n\n## Source of truth\n- current/tasks.md, Task 7\n\n## Required work\n1. Preserve check/build/verify and implement fetch/push/pull/inspect/run/plan/deploy/status/rollback (+ explicit destroy authorization path).\n2. Enforce digest-first simple command path with pipe-safe machine output.\n3. Implement local run via standard OCI/container/Compose runtimes with modeled lifecycle behavior.\n4. Harden controller operations for cancellation, idempotency, confinement, concurrency, and atomicity.\n5. Stabilize exit classes and diagnostics for all caller-controlled failure classes.\n6. Generate/test shell completion and executable help examples inside SDK.\n\n## Acceptance Criteria\n- Four-command path works from fresh template-derived repo.\n- Machine output is stable and automation-safe.\n- Lifecycle/fault/concurrency/cancellation tests pass with registered diagnostics.\n- No host toolchain side effects or undeclared executables influence behavior.\n\n## Definition of Done\n- Task 7 command/controller UX is complete, deterministic, and production-safe.\n"

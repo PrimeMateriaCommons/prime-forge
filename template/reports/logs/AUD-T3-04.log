@@ -1,0 +1,24 @@
+=== Artifact 3: Class-Testing Correspondence Verification ===
+PASSED [CORP-01]: Pure equational theorem -> Cone_model [] ⊆ Cone_actual []
+PASSED [CORP-02]: Pure inductive type definition -> Cone_model [] ⊆ Cone_actual []
+PASSED [CORP-03]: Explicit single axiom declaration (Classical.choice) -> Cone_model ['Classical.choice'] ⊆ Cone_actual ['Classical.choice']
+PASSED [CORP-04]: Explicit single axiom declaration (propext) -> Cone_model ['propext'] ⊆ Cone_actual ['propext']
+PASSED [CORP-05]: Explicit dual axioms (propext + Quot.sound) -> Cone_model ['Quot.sound', 'propext'] ⊆ Cone_actual ['Quot.sound', 'propext']
+PASSED [CORP-06]: Custom ethical axiom (Prime.silence_default) -> Cone_model ['Prime.silence_default'] ⊆ Cone_actual ['Prime.silence_default']
+PASSED [CORP-07]: Structured annotation format (axioms: [Classical.choice, propext]) -> Cone_model ['Classical.choice', 'propext'] ⊆ Cone_actual ['Classical.choice', 'propext']
+PASSED [CORP-08]: Clean import of approved standard library (Lean.Init) -> Cone_model [] ⊆ Cone_actual []
+PASSED [CORP-09]: Clean import of resolved local dependency without ambient instances -> Cone_model [] ⊆ Cone_actual []
+PASSED [CORP-10]: Three-axiom permutation consistency check -> Cone_model ['Classical.choice', 'Prime.neutrality', 'Quot.sound'] ⊆ Cone_actual ['Classical.choice', 'Prime.neutrality', 'Quot.sound']
+
+Artifact 3 evidence written to: /tmp/t3-repro-agar2xub/template/evidence/artifact_3_correspondence_evidence.json
+All Artifact 3 correspondence tests PASSED successfully.
+[TEST] Running Property Test: 5-Dimension Completeness relative to Class C parser...
+  -> Property verified for scoped open (open ... in): in_class_c = False
+  -> Property verified for compiler option alteration (set_option): in_class_c = False
+  -> Property verified for custom notation extension: in_class_c = False
+  -> Property verified for custom infix operator: in_class_c = False
+  -> Property verified for typeclass instance declaration: in_class_c = False
+  -> Property verified for macro definition: in_class_c = False
+  -> Property verified for Dimension 3 pure theorem: in_class_c = True
+  -> Property verified for Dimension 1 explicit axiom: in_class_c = True
+5-Dimension completeness property test PASSED.

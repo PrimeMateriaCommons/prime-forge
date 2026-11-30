@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-522"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue522"
+
+[[form]]
+id = "issue-522"
+channel = "text"
+surface = "SDK bootstrap aborts on transient HTTP 504 and image construction cannot reuse CI cache"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 522
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/522"
+created_at = "2026-11-04T20:21:38Z"
+updated_at = "2026-11-04T20:21:38Z"
+body = "PrismLegal's pinned SDK build stopped before application verification in [run 41883094035](https://github.com/afflom/prism-legal/actions/runs/41883094035): `sdk/bootstrap/install.mjs` received HTTP 504 retrieving the pinned Debian `libgcc-s1_12.2.0-14+deb12u1_amd64.deb`. `withTransientRetry` retries selected transport statuses but treats every HTTP failure (curl 22) as permanent.\n\nHandle only explicitly transient HTTP responses with the existing bounded backoff; retain final failure for permanent HTTP, TLS trust, and all digest failures. Keep pinned URLs, size/time bounds and digest verification unchanged. Cover the actual curl response-status capture and retry classification.\n\nThe closed `sdk-image-inputs.mjs` build argument surface also prevents downstream CI from using BuildKit's GitHub Actions cache. Permit narrowly validated GHA cache import/export while retaining immutable source closure construction, pinned build context and all inventory verification. This reduces repeated network acquisition between builds; it must not substitute cache presence for verification."

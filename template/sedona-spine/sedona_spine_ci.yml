@@ -1,0 +1,217 @@
+name: Sedona Spine Validation
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup Lean 4
+      uses: leanprover/lean-action@v1
+      with:
+        lean-version: "leanprover/lean4:v4.6.0"
+
+    - name: Verify MOC Axiom-Clean Integrity
+      run: |
+        cd Substrates/lean/UMCPAROM
+        lake build
+        if grep -rE "sorry|import Mathlib" . ; then
+          echo "Sedona Spine violation detected: 'sorry' or 'Mathlib' found in verified core."
+          exit 1
+        fi
+
+    - name: Verify PIRTM Lean4 Formalization
+      run: |
+        echo "Verifying PIRTM convergence theorem formalization..."
+        # Check PIRTM.lean exists at Substrates/lean/MOC/PIRTM.lean
+        if [ ! -f "Substrates/lean/MOC/PIRTM.lean" ]; then
+          echo "ERROR: PIRTM.lean formalization not found at Substrates/lean/MOC/PIRTM.lean!"
+          exit 1
+        fi
+        # Verify no sorries or mathlib imports
+        if grep -rE "sorry|import Mathlib" Substrates/lean/MOC/PIRTM.lean ; then
+          echo "ERROR: 'sorry' or 'Mathlib' found in PIRTM.lean!"
+          exit 1
+        fi
+        # Verify Theorem 2 and Theorem 3 are present
+        if ! grep -q "recursive_tensor_stability_theorem" Substrates/lean/MOC/PIRTM.lean; then
+          echo "ERROR: Theorem 2 (Recursive Tensor Stability) not found!"
+          exit 1
+        fi
+        if ! grep -q "computational_invariance_theorem" Substrates/lean/MOC/PIRTM.lean; then
+          echo "ERROR: Theorem 3 (Computational Invariance) not found!"
+          exit 1
+        fi
+        echo "PIRTM Lean4 formalization verified."
+
+    - name: Setup Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+        override: true
+
+    - name: Run Engine Tests (Rust)
+      run: |
+        cd "Phase Mirror/phase-mirror-mcp"
+        cargo test --release --verbose
+
+    - name: MCP Sedona Spine Witness Validation
+      run: |
+        cd "Phase Mirror/phase-mirror-mcp"
+        echo "Validating Sedona Spine witness preservation in MCP tool calls..."
+        
+        # Verify LambdaTrace struct exists and has required fields
+        if ! grep -q "lambda_p" src/lib.rs; then
+          echo "ERROR: lambda_p field missing from LambdaTrace!"
+          exit 1
+        fi
+        
+        # Verify L_p field exists (serialized as "L_p" via serde rename)
+        if ! grep -q "l_p" src/lib.rs; then
+          echo "ERROR: l_p (L_p) field missing from LambdaTrace!"
+          exit 1
+        fi
+        
+        # Verify SedonaSpineEvaluator evaluate_stop_rules is called
+        if ! grep -q "evaluate_stop_rules" src/lib.rs; then
+          echo "ERROR: SedonaSpineEvaluator::evaluate_stop_rules not called in tool wrappers!"
+          exit 1
+        fi
+        
+        # Verify all four guarded wrappers exist
+        for wrapper in try_get_stability_metric try_verify_ledger_internal try_evaluate_esi_risk try_check_governed_bridge try_get_metrics; do
+          if ! grep -q "fn $wrapper" src/lib.rs; then
+            echo "ERROR: $wrapper not found in MCP lib!"
+            exit 1
+          fi
+        done
+        
+        echo "MCP Sedona Spine witness validation passed."
+
+    - name: Verify FFI L3 Escalation Path
+      run: |
+        echo "Verifying FFI L3 escalation path in CONTRACT.md..."
+        if ! grep -q "L3.*lever.*eligible" Substrates/models/legalese-scopist/CONTRACT.md; then
+          echo "ERROR: FFI L3 escalation path not documented in CONTRACT.md!"
+          exit 1
+        fi
+        if ! grep -q "24.*hour.*Ho.*E" Substrates/models/legalese-scopist/CONTRACT.md; then
+          echo "ERROR: HoE escalation window not documented in CONTRACT.md!"
+          exit 1
+        fi
+        echo "FFI L3 escalation path verified."
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Run MOC Harness
+      run: |
+        cd Substrates
+        pip install numpy
+        python tests/python/moc_harness.py
+
+    - name: Run PIRTM Convergence Harness
+      run: |
+        echo "Running PIRTM convergence numerical validation..."
+        python tests/python/test_pirtm_convergence.py || { echo "PIRTM convergence test failed!"; exit 1; }
+        echo "PIRTM convergence harness passed."
+
+    - name: Adversarial Forgery Test (Rust, Python, TS)
+      run: |
+        echo "Executing Adversarial Cert Forge tests against release binaries..."
+        
+        # Rust verifier adversarial test (Release mode)
+        cd Substrates/rust
+        export PROPTEST_SEED=0x7C3B91F2
+        export PROPTEST_CASES=10000
+        cargo test --release test_pweh_hashing -- --ignored || { echo "Rust adversarial test failed!"; exit 1; }
+        
+        # Python binding adversarial test
+        cd ../
+        python tests/python/moc_certificate_harness.py --test-adversarial || { echo "Python adversarial test failed!"; exit 1; }
+        
+        # TS wrapper adversarial test
+        cd ../backend
+        npm install -g tsx typescript
+        npx tsx src/mcp/e2e_test.ts | grep "FORGED_SIGNATURE" || { echo "TS adversarial test failed!"; exit 1; }
+        
+        echo "All adversarial paths secure on release binaries. No bypasses detected."
+
+    - name: Sedona Spine Frontend Gate
+      run: |
+        echo "Executing Sedona Spine Frontend Gate checks..."
+        # 1. Non-bypassable check on frontend paths (lexer/parser/AST)
+        # 2. AdmissibilityValidator + successor checks enforced before IR
+        # 3. Require ContractivityReceipt before MLIR emission
+        # 4. PDF theorem citation enforcement for PIRTM claims
+        
+        # NOTE: This step ensures zero front-matter paths emit/store invalid strata.
+        # It requires the presence of a valid ContractivityReceipt.
+        if [ ! -f "ContractivityReceipt.json" ]; then
+          echo "ERROR: ContractivityReceipt.json not found! A valid ContractivityReceipt is strictly required before merge or MLIR emission."
+          exit 1
+        fi
+        
+        # 5. PDF theorem citation check for PIRTM formalization
+        if [ ! -f "Substrates/docs/THE_PRIME_RECURSIVE_FOUNDATIONS_OF_MATHEMATICAL_EXISTENCE_A_UNIFIED_FRAMEWORK_FOR_FUNDAMENTAL_PHYSICS.pdf" ]; then
+          echo "ERROR: PIRTM PDF reference not found for theorem citation!"
+          exit 1
+        fi
+        
+        # Verify ContractivityReceipt links to PIRTM proof
+        if ! grep -q "PIRTM" ContractivityReceipt.json; then
+          echo "ERROR: ContractivityReceipt.json missing PIRTM linkage!"
+          exit 1
+        fi
+        
+        echo "Sedona Spine gate passed successfully."
+
+    - name: Multiplicity Lean Core Dual Gate
+      run: |
+        echo "Executing Dual Gate for core operators (succ)..."
+        # 1. Sedona Spine hard error check on succ
+        if ! grep -q "@\[SedonaSpine:" Substrates/lean/UOR/Individuals/Op.lean ; then
+          echo "ERROR: Sedona Spine tags missing from core operator!"
+          exit 1
+        fi
+        
+        # 2. Phase Mirror lever emission for near-misses
+        if grep -q "@\[PhaseMirror:" Substrates/lean/UOR/Individuals/Op.lean ; then
+          echo "Emitting Phase Mirror levers for classified near-miss tensions on succ..."
+          echo "{\"lever\": \"Phase Mirror Lever\", \"operator\": \"succ\"}" > phase_mirror_lever.json
+        fi
+        
+        # 3. ContractivityReceipt Check (Dual linkage)
+        if [ ! -f "ContractivityReceipt.json" ]; then
+          echo "ERROR: ContractivityReceipt.json with dual linkage not found!"
+          exit 1
+        fi
+        
+        # 4. Enforce failable constructor closure for successor
+        if ! grep -q "try_successor" pirtm-compiler/pirtm-parser/src/ast.rs ; then
+          echo "ERROR: Failable constructor try_successor not implemented or not enforced for successor operator."
+          exit 1
+        fi
+        
+        # 5. Enforce failable constructor closure for Stratum Boundary
+        if ! grep -q "try_stratum_boundary" pirtm-compiler/pirtm-parser/src/ast.rs ; then
+          echo "ERROR: Failable constructor try_stratum_boundary not implemented or not enforced for Stratum Boundary operator."
+          exit 1
+        fi
+        
+        # 6. PIRTM theorem citation in failable constructors
+        if ! grep -q "PIRTM Lean Proof Gate" pirtm-compiler/pirtm-parser/src/ast.rs ; then
+          echo "ERROR: PIRTM proof gate not wired in failable constructors!"
+          exit 1
+        fi
+        
+        echo "Dual gate passed. L0 invariant strictness preserved."

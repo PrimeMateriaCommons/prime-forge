@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-602"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue602"
+
+[[form]]
+id = "issue-602"
+channel = "text"
+surface = "prod-codegen drops a let-bound list passed to a builder-mode call, emitting E0425 instead of UnsupportedList"
+canonical_source = true
+features = ["closed", "label:kind/bug"]
+
+[metadata]
+number = 602
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/602"
+created_at = "2026-11-11T12:03:33Z"
+updated_at = "2026-11-11T14:49:42Z"
+closed_at = "2026-11-11T14:49:42Z"
+labels = ["kind/bug"]
+body = "A list-returning definition that binds another list-returning call and passes that binding to a call in builder mode passes export. `generate_module` then returns `Ok`, but the Rust it generates references an undeclared local. Compilation fails with E0425 instead of the documented `Error::UnsupportedList`. The same consumption from a scalar-returning definition is correctly refused with `UnsupportedList`.\n\nThe renderer is in `vendor/lean4-prod/rust/prod-codegen/src/lib.rs`. This was reproduced at PrismPM `25b426be`, with lean4-prod `991956fe427bb646498fd0912c89b71be71e7beb` and Lean 4.32.1.\n\nReproduction:\n\n```lean\nnamespace Probe\ndef build : Nat → List Nat\n  | 0 => []\n  | n + 1 => n :: build n\ndef appN : List Nat → List Nat → List Nat\n  | [], ys => ys\n  | x :: xs, ys => x :: appN xs ys\ndef twice (n : Nat) : List Nat := appN (build n) (build n)   -- miscompiled\ndef total : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + total xs\ndef sumBuild (n : Nat) : Nat := total (build n)              -- correctly UnsupportedList\nend Probe\n```\n\nThe exported IR for `twice` is correct:\n\n```\n(def twice ((n Nat)) (List Nat)\n  (let _x_1 (call build n) (let _x_2 (call appN _x_1 _x_1) _x_2)))\n```\n\nGenerated Rust: the `_x_1` binding is dropped.\n\n```rust\npub fn twice(n: u64, output: &mut [u64]) -> Result<usize, crate::ComputeError> {\n    appN(&(_x_1), &(_x_1), output)\n}\n```\n\nThe compiler then reports: `error[E0425]: cannot find value _x_1 in this scope` (twice).\n\nLikely cause, from reading the source and not confirmed: builder mode records the `let`-bound list only in its scoped environment and does not materialize it. The call's arguments are rendered in value mode, and an `Expr::Var` in value mode is rendered as `rust_local_ident(name)` without checking that a binding was emitted.\n\nFix: refuse a value-mode `Var` that is bound only in the builder environment, with `UnsupportedList`, or materialize it into a scratch buffer. Add `twice` as a codegen test next to the existing `sumBuild`-shaped refusal.\n\nThis is a generic codegen defect, found while exporting a verified Prism projector kernel. Four definitions of that shape miscompiled at once (`a ++ b` of two list calls, `product (allStarts ..)`, `member k (inner ..)`).\n\nAlso filed upstream, before this was moved to PrismPM: auser/lean4-prod#92.\n"

@@ -1,0 +1,72 @@
+# Phase Mirror Sovereign Agentic Stack — Multi-Container Topology (ADR-014)
+#
+# Usage:
+#   docker compose -f deploy/compose/docker-compose.yml up -d
+#
+
+services:
+  phase-mirror-agent:
+    build:
+      context: ../..
+      dockerfile: packages/phase-mirror-agent/Dockerfile
+    image: phase-mirror-agent:latest
+    container_name: phase-mirror-agent
+    restart: unless-stopped
+    stop_grace_period: 15s
+    ports:
+      - "8080:8080"   # HTTP REST/SSE API + /health + /ready + /metrics
+      - "3030:3030"   # WebSocket audit broadcast
+    environment:
+      PHASE_MIRROR_ENV: "production"
+      PHASE_MIRROR_STATE_DIR: "/var/lib/phase-mirror/state"
+      PHASE_MIRROR_LOG_FORMAT: "json"
+      PHASE_MIRROR_LOG_LEVEL: "info"
+      PHASE_MIRROR_CORS_ORIGINS: "http://localhost:3000,http://localhost:5173"
+      PHASE_MIRROR_NO_TLS: "true"
+      PHASE_MIRROR_INFERENCE_ENDPOINT: "http://inference:1234/v1"
+    volumes:
+      - pm-state:/var/lib/phase-mirror/state
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      inference:
+        condition: service_started
+
+  inference:
+    image: ghcr.io/ggerganov/llama.cpp:server
+    container_name: phase-mirror-inference
+    restart: unless-stopped
+    ports:
+      - "1234:1234"
+    volumes:
+      - ../../packages/phase-mirror-agent-dev/DeepSeek-V4.1-Prime:/models:ro
+    command:
+      - "-m"
+      - "/models/model-00001-of-00048.safetensors"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "1234"
+      - "-c"
+      - "4096"
+
+  phase-mirror-surface:
+    image: node:20-slim
+    container_name: phase-mirror-surface
+    working_dir: /app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../../packages/phase-mirror-surface:/app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      - NEXT_PUBLIC_AGENT_API=http://localhost:8080
+
+volumes:
+  pm-state:
+    name: phase-mirror-state

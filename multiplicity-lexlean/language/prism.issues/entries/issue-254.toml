@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-254"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue254"
+
+[[form]]
+id = "issue-254"
+channel = "text"
+surface = "M2 Lock, check, proof · Overview"
+canonical_source = true
+features = ["closed", "label:tracking", "label:kind/feature", "label:priority/critical-urgent", "label:area/process"]
+
+[metadata]
+number = 254
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/254"
+created_at = "2026-10-23T12:36:36Z"
+updated_at = "2026-11-12T11:33:49Z"
+closed_at = "2026-11-12T11:33:49Z"
+labels = ["tracking", "kind/feature", "priority/critical-urgent", "area/process"]
+body = "**Purpose:** make a holo verifiable. Every build carries provenance and proof; one command checks it.\n\n**Architecture:** PrismPM is made up of nine modules: `client` (#441), `images` (#442), `containers` (#443), `networks` (#444), `volumes` (#445), `system` (#446), `auth` (#447), `errors` (#448) and `verify` (#449). Each uses its Docker SDK name; `verify` is Prism's addition. See #440.\n\n**Ships**\n- `@prism-code/spec`: `.holo` schema, predicate types, WIT worlds\n- Full input lock in `prismpm.lock`; `prism lock` / `prism update`\n- Proof predicate `prism/proof/v1` with a named trusted base (the Lean kernel)\n- Attestation bundle inside the `.holo`; provenance on by default at `prism build`\n- `prism check` (typed verdict, CI exit codes), `prism inspect`, `prism attest` / `prism verify`\n- Assurance levels P0 to P3; offline verification package; `holo.verify()` in `prism-code`\n- Dual digests, BLAKE3 plus sha256, decided and tested against cosign and ORAS\n- The nine-module architecture: names, boundaries and code ownership (#440)\n\n**Done when:** `prism build` emits provenance and proof with no flags; `prism check` passes both reference archives at P2 and fails a tampered blob. The nine-module proposal (#440) is agreed, each module has an owner issue, and every M2 item names its module, apart from this overview and the proposal.\n\n**Stage:** Verification API Experimental · **Window:** 29 to 31 Oct 2026 · version v0.5"

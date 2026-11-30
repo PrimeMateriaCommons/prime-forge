@@ -1,0 +1,14 @@
+{
+  "app_name": "phase6-verdict",
+  "artifact": {
+    "digest": "blake3:b1619276595e29e11f76fe1f8881e3105df19fa068d73fe34fece051112aab7f",
+    "file": "phase6-verdict.holo",
+    "path": "/run/media/multiplic/AGI/prismagi/mount/PRIME/apps/phase6-verdict/dist/phase6-verdict.holo",
+    "size_bytes": 355951
+  },
+  "cone_specification": "uor/template-cone/v1",
+  "lock_schema": "uor/template-lock/2",
+  "spec": "uor/app-bundle-receipt/v1",
+  "status": "QUALIFIED",
+  "timestamp": "2026-11-28T21:25:54.714007165+00:00"
+}

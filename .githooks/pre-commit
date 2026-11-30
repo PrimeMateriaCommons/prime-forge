@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Local pre-commit harness gate for PRIME. Runs the same gate scripts as CI and
+# stages the regenerated human-readable reports and canonical root evidence.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+PROFILE="${PRIME_HOOK_PROFILE:-fast}"
+echo "======================================================================"
+echo " [PRE-COMMIT] PRIME local harness reports (profile: $PROFILE)"
+echo "======================================================================"
+
+python3 run_tests.py --profile "$PROFILE"
+
+git add reports/TEST_REPORT_LATEST.md reports/test_report_latest.json
+if [ -f reports/PRIME_HARNESS_REPORT_LATEST.md ]; then
+    git add reports/PRIME_HARNESS_REPORT_LATEST.md
+fi
+if [ -d evidence ]; then
+    git add evidence/
+fi
+
+echo " [PRE-COMMIT] Harness gates passed; latest reports staged."
+echo "======================================================================"

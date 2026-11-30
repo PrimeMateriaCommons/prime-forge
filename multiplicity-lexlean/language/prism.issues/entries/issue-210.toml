@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-210"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue210"
+
+[[form]]
+id = "issue-210"
+channel = "text"
+surface = "Right-size CI for v0.4: one verification pass per merge candidate, no repeated qualification"
+canonical_source = true
+features = ["closed", "label:v0.4", "label:prism-code", "label:ci"]
+
+[metadata]
+number = 210
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/210"
+created_at = "2026-10-21T16:19:00Z"
+updated_at = "2026-10-21T22:34:57Z"
+closed_at = "2026-10-21T22:34:57Z"
+labels = ["v0.4", "prism-code", "ci"]
+body = "## Problem\n\nThe cost of verifying a change has outgrown the change. From the open PRs:\n\n- many PR definitions of done require \"both complete consecutive full VV passes\" plus separate installed-SDK, native-review and reproducibility qualification for the same head (#91, #92, #101, #153, #184, #192);\n- one conformance binary run took 7,439 s (#69); a VV run held an org-wide slot for about 6 hours (#187);\n- 40 open PRs, most of them stacked drafts, each re-run full qualification on every push of every layer;\n- the same check is often repeated at several layers (component owner, combined owner, installed owner, consumer owner).\n\nThis queues every other UOR repository (#187) and delays the v0.4 work prism-code depends on. Repeating a deterministic check on the same inputs adds time, not evidence.\n\n## Work\n\n- Apply #187 fixes 1 to 3 to every workflow: `timeout-minutes` per job, `concurrency` with `cancel-in-progress: true`, `max-parallel` on matrices.\n- Run full VV once per merge candidate (the PR targeting `main`, at its head). Stacked branches that do not target `main` run the fast CI only.\n- Drop the \"two consecutive full passes\" requirement; keep a reproducibility comparison only where nondeterminism has actually been observed, and run it nightly on `main` instead of per PR.\n- Run dual-architecture native qualification on `main` and release tags, not on every PR.\n- Close or fold stacked drafts superseded by #184 instead of re-qualifying them.\n\n## Definition of done\n\nA typical v0.4 PR gets a CI result in under 45 minutes using at most 3 concurrent jobs, and PrismPM no longer starves other repositories' queues.\n\n## Acceptance criteria\n\n- Every job in `.github/workflows/` has `timeout-minutes`; every PR/branch workflow has a `concurrency` group with `cancel-in-progress: true`.\n- Full VV runs at most once per head of a PR targeting `main`.\n- SPEC/VERIFICATION and PR checklists no longer require two consecutive full passes.\n\nRelated: #187, #191, #192, #171."

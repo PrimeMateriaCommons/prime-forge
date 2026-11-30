@@ -1,0 +1,97 @@
+\input{adr-common}
+
+\title{ADR-TH-0008: CI/CD Topology for Required Checks}
+\date{2026-11-25}
+\author{PRIME Engineering Record}
+
+\begin{document}
+\maketitle
+
+\statusline
+\boundaryline
+\relatedline{ADR-TH-0003; ADR-TH-0004; ADR-TH-0005; ADR-TH-0006; ADR-TH-0007}
+
+\section{Context}
+
+A harness is only enforceable if the CI graph makes each surface a required
+status check and gives the report job a single, late position in the graph. A
+job that is present but not required does not block merge. A job that writes to
+the PR before other jobs finish produces partial reports.
+
+\section{Decision drivers}
+
+\begin{enumerate}
+  \item Six checks must be required before a PR can merge.
+  \item Fast checks must run in parallel; dependent checks must wait only where necessary.
+  \item Kani and Criterion caches are expensive and must be treated separately.
+  \item The report must wait for all checks and be the only PR writer.
+  \item Branch protection is an administrative step recorded separately from this ADR.
+\end{enumerate}
+
+\section{Decision}
+
+\subsection{Job graph}
+
+The workflow is documented in \code{.github/workflows/ci.yml} with this graph:
+
+\begin{verbatim}
+PR opened / synchronize
+  |
+  +-- cargo check + clippy      (fast, required)
+  +-- cargo test                 (unit + integration, required)
+  +-- cargo kani --workspace     (required, gated on crates/**)
+  +-- cargo bench                (focused subset, required, gated on benches/** + Cargo.*)
+  +-- differential replay        (required, gated on source changes)
+  +-- docs drift + samples + links (required, unconditional on every PR)
+         |
+         +-- pr-report           (needs all six; updates the sticky comment)
+\end{verbatim}
+
+\subsection{Ordering and parallelism}
+
+\begin{itemize}
+  \item \code{cargo check}, clippy, and \code{cargo test} run in parallel.
+  \item Kani and benchmarks run in parallel with each other, after \code{check}.
+  \item Replay and docs run in parallel with each other.
+  \item The report waits for all six checks.
+\end{itemize}
+
+The docs job is intentionally unconditional. A path filter that skips docs on
+code-only PRs would violate ADR-TH-0006.
+
+\subsection{Caching}
+
+\code{Swatinem/rust-cache@v2} caches the Cargo build. Kani's
+\code{target/kani} is cached separately because its artifacts are large and
+slow to rebuild. Cache keys include the pinned toolchain and feature set so a
+pin change cannot silently reuse incompatible artifacts.
+
+\subsection{Required status checks}
+
+All six checks are required. A branch protection rule blocks merge when any
+one is red. Enabling that rule is a separate administrative action; this ADR
+defines the required topology but does not assert that the rule is already
+active.
+
+\section{Acceptance criteria}
+
+\begin{enumerate}
+  \item \textbf{AC6.1:} All six jobs are required status checks.
+  \item \textbf{AC6.2:} The job graph is documented in
+        \code{.github/workflows/ci.yml} with a comment block explaining ordering.
+  \item \textbf{AC6.3:} A PR that fails any one job cannot merge through branch
+        protection.
+  \item \textbf{AC6.4:} The report job is the only job that writes to the PR;
+        all other jobs write to the job summary.
+\end{enumerate}
+
+\section{Consequences}
+
+\begin{itemize}
+  \item A green merge implies all four surfaces were checked.
+  \item Reviewers see one consolidated report rather than six disconnected logs.
+  \item Cache behavior is explicit and tied to toolchain pins.
+  \item Requiredness is visible in branch protection, not merely in workflow YAML.
+\end{itemize}
+
+\end{document}

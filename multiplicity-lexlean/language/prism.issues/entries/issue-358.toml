@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-358"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue358"
+
+[[form]]
+id = "issue-358"
+channel = "text"
+surface = "Try Prism in seconds: browser try page, then Codespaces"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/important-soon", "label:area/site"]
+
+[metadata]
+number = 358
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/358"
+created_at = "2026-10-25T15:14:37Z"
+updated_at = "2026-11-01T19:10:22Z"
+closed_at = "2026-11-01T19:10:14Z"
+labels = ["kind/feature", "priority/important-soon", "area/site"]
+body = "A developer who has never heard of Prism runs a verified holo in seconds, with nothing to install and no sign-in. One click then opens a GitHub Codespace that runs it from a terminal, and a second environment builds their own (now #439). Three tiers, smallest first, each finished before the next.\n\n**1. Browser try page** (`UOR-Foundation/template`, GitHub Pages). One static page loads `Calculator.holo` with `prism-code/browser` and shows the verification result and archive fingerprint, a small form that sends `add 20 22` and shows the guest's answer, and a button that replays the acceptance vectors. `prism-code` pinned to an exact version; the module and the holo vendored on the page's own origin or served with Subresource Integrity. Works on a phone. A headless browser test asserts 22/22.\n\n**2. Try-tier codespace** (`UOR-Foundation/template`). The placeholder `.devcontainer/devcontainer.json` becomes a digest-pinned Node 22 image with no SDK image: it installs `prism-code`, starts `prism-code run` on the Calculator after start, and forwards port 8080 with `onAutoForward: openBrowser`. README gets an Open in Codespaces badge beside the try page link. CI opens the configuration with `@devcontainers/cli` and requires `prism-code vectors` at 22/22.\n\n**3. Build tier.** Moved to #439, which holds its work, done-when and open questions.\n\n**Done when:**\n- [x] The try page, opened cold, shows verified, answers `add 20 22` with 42 and shows 22/22; time to first answer measured on desktop and a phone-sized viewport.\n- [x] One click on the template badge opens a codespace whose browser tab shows the Calculator working with no command typed; CI holds it at 22/22 through `devcontainer up`.\n\n**Precedent:** Docker Playground and Play with Docker; StackBlitz WebContainers; GitHub Codespaces prebuilds; Dev Container spec (`devcontainer up`) as used by DevPod, Daytona and Coder.\n**Depends on:** `prism-code` 0.2.0 on npm (#249, #250). Related: #281 (`npm create prism-code`), #299 (docs site), #353 (agent skill).\n\n\n\n"

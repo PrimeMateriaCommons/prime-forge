@@ -1,0 +1,95 @@
+name: XiNFORCEMENT T1-T3 Formal Audit
+
+# Canonical nested source for the T1-T3 audit pipeline. GitHub Actions only
+# executes workflows from the repository root, so the activation copy is
+# /run/media/multiplic/AGI/.github/workflows/t1-t3-audit.yml. Keep this file as
+# the authoritative subsystem definition and mirror edits to the root copy.
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "prismagi/mount/ΞNFORCEMENT/template/**"
+      - "prismagi/mount/ΞNFORCEMENT/docs/T1-T3-FORMAL-AUDIT-PLAN.md"
+      - "prismagi/mount/ΞNFORCEMENT/run_audit.py"
+      - "prismagi/mount/ΞNFORCEMENT/run-audit.sh"
+      - "prismagi/mount/ΞNFORCEMENT/.github/workflows/t1-t3-audit.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "prismagi/mount/ΞNFORCEMENT/template/**"
+      - "prismagi/mount/ΞNFORCEMENT/docs/T1-T3-FORMAL-AUDIT-PLAN.md"
+      - "prismagi/mount/ΞNFORCEMENT/run_audit.py"
+      - "prismagi/mount/ΞNFORCEMENT/run-audit.sh"
+      - "prismagi/mount/ΞNFORCEMENT/.github/workflows/t1-t3-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xinforcement-t1-t3-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  t1-t3-audit:
+    name: T1-T3 formal audit (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: prismagi/mount/ΞNFORCEMENT
+    steps:
+      - name: Checkout monorepo
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v4.0.6/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        env:
+          ELAN_NO_SELF_UPDATE: "1"
+
+      - name: Run T1-T3 audit harness
+        run: python3 run_audit.py
+
+      - name: Upload audit reports and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xinforcement-t1-t3-audit-reports
+          path: |
+            prismagi/mount/ΞNFORCEMENT/reports/AUDIT_REPORT_LATEST.md
+            prismagi/mount/ΞNFORCEMENT/reports/T6-READINESS-GATE_LATEST.md
+            prismagi/mount/ΞNFORCEMENT/reports/audit_report_latest.json
+            prismagi/mount/ΞNFORCEMENT/reports/AUDIT_REPORT_*.md
+            prismagi/mount/ΞNFORCEMENT/reports/audit_report_*.json
+            prismagi/mount/ΞNFORCEMENT/reports/logs/**
+          if-no-files-found: warn
+
+      - name: Publish audit summary to job summary
+        if: always()
+        run: |
+          set -euo pipefail
+          report="reports/AUDIT_REPORT_LATEST.md"
+          if [ -f "$report" ]; then
+            {
+              echo "## ΞNFORCEMENT T1–T3 Formal Audit"
+              echo
+              cat "$report"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## ΞNFORCEMENT T1–T3 Formal Audit" >> "$GITHUB_STEP_SUMMARY"
+            echo
+            echo "No report was generated." >> "$GITHUB_STEP_SUMMARY"
+          fi

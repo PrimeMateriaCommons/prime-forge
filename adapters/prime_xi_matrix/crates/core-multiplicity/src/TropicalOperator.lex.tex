@@ -1,0 +1,137 @@
+\begin{lexlean}{TropicalOperator}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: TropicalDegeneracyTrack,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: trackGeneric, fields: []},
+    {name: trackBoundary, fields: []},
+    {name: trackDegenerate, fields: []}
+  ]
+}
+
+definition{
+  name: max2,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (if (a <=? b) then b else a),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: min2,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (if (a <=? b) then a else b),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: absDiff,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (if (a <=? b) then (prim subtract b a : Nat) else (prim subtract a b : Nat)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateRowDiameter2x2,
+  parameters: [a11 : Nat, a12 : Nat, a21 : Nat, a22 : Nat],
+  result: Nat,
+  body: (let d1 : Nat := (absDiff a11 a21); (let d2 : Nat := (absDiff a12 a22); (absDiff (max2 d1 d2) (min2 d1 d2)))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateProjectiveOscillation2,
+  parameters: [x1 : Nat, x2 : Nat],
+  result: Nat,
+  body: (absDiff x1 x2),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateTieGap3,
+  parameters: [t1 : Nat, t2 : Nat, t3 : Nat],
+  result: Nat,
+  body: (let m1 : Nat := (max2 t1 (max2 t2 t3)); (let second_m : Nat := (if (t1 =? m1) then (max2 t2 t3) else (if (t2 =? m1) then (max2 t1 t3) else (max2 t1 t2))); (prim subtract m1 second_m : Nat))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isHypersurfaceFromGap,
+  parameters: [t1 : Nat, t2 : Nat, t3 : Nat],
+  result: Bool,
+  body: ((evaluateTieGap3 t1 t2 t3) =? 0),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateFixedLatticeDenominator,
+  parameters: [d_matrix : Nat, d_state : Nat],
+  result: Nat,
+  body: (prim multiply d_matrix d_state : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: row_diameter_identical_rows_is_zero,
+  parameters: [],
+  statement: ((evaluateRowDiameter2x2 5 10 5 10) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: row_diameter_shifted_rows_is_zero,
+  parameters: [],
+  statement: ((evaluateRowDiameter2x2 5 10 7 12) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: row_diameter_distinct_is_positive,
+  parameters: [],
+  statement: ((evaluateRowDiameter2x2 5 10 7 16) = 4),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: tie_gap_boundary_tie_is_zero,
+  parameters: [],
+  statement: ((evaluateTieGap3 15 15 10) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: tie_gap_interior_point_is_five,
+  parameters: [],
+  statement: ((evaluateTieGap3 20 15 10) = 5),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: hypersurface_predicate_via_gap_matches_tie,
+  parameters: [],
+  statement: ((isHypersurfaceFromGap 15 15 10) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: hypersurface_predicate_via_gap_rejects_interior,
+  parameters: [],
+  statement: ((isHypersurfaceFromGap 20 15 10) = false),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

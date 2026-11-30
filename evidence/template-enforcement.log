@@ -1,0 +1,86 @@
+$ cargo xtask verify-template + apps fleet scan
+exit_code: 0
+duration_seconds: 35.662
+
+--- stdout ---
+xtask: verifying template in /run/media/multiplic/AGI/prismagi/mount/prime-forge/template/dist/template
+[TEST] Running P11: Machine-parseable cone & fail-closed specification...
+  -> P11 check PASSED.
+[TEST] Running P6: Full-run Read-Only Invariant across read, parse, and simulated emission...
+  -> P6 check PASSED: README.md byte-identical (SHA256: fdc15cdec521bc488c90d8d4468150138ad23e71d237a9cde8b1d33709bcb225).
+[TEST] Running P9: Structural removal of multi-artifact writes...
+  -> P9 check PASSED: No forbidden multi-artifact write targets present in template root.
+[TEST] Running P10: Closed supersession verification of external-instruction-lock...
+  -> P10 check PASSED: external-instruction-lock is CLOSED_SUPERSEDED.
+[TEST] Running P5: Template write surface disjointness from prime-kernel/ (mtime + SHA-256 tree hash)...
+  -> P5 check PASSED: prime-kernel/ (1159 files) byte-identical and disjoint (SHA-256 + mtime verified).
+
+All Milestone T1 / M1 acceptance invariant tests PASSED.
+[TEST] Testing deterministic cone root hash computation...
+  -> Deterministic computation PASSED: h(s) = sha256:d688fd59cce3ce53f47b24ac0ae4255360daea40995ae81ae9f1fd44186822c3
+[TEST] Testing emission under default empty-set admitted cone...
+  -> Pure module (empty cone) EMISSION PASSED.
+  -> Non-empty cone correctly REFUSED under default empty set: [T1-REFUSAL-CONE-VIOLATION] Module 'ClassicalMath' violates admitted cone. Admitted: set(), Found: {'Classical.choice'} (reason_class: semantic_violation)
+[TEST] Testing emission under custom admitted cone...
+  -> Admitted subset module EMISSION PASSED.
+  -> Unadmitted axiom module correctly REFUSED: [T1-REFUSAL-CONE-VIOLATION] Module 'ViolatingCore' violates admitted cone. Admitted: {'Prime.silence_default', 'Prime.neutrality'}, Found: {'Prime.silence_default', 'Classical.choice'} (reason_class: semantic_violation)
+[TEST] Testing T2 failure edges and emission atomicity...
+  -> Malformed TOML fail-closed refusal PASSED.
+  -> Missing admitted_root_hash fail-closed refusal PASSED.
+  -> Atomicity check PASSED: No partial output written on refusal.
+  -> Batch fault-isolation check PASSED: Sibling valid module emits with diagnostic refusal for invalid module.
+[TEST] Testing Class C parser guarantee (syntactic boundary for Option 2)...
+  -> Explicit theorem module accepted as in_class_c = True.
+  -> Wildcard open correctly rejected to scan_status: scanned.
+  -> Unsafe directive correctly rejected to scan_status: scanned.
+  -> Ambient instance correctly rejected to scan_status: scanned.
+  -> Transitive ambient instance in local import correctly rejected to scan_status: scanned.
+
+All Milestone T2 / M2 acceptance tests PASSED successfully.
+=== Artifact 3: Class-Testing Correspondence Verification ===
+PASSED [CORP-01]: Pure equational theorem -> Cone_model [] ⊆ Cone_actual []
+PASSED [CORP-02]: Pure inductive type definition -> Cone_model [] ⊆ Cone_actual []
+PASSED [CORP-03]: Explicit single axiom declaration (Classical.choice) -> Cone_model ['Classical.choice'] ⊆ Cone_actual ['Classical.choice']
+PASSED [CORP-04]: Explicit single axiom declaration (propext) -> Cone_model ['propext'] ⊆ Cone_actual ['propext']
+PASSED [CORP-05]: Explicit dual axioms (propext + Quot.sound) -> Cone_model ['Quot.sound', 'propext'] ⊆ Cone_actual ['Quot.sound', 'propext']
+PASSED [CORP-06]: Custom ethical axiom (Prime.silence_default) -> Cone_model ['Prime.silence_default'] ⊆ Cone_actual ['Prime.silence_default']
+PASSED [CORP-07]: Structured annotation format (axioms: [Classical.choice, propext]) -> Cone_model ['Classical.choice', 'propext'] ⊆ Cone_actual ['Classical.choice', 'propext']
+PASSED [CORP-08]: Clean import of approved standard library (Lean.Init) -> Cone_model [] ⊆ Cone_actual []
+PASSED [CORP-09]: Clean import of resolved local dependency without ambient instances -> Cone_model [] ⊆ Cone_actual []
+PASSED [CORP-10]: Three-axiom permutation consistency check -> Cone_model ['Classical.choice', 'Prime.neutrality', 'Quot.sound'] ⊆ Cone_actual ['Classical.choice', 'Prime.neutrality', 'Quot.sound']
+
+Artifact 3 evidence written to: /run/media/multiplic/AGI/prismagi/mount/prime-forge/template/dist/template/evidence/artifact_3_correspondence_evidence.json
+All Artifact 3 correspondence tests PASSED successfully.
+[TEST] Running Property Test: 5-Dimension Completeness relative to Class C parser...
+  -> Property verified for scoped open (open ... in): in_class_c = False
+  -> Property verified for compiler option alteration (set_option): in_class_c = False
+  -> Property verified for custom notation extension: in_class_c = False
+  -> Property verified for custom infix operator: in_class_c = False
+  -> Property verified for typeclass instance declaration: in_class_c = False
+  -> Property verified for macro definition: in_class_c = False
+  -> Property verified for Dimension 3 pure theorem: in_class_c = True
+  -> Property verified for Dimension 1 explicit axiom: in_class_c = True
+5-Dimension completeness property test PASSED.
+All Milestone T4 Gate 3 Split acceptance tests PASSED.
+All Milestone T4 Ledger Migration & Compatibility tests PASSED.
+  -> Commutativity and Associativity verified.
+  -> Flat set union hash verified (not tree nested).
+  -> Fail-closed refusal verified on composition violation.
+  -> Refusal verified on unsupported composition rule.
+All Milestone T5 Composition Rule acceptance tests PASSED.
+=== Milestone T6: Auditor-Independence Verification ===
+  [A1] Template maintainer boundary (README read-only) verified.
+  [A2] Project developer non-bypass verified.
+  [A3] Kernel maintainer disjointness verified (1159 kernel files byte-identical).
+  [A4] Standalone POSIX hash equivalence verified.
+  [Cross-Party] Tree 'LexLean' non-modification verified (872 files checked).
+  [Cross-Party] Tree 'PrismPM' non-modification verified (12929 files checked).
+  [Cross-Party] Tree 'Kernel' non-modification verified (1159 files checked).
+All Milestone T6 Auditor-Independence acceptance tests PASSED.
+=== Milestone T7: Production Readiness & evaluate() Verification ===
+  [T7 evaluate()] Clean Phase 7 package evaluated without refusal.
+  [T7 evaluate()] Violating package correctly refused fail-closed.
+All Milestone T7 Production Readiness acceptance tests PASSED.
+xtask: verify-template succeeded: 8 of 8 suites passed
+
+--- stderr ---
