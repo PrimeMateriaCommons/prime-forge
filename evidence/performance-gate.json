@@ -3,20 +3,20 @@
   "benchmarks": [
     {
       "baseline": "not-supplied",
-      "ci_lower_bound": -0.7694311361538791,
-      "ci_lower_bound_text": "-76.94%",
-      "ci_upper_bound": -0.765180413443275,
-      "ci_upper_bound_text": "-76.52%",
+      "ci_lower_bound": -0.763898784727784,
+      "ci_lower_bound_text": "-76.39%",
+      "ci_upper_bound": -0.7569680423715266,
+      "ci_upper_bound_text": "-75.70%",
       "name": "phase6-selector/verdict_from_digits-22",
       "pr": "not-supplied",
       "verdict": "pass"
     },
     {
       "baseline": "not-supplied",
-      "ci_lower_bound": -0.7679263357162645,
-      "ci_lower_bound_text": "-76.79%",
-      "ci_upper_bound": -0.7644060128956216,
-      "ci_upper_bound_text": "-76.44%",
+      "ci_lower_bound": -0.7625354538979014,
+      "ci_lower_bound_text": "-76.25%",
+      "ci_upper_bound": -0.750378869734583,
+      "ci_upper_bound_text": "-75.04%",
       "name": "phase7-selector/verdict_from_digits-35",
       "pr": "not-supplied",
       "verdict": "pass"
@@ -25,7 +25,7 @@
   "runner_class": "shared",
   "schema": "prime/benchmark-gate/1",
   "scope": "focused PR subset; full suite is dashboard-only on main",
-  "source": "/run/media/multiplic/AGI/prismagi/mount/PRIME/crates/target/criterion",
+  "source": "/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/crates/target/criterion",
   "threshold_pct": 50.0,
   "verdict": "pass"
 }

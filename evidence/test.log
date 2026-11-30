@@ -1,6 +1,6 @@
 $ cargo test -p phase6-audit -p phase7-federation
 exit_code: 0
-duration_seconds: 2.372
+duration_seconds: 2.715
 
 --- stdout ---
 
@@ -12,38 +12,38 @@ test ac61_iteration::tests::skipped_round_is_refused ... ok
 test ac60_scope::tests::a_valid_scope_has_no_findings ... ok
 test ac61_iteration::tests::contiguous_rounds_pass ... ok
 test ac62_comparison::tests::byte_fixed_point_is_supported_when_nothing_changes ... ok
-test ac63_cross_tool::tests::justified_difference_is_accepted ... ok
+test ac62_comparison::tests::undeclared_cone_expansion_is_refused ... ok
 test ac63_cross_tool::tests::inconsistent_lexlean_without_justification_is_refused ... ok
 test ac62_comparison::tests::unclassified_difference_is_refused ... ok
-test ac62_comparison::tests::undeclared_cone_expansion_is_refused ... ok
+test ac63_cross_tool::tests::justified_difference_is_accepted ... ok
 test ac64_convergence::tests::shrinking_differences_are_convergent_not_yet ... ok
 test ac63_cross_tool::tests::matching_paths_pass ... ok
 test ac65_manifest::tests::accidental_section4b_fails ... ok
-test ac65_manifest::tests::cone_outside_manifest_is_stably_dirty ... ok
 test ac64_convergence::tests::oscillation_labeled_fixed_point_is_refused ... ok
-test ac65_manifest::tests::certified_conforming_cone_passes ... ok
 test abstraction::tests::abstraction_matches_the_judge_on_the_valid_fixture ... ok
+test ac65_manifest::tests::cone_outside_manifest_is_stably_dirty ... ok
+test ac66_thompson::tests::ddc_without_independence_is_refused ... ok
+test ac66_thompson::tests::non_injection_overclaim_is_refused ... ok
 test ac64_convergence::tests::stable_triple_is_fixed_point ... ok
 test ac66_thompson::tests::missing_thompson_item_is_refused ... ok
-test ac66_thompson::tests::ddc_without_independence_is_refused ... ok
-test ac67_host::tests::mixed_host_class_is_refused ... ok
+test ac65_manifest::tests::certified_conforming_cone_passes ... ok
 test ac66_thompson::tests::declared_residual_passes_when_honest ... ok
-test ac68_attestation::tests::tampered_payload_is_refused ... ok
-test ac66_thompson::tests::non_injection_overclaim_is_refused ... ok
+test ac67_host::tests::mixed_host_class_is_refused ... ok
 test checks::tests::every_registered_id_is_prefixed_and_unique ... ok
+test ac67_host::tests::consistent_host_class_passes ... ok
+test ac68_attestation::tests::tampered_payload_is_refused ... ok
 test ac68_attestation::tests::witnessed_without_signature_is_refused ... ok
 test ac69_termination::tests::exhausted_budget_fixed_point_is_refused ... ok
-test ac69_termination::tests::closed_fixed_point_passes ... ok
 test ac69_termination::tests::unrecorded_nonconvergence_is_refused ... ok
-test producer::tests::witnessed_evidence_requires_a_signature ... ok
 test ac68_attestation::tests::complete_package_passes ... ok
-test ac67_host::tests::consistent_host_class_passes ... ok
+test producer::tests::witnessed_evidence_requires_a_signature ... ok
+test ac69_termination::tests::closed_fixed_point_passes ... ok
 test producer::tests::producer_seals_a_package_without_verdict_logic ... ok
 test verdict::tests::verdict_is_a_pure_function_of_package_and_config ... ok
 test differential::tests::partial_ddc_evidence_does_not_close_witnessed ... ok
 test differential::tests::every_generated_case_agrees_with_its_projection ... ok
 
-test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
 
 
 running 0 tests
@@ -65,18 +65,18 @@ running 15 tests
 test corrupt_body_digest_is_malformed_not_failed ... ok
 test a_manifest_conforming_fixed_point_closes_claimed ... ok
 test cross_tool_inconsistency_fails ... ok
-test divergent_record_terminates_without_finding ... ok
-test corrupt_evidence_digest_is_malformed_not_absent ... ok
 test fully_witnessed_ddc_closes_witnessed ... ok
 test byte_claim_with_different_hashes_fails ... ok
 test hidden_thompson_residual_is_absent_not_failed ... ok
-test host_mixed_evidence_fails ... ok
+test divergent_record_terminates_without_finding ... ok
+test corrupt_evidence_digest_is_malformed_not_absent ... ok
 test unrecognized_package_format_is_cannot_read ... ok
-test unrecognized_pin_is_cannot_read_not_a_failure ... ok
 test premature_phase6_fails ... ok
+test host_mixed_evidence_fails ... ok
+test unrecognized_pin_is_cannot_read_not_a_failure ... ok
 test undeclared_cone_expansion_fails ... ok
-test version_string_pin_is_refused ... ok
 test oscillation_labeled_fixed_point_fails ... ok
+test version_string_pin_is_refused ... ok
 
 test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
@@ -84,19 +84,19 @@ test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 running 13 tests
 test checks::tests::every_id_is_prefixed_and_unique ... ok
 test governance::tests::rejects_a_different_package_digest ... ok
-test governance::tests::rejects_an_untrusted_public_key ... ok
 test governance::tests::rejects_synthetic_signature_markers ... ok
 test producer::tests::independent_producer_requires_a_signature ... ok
+test governance::tests::rejects_an_untrusted_public_key ... ok
 test verdict::tests::all_codes_are_distinct_and_exhaustive ... ok
 test producer::tests::producer_only_seals_and_never_judges ... ok
 test abstraction::tests::abstraction_has_thirty_five_digits ... ok
 test governance::tests::verifies_signature_over_package_digest_and_review_record ... ok
 test governance::tests::rejects_signature_metadata_tampering ... ok
-test differential::tests::every_case_is_a_valid_thirty_five_digit_projection ... ok
-test differential::tests::replay_set_has_curated_and_seeded_cases ... ok
 test differential::tests::every_verdict_code_is_exercised ... ok
+test differential::tests::replay_set_has_curated_and_seeded_cases ... ok
+test differential::tests::every_case_is_a_valid_thirty_five_digit_projection ... ok
 
-test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
 
 
 running 0 tests
@@ -110,10 +110,10 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 running 4 tests
-test tests::rejects_body_digest_tamper ... ok
 test tests::rejects_extra_and_missing_evidence_keys ... ok
-test tests::rejects_wrong_format ... ok
+test tests::rejects_body_digest_tamper ... ok
 test tests::accepts_canonical_fixture ... ok
+test tests::rejects_wrong_format ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
@@ -129,37 +129,37 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 running 29 tests
-test absent_evidence_is_absent_not_failed ... ok
 test corrupt_body_digest_is_malformed ... ok
-test closes_witnessed_with_all_evidence_and_a_distinct_consumer ... ok
-test corrupt_evidence_digest_is_malformed ... ok
+test absent_evidence_is_absent_not_failed ... ok
 test closes_claimed_without_a_second_party ... ok
+test corrupt_evidence_digest_is_malformed ... ok
+test closes_witnessed_with_all_evidence_and_a_distinct_consumer ... ok
+test absent_phase4_license_declaration_is_absent_not_claimed ... ok
 test blind_recheck_is_falsified ... ok
 test declared_impassable_license_boundary_is_a_verdict_not_a_silent_step ... ok
 test evidence_statuses_are_a_sorted_total_map ... ok
-test absent_phase4_license_declaration_is_absent_not_claimed ... ok
 test evaluation_is_pure_and_has_no_timestamps ... ok
 test genuine_cross_pin_failure_blocks_a_crossing_claim ... ok
-test hidden_transparency_absence_is_falsified ... ok
 test incomplete_phase4_license_declaration_is_absent_not_witnessed ... ok
-test license_record_for_an_unknown_artifact_is_falsified ... ok
-test phase4_license_declaration_mismatch_is_falsified ... ok
+test hidden_transparency_absence_is_falsified ... ok
 test pin_drift_is_not_portability ... ok
-test premature_federation_is_falsified ... ok
-test revocation_island_is_falsified ... ok
-test receipt_as_kernel_proof_is_falsified ... ok
+test phase4_license_declaration_mismatch_is_falsified ... ok
 test portable_artifact_without_a_named_recheck_is_falsified ... ok
-test silent_trust_transfer_is_falsified ... ok
+test license_record_for_an_unknown_artifact_is_falsified ... ok
+test receipt_as_kernel_proof_is_falsified ... ok
+test receipt_without_a_trust_assumption_is_falsified ... ok
+test premature_federation_is_falsified ... ok
 test unbounded_replay_window_is_falsified ... ok
 test unrecognized_format_is_unreadable ... ok
-test receipt_without_a_trust_assumption_is_falsified ... ok
+test silent_trust_transfer_is_falsified ... ok
+test revocation_island_is_falsified ... ok
 test undeclared_impassable_license_is_falsified ... ok
-test witnessed_claim_without_a_witnessed_phase6_is_falsified ... ok
-test unrecognized_pin_is_unreadable ... ok
 test unexplained_cross_pin_verdict_is_falsified ... ok
+test unrecognized_pin_is_unreadable ... ok
 test witness_that_is_only_a_receipt_is_falsified ... ok
+test witnessed_claim_without_a_witnessed_phase6_is_falsified ... ok
 
-test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
 
 running 0 tests
@@ -173,7 +173,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 --- stderr ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.25s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.34s
      Running unittests src/lib.rs (target/debug/deps/phase6_audit-ea2adfab349b9aee)
      Running unittests bin/phase6-differential.rs (target/debug/deps/phase6_differential-104d79a2099c4fbe)
      Running unittests bin/phase6-driver.rs (target/debug/deps/phase6_driver-ff5c8677709edaae)

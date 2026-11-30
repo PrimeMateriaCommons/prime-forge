@@ -1,7 +1,7 @@
 $ cargo check --workspace --all-targets
 cargo clippy -p phase6-audit -p phase7-federation --all-targets -- -D warnings -A clippy::collapsible_if -A clippy::if_same_then_else
 exit_code: 0
-duration_seconds: 1.946
+duration_seconds: 2.025
 
 --- stdout ---
 
@@ -67,7 +67,7 @@ warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `
    |
    = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
 
-warning: `phase5-audit` (bin "phase5-audit") generated 3 warnings
+warning: `phase5-audit` (bin "phase5-audit" test) generated 3 warnings
 warning: unused import: `num_rational::BigRational`
   --> pirtm/src/envelope.rs:57:9
    |
@@ -77,7 +77,7 @@ warning: unused import: `num_rational::BigRational`
    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: `pirtm` (lib test) generated 1 warning (run `cargo fix --lib -p pirtm --tests` to apply 1 suggestion)
-warning: `phase5-audit` (bin "phase5-audit" test) generated 3 warnings (3 duplicates)
+warning: `phase5-audit` (bin "phase5-audit") generated 3 warnings (3 duplicates)
 warning: field `path` is never read
   --> prime-cite-verify/src/main.rs:65:5
    |
@@ -166,8 +166,8 @@ warning: field `lexlean_fail` is never read
 
 warning: `prime-cite-verify` (bin "prime-cite-verify" test) generated 2 warnings
 warning: `prime-cite-verify` (bin "prime-cite-verify") generated 2 warnings (1 duplicate)
-warning: `oscal-gen` (bin "oscal-gen") generated 3 warnings
-warning: `oscal-gen` (bin "oscal-gen" test) generated 3 warnings (3 duplicates)
+warning: `oscal-gen` (bin "oscal-gen" test) generated 3 warnings
+warning: `oscal-gen` (bin "oscal-gen") generated 3 warnings (3 duplicates)
 warning: multiple fields are never read
   --> phase4-audit/bin/phase4-audit.rs:30:5
    |
@@ -237,6 +237,6 @@ warning: unused import: `TrustChainDeclaration`
     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: `phase4-audit` (lib test) generated 1 warning (run `cargo fix --lib -p phase4-audit --tests` to apply 1 suggestion)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.46s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.33s
 
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.29s

@@ -1,10 +1,10 @@
 # PRIME Local Harness Verification Report
 
 **Status**: SKIPPED — PASS WITH SKIPS  
-**Execution Timestamp**: `2026-11-29T22:33:15-05:00`  
+**Execution Timestamp**: `2026-11-30T05:54:43-05:00`  
 **Runner Profile**: `fast`  
 **Target Directory**: `/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge`  
-**Evidence Directory**: `/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/reports/evidence/20261129T223315`
+**Evidence Directory**: `/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/reports/evidence/20261130T055443`
 
 This is local engineering evidence from the harness gates. It is not a chain verdict,
 governance approval, or generation-level DDC.
@@ -27,16 +27,16 @@ governance approval, or generation-level DDC.
 
 | Suite ID | Name | Target / Command | Result | Duration | Detail |
 | :--- | :--- | :--- | :--- | ---: | :--- |
-| `HG-01` | cargo check + clippy | `cd crates && cargo check --workspace --all-targets && cargo clippy ...` | PASS | 1.946s | cargo check exit 0; clippy exit 0; two named style lints allowed |
-| `HG-02` | Harness tests | `cd crates && cargo test -p phase6-audit -p phase7-federation` | PASS | 2.372s | 98 tests passed across 14 targets |
+| `HG-01` | cargo check + clippy | `cd crates && cargo check --workspace --all-targets && cargo clippy ...` | PASS | 2.025s | cargo check exit 0; clippy exit 0; two named style lints allowed |
+| `HG-02` | Harness tests | `cd crates && cargo test -p phase6-audit -p phase7-federation` | PASS | 2.715s | 98 tests passed across 14 targets |
 | `HG-03` | Kani proofs | `bash scripts/run-kani-gate.sh` | NOISE | 0.000s | skipped by runner profile fast |
 | `HG-04` | Criterion performance gate | `bash scripts/run-performance-gate.sh` | NOISE | 0.000s | skipped by runner profile fast |
-| `HG-05` | Replay identity | `bash scripts/run-replay-gate.sh` | PASS | 1.334s | pass: scope=90 sampled cases, all seven codes covered statement_divergence=0 |
-| `HG-06` | Documentation gate | `bash scripts/run-docs-gate.sh` | PASS | 0.315s | pass: drift clean; executable samples and relative links pass |
-| `HG-07` | Gate self-tests | `python3 <self-test modules> -v` | PASS | 4.963s | 8/8 self-test modules passed |
-| `HG-08` | CI topology | `python3 scripts/check_ci_topology.py` | PASS | 0.080s | ci topology: pass — 6 required checks, report is sole PR writer |
-| `HG-09` | Template enforcement & fleet conformance | `cargo xtask verify-template && scan apps/*` | PASS | 35.686s | template verify exit 0; 9/9 apps bound in apps/ |
-| `HG-10` | Compliance verification & authorization | `python3 compliance/run_tests.py` | PASS | 1.989s | compliance runner exit 0; 7/9 suites passed |
+| `HG-05` | Replay identity | `bash scripts/run-replay-gate.sh` | PASS | 1.673s | pass: scope=90 sampled cases, all seven codes covered statement_divergence=0 |
+| `HG-06` | Documentation gate | `bash scripts/run-docs-gate.sh` | PASS | 0.330s | pass: drift clean; executable samples and relative links pass |
+| `HG-07` | Gate self-tests | `python3 <self-test modules> -v` | PASS | 4.919s | 8/8 self-test modules passed |
+| `HG-08` | CI topology | `python3 scripts/check_ci_topology.py` | PASS | 0.083s | ci topology: pass — 6 required checks, report is sole PR writer |
+| `HG-09` | Template enforcement & fleet conformance | `cargo xtask verify-template && scan apps/*` | PASS | 3.727s | template verify exit 0; 9/9 apps bound in apps/ |
+| `HG-10` | Compliance verification & authorization | `python3 compliance/run_tests.py` | PASS | 2.291s | compliance runner exit 0; 7/9 suites passed |
 
 ---
 
@@ -54,7 +54,7 @@ governance approval, or generation-level DDC.
 ## 4. Local Git and Toolchain Context
 
 - **git.branch**: `main`
-- **git.head**: `2463aa4c`
+- **git.head**: `521ebe1d`
 - **git.remotes**: `['prime-forge']`
 - **git.hooks_path**: `.githooks`
 - **toolchain.cargo**: `cargo 1.97.1 (c980f4866 2026-06-30)`
