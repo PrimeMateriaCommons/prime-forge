@@ -1,0 +1,21 @@
+[package]
+name = "prime-cone-seal"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Xtask: aggregate cited cones, verify against admitted cone, write .prism-cone section (L2)"
+
+[[bin]]
+name = "prime-cone-seal"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+clap = { version = "4.5", features = ["derive", "env"] }
+chrono.workspace = true
+blake3.workspace = true
+object.workspace = true
+anyhow.workspace = true

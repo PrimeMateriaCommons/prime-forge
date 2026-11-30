@@ -1,0 +1,17 @@
+[package]
+name = "prime-cite-attr"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Procedural macro #[lean_certified] for PRIME citation surface (L1)"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn.workspace = true
+quote.workspace = true
+proc-macro2.workspace = true
+serde.workspace = true
+serde_json.workspace = true

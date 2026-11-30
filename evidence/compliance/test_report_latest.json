@@ -1,6 +1,6 @@
 {
-  "timestamp": "20261129T205409",
-  "iso_time": "2026-11-29T20:54:09.325819",
+  "timestamp": "20261129T205944",
+  "iso_time": "2026-11-29T20:59:44.439282",
   "target_directory": "/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/compliance",
   "toolchain": {
     "pinned_toolchain": "leanprover/lean4:v4.32.2",
@@ -37,7 +37,7 @@
       "target": "cargo, lean, lake, lexlean, prismpm",
       "invariant": "INV-0039a",
       "status": "PASS",
-      "duration": 0.20890031999442726
+      "duration": 0.14608980400953442
     },
     {
       "id": "TS-02",
@@ -45,7 +45,7 @@
       "target": "lexlean lock --check (in app/)",
       "invariant": "INV-0039b",
       "status": "PASS",
-      "duration": 0.6359477039659396
+      "duration": 0.6957833140622824
     },
     {
       "id": "TS-03",
@@ -53,7 +53,7 @@
       "target": "lexlean check (in app/)",
       "invariant": "INV-0039c",
       "status": "PASS",
-      "duration": 0.6459990639705211
+      "duration": 0.6876363420160487
     },
     {
       "id": "TS-04",
@@ -77,7 +77,7 @@
       "target": "xtask check-model && xtask audit-limits",
       "invariant": "INV-0039f,g",
       "status": "PASS",
-      "duration": 0.03773786500096321
+      "duration": 0.037559775984846056
     },
     {
       "id": "TS-07",
@@ -85,7 +85,7 @@
       "target": "xtask audit-deferral && xtask audit-dependency-updates",
       "invariant": "INV-0039g",
       "status": "PASS",
-      "duration": 0.03720936190802604
+      "duration": 0.03803282999433577
     },
     {
       "id": "TS-08",
@@ -93,7 +93,7 @@
       "target": "cargo test --workspace",
       "invariant": "INV-0039h",
       "status": "PASS",
-      "duration": 0.03772356698755175
+      "duration": 0.04049495200160891
     },
     {
       "id": "TS-09",
@@ -101,7 +101,7 @@
       "target": "cargo test -p cargo-oscal -- test_d7",
       "invariant": "INV-0039i",
       "status": "PASS",
-      "duration": 0.039009972009807825
+      "duration": 0.04255524405743927
     }
   ],
   "summary": {

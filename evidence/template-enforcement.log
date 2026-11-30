@@ -1,6 +1,6 @@
 $ cargo xtask verify-template + apps fleet scan
 exit_code: 0
-duration_seconds: 45.536
+duration_seconds: 31.882
 
 --- stdout ---
 xtask: verifying template in /run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/template/dist/template
@@ -23,7 +23,7 @@ All Milestone T1 / M1 acceptance invariant tests PASSED.
   -> Non-empty cone correctly REFUSED under default empty set: [T1-REFUSAL-CONE-VIOLATION] Module 'ClassicalMath' violates admitted cone. Admitted: set(), Found: {'Classical.choice'} (reason_class: semantic_violation)
 [TEST] Testing emission under custom admitted cone...
   -> Admitted subset module EMISSION PASSED.
-  -> Unadmitted axiom module correctly REFUSED: [T1-REFUSAL-CONE-VIOLATION] Module 'ViolatingCore' violates admitted cone. Admitted: {'Prime.silence_default', 'Prime.neutrality'}, Found: {'Prime.silence_default', 'Classical.choice'} (reason_class: semantic_violation)
+  -> Unadmitted axiom module correctly REFUSED: [T1-REFUSAL-CONE-VIOLATION] Module 'ViolatingCore' violates admitted cone. Admitted: {'Prime.silence_default', 'Prime.neutrality'}, Found: {'Classical.choice', 'Prime.silence_default'} (reason_class: semantic_violation)
 [TEST] Testing T2 failure edges and emission atomicity...
   -> Malformed TOML fail-closed refusal PASSED.
   -> Missing admitted_root_hash fail-closed refusal PASSED.
