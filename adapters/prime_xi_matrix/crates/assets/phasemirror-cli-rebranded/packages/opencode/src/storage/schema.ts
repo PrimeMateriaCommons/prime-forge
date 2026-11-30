@@ -1,5 +1,0 @@
-export { AccountTable, AccountStateTable, ControlAccountTable } from "@phasemirror-ai/core/account/sql"
-export { ProjectTable } from "@phasemirror-ai/core/project/sql"
-export { SessionTable, MessageTable, PartTable, TodoTable } from "@phasemirror-ai/core/session/sql"
-export { SessionShareTable } from "@phasemirror-ai/core/share/sql"
-export { WorkspaceTable } from "@phasemirror-ai/core/control-plane/workspace.sql"

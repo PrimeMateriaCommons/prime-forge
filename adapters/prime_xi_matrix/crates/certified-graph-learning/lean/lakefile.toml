@@ -1,7 +1,0 @@
-name = "certificate-core"
-version = "0.1.0"
-defaultTargets = ["CertificateCore"]
-
-[[lean_lib]]
-name = "CertificateCore"
-roots = ["CertificateCore"]

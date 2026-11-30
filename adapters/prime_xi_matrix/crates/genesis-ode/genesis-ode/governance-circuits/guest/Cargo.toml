@@ -1,7 +1,0 @@
-[package]
-name = "governance-guest"
-version = "1.0.0-alpha"
-edition = "2021"
-
-[dependencies]
-risc0-zkvm = { version = "1.0", features = ["std"] }

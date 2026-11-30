@@ -1,7 +1,0 @@
-[package]
-name = "lawfulness_threshold"
-type = "bin"
-authors = ["Your Org"]
-compiler_version = ">=0.22.0"
-
-[dependencies]

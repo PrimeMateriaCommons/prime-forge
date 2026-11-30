@@ -1,6 +1,0 @@
-name = "PrismNet"
-version = "0.1.0"
-defaultTargets = ["PrismNet"]
-
-[[lean_lib]]
-name = "PrismNet"

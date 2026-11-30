@@ -1,5 +1,0 @@
-spec = "lexlean/test-case/1"
-command = "verify"
-args = []
-expected_exit = 4
-expect_artifacts = false

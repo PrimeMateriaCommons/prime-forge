@@ -1,5 +1,0 @@
-/run/media/multiplic/AGI/prismagi/mount/PRIME/adapters/prime_c/build/CMakeFiles/prism_cplus.dir
-/run/media/multiplic/AGI/prismagi/mount/PRIME/adapters/prime_c/build/CMakeFiles/test_prism_cplus.dir
-/run/media/multiplic/AGI/prismagi/mount/PRIME/adapters/prime_c/build/CMakeFiles/test.dir
-/run/media/multiplic/AGI/prismagi/mount/PRIME/adapters/prime_c/build/CMakeFiles/edit_cache.dir
-/run/media/multiplic/AGI/prismagi/mount/PRIME/adapters/prime_c/build/CMakeFiles/rebuild_cache.dir

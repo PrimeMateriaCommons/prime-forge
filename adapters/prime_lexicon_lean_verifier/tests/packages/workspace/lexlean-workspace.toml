@@ -1,2 +1,0 @@
-spec = "lexlean/workspace/1"
-members = ["app", "base", "lib"]

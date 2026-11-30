@@ -1,4 +1,0 @@
-ensemble test-ensemble v0.1.0 prime=2;
-
-// Add governed operations here
-let x = Ap(2);

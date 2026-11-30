@@ -1,2 +1,0 @@
-/usr/bin/ar qc libprism_cplus.a CMakeFiles/prism_cplus.dir/src/prism_cplus.cpp.o
-/usr/bin/ranlib libprism_cplus.a

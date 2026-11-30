@@ -1,6 +1,0 @@
-name = "core_multiplicity_host"
-version = "0.1.0"
-defaultTargets = ["CoreMultiplicityHost"]
-
-[[lean_lib]]
-name = "CoreMultiplicityHost"
