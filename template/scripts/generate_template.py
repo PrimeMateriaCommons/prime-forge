@@ -87,6 +87,18 @@ def generate(target_dir: Path = DIST_DIR, include_tests: bool = True) -> None:
         src = DOCS_DIR / f
         if src.exists():
             shutil.copy2(src, target_docs / f)
+    # Copy qortara governance-actions (needed by T1 acceptance test P10).
+    # The test resolves REPO_ROOT as target_dir.parent and looks for
+    # REPO_ROOT/docs/qortara/..., so the lock must land in dist/docs/qortara
+    # (a sibling of the template payload), not inside the payload itself.
+    qortara_src = DOCS_DIR / "qortara"
+    if qortara_src.exists():
+        dist_docs = target_dir.parent / "docs"
+        dist_docs.mkdir(exist_ok=True)
+        target_qortara = dist_docs / "qortara"
+        if target_qortara.exists():
+            shutil.rmtree(target_qortara)
+        shutil.copytree(qortara_src, target_qortara)
 
     plan_src = BASE_DIR / "TEMPLATE-PLAN.md"
     if plan_src.exists():

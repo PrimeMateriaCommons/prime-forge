@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-15"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue15"
+
+[[form]]
+id = "issue-15"
+channel = "text"
+surface = "Complete SDK security/advisory disposition for shipped release artifacts"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 15
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/15"
+created_at = "2026-09-20T23:38:19Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nComplete SDK advisory/image-scan disposition for production release acceptance.\n\n## Source of truth\n- PrismPM/RELEASE-STATUS.md: \"SDK oracle advisory disposition\"\n\n## Required work\n1. Complete full SDK image scans and policy-approved vulnerability disposition for shipped SDK identities.\n2. Bind source lock, installed graph, runtime bytes, launcher, and inventory identities for released SDK.\n3. Ensure advisory evidence freshness policy is enforced and stale evidence is rejected.\n\n## Acceptance Criteria\n- Shipped SDK has complete vulnerability/security disposition evidence under release policy.\n- Advisory/scan evidence is digest-bound to shipped SDK artifacts and reproducible.\n- No component-only advisory evidence is used as a substitute for full shipped SDK disposition.\n\n## Definition of Done\n- SDK advisory disposition meets production release policy with no unresolved required findings.\n"

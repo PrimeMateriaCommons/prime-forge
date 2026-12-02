@@ -43,6 +43,8 @@ class ReplayIdentityTests(unittest.TestCase):
         self.temp.cleanup()
 
     def run_gate(self) -> subprocess.CompletedProcess[str]:
+        import os
+        env = {**os.environ, "PATH": f"{ROOT / 'scripts'}:{os.environ.get('PATH', '')}"}
         return subprocess.run(
             [
                 sys.executable,
@@ -55,6 +57,7 @@ class ReplayIdentityTests(unittest.TestCase):
             capture_output=True,
             text=True,
             check=False,
+            env=env,
         )
 
     def test_frozen_case_stream_passes(self) -> None:

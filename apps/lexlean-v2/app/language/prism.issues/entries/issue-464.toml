@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-464"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue464"
+
+[[form]]
+id = "issue-464"
+channel = "text"
+surface = "v0.4.0 rehearsal: what still blocks the tag"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 464
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/464"
+created_at = "2026-11-02T11:57:37Z"
+updated_at = "2026-11-08T23:34:46Z"
+body = "@afflom: [run 41437713487](https://github.com/UOR-Foundation/PrismPM/actions/runs/41437713487) (started 11:33 UTC on `b16cbf2188`) can't produce the tag, because that commit still has the `native` and amd64 disk bugs below. Recommendation: cancel it, fix items 1-3, and restart. V&V evidence binds to the commit, so these fixes need a new run anyway, and the earlier it restarts the less is lost.\n\nCauses come from the logs of [run 41317754340](https://github.com/UOR-Foundation/PrismPM/actions/runs/41317754340), which had 28 of 52 jobs fail. The code was re-checked on `release/v0.4` at 11:57 UTC on 2026-11-02; anything you haven't pushed yet won't show here.\n\n| # | Jobs | What happened | Action |\n| --- | --- | --- | --- |\n| 1 | 2 `native` | Expected exit 6 for `inspect calculator:mutable`, got 5. A mutable tag is PP6101, which is exit 5 (`error.rs:158`, `controller_cli_lifecycle.rs:296`), so `release-gate-evidence.mjs:195-196` looks stale. | Change 6 to 5, plus any tests that pin it |\n| 2 | Same 2 `native`, not reached yet | `release-gate-evidence.mjs:205` requires a `prismpm-0.3.0-` archive name, but the build produces 0.4.0. | Change the pattern to 0.4.0 |\n| 3 | 2 `reproducibility` amd64 (`sdk`, `adapter-compose`) | Out of disk writing `root-b.oci.tar`. The job has no cleanup step; #463 extended only the one in `installed-vv`. | Add the longer cleanup list |\n| 4 | 2 `reproducibility` arm64 (`sdk`, `adapter-compose`) | Both builds finished, but the image and config digests differ. Cause unknown; #463 changed no image build inputs. | Diagnose (below) |\n| 5 | 6 `reproducibility` (`kubernetes`, `pages`, `oracles` on both architectures) | `snapshot.ubuntu.com` returned 502/503. Looks temporary; current state not tested. | Rerun if it recurs; whether release evidence accepts a rerun is unchecked |\n| 6 | 16 `installed-vv` | Disk limit and missing `httpd`. | Fixed by #463, first end-to-end test is this rehearsal |\n\nItems 1 and 2 surface late: the last run's `native` jobs started about 14 hours in. Both script bugs are also on `main`.\n\nItem 4 is the main unknown, since it could fail the next rehearsal even with the rest fixed. amd64 may share it, because its two jobs ran out of disk before the comparison. A throwaway double build of `adapter-compose` on arm64 that lists the differing files should take about 2.5 hours, against about 18.6 for a rehearsal.\n\n**Open question:** which commit gets the tag? Runbook step 7 says a `main` commit, but the rehearsal runs on `release/v0.4`, and the last finished `main` V&V failed on #437.\n\nRefs #194, #211\n"

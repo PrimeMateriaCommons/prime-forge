@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-477"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue477"
+
+[[form]]
+id = "issue-477"
+channel = "text"
+surface = "fix(ci): avoid rebuilding Rust oracle tools for unrelated release validation edits"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 477
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/477"
+created_at = "2026-11-02T20:51:25Z"
+updated_at = "2026-11-02T21:30:11Z"
+closed_at = "2026-11-02T21:30:11Z"
+body = "The Shared Rust oracle tool construction detector includes complete release/sdk-candidate workflows, source-input validators and vv.sh in its native-build fingerprint. These callers do not construct the source-independent rust_oracle_tools target. Consequently release-only fix #468 triggers both expensive native tool builds (jobs 125539372993 and 125539373342), although its Rust stages and construction workflow are unchanged.\n\nNarrow the native-build fingerprint to the selected tool stages, Dockerfile parser directives, construction workflow and change-detector implementation/tests. Keep the existing SDK source/acquisition validation step unconditional and retain workflow path triggers, so caller changes continue receiving validation. Preserve conservative rebuilding for ambiguous syntax within the selected stage; downstream heredocs should not bind unrelated later stages.\n\nAcceptance: real committed fixture changes to unrelated callers do not request native builds; tool versions, base image, stage instructions, construction workflow and detector changes still do; SDK-input validation remains unconditional. Demonstrate old/new detector results against #468 without claiming unmeasured time savings. Refs #464."

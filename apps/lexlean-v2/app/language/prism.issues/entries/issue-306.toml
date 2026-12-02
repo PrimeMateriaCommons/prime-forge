@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-306"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue306"
+
+[[form]]
+id = "issue-306"
+channel = "text"
+surface = "Release 1.0; Verification API: Stable"
+canonical_source = true
+features = ["open", "label:kind/cleanup", "label:priority/critical-urgent", "label:area/process"]
+
+[metadata]
+number = 306
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/306"
+created_at = "2026-10-23T12:40:44Z"
+updated_at = "2026-10-23T12:40:47Z"
+labels = ["kind/cleanup", "priority/critical-urgent", "area/process"]
+body = "Tag 1.0; twelve-month deprecation window applies from here; announce the stable surface and the support window.\n\n**Done when:** 1.0 on npm and crates.io; site hero points at the quickstart.\n**Precedent:** semver 2.0 section 5; MCP twelve-month deprecation policy; Bazel dated support windows for post-1.0 credibility.\n**Depends on:** Release candidates and hardening gates."

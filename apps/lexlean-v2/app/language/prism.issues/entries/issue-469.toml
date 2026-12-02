@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-469"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue469"
+
+[[form]]
+id = "issue-469"
+channel = "text"
+surface = "ci: reuse existing devcontainer layers across release source shards"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 469
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/469"
+created_at = "2026-11-02T20:43:56Z"
+updated_at = "2026-11-02T21:54:16Z"
+closed_at = "2026-11-02T21:54:16Z"
+body = "The release/v0.4 source-vv matrix has eight shards. Each invokes devcontainers/ci without cacheFrom/cacheTo, so each can reconstruct the same pinned toolchain/oracle image before its actual source verification. PR fast CI already fills the content-keyed `.github/actions/devcontainer-cache` cache; release source jobs currently do not import it. #464 records repeated snapshot.ubuntu.com failures during these constructions.\n\nUse the existing pinned cache action after checkout, then pass its cache-from output into each release source shard. Keep release shards read-only cache consumers, avoiding eight concurrent cache writers; cache misses must still perform the normal build. Preserve the Dockerfile, source commands, every source part and original commit-bound evidence. This caches construction layers, never acceptance results.\n\nAcceptance: each source shard imports existing content-keyed cache through the supported action; workflow contract checks pass; document that no speedup number is claimed until a hosted run measures it. Related #210, #464."

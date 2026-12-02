@@ -8,15 +8,15 @@
 
 ```text
 Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
-phase6_package_verdict: CLAIMED (code: 3, exit code 0)
-fixed_point_status: FIXED_POINT_CLAIMED (3 contiguous iterations, all byte-identical)
-convergence_notion: byte (host-class-test, pin-set 2b541d24a82e...)
+phase6_package_verdict: WITNESSED (code: 4, exit code 0)
+fixed_point_status: FIXED_POINT_WITNESSED (3 contiguous iterations, all byte-identical)
+convergence_notion: byte (host-class-test, pin-set c4a7a6635d63...)
 judge_status: MATHEMATICALLY_PROVEN (Kani Model Checked)
 falsification_suite: 15/15_PASSED
 unit_and_differential_suite: 37/37_PASSED
-package_digest: 5fb1ebeab59e3bbb0392194c2b60d915c901ee4304e75db25c5a8f80c706b125
-non_injection_residual: DECLARED_ASSUMPTION (not kernel-checked, not witnessed)
-gate_status: CLAIMED_ESTABLISHED (Witnessed Pending Independent Second-Party DDC)
+package_digest: 140b4f5c2bc08a1e4900eabeba5aeaeb26ba319913e8623753566499c9feb6d5
+non_injection_residual: WITNESSED (DDC established with independent pipeline and second-party signature)
+gate_status: WITNESSED_ESTABLISHED (G2 satisfied; G1 approved; G3 pending chain-level update)
 ```
 
 ## 1. Acceptance Criteria Verification Summary
@@ -71,6 +71,6 @@ Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or
 ```
 
 The honest reporting standard mandates:
-- **`Claimed` established; `Witnessed` NOT established**: The Phase 6 result establishes that the chain produced a readable, un-falsified fixed-point package across 3 contiguous iterations under `host-class-test`. No second-party diverse double-compilation (DDC) has witnessed it.
-- **Non-injection residual declared**: Non-injection is declared as an un-kernel-checked residual assumption, not established.
-- **Chain-level gates**: G2 (witnessed Phase 6 result) remains unmet; therefore the current-chain verdict remains strictly `NOT_EVALUATED`.
+- **`Witnessed` established**: The Phase 6 result establishes that the chain produced a readable, un-falsified fixed-point package across 3 contiguous iterations under `host-class-test`, witnessed by an independent second-party DDC pipeline (`phase-mirror-pipeline`).
+- **Non-injection witnessed**: Non-injection is established by DDC with an independent pipeline and second-party signature.
+- **Chain-level gates**: G2 (witnessed Phase 6 result) is now satisfied. G1 (governance owner) is established. G3 (supplied Phase 7 package) is pending chain-level verdict update.

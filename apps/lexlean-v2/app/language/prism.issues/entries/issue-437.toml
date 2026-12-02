@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-437"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue437"
+
+[[form]]
+id = "issue-437"
+channel = "text"
+surface = "Linux x86-64 normative acceptance is red on main: production.rs entity_count 22 != 18"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 437
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/437"
+created_at = "2026-11-01T01:20:57Z"
+updated_at = "2026-11-03T08:40:55Z"
+closed_at = "2026-11-03T08:40:55Z"
+body = "`Linux x86-64 normative acceptance` has failed on every non-cancelled main run in the last 40 first-parent commits (9deb0292 through ca4a9e61, including the 1010e48d SDK).\n\nCurrent failure, identical on main and on #390:\n\n```\ncheck_is_no_write_and_build_detects_tampering ... FAILED\ncrates/prismpm/tests/production.rs:153:5\n  left: 22\n right: 18\ngate failed: cargo test --workspace --all-features --locked --offline\n```\n\nMain: https://github.com/UOR-Foundation/PrismPM/actions/runs/41244991624 (ca4a9e61)\n\nThe root stdlib model now checks to 22 entities and the assertion still expects 18. Either the constant needs updating to the reviewed count, or something added 4 entities that shouldn't be there. The gate stops at the first failure, so later steps may hide more.\n\nEach run takes about 4 hours, and a red result is ignored at merge time, so this job costs a lot of runner time without blocking anything. It should be fixed or made required."

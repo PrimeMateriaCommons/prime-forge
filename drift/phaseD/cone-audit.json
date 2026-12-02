@@ -1,0 +1,20 @@
+{
+  "generated_compiler": "backend/tensor-expression-lang",
+  "core_cone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "generated_cone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "classification": "Match",
+  "delta": [],
+  "delta_finding": null,
+  "theorem_mapping": {
+    "conservation_law": "conservation_preserved",
+    "contractivity_bound": "isContractive"
+  }
+}

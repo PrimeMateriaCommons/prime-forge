@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-494"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue494"
+
+[[form]]
+id = "issue-494"
+channel = "text"
+surface = "fix(release): provision installed SDK scratch space for Git verification"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 494
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/494"
+created_at = "2026-11-03T06:00:44Z"
+updated_at = "2026-11-04T11:55:19Z"
+closed_at = "2026-11-04T11:55:19Z"
+body = "Rehearsal artifact13204714553 (SHA256 verified during review) showed installed-vv failing on both architectures:0081.stderr and outer-owner/actor.stderr reported 'insufficient space for bounded Git verification';0055.json recorded a256MiB /tmp tmpfs.\n\nRelease fix #493 merged as3ca201d3daab19316216fc55706fff76821df078 with a5GiB cap (5368709120 bytes). The original8GiB proposal was reduced during review. The existing unpack requirement remains expanded pack bytes + packed bytes +64MiB free, bounded by4GiB expanded and256MiB packed; isolation flags and verification bounds are unchanged. Tmpfs size is a ceiling, not a memory reservation.\n\nQualification41590749289 is running on frozen release3ca201d3. Do not alter that branch or duplicate the qualification. Main still has the old256MiB ceiling; a focused main counterpart must carry the reviewed5GiB change, retain isolation and tests, and close this issue on the default branch. #493's non-default-branch merge did not auto-close it.\n\nAcceptance: preserve the reviewed scratch allowance and bounded Git verification, appropriate tests pass, and the main counterpart PR closes this issue. Related#464. Contributor#495/#498 work is separate and must not be duplicated."

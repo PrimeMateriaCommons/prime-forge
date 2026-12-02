@@ -1,0 +1,56 @@
+{
+  "version": "1",
+  "phase": 1,
+  "title": "PIRTM v1 outside-scope register",
+  "source": "commit 433b57b5, crates/pirtm/lean/PIRTM/",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "purpose": "Declaration of components PIRTM enforces that are not Lean theorems, not Lean-checkable, and not covered by the cone map. Each component states: (1) its enforcement role, (2) the trust property the consumer must assume, (3) what evidence exists for that property, (4) classification as assumed vs evidenced.",
+  "components": [
+    {
+      "component": "pirtmd daemon",
+      "enforcement_role": "WebSocket service, polling loop, agent MCP interface; serves PIRTM enforcement over the network",
+      "why_not_lean": "Process behavior; Tokio runtime; no Lean theorem about the daemon itself; I/O and scheduling are outside Lean's pure-logic cone",
+      "trust_assumption": "The daemon is available and the polling interval is ≤ T; if the daemon dies, drift is undetected until the next restart.",
+      "evidence": "None recorded.",
+      "classification": "assumed"
+    },
+    {
+      "component": "WardMonitor",
+      "enforcement_role": "Kill-on-drift Lyapunov tripwire; monitors contractivity violations and triggers kill",
+      "why_not_lean": "Polling logic; kill timing; false-positive rate; the kill happens at runtime, not as a Lean theorem",
+      "trust_assumption": "WardMonitor detects drift within N polling intervals and kills the process; false-positive rate is bounded.",
+      "evidence": "None recorded.",
+      "classification": "assumed"
+    },
+    {
+      "component": "Receipt emitter",
+      "enforcement_role": "Poseidon2 ZK + SHA-256 contractivity receipts; emits attestations of gate decisions",
+      "why_not_lean": "Cryptographic claims; signing keys; format soundness; cryptography is outside Lean's axiom cone",
+      "trust_assumption": "The ZK system is sound against a poly-time adversary; the receipt's signing key has not been compromised.",
+      "evidence": "None recorded.",
+      "classification": "assumed"
+    },
+    {
+      "component": "spectral.rs evaluator",
+      "enforcement_role": "Exact-rational evaluation of ‖G‖₁ (spectral norm) in Rust",
+      "why_not_lean": "Rust code; the theorem about the norm is Lean (pirtm_contractivity_bound), but the evaluator implements it — refinement gap, not a cone",
+      "trust_assumption": "The Rust evaluator computes the same exact-rational spectral norm as the Lean theorem pirtm_contractivity_bound; refinement between Rust evaluator and Lean theorem holds.",
+      "evidence": "None recorded (refinement gap not closed).",
+      "classification": "assumed"
+    },
+    {
+      "component": "PosRat arithmetic",
+      "enforcement_role": "Exact rational construction for contractivity computations",
+      "why_not_lean": "If generated, Lean-checkable; if hand-written Rust, a refinement gap",
+      "trust_assumption": "PosRat arithmetic matches Lean ℚ semantics exactly (no rounding, no overflow).",
+      "evidence": "None recorded.",
+      "classification": "assumed"
+    }
+  ],
+  "summary": {
+    "components_listed": 5,
+    "assumed": 5,
+    "evidenced": 0,
+    "note": "Expected state for PIRTM v1: all rows are `assumed` with no evidence. A Phase 1 with an empty register or zero `assumed` rows is suspicious, not successful — it means outside-scope components were not examined."
+  }
+}

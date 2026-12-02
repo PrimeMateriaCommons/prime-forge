@@ -118,15 +118,17 @@ fn main() {
                 stem.replace(".process", "")
             };
             let tex_path = dir.join(format!("{}.lex.tex", module_name));
+            let alt_module = module_name.split('.').last().unwrap_or(&module_name);
+            let alt_tex_path = dir.join(format!("{alt_module}.lex.tex"));
+            let alt_alt_path = dir.join(format!("{}.tex", module_name));
             if tex_path.exists() {
                 fs::read_to_string(&tex_path).ok()
+            } else if alt_tex_path.exists() {
+                fs::read_to_string(&alt_tex_path).ok()
+            } else if alt_alt_path.exists() {
+                fs::read_to_string(&alt_alt_path).ok()
             } else {
-                let alt_path = dir.join(format!("{}.tex", module_name));
-                if alt_path.exists() {
-                    fs::read_to_string(&alt_path).ok()
-                } else {
-                    None
-                }
+                None
             }
         });
 
@@ -158,7 +160,7 @@ fn main() {
     // Sort by module name for deterministic output
     results.sort_by(|a, b| a.module.cmp(&b.module));
 
-    // Build summary (clone for later use after move)
+    // Build summary
     let mut summary = Summary {
         certified: 0,
         gate3_partial: 0,

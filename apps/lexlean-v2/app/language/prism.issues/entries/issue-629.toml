@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-629"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue629"
+
+[[form]]
+id = "issue-629"
+channel = "text"
+surface = "Design proposal: sessions, the hologram:guest/core-wasm@2 world"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/important-soon", "label:area/engine", "label:area/holo-format", "label:area/runtime-js", "label:stability/experimental"]
+
+[metadata]
+number = 629
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/629"
+created_at = "2026-11-12T10:50:57Z"
+updated_at = "2026-11-12T15:45:17Z"
+closed_at = "2026-11-12T15:45:17Z"
+labels = ["kind/api-change", "priority/important-soon", "area/engine", "area/holo-format", "area/runtime-js", "stability/experimental"]
+body = "## Summary\n\nA second guest world, `hologram:guest/core-wasm@2`, in which one instance serves the ordered steps of one session. The guest stays an import-free core module. A step is the existing `Bytes -> Bytes` entry over a frame of the session state and the request, answered by the next state and zero or more responses. The generated shim keeps the state inside the instance and compacts its arena after every step, so a step's memory use, and therefore any trap, is a function of the state and the request alone. A session's outputs are a function of its ordered inputs, and `prism/history/2` records sessions so they replay.\n\nProposal file: `docs/proposals/<this issue>-session-world.md` in the pull request that implements it.\n\n## Motivation\n\nThe only world today, `core-wasm@1`, has a bump allocator that never frees, so a host runs every request on a fresh instance and nothing survives between calls. An application that must keep large state between requests (an inference engine holding its weights and a key-value cache, a parser accumulating a document) cannot be a holo.\n\n### Goals\n\n1. A new world revision; `@1` and every existing holo keep their meaning byte for byte.\n2. An explicit session lifetime: open, ordered steps, close; a trap ends the session.\n3. Zero or more responses per step, with a streaming view in the runtime.\n4. Determinism and replay: histories of sessions, replayed by `prism-code replay` and `prismpm replay`.\n\n### Non-goals\n\nHost effects (separate proposal), binary profile and content-addressed inputs (separate proposal), threads.\n\n## Acceptance test\n\nA generated fixture holo that keeps a counter and an accumulating buffer across three dispatches, whose acceptance vectors are ordered histories, passing `prism-code run`, `vectors`, `replay` and `check`.\n"

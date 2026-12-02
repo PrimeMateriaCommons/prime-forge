@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-22"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue22"
+
+[[form]]
+id = "issue-22"
+channel = "text"
+surface = "Functional-Core Gap: Implement generated workspace profile, View, and Kappa replication/read-admission path"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 22
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/22"
+created_at = "2026-09-21T02:25:47Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nImplement the documented missing generated workspace application profile path (including View and Kappa replication/read-admission) required for functional-core acceptance.\n\n## Source of truth\n- PrismPM/RELEASE-STATUS.md: signed-envelope/browser-journal prerequisites pass but do not yet implement generated workspace application profile, View, Kappa replication/read admission, or Foundry portal requirements.\n\n## Required work\n1. Define and implement generated workspace application profile artifacts needed by functional-core scope.\n2. Implement required generated View behaviors for that profile.\n3. Implement Kappa replication/read-admission integration boundaries needed for acceptance.\n4. Bind these capabilities to release gates and independent acceptance evidence.\n\n## Acceptance Criteria\n- Functional-core prerequisite set includes working generated workspace profile + View + Kappa admission path.\n- Acceptance evidence demonstrates these are implemented, not inferred from prerequisite component checks.\n\n## Definition of Done\n- Missing workspace profile/Kappa-admission implementation gap is closed for release acceptance.\n"

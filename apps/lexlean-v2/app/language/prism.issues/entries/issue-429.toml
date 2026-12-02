@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-429"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue429"
+
+[[form]]
+id = "issue-429"
+channel = "text"
+surface = "Server host: a per-request hook so the host can observe each request"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 429
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/429"
+created_at = "2026-10-31T04:03:16Z"
+updated_at = "2026-11-09T09:24:35Z"
+closed_at = "2026-11-09T09:24:35Z"
+body = "**Problem.** The generated driver of a server host reads a request, runs the core, and writes the answer. The `Host` trait is only called for the effects the core asks for. Because of that, the host never sees the request's `_meta` or the method. It also can't see how long the request took, or the protocol error code of the answer. UOR-Foundation/lexlean-mcp#16 needs these for observability:\n- `traceparent`, `tracestate` and `baggage` from `_meta`\n- request spans\n- protocol errors by code\n\n**Proposal.** Add two defaulted methods to the generated `Host` trait. The driver calls each once per request:\n\n```rust\nfn request_begin(&mut self, request: &[u8]) {}                   // before the first step\nfn request_end(&mut self, request: &[u8], response: &[u8]) {}    // after the answer is written\n```\n\nThe defaults do nothing, so existing hosts compile unchanged. The driver adds no JSON dependency and no policy.\n\n**Acceptance.** A host that overrides both methods sees every request once and in order, including the requests the core refuses. The pair is not an effect, so the core, its vectors and the effect table are unchanged.\n\n**Consumer.** UOR-Foundation/lexlean-mcp#64 would call `Native::telemetry().begin_request(meta)` and `RequestScope::end(...)` from these two hooks."

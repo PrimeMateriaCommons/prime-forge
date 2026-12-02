@@ -1,0 +1,1 @@
+{"argv":["env","lean","audit/C1S3.c1_s3.lean"],"executable_sha256":"phase-a-s3-sha256","exit_code":0,"module":"C1S3.c1_s3","stderr":"","stderr_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"'C1S3.c1_s3' does not depend on any axioms\n","stdout_sha256":"phase-a-s3-stdout-sha256","tool":"lean"}

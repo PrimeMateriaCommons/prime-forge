@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-20"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue20"
+
+[[form]]
+id = "issue-20"
+channel = "text"
+surface = "Task 12: Complete cross-repository acceptance, falsification evidence, and ecosystem-release/2 closure"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 20
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/20"
+created_at = "2026-09-21T00:39:59Z"
+updated_at = "2026-09-24T04:07:00Z"
+closed_at = "2026-09-24T04:07:00Z"
+body = "## Scope\nImplement current/tasks.md Task 12 as a first-class release gate: cross-repository acceptance, falsification completeness, and canonical ecosystem manifest closure.\n\n## Source of truth\n- current/tasks.md Task 12 (all steps)\n- PrismPM/RELEASE-STATUS.md remaining release acceptance\n\n## Required work\n1. Run all historical and new gates from clean devcontainers, locked/offline after fetch, including double-run without cleanup where required.\n2. Falsify every new gate with planted representative defects and record failing command/diagnostic/restored commit evidence.\n3. Reproduce and independently verify SDK/native archives, prism-stdlib, required compiler dependencies, and Calculator regression artifacts.\n4. Complete publication chain for accepted PrismPM/prism-stdlib (and LexLean if required) with digest-bound verification by fresh consumers.\n5. Publish pinned shared action/reusable workflows and template update, then revalidate build/push/run from a fresh template repo.\n6. Publish CalculatorSystem A/B releases and run protected deployment/acceptance against exact digests.\n7. Produce and verify one canonical `prismpm/ecosystem-release/2` manifest over all required commits/tags/digests/evidence/public locations.\n8. Publish release tags/notes only from clean accepted commits and only with scope-accurate support/limitations claims.\n\n## Acceptance Criteria\n- Every Task 12 step has linked immutable evidence and independent verification receipts.\n- Planted-defect falsification evidence exists for each newly added gate class.\n- Final release claim is blocked until ecosystem manifest verification fully passes.\n\n## Definition of Done\n- Task 12 is complete with no missing cross-repository acceptance evidence and no unverifiable references.\n"

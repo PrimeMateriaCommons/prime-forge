@@ -1,0 +1,152 @@
+\begin{lexlean}{FormatAuthority}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: PhaseZeroCriteria,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: p01GrammarSpec, type: Nat},
+    {name: p01aClassC, type: Nat},
+    {name: p02ManifestSchema, type: Nat},
+    {name: p02aCorpusEnforced, type: Nat},
+    {name: p02bConeBounded, type: Nat},
+    {name: p03LockfileSchema, type: Nat},
+    {name: p04ContainerPosture, type: Nat},
+    {name: p05VersionPolicy, type: Nat},
+    {name: p06CiEnforced, type: Nat}
+  ]
+}
+
+structure{
+  name: AuthorityVerdict,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: isNormative, type: Nat},
+    {name: isClosed, type: Nat},
+    {name: isWitnessed, type: Nat}
+  ]
+}
+
+structure{
+  name: DisagreementResolution,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: specVerdict, type: Nat},
+    {name: prototypeVerdict, type: Nat},
+    {name: resolvedVerdict, type: Nat},
+    {name: prototypeRevised, type: Bool}
+  ]
+}
+
+definition{
+  name: evaluatePhaseZeroGate,
+  parameters: [c : PhaseZeroCriteria],
+  result: Bool,
+  body: (((project c p01GrammarSpec) =? 1) && ((project c p06CiEnforced) =? 1)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: resolveDisagreement,
+  parameters: [specV : Nat, protoV : Nat],
+  result: DisagreementResolution,
+  body: (record DisagreementResolution {
+    specVerdict := specV,
+    prototypeVerdict := protoV,
+    resolvedVerdict := specV,
+    prototypeRevised := (not (specV =? protoV))
+  }),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateAuthorityStatus,
+  parameters: [hasFramingStatement : Nat, gateClosed : Bool, witnessed : Nat],
+  result: AuthorityVerdict,
+  body: (record AuthorityVerdict {
+    isNormative := hasFramingStatement,
+    isClosed := (if (hasFramingStatement =? 1) then (if gateClosed then 1 else 0) else 0),
+    isWitnessed := (if (hasFramingStatement =? 1) then (if gateClosed then (if (witnessed =? 1) then 1 else 0) else 0) else 0)
+  }),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: ciNegativeCorpusFailureEnforced,
+  parameters: [negativeCorpusPassed : Bool],
+  result: Bool,
+  body: (not negativeCorpusPassed),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: gate_requires_all_nine_criteria,
+  parameters: [c : PhaseZeroCriteria],
+  statement: (((evaluatePhaseZeroGate c) = true) -> (((project c p01GrammarSpec) =? 1) = true)),
+  proof: linear_arithmetic{definitions: [evaluatePhaseZeroGate]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: gate_p06_ci_enforced,
+  parameters: [c : PhaseZeroCriteria],
+  statement: (((evaluatePhaseZeroGate c) = true) -> (((project c p06CiEnforced) =? 1) = true)),
+  proof: linear_arithmetic{definitions: [evaluatePhaseZeroGate]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: specification_overrules_prototype,
+  parameters: [specV : Nat, protoV : Nat],
+  statement: ((project (resolveDisagreement specV protoV) resolvedVerdict) = specV),
+  proof: linear_arithmetic{definitions: [resolveDisagreement]},
+  axioms: [propext]
+}
+
+theorem{
+  name: disagreement_triggers_prototype_revision,
+  parameters: [specV : Nat, protoV : Nat],
+  statement: (((not (specV =? protoV)) = true) -> ((project (resolveDisagreement specV protoV) prototypeRevised) = true)),
+  proof: linear_arithmetic{definitions: [resolveDisagreement]},
+  axioms: [propext]
+}
+
+theorem{
+  name: framing_statement_required_for_normative,
+  parameters: [hasFraming : Nat, closed : Bool, w : Nat],
+  statement: ((project (evaluateAuthorityStatus hasFraming closed w) isNormative) = hasFraming),
+  proof: linear_arithmetic{definitions: [evaluateAuthorityStatus]},
+  axioms: [propext]
+}
+
+theorem{
+  name: fail_closed_gate_without_framing,
+  parameters: [closed : Bool, w : Nat],
+  statement: ((project (evaluateAuthorityStatus 0 closed w) isClosed) = 0),
+  proof: linear_arithmetic{definitions: [evaluateAuthorityStatus]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: ci_negative_corpus_must_fail,
+  parameters: [negativePass : Bool],
+  statement: (((ciNegativeCorpusFailureEnforced negativePass) = true) -> ((not negativePass) = true)),
+  proof: linear_arithmetic{definitions: [ciNegativeCorpusFailureEnforced]},
+  axioms: [propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

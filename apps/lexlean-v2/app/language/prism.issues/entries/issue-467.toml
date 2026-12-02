@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-467"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue467"
+
+[[form]]
+id = "issue-467"
+channel = "text"
+surface = "fix(sdk): exclude install-time logs from reproducible images and retain mismatch diagnostics"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 467
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/467"
+created_at = "2026-11-02T20:42:44Z"
+updated_at = "2026-11-02T21:30:21Z"
+closed_at = "2026-11-02T21:30:20Z"
+body = "Focused follow-up to #464 item 4. The runtime_base APT installation in sdk/Dockerfile preserves wall-clock /var/log/dpkg.log and /var/log/apt output, while rewrite-timestamp only controls archive metadata. Remove these build-only logs in the installation layer, preserving installed-package locks and all verification.\n\nOriginal arm64 jobs [adapter-compose](https://github.com/UOR-Foundation/PrismPM/actions/runs/41317754340/job/125102852587) and [sdk](https://github.com/UOR-Foundation/PrismPM/actions/runs/41317754340/job/125102852591) both completed two builds but failed manifest equality. Their exporter-seed manifest hashes were identical across all four builds, so that seed is not the differing output. The original workflow retained no diagnostic OCI manifest/config or differing-member summary after failure.\n\nAcceptance: exclude install-time logs in their creating layer; add bounded failure diagnostics identifying differing layers and member hashes without extracting archives or weakening equality; focused diagnostic regression tests pass. This fixes an evidenced nondeterministic-content defect and diagnosis gap, not a claim that it is the sole cause of the full image mismatch. #464 remains open until actual native reproducibility succeeds."

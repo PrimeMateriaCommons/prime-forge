@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-529"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue529"
+
+[[form]]
+id = "issue-529"
+channel = "text"
+surface = "Prepare the BinaryProgram prerequisite for the v0.4 release union"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 529
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/529"
+created_at = "2026-11-04T21:14:23Z"
+updated_at = "2026-11-04T21:14:23Z"
+body = "Frozen v0.4 `c30276799786c1c9093d4740f41d6376180b8567` and release-strategy candidate #524 at `877843ccf0510ad4f50a9023552bbeed0378351c` lack BinaryProgram. #528 changes only the reader/capture boundary, so its union does not supply the #186 prerequisite explicitly required by #194.\n\nPrepare the smallest release-source counterpart of the established #186/#516 implementation, preserving the generic source-defined Bytes-to-Bytes BinaryProgram, native and Core-Wasm exports, raw-file-cli/1 behavior, original acceptance owners and all negative controls. Existing model-document/5 and /6 remain; Binary uses distinct /7. The pinned compiler trees already match, so no compiler/dependency repin or unrelated main import is required.\n\nAcceptance:\n- Independently reviewed release-source patch with exact source/dependency identities, five Binary contracts, schemas, diagnostics, DK-36, source capture and shared exporter custody intact.\n- Preserve the original language-1.1 qualification route and add genuine language-1.2 build/verification and source-free installed qualification with exact compiler-owned runtime audits and coherent negative controls.\n- Identify the exact #524 owner/build-set registration needed for both native architectures, retaining all original release gates and same-source handoff. Generated records come from normal final-union writers and independent review.\n- Coordinate one reviewed release integration through #524/#521. No separate incomplete release push, producer or rehearsal is part of this source-preparation scope.\n\nThe bounded /1 transport is not the persistent streaming product in #519. This issue does not close #194: actual immutable SDK publication, language-1.2 template check and downstream acceptance remain its own requirements. MNIST's typed classifier is not a BinaryProgram Bytes-to-Bytes entry.\n\nRefs #186, #194, #516, #519, #521, #524 and #528."

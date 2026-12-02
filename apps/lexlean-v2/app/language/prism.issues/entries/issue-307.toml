@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-307"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue307"
+
+[[form]]
+id = "issue-307"
+channel = "text"
+surface = "Python runtime `prism-code`"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-soon", "label:area/runtime-py", "label:stability/beta"]
+
+[metadata]
+number = 307
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/307"
+created_at = "2026-10-23T12:40:48Z"
+updated_at = "2026-10-23T12:40:51Z"
+labels = ["kind/feature", "priority/important-soon", "area/runtime-py", "stability/beta"]
+body = "Python runtime from the same world (componentize-py / wasmtime-py), passing conformance, filling the Python column of `COMPLIANCE.md`.\n\n**Done when:** conformance green; `pip install prism-code` runs both reference archives.\n**Precedent:** componentize-py; wasmtime-py; Kiota per-language writers.\n**Depends on:** `@prism-code/conformance` and `COMPLIANCE.md`."

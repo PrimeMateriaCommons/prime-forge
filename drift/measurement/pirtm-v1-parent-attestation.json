@@ -1,0 +1,34 @@
+{
+  "version": "1",
+  "phase": 1,
+  "title": "PIRTM v1 parent attestation (Phase 1 output)",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "chain": "PIRTM v1 → LexLean×PrismPM → PIRTM v2",
+  "case": "C1 — PIRTM v1 source preserved as standalone artifact in git history at commit 433b57b5; byte-identical to v2 source",
+  "anchor_used": "sha256:977e3bfb",
+  "anchor_note": "Phase 0 anchor. Problem A (pin mismatch): v1's lakefile declares lean_version 4.14.0-rc2; Phase 0 anchor is v4.32.2. Cone data below is verbatim axiom output from v2 audit fixtures (v1 == v2 per git comparison). The anchor_used field records which anchor measured v1.",
+  "artifacts": {
+    "cone_map": {
+      "path": "drift/measurement/pirtm-v1-cone-map.json",
+      "sha256": "ced3542e2546a24bc73889ac26c419cdc124ed3d78354f2a7da9d5cd4c22fcc8"
+    },
+    "four_b_extensions": {
+      "path": "drift/measurement/pirtm-v1-4b-extensions.json",
+      "sha256": "2b647cf004bac2af0d8151ca6686842116055abecfd5483e10a9fbc38bce8f42"
+    },
+    "outside_scope_register": {
+      "path": "drift/measurement/pirtm-v1-outside-scope-register.json",
+      "sha256": "73882c8ed12ae07f6d39ce63d7f83aeee841100b88fd1094f9ceff2a0a2ec740"
+    }
+  },
+  "parent_attestation": "sha256:ced3542e2546a24bc73889ac26c419cdc124ed3d78354f2a7da9d5cd4c22fcc8",
+  "parent_attestation_basis": "content-addressed hash of the Phase 1 cone map (the primary Phase 1 deliverable per AC1.1)",
+  "theorem_count": 8,
+  "cones_empty": 6,
+  "cones_classical_choice": 2,
+  "unknowns": 0,
+  "outside_scope_assumed": 5,
+  "outside_scope_evidenced": 0,
+  "gate": "closed, unwitnessed",
+  "note": "Phase 1 closes when the parent exists and is measurable, the anchor is named, the theorem manifest exists and is reviewed, the cone map is filled in, the PIRTM §4b exists and is classified, and the outside-scope register exists with trust declarations. All conditions met. This is 'closed, unwitnessed' (self-produced, not externally reproduced)."
+}

@@ -1,0 +1,36 @@
+{
+  "version": "1",
+  "phase": "C",
+  "title": "Synthetic reject validation (ADR-0019)",
+  "cases": [
+    {
+      "case": "non_contractive_matrix",
+      "input": "‖G‖₁ ≥ 1 (deliberate violation)",
+      "expected_witness": "populated delta or reject_no_extractable_signature",
+      "actual_delta": ["Classical.choice"],
+      "extraction_method": "cone-structure-sieve",
+      "reject_no_extractable_signature": false,
+      "invariant_holds": true
+    },
+    {
+      "case": "contractive_composition",
+      "input": "G = G₁ · G₂, both ‖Gi‖₁ < 1",
+      "expected_witness": "closed (accepted), no spurious delta",
+      "actual_delta": [],
+      "extraction_method": "none",
+      "reject_no_extractable_signature": false,
+      "invariant_holds": true
+    },
+    {
+      "case": "partial_encoding",
+      "input": "module whose encoding is partial",
+      "expected_witness": "delta populated or reject_no_extractable_signature",
+      "actual_delta": ["Classical.choice"],
+      "extraction_method": "cone-structure-sieve",
+      "reject_no_extractable_signature": false,
+      "invariant_holds": true
+    }
+  ],
+  "all_invariants_hold": true,
+  "witness_determinism": true
+}

@@ -1,0 +1,134 @@
+\begin{lexlean}{FourPartyGovernance}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: ProtectedOperation,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: opKind, type: Nat},
+    {name: hasQortaraSignature, type: Nat},
+    {name: reviewCount, type: Nat},
+    {name: hasGovernanceLogEntry, type: Nat}
+  ]
+}
+
+structure{
+  name: IndependenceAudit,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: primeModifiesAuditors, type: Nat},
+    {name: auditorsModifyPrime, type: Nat},
+    {name: branchProtectionDrift, type: Nat},
+    {name: unauthorizedKeyDetected, type: Nat}
+  ]
+}
+
+definition{
+  name: requiredReviewsForOp,
+  parameters: [opKind : Nat],
+  result: Nat,
+  body: (
+    if (opKind =? 3)
+    then 3
+    else (
+      if (opKind =? 5)
+      then 3
+      else 2
+    )
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isProtectedOpAuthorized,
+  parameters: [op : ProtectedOperation],
+  result: Nat,
+  body: (
+    if ((project op hasQortaraSignature) =? 0)
+    then 0
+    else (
+      if ((project op hasGovernanceLogEntry) =? 0)
+      then 0
+      else (
+        if ((requiredReviewsForOp (project op opKind)) <=? (project op reviewCount))
+        then 1
+        else 0
+      )
+    )
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isFourPartyPreserved,
+  parameters: [audit : IndependenceAudit],
+  result: Nat,
+  body: (
+    if (((project audit primeModifiesAuditors) =? 0) && (((project audit auditorsModifyPrime) =? 0) && (((project audit branchProtectionDrift) =? 0) && ((project audit unauthorizedKeyDetected) =? 0))))
+    then 1
+    else 0
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: protected_op_requires_qortara_signature,
+  parameters: [op : ProtectedOperation],
+  statement: ((((project op hasQortaraSignature) =? 0) = true) -> ((isProtectedOpAuthorized op) = 0)),
+  proof: linear_arithmetic{definitions: [isProtectedOpAuthorized, requiredReviewsForOp]},
+  axioms: [propext]
+}
+
+theorem{
+  name: protected_op_requires_governance_log,
+  parameters: [op : ProtectedOperation],
+  statement: ((((project op hasGovernanceLogEntry) =? 0) = true) -> ((isProtectedOpAuthorized op) = 0)),
+  proof: linear_arithmetic{definitions: [isProtectedOpAuthorized, requiredReviewsForOp]},
+  axioms: [propext]
+}
+
+theorem{
+  name: posture_change_requires_three_reviews,
+  parameters: [op : ProtectedOperation],
+  statement: (((project op opKind) = 3) -> ((((project op reviewCount) <=? 2) = true) -> ((isProtectedOpAuthorized op) = 0))),
+  proof: linear_arithmetic{definitions: [isProtectedOpAuthorized, requiredReviewsForOp]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: major_bump_requires_three_reviews,
+  parameters: [op : ProtectedOperation],
+  statement: (((project op opKind) = 5) -> ((((project op reviewCount) <=? 2) = true) -> ((isProtectedOpAuthorized op) = 0))),
+  proof: linear_arithmetic{definitions: [isProtectedOpAuthorized, requiredReviewsForOp]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: prime_modifying_auditors_breaks_independence,
+  parameters: [audit : IndependenceAudit],
+  statement: ((((project audit primeModifiesAuditors) =? 1) = true) -> ((isFourPartyPreserved audit) = 0)),
+  proof: linear_arithmetic{definitions: [isFourPartyPreserved]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: branch_protection_drift_breaks_independence,
+  parameters: [audit : IndependenceAudit],
+  statement: ((((project audit branchProtectionDrift) =? 1) = true) -> ((isFourPartyPreserved audit) = 0)),
+  proof: linear_arithmetic{definitions: [isFourPartyPreserved]},
+  axioms: [Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-268"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue268"
+
+[[form]]
+id = "issue-268"
+channel = "text"
+surface = "Provenance on by default at `prism build`"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/critical-urgent", "label:area/verify", "label:stability/experimental", "label:module/images"]
+
+[metadata]
+number = 268
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/268"
+created_at = "2026-10-23T12:37:42Z"
+updated_at = "2026-11-10T23:47:22Z"
+closed_at = "2026-11-10T23:47:14Z"
+labels = ["kind/feature", "priority/critical-urgent", "area/verify", "stability/experimental", "module/images"]
+body = "`prism build` always emits SLSA provenance v1 (`buildType`, `externalParameters`, `resolvedDependencies` = the lock, `builder.id`) at minimum mode; rich mode (`--provenance=max`) opt-in because it leaks build arguments.\n\n**Done when:** every built holo carries a provenance statement with no flag; `--no-provenance` exists and is documented as unsafe.\n**Precedent:** BuildKit provenance `mode=min` default, `mode=max` opt-in; PyPI's default-on trusted-publishing attestations (17% of uploads attested by 2025-12) versus npm's opt-in stall.\n**Depends on:** Full input lock in `prismpm.lock`, Attestation bundle inside the `.holo`."

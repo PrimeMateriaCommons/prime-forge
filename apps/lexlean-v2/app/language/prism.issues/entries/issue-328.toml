@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-328"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue328"
+
+[[form]]
+id = "issue-328"
+channel = "text"
+surface = "Docs as a Prism application: pages as rendered, attested modules"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-longterm", "label:area/spec", "label:area/docs", "label:stability/experimental"]
+
+[metadata]
+number = 328
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/328"
+created_at = "2026-10-23T13:36:23Z"
+updated_at = "2026-10-23T13:36:23Z"
+labels = ["kind/feature", "priority/important-longterm", "area/spec", "area/docs", "stability/experimental"]
+body = "Make the documentation site itself a Prism application, so a page is the canonical rendering of a verified module bound to its attestation, and a reader can verify a page the way they verify a holo.\n\n**Shape.** The docs become a text application built by `prism build`. Reference pages derive from the spec package once that package is generated from the model (#312). Guide pages are authored through the examples-and-intent front door (#325): the Markdown drafted by people is the intent, the agent produces the module, the proof checker verifies it, and the site renders the module. Each page carries its attestation; the site serves `llms.txt` and per-page Markdown from the same build.\n\n**What is and is not verified.** Consistency with the spec, execution of every example, evidence for every claim, and the provenance of the rendering are verified. Prose meaning is not. The docs say so on the page that explains verification.\n\n**Done when:** the live docs site is a holo deployed with `prism deploy`; every page shows a verifiable attestation; a change to the spec or the CLI regenerates and redeploys the site with no manual step; the Get started and Guides prose still reads as hand-written.\n\n**Precedent:** the LexLean MCP server's rule that a document reaches its reader only as the canonical rendering of a verified module bound to its signed attestation; Docker's hand-written guides over a generated reference.\n\n**Depends on:** #312, #325, #300, the claims and lint issue, `prism deploy`.\n\nPart of the Prism SDK v1.0 roadmap, M7: https://github.com/orgs/UOR-Foundation/projects/12\n"

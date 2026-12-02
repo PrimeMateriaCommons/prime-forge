@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-274"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue274"
+
+[[form]]
+id = "issue-274"
+channel = "text"
+surface = "Decide dual digests: BLAKE3 plus sha256"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/holo-format", "label:module/images"]
+
+[metadata]
+number = 274
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/274"
+created_at = "2026-10-23T12:38:11Z"
+updated_at = "2026-11-01T19:15:48Z"
+closed_at = "2026-10-23T20:12:35Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/holo-format", "module/images"]
+body = "In-toto subjects, OCI descriptors, Sigstore bundles and IPFS key on sha256. Decide whether every attestation subject and OCI descriptor carries a sha256 digest alongside the BLAKE3 fingerprint, and test discovery with cosign, ORAS and Kyverno. This is an inferred risk, not a documented incompatibility; it must be tested before VER-02 lands.\n\n**Done when:** a written decision with a test log; `@prism/spec` encodes the outcome.\n**Precedent:** OCI descriptor spec; in-toto statement spec.\n**Depends on:** none. Blocks Attestation bundle inside the `.holo`."

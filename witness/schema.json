@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Reject Witness Schema (Phase C)",
+  "description": "Witness with prime_signature field per ADR-0019. Invariant: !(delta == [] && extraction_method != \"none\")",
+  "type": "object",
+  "required": ["reject_witness"],
+  "properties": {
+    "reject_witness": {
+      "type": "object",
+      "required": ["module", "cone_hash", "prime_signature", "verdict", "host", "wrapper_version", "input_hash"],
+      "properties": {
+        "module": { "type": "string" },
+        "cone_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "prime_signature": {
+          "type": "object",
+          "required": ["extraction_method", "delta", "reject_no_extractable_signature"],
+          "properties": {
+            "extraction_method": {
+              "type": "string",
+              "enum": ["cone-structure-sieve", "none"]
+            },
+            "delta": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "reject_no_extractable_signature": { "type": "boolean" }
+          }
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["rejected", "gate3_partial", "certified"]
+        },
+        "host": { "type": "string" },
+        "wrapper_version": { "type": "string" },
+        "input_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

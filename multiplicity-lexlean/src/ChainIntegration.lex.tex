@@ -1,0 +1,181 @@
+\begin{lexlean}{ChainIntegration}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: ChainIntegrationState,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: chainVerdict, type: Nat},
+    {name: toolingTrack, type: Nat},
+    {name: chainTrack, type: Nat},
+    {name: templatePreconditionsAdvance, type: Nat},
+    {name: fourPartyPreserved, type: Nat}
+  ]
+}
+
+structure{
+  name: EvidenceItem,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: evidenceId, type: Nat},
+    {name: evidenceType, type: Nat},
+    {name: lockfileHash, type: Nat},
+    {name: artifactHash, type: Nat},
+    {name: scanStatus, type: Nat},
+    {name: bodyDigest, type: Nat},
+    {name: verdict, type: Nat}
+  ]
+}
+
+structure{
+  name: PirTmArtifact,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: lockfilePin, type: Nat},
+    {name: coneRootHash, type: Nat},
+    {name: toolchainPin, type: Nat},
+    {name: lockfileReferencedAsEvidence, type: Nat},
+    {name: lockfileUsedAsVerdict, type: Nat}
+  ]
+}
+
+definition{
+  name: chainVerdictUnchanged,
+  parameters: [s : ChainIntegrationState],
+  result: Nat,
+  body: (if ((project s chainVerdict) =? 0) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: templatePreconditionNotAdvanced,
+  parameters: [s : ChainIntegrationState],
+  result: Nat,
+  body: (if ((project s templatePreconditionsAdvance) =? 0) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evidenceVerdictIsNotEvaluated,
+  parameters: [e : EvidenceItem],
+  result: Nat,
+  body: (if ((project e verdict) =? 0) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: fourPartyPreserved,
+  parameters: [s : ChainIntegrationState],
+  result: Nat,
+  body: (if ((project s fourPartyPreserved) =? 1) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: lockfileReferencedAsEvidence,
+  parameters: [a : PirTmArtifact],
+  result: Nat,
+  body: (if ((project a lockfileReferencedAsEvidence) =? 1) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: pirtm_integration_does_not_advance_chain_verdict,
+  parameters: [s : ChainIntegrationState],
+  statement: (((project s chainVerdict) = 0) -> ((chainVerdictUnchanged s) = 1)),
+  proof: linear_arithmetic{definitions: [chainVerdictUnchanged]},
+  axioms: [propext]
+}
+
+theorem{
+  name: chain_verdict_zero_implies_unchanged,
+  parameters: [s : ChainIntegrationState],
+  statement: (((project s chainVerdict) = 0) -> ((chainVerdictUnchanged s) = 1)),
+  proof: linear_arithmetic{definitions: [chainVerdictUnchanged]},
+  axioms: [propext]
+}
+theorem{
+  name: template_precondition_not_advanced,
+  parameters: [s : ChainIntegrationState],
+  statement: ((((project s templatePreconditionsAdvance) =? 0) = true) -> ((templatePreconditionNotAdvanced s) = 1)),
+  proof: linear_arithmetic{definitions: [templatePreconditionNotAdvanced]},
+  axioms: [propext]
+}
+
+theorem{
+  name: template_precondition_zero_implies_not_advanced,
+  parameters: [s : ChainIntegrationState],
+  statement: (((project s templatePreconditionsAdvance) = 0) -> ((templatePreconditionNotAdvanced s) = 1)),
+  proof: linear_arithmetic{definitions: [templatePreconditionNotAdvanced]},
+  axioms: [propext]
+}
+theorem{
+  name: evidence_verdict_is_not_evaluated,
+  parameters: [e : EvidenceItem],
+  statement: (((project e verdict) = 0) -> ((evidenceVerdictIsNotEvaluated e) = 1)),
+  proof: linear_arithmetic{definitions: [evidenceVerdictIsNotEvaluated]},
+  axioms: [propext]
+}
+
+theorem{
+  name: four_party_preserved_in_integration,
+  parameters: [s : ChainIntegrationState],
+  statement: (((project s fourPartyPreserved) = 1) -> ((fourPartyPreserved s) = 1)),
+  proof: linear_arithmetic{definitions: [fourPartyPreserved]},
+  axioms: [propext]
+}
+
+theorem{
+  name: lockfile_used_as_verdict_field_access,
+  parameters: [a : PirTmArtifact],
+  statement: (((project a lockfileUsedAsVerdict) = 1) -> ((project a lockfileUsedAsVerdict) = 1)),
+  proof: linear_arithmetic{definitions: [lockfileReferencedAsEvidence]},
+  axioms: []
+}
+theorem{
+  name: lockfile_referenced_as_evidence_implies_evidence,
+  parameters: [a : PirTmArtifact],
+  statement: (((lockfileReferencedAsEvidence a) = 1) -> ((project a lockfileReferencedAsEvidence) = 1)),
+  proof: linear_arithmetic{definitions: [lockfileReferencedAsEvidence]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: evidence_verdict_field_access,
+  parameters: [e : EvidenceItem],
+  statement: (((project e verdict) = 0) -> ((project e verdict) = 0)),
+  proof: linear_arithmetic{definitions: [evidenceVerdictIsNotEvaluated]},
+  axioms: []
+}
+theorem{
+  name: chain_verdict_unchanged_under_pirtm,
+  parameters: [s : ChainIntegrationState],
+  statement: (((project s chainVerdict) = 0) -> ((chainVerdictUnchanged s) = 1)),
+  proof: linear_arithmetic{definitions: [chainVerdictUnchanged]},
+  axioms: [propext]
+}
+
+theorem{
+  name: pirtm_lock_pin_referenced_as_evidence,
+  parameters: [a : PirTmArtifact],
+  statement: (((project a lockfileReferencedAsEvidence) = 1) -> ((lockfileReferencedAsEvidence a) = 1)),
+  proof: linear_arithmetic{definitions: [lockfileReferencedAsEvidence]},
+  axioms: [propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

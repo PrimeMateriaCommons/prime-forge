@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-476"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue476"
+
+[[form]]
+id = "issue-476"
+channel = "text"
+surface = "ci: isolate the remaining release image reproducibility failure"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 476
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/476"
+created_at = "2026-11-02T20:50:44Z"
+updated_at = "2026-11-03T03:44:50Z"
+closed_at = "2026-11-03T03:44:50Z"
+body = "Follow-up to #464/#467. The original arm64 adapter-compose and SDK comparisons failed after approximately149/153minutes, but no failed OCI layout was retained. The current release workflow requires the full source/image pipeline before these comparisons; another complete rehearsal would waste time before the known mismatch is understood.\n\nProvide a focused read-only arm64 adapter-compose diagnostic workflow (the target includes the SDK runtime layers): two independent no-cache builds at the exact PR head, original timestamp/export flags, strict manifest/index comparison, and bounded failure diagnostics from #467. It must publish no images/releases, grant no release acceptance, and avoid launching the full release matrix. Launch once for this change; subsequent execution should be on demand. Preserve source identity and use the existing pinned builder. Success only establishes this selected target/platform; remaining release checks stay required."

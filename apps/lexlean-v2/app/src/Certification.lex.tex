@@ -1,0 +1,1077 @@
+\begin{lexlean}{Certification}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{TargetSyntax}
+\importmodule{TargetSemantics}
+\importmodule{Gnaf}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: Schema,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: collapse, fields: []},
+    {name: specializeSmall, fields: []},
+    {name: specializeLarge, fields: []}
+  ]
+}
+
+inductive{
+  name: Premise,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: excluded, fields: [Nat]},
+    {name: paysAtLeast, fields: [(List Nat)]},
+    {name: measured, fields: []},
+    {name: reduced, fields: [Schema]}
+  ]
+}
+
+structure{
+  name: Bridge,
+  type_parameters: [],
+  parameters: [],
+  fields: [{name: slope, type: Nat}, {name: offset, type: Nat}]
+}
+
+inductive{
+  name: Route,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: lowerBound, fields: [Nat, (List Nat)]},
+    {name: frontierCover, fields: [(List Nat)]},
+    {name: reduction, fields: []},
+    {name: representation, fields: [Nat, (Option Bridge)]},
+    {name: normality, fields: [Nat]}
+  ]
+}
+
+structure{
+  name: Certificate,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: verifier, type: String},
+    {name: universe, type: String},
+    {name: objective, type: Gnaf::Objective},
+    {name: claim, type: Gnaf::ClaimClass},
+    {name: scope, type: Gnaf::Scope},
+    {name: route, type: Route},
+    {name: premises, type: (List Premise)}
+  ]
+}
+
+inductive{
+  name: Fact,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: inadmissible, fields: []},
+    {name: admitted, fields: [Nat, Nat]},
+    {name: atLeast, fields: [Nat, Nat]},
+    {name: reduces, fields: [Nat]},
+    {name: unresolved, fields: []},
+    {name: unproven, fields: []}
+  ]
+}
+
+inductive{
+  name: Refusal,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: verifierMismatch, fields: []},
+    {name: requestRejected, fields: [Gnaf::Rejection]},
+    {name: universeMismatch, fields: []},
+    {name: objectiveMismatch, fields: []},
+    {name: claimMismatch, fields: []},
+    {name: scopeMismatch, fields: []},
+    {name: routeIncompatible, fields: []},
+    {name: missingPremise, fields: [Nat]},
+    {name: extraPremise, fields: [Nat]}
+  ]
+}
+
+inductive{
+  name: Obligation,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: unresolvedMember, fields: [Nat]},
+    {name: memberUnproven, fields: [Nat]},
+    {name: memberBelowBound, fields: [Nat]},
+    {name: attainerOmitted, fields: [Nat]},
+    {name: attainerUnmeasured, fields: [Nat]},
+    {name: attainerInadmissible, fields: [Nat]},
+    {name: attainerAboveBound, fields: [Nat]},
+    {name: attainersMalformed, fields: []},
+    {name: boundUnattained, fields: []},
+    {name: frontierMemberUnmeasured, fields: [Nat]},
+    {name: frontierMemberDominated, fields: [Nat]},
+    {name: frontierMemberOmitted, fields: [Nat]},
+    {name: reductionIncomplete, fields: [Nat]},
+    {name: noAdmittedMember, fields: []},
+    {name: bridgeMissing, fields: []},
+    {name: bridgeViolated, fields: [Nat]},
+    {name: bridgeUnproved, fields: [Nat]},
+    {name: normalOutOfRange, fields: []},
+    {name: normalNotMinimal, fields: [Nat]},
+    {name: normalUnmeasured, fields: []},
+    {name: optimalityUnproved, fields: []},
+    {name: systemNotNormal, fields: []}
+  ]
+}
+
+inductive{
+  name: Established,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: notCertified, fields: []},
+    {name: correctOnly, fields: [Nat, Nat, Nat]},
+    {name: locallyNormalized, fields: [Nat]},
+    {name: representationMinimal, fields: [Nat, Nat]}
+  ]
+}
+
+inductive{
+  name: Certified,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: optimum, fields: [(List Nat), Nat]},
+    {name: argmin, fields: [(List Nat), Nat]},
+    {name: frontier, fields: [(List Nat)]}
+  ]
+}
+
+inductive{
+  name: Verdict,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: refused, fields: [Refusal]},
+    {name: certified, fields: [Certified]},
+    {name: incomplete, fields: [Obligation, Established]}
+  ]
+}
+
+definition{
+  name: positionOf,
+  parameters: [selectors : (List Gnaf::Selector), selector : Gnaf::Selector, next : Nat],
+  result: (Option Nat),
+  body: (match selectors
+    | List.nil => (ctor Option.none [Nat])
+    | List.cons head rest => (if (Gnaf::selectorEq selector head) then (ctor Option.some [Nat] next) else (positionOf rest selector (next + 1)))),
+  recursive_argument: selectors
+}
+
+definition{
+  name: selectorAt,
+  parameters: [items : (List Gnaf::Selector), index : Nat],
+  result: (Option Gnaf::Selector),
+  body: (match items
+    | List.nil => (ctor Option.none [Gnaf::Selector])
+    | List.cons head rest => (match index
+      | Nat.zero => (ctor Option.some [Gnaf::Selector] head)
+      | Nat.succ remaining => (selectorAt rest remaining))),
+  recursive_argument: items
+}
+
+definition{
+  name: valueAt,
+  parameters: [items : (List TargetSyntax::Value), index : Nat],
+  result: (Option TargetSyntax::Value),
+  body: (match items
+    | List.nil => (ctor Option.none [TargetSyntax::Value])
+    | List.cons head rest => (match index
+      | Nat.zero => (ctor Option.some [TargetSyntax::Value] head)
+      | Nat.succ remaining => (valueAt rest remaining))),
+  recursive_argument: items
+}
+
+definition{
+  name: factAt,
+  parameters: [items : (List Fact), index : Nat],
+  result: (Option Fact),
+  body: (match items
+    | List.nil => (ctor Option.none [Fact])
+    | List.cons head rest => (match index
+      | Nat.zero => (ctor Option.some [Fact] head)
+      | Nat.succ remaining => (factAt rest remaining))),
+  recursive_argument: items
+}
+
+definition{
+  name: natAt,
+  parameters: [items : (List Nat), index : Nat],
+  result: (Option Nat),
+  body: (match items
+    | List.nil => (ctor Option.none [Nat])
+    | List.cons head rest => (match index
+      | Nat.zero => (ctor Option.some [Nat] head)
+      | Nat.succ remaining => (natAt rest remaining))),
+  recursive_argument: items
+}
+
+definition{
+  name: pickFrom,
+  parameters: [values : (List TargetSyntax::Value), index : Nat, positions : (List Nat)],
+  result: (List TargetSyntax::Value),
+  body: (match values
+    | List.nil => (nil TargetSyntax::Value)
+    | List.cons head rest => (match positions
+      | List.nil => (nil TargetSyntax::Value)
+      | List.cons wanted later => (if (wanted =? index) then (cons head (pickFrom rest (index + 1) later)) else (pickFrom rest (index + 1) positions)))),
+  recursive_argument: values
+}
+
+definition{
+  name: ascending,
+  parameters: [positions : (List Nat), lower : Nat],
+  result: Bool,
+  body: (match positions
+    | List.nil => true
+    | List.cons head rest => ((lower <=? head) && (ascending rest (head + 1)))),
+  recursive_argument: positions
+}
+
+definition{
+  name: allBelow,
+  parameters: [positions : (List Nat), bound : Nat],
+  result: Bool,
+  body: (match positions
+    | List.nil => true
+    | List.cons head rest => ((head <? bound) && (allBelow rest bound))),
+  recursive_argument: positions
+}
+
+definition{
+  name: isList,
+  parameters: [value : TargetSyntax::Value, limit : Nat],
+  result: Bool,
+  body: (match value
+    | TargetSyntax::Value.unit => false
+    | TargetSyntax::Value.bool ignored1 => false
+    | TargetSyntax::Value.nat ignored2 => false
+    | TargetSyntax::Value.int ignored3 => false
+    | TargetSyntax::Value.u8 ignored4 => false
+    | TargetSyntax::Value.u16 ignored5 => false
+    | TargetSyntax::Value.u32 ignored6 => false
+    | TargetSyntax::Value.u64 ignored7 => false
+    | TargetSyntax::Value.i8 ignored8 => false
+    | TargetSyntax::Value.i16 ignored9 => false
+    | TargetSyntax::Value.i32 ignored10 => false
+    | TargetSyntax::Value.i64 ignored11 => false
+    | TargetSyntax::Value.string ignored12 => false
+    | TargetSyntax::Value.bytes ignored13 => false
+    | TargetSyntax::Value.ordering ignored14 => false
+    | TargetSyntax::Value.none => false
+    | TargetSyntax::Value.some ignored15 => false
+    | TargetSyntax::Value.ok ignored16 => false
+    | TargetSyntax::Value.error ignored17 => false
+    | TargetSyntax::Value.list items => true
+    | TargetSyntax::Value.pair ignored18 ignored19 => false
+    | TargetSyntax::Value.adt ignored20 ignored21 => false
+    | TargetSyntax::Value.closure ignored22 ignored23 => false)
+}
+
+definition{
+  name: isShorter,
+  parameters: [value : TargetSyntax::Value, limit : Nat],
+  result: Bool,
+  body: (match value
+    | TargetSyntax::Value.unit => false
+    | TargetSyntax::Value.bool ignored24 => false
+    | TargetSyntax::Value.nat ignored25 => false
+    | TargetSyntax::Value.int ignored26 => false
+    | TargetSyntax::Value.u8 ignored27 => false
+    | TargetSyntax::Value.u16 ignored28 => false
+    | TargetSyntax::Value.u32 ignored29 => false
+    | TargetSyntax::Value.u64 ignored30 => false
+    | TargetSyntax::Value.i8 ignored31 => false
+    | TargetSyntax::Value.i16 ignored32 => false
+    | TargetSyntax::Value.i32 ignored33 => false
+    | TargetSyntax::Value.i64 ignored34 => false
+    | TargetSyntax::Value.string ignored35 => false
+    | TargetSyntax::Value.bytes ignored36 => false
+    | TargetSyntax::Value.ordering ignored37 => false
+    | TargetSyntax::Value.none => false
+    | TargetSyntax::Value.some ignored38 => false
+    | TargetSyntax::Value.ok ignored39 => false
+    | TargetSyntax::Value.error ignored40 => false
+    | TargetSyntax::Value.list items => ((prim length items : Nat) <? limit)
+    | TargetSyntax::Value.pair ignored41 ignored42 => false
+    | TargetSyntax::Value.adt ignored43 ignored44 => false
+    | TargetSyntax::Value.closure ignored45 ignored46 => false)
+}
+
+definition{
+  name: isLong,
+  parameters: [value : TargetSyntax::Value, limit : Nat],
+  result: Bool,
+  body: (match value
+    | TargetSyntax::Value.unit => false
+    | TargetSyntax::Value.bool ignored47 => false
+    | TargetSyntax::Value.nat ignored48 => false
+    | TargetSyntax::Value.int ignored49 => false
+    | TargetSyntax::Value.u8 ignored50 => false
+    | TargetSyntax::Value.u16 ignored51 => false
+    | TargetSyntax::Value.u32 ignored52 => false
+    | TargetSyntax::Value.u64 ignored53 => false
+    | TargetSyntax::Value.i8 ignored54 => false
+    | TargetSyntax::Value.i16 ignored55 => false
+    | TargetSyntax::Value.i32 ignored56 => false
+    | TargetSyntax::Value.i64 ignored57 => false
+    | TargetSyntax::Value.string ignored58 => false
+    | TargetSyntax::Value.bytes ignored59 => false
+    | TargetSyntax::Value.ordering ignored60 => false
+    | TargetSyntax::Value.none => false
+    | TargetSyntax::Value.some ignored61 => false
+    | TargetSyntax::Value.ok ignored62 => false
+    | TargetSyntax::Value.error ignored63 => false
+    | TargetSyntax::Value.list items => (limit <=? (prim length items : Nat))
+    | TargetSyntax::Value.pair ignored64 ignored65 => false
+    | TargetSyntax::Value.adt ignored66 ignored67 => false
+    | TargetSyntax::Value.closure ignored68 ignored69 => false)
+}
+
+definition{
+  name: allLists,
+  parameters: [values : (List TargetSyntax::Value), limit : Nat],
+  result: Bool,
+  body: (match values
+    | List.nil => true
+    | List.cons head rest => ((isList head limit) && (allLists rest limit))),
+  recursive_argument: values
+}
+
+definition{
+  name: allShorter,
+  parameters: [values : (List TargetSyntax::Value), limit : Nat],
+  result: Bool,
+  body: (match values
+    | List.nil => true
+    | List.cons head rest => ((isShorter head limit) && (allShorter rest limit))),
+  recursive_argument: values
+}
+
+definition{
+  name: allLong,
+  parameters: [values : (List TargetSyntax::Value), limit : Nat],
+  result: Bool,
+  body: (match values
+    | List.nil => true
+    | List.cons head rest => ((isLong head limit) && (allLong rest limit))),
+  recursive_argument: values
+}
+
+definition{
+  name: exprIsolated,
+  parameters: [expression : TargetSyntax::Expr],
+  result: Bool,
+  body: (match expression
+    | TargetSyntax::Expr.value ignored70 ignored71 => true
+    | TargetSyntax::Expr.var ignored72 => true
+    | TargetSyntax::Expr.let ignored73 ignored74 bound body => (true && ((exprIsolated bound) && (exprIsolated body)))
+    | TargetSyntax::Expr.cond condition thenBranch elseBranch => (true && ((exprIsolated condition) && ((exprIsolated thenBranch) && (exprIsolated elseBranch))))
+    | TargetSyntax::Expr.match ignored75 scrutinee arms => (true && ((exprIsolated scrutinee) && (armsIsolated arms)))
+    | TargetSyntax::Expr.build ignored76 ignored77 operands => (true && (exprsIsolated operands))
+    | TargetSyntax::Expr.call function operands => ((not (function =? 0)) && (exprsIsolated operands))
+    | TargetSyntax::Expr.closure function operands => (true && (exprsIsolated operands))
+    | TargetSyntax::Expr.apply target operands => (false && ((exprIsolated target) && (exprsIsolated operands)))
+    | TargetSyntax::Expr.prim ignored78 operands => (true && (exprsIsolated operands))
+    | TargetSyntax::Expr.first inner => (true && (exprIsolated inner))
+    | TargetSyntax::Expr.second inner => (true && (exprIsolated inner))
+    | TargetSyntax::Expr.field inner ignored79 => (true && (exprIsolated inner))),
+  mutual: ExpressionIsolation,
+  recursive_argument: expression
+}
+
+definition{
+  name: exprsIsolated,
+  parameters: [expressions : (List TargetSyntax::Expr)],
+  result: Bool,
+  body: (match expressions
+    | List.nil => true
+    | List.cons head rest => ((exprIsolated head) && (exprsIsolated rest))),
+  mutual: ExpressionIsolation,
+  recursive_argument: expressions
+}
+
+definition{
+  name: armsIsolated,
+  parameters: [arms : (List TargetSyntax::Arm)],
+  result: Bool,
+  body: (match arms
+    | List.nil => true
+    | List.cons head rest => ((armIsolated head) && (armsIsolated rest))),
+  mutual: ExpressionIsolation,
+  recursive_argument: arms
+}
+
+definition{
+  name: armIsolated,
+  parameters: [arm : TargetSyntax::Arm],
+  result: Bool,
+  body: (match arm
+    | TargetSyntax::Arm.arm ignored80 ignored81 body => (true && (exprIsolated body))),
+  mutual: ExpressionIsolation,
+  recursive_argument: arm
+}
+
+definition{
+  name: plansIsolated,
+  parameters: [plans : (List Gnaf::Plan)],
+  result: Bool,
+  body: (match plans
+    | List.nil => true
+    | List.cons plan rest => ((exprIsolated (project (project plan function) body)) && (plansIsolated rest))),
+  recursive_argument: plans
+}
+
+definition{
+  name: rewrite,
+  parameters: [schema : Schema, selector : Gnaf::Selector],
+  result: (Option Gnaf::Selector),
+  body: (match schema
+    | Schema.collapse => (match selector
+      | Gnaf::Selector.fixed ignored82 => (ctor Option.none [Gnaf::Selector])
+      | Gnaf::Selector.dispatch ignored83 small large => (if (small =? large) then (ctor Option.some [Gnaf::Selector] (ctor Gnaf::Selector.fixed small)) else (ctor Option.none [Gnaf::Selector])))
+    | Schema.specializeSmall => (match selector
+      | Gnaf::Selector.fixed ignored84 => (ctor Option.none [Gnaf::Selector])
+      | Gnaf::Selector.dispatch ignored85 small large => (ctor Option.some [Gnaf::Selector] (ctor Gnaf::Selector.fixed small)))
+    | Schema.specializeLarge => (match selector
+      | Gnaf::Selector.fixed ignored86 => (ctor Option.none [Gnaf::Selector])
+      | Gnaf::Selector.dispatch ignored87 small large => (ctor Option.some [Gnaf::Selector] (ctor Gnaf::Selector.fixed large))))
+}
+
+definition{
+  name: eligible,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    selector : Gnaf::Selector,
+    schema : Schema
+  ],
+  result: Bool,
+  body: ((plansIsolated (project grammar plans)) && (match selector
+    | Gnaf::Selector.fixed ignored88 => false
+    | Gnaf::Selector.dispatch threshold small large => (match schema
+      | Schema.collapse => ((small =? large) && (allLists (project request domain) 0))
+      | Schema.specializeSmall => (allShorter (project request domain) threshold)
+      | Schema.specializeLarge => (allLong (project request domain) threshold))))
+}
+
+definition{
+  name: staticSize,
+  parameters: [grammar : Gnaf::Grammar, selector : Gnaf::Selector],
+  result: Nat,
+  body: (let system : TargetSyntax::Program := (Gnaf::realize grammar selector); (Gnaf::reachableSize (project system functions) (Gnaf::reachable (project system functions))))
+}
+
+definition{
+  name: staticCharge,
+  parameters: [request : Gnaf::Request, grammar : Gnaf::Grammar, selector : Gnaf::Selector],
+  result: Nat,
+  body: (let system : TargetSyntax::Program := (Gnaf::realize grammar selector); (prim multiply (prim length (project request domain) : Nat) (Gnaf::reachableCharge (project (project request machine) actions) (project grammar plans) (Gnaf::reachable (project system functions))) : Nat))
+}
+
+definition{
+  name: improves,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    selector : Gnaf::Selector,
+    schema : Schema
+  ],
+  result: Bool,
+  body: (match (rewrite schema selector)
+    | Option.none => false
+    | Option.some target => ((eligible request grammar selector schema) && (((staticSize grammar target) <=? (staticSize grammar selector)) && ((staticCharge request grammar target) <=? (staticCharge request grammar selector)))))
+}
+
+definition{
+  name: isNormal,
+  parameters: [request : Gnaf::Request, grammar : Gnaf::Grammar, selector : Gnaf::Selector],
+  result: Bool,
+  body: ((not (improves request grammar selector (ctor Schema.collapse))) && ((not (improves request grammar selector (ctor Schema.specializeSmall))) && (not (improves request grammar selector (ctor Schema.specializeLarge)))))
+}
+
+definition{
+  name: premiseFact,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    selectors : (List Gnaf::Selector),
+    selector : Gnaf::Selector,
+    premise : Premise
+  ],
+  result: Fact,
+  body: (let system : TargetSyntax::Program := (Gnaf::realize grammar selector); (match premise
+    | Premise.excluded position => (match (valueAt (project request domain) position)
+      | Option.none => (ctor Fact.unproven)
+      | Option.some argument => (match (Gnaf::statusOn system (project request reference) (project (project request machine) fuel) (cons argument (nil TargetSyntax::Value)))
+        | Gnaf::Status.admitted ignored89 ignored90 => (ctor Fact.unproven)
+        | Gnaf::Status.inadmissible => (ctor Fact.inadmissible)
+        | Gnaf::Status.unresolved => (ctor Fact.unproven)))
+    | Premise.paysAtLeast positions => (let picked : (List TargetSyntax::Value) := (pickFrom (project request domain) 0 positions); (if (((prim length picked : Nat) =? (prim length positions : Nat)) && (ascending positions 0)) then (match (Gnaf::statusOn system (project request reference) (project (project request machine) fuel) picked)
+      | Gnaf::Status.admitted steps ignored91 => (ctor Fact.atLeast (steps + (staticCharge request grammar selector)) (staticSize grammar selector))
+      | Gnaf::Status.inadmissible => (ctor Fact.unproven)
+      | Gnaf::Status.unresolved => (ctor Fact.unproven)) else (ctor Fact.unproven)))
+    | Premise.measured => (match (Gnaf::status request grammar selector)
+      | Gnaf::Status.admitted cost size => (ctor Fact.admitted cost size)
+      | Gnaf::Status.inadmissible => (ctor Fact.inadmissible)
+      | Gnaf::Status.unresolved => (ctor Fact.unresolved))
+    | Premise.reduced schema => (match (rewrite schema selector)
+      | Option.none => (ctor Fact.unproven)
+      | Option.some target => (match (positionOf selectors target 0)
+        | Option.none => (ctor Fact.unproven)
+        | Option.some targetPosition => (if (improves request grammar selector schema) then (ctor Fact.reduces targetPosition) else (ctor Fact.unproven)))))),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: factsOf,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    all : (List Gnaf::Selector),
+    selectors : (List Gnaf::Selector),
+    premises : (List Premise)
+  ],
+  result: (List Fact),
+  body: (match selectors
+    | List.nil => (nil Fact)
+    | List.cons selector rest => (match premises
+      | List.nil => (cons (ctor Fact.unproven) (factsOf request grammar all rest premises))
+      | List.cons premise later => (cons (premiseFact request grammar all selector premise) (factsOf request grammar all rest later)))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  recursive_argument: selectors
+}
+
+definition{
+  name: sizesOf,
+  parameters: [grammar : Gnaf::Grammar, selectors : (List Gnaf::Selector)],
+  result: (List Nat),
+  body: (match selectors
+    | List.nil => (nil Nat)
+    | List.cons selector rest => (cons (staticSize grammar selector) (sizesOf grammar rest))),
+  recursive_argument: selectors
+}
+
+definition{
+  name: factRows,
+  parameters: [facts : (List Fact), position : Nat],
+  result: (List (Nat * (List Nat))),
+  body: (match facts
+    | List.nil => (nil (Nat * (List Nat)))
+    | List.cons head rest => (match head
+      | Fact.inadmissible => (factRows rest (position + 1))
+      | Fact.admitted cost size => (cons (position, (cons cost (cons size (nil Nat)))) (factRows rest (position + 1)))
+      | Fact.atLeast ignored92 ignored93 => (factRows rest (position + 1))
+      | Fact.reduces ignored94 => (factRows rest (position + 1))
+      | Fact.unresolved => (factRows rest (position + 1))
+      | Fact.unproven => (factRows rest (position + 1)))),
+  recursive_argument: facts
+}
+
+definition{
+  name: rowsOfMembers,
+  parameters: [rows : (List (Nat * (List Nat))), members : (List Nat)],
+  result: (List (Nat * (List Nat))),
+  body: (match rows
+    | List.nil => (nil (Nat * (List Nat)))
+    | List.cons row rest => (if (Gnaf::natIn (first row) members) then (cons row (rowsOfMembers rest members)) else (rowsOfMembers rest members))),
+  recursive_argument: rows
+}
+
+definition{
+  name: argumentStatus,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    fuel : Nat,
+    selector : Gnaf::Selector,
+    argument : TargetSyntax::Value
+  ],
+  result: Gnaf::Status,
+  body: (Gnaf::statusOn (Gnaf::realize grammar selector) (project request reference) fuel (cons argument (nil TargetSyntax::Value))),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: keepsObservation,
+  parameters: [before : Gnaf::Status, after : Gnaf::Status],
+  result: Bool,
+  body: (match before
+    | Gnaf::Status.admitted ignored95 ignored97 => (match after
+      | Gnaf::Status.admitted ignored96 ignored98 => true
+      | Gnaf::Status.inadmissible => false
+      | Gnaf::Status.unresolved => false)
+    | Gnaf::Status.inadmissible => true
+    | Gnaf::Status.unresolved => true)
+}
+
+definition{
+  name: cheaperObservation,
+  parameters: [before : Gnaf::Status, after : Gnaf::Status],
+  result: Bool,
+  body: (match before
+    | Gnaf::Status.admitted cost ignored99 => (match after
+      | Gnaf::Status.admitted cheaper ignored100 => (cheaper <? cost)
+      | Gnaf::Status.inadmissible => false
+      | Gnaf::Status.unresolved => false)
+    | Gnaf::Status.inadmissible => true
+    | Gnaf::Status.unresolved => true)
+}
+
+definition{
+  name: sameObservationsAt,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    fuel : Nat,
+    selector : Gnaf::Selector,
+    target : Gnaf::Selector,
+    arguments : (List TargetSyntax::Value)
+  ],
+  result: Bool,
+  body: (match arguments
+    | List.nil => true
+    | List.cons argument rest => ((keepsObservation (argumentStatus request grammar fuel selector argument) (argumentStatus request grammar fuel target argument)) && (sameObservationsAt request grammar fuel selector target rest))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  recursive_argument: arguments
+}
+
+definition{
+  name: strictlyCheaperAt,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    fuel : Nat,
+    selector : Gnaf::Selector,
+    target : Gnaf::Selector,
+    arguments : (List TargetSyntax::Value)
+  ],
+  result: Bool,
+  body: (match arguments
+    | List.nil => true
+    | List.cons argument rest => ((cheaperObservation (argumentStatus request grammar fuel selector argument) (argumentStatus request grammar fuel target argument)) && (strictlyCheaperAt request grammar fuel selector target rest))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  recursive_argument: arguments
+}
+
+definition{
+  name: sameObservations,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    selector : Gnaf::Selector,
+    target : Gnaf::Selector
+  ],
+  result: Bool,
+  body: (sameObservationsAt request grammar (project (project request machine) fuel) selector target (project request domain)),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: strictlyCheaper,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    selector : Gnaf::Selector,
+    target : Gnaf::Selector
+  ],
+  result: Bool,
+  body: (strictlyCheaperAt request grammar (project (project request machine) fuel) selector target (project request domain)),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: preserves,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    selector : Gnaf::Selector,
+    schema : Schema
+  ],
+  result: Bool,
+  body: (match (rewrite schema selector)
+    | Option.none => false
+    | Option.some target => ((improves request grammar selector schema) && ((sameObservations request grammar selector target) && (strictlyCheaper request grammar selector target)))),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: pairRelation,
+  parameters: [request : Gnaf::Request, first : Nat, second : Nat, cheaper : Bool],
+  result: Bool,
+  body: (match (project request carrier)
+    | Gnaf::Carrier.grammar grammar => (let selectors : (List Gnaf::Selector) := (Gnaf::expand grammar); (match (selectorAt selectors var{
+        name: first
+      })
+      | Option.none => false
+      | Option.some left => (match (selectorAt selectors var{name: second})
+        | Option.none => false
+        | Option.some right => (if cheaper then (strictlyCheaper request grammar left right) else (sameObservations request grammar left right)))))
+    | Gnaf::Carrier.internalPlans => false
+    | Gnaf::Carrier.optimizerOutput => false
+    | Gnaf::Carrier.discovered ignored101 => false
+    | Gnaf::Carrier.cached => false),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: reductionsPreserve,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    selectors : (List Gnaf::Selector),
+    premises : (List Premise)
+  ],
+  result: Bool,
+  body: (match selectors
+    | List.nil => true
+    | List.cons selector rest => (match premises
+      | List.nil => true
+      | List.cons premise later => ((match premise
+        | Premise.excluded ignored102 => true
+        | Premise.paysAtLeast ignored103 => true
+        | Premise.measured => true
+        | Premise.reduced schema => (preserves request grammar selector schema)) && (reductionsPreserve request grammar rest later)))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  recursive_argument: selectors
+}
+
+definition{
+  name: certificateReductionsPreserve,
+  parameters: [request : Gnaf::Request, certificate : Certificate],
+  result: Bool,
+  body: (match (project request carrier)
+    | Gnaf::Carrier.grammar grammar => (reductionsPreserve request grammar (Gnaf::expand grammar) (project certificate premises))
+    | Gnaf::Carrier.internalPlans => false
+    | Gnaf::Carrier.optimizerOutput => false
+    | Gnaf::Carrier.discovered ignored104 => false
+    | Gnaf::Carrier.cached => false),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: lowerPosition,
+  parameters: [strict : Bool, bound : Nat, attainer : Bool, fact : Fact, position : Nat],
+  result: (Option Obligation),
+  body: (match fact
+    | Fact.inadmissible => (if attainer then (ctor Option.some [Obligation] (ctor Obligation.attainerInadmissible position)) else (ctor Option.none [Obligation]))
+    | Fact.admitted cost ignored105 => (if attainer then (if (cost =? bound) then (ctor Option.none [Obligation]) else (if (cost <? bound) then (ctor Option.some [Obligation] (ctor Obligation.memberBelowBound position)) else (ctor Option.some [Obligation] (ctor Obligation.attainerAboveBound position)))) else (if (cost <? bound) then (ctor Option.some [Obligation] (ctor Obligation.memberBelowBound position)) else (if (strict && (cost =? bound)) then (ctor Option.some [Obligation] (ctor Obligation.attainerOmitted position)) else (ctor Option.none [Obligation]))))
+    | Fact.atLeast cost ignored106 => (if attainer then (ctor Option.some [Obligation] (ctor Obligation.attainerUnmeasured position)) else (if strict then (if (bound <? cost) then (ctor Option.none [Obligation]) else (ctor Option.some [Obligation] (ctor Obligation.memberUnproven position))) else (if (bound <=? cost) then (ctor Option.none [Obligation]) else (ctor Option.some [Obligation] (ctor Obligation.memberUnproven position)))))
+    | Fact.reduces ignored107 => (if attainer then (ctor Option.some [Obligation] (ctor Obligation.attainerUnmeasured position)) else (ctor Option.none [Obligation]))
+    | Fact.unresolved => (ctor Option.some [Obligation] (ctor Obligation.unresolvedMember position))
+    | Fact.unproven => (ctor Option.some [Obligation] (ctor Obligation.memberUnproven position)))
+}
+
+definition{
+  name: scanLower,
+  parameters: [
+    strict : Bool,
+    bound : Nat,
+    attainers : (List Nat),
+    facts : (List Fact),
+    position : Nat
+  ],
+  result: (Option Obligation),
+  body: (match facts
+    | List.nil => (ctor Option.none [Obligation])
+    | List.cons head rest => (match (lowerPosition strict bound (Gnaf::natIn position attainers) head position)
+      | Option.none => (scanLower strict bound attainers rest (position + 1))
+      | Option.some obligation => (ctor Option.some [Obligation] obligation))),
+  recursive_argument: facts
+}
+
+definition{
+  name: establishedFrom,
+  parameters: [facts : (List Fact), attainers : (List Nat)],
+  result: Established,
+  body: (match attainers
+    | List.nil => (ctor Established.notCertified)
+    | List.cons head ignored108 => (match (factAt facts head)
+      | Option.none => (ctor Established.notCertified)
+      | Option.some found => (match found
+        | Fact.inadmissible => (ctor Established.notCertified)
+        | Fact.admitted cost size => (ctor Established.correctOnly head cost size)
+        | Fact.atLeast ignored109 ignored110 => (ctor Established.notCertified)
+        | Fact.reduces ignored111 => (ctor Established.notCertified)
+        | Fact.unresolved => (ctor Established.notCertified)
+        | Fact.unproven => (ctor Established.notCertified))))
+}
+
+definition{
+  name: lowerVerdict,
+  parameters: [strict : Bool, bound : Nat, attainers : (List Nat), facts : (List Fact)],
+  result: Verdict,
+  body: (if (not ((ascending attainers 0) && (allBelow attainers (prim length facts : Nat)))) then (ctor Verdict.incomplete (ctor Obligation.attainersMalformed) (ctor Established.notCertified)) else (match (scanLower strict bound attainers facts 0)
+    | Option.none => (match attainers
+      | List.nil => (ctor Verdict.incomplete (ctor Obligation.boundUnattained) (ctor Established.notCertified))
+      | List.cons ignored112 ignored113 => (if strict then (ctor Verdict.certified (ctor Certified.argmin attainers bound)) else (ctor Verdict.certified (ctor Certified.optimum attainers bound))))
+    | Option.some obligation => (ctor Verdict.incomplete obligation (establishedFrom facts attainers))))
+}
+
+definition{
+  name: frontierPosition,
+  parameters: [member : Bool, memberRows : (List (Nat * (List Nat))), fact : Fact, position : Nat],
+  result: (Option Obligation),
+  body: (if member then (match fact
+    | Fact.inadmissible => (ctor Option.some [Obligation] (ctor Obligation.frontierMemberUnmeasured position))
+    | Fact.admitted cost size => (if (Gnaf::dominatedIn [Nat] (cons cost (cons size (nil Nat))) memberRows) then (ctor Option.some [Obligation] (ctor Obligation.frontierMemberDominated position)) else (ctor Option.none [Obligation]))
+    | Fact.atLeast ignored114 ignored115 => (ctor Option.some [Obligation] (ctor Obligation.frontierMemberUnmeasured position))
+    | Fact.reduces ignored116 => (ctor Option.some [Obligation] (ctor Obligation.frontierMemberUnmeasured position))
+    | Fact.unresolved => (ctor Option.some [Obligation] (ctor Obligation.unresolvedMember position))
+    | Fact.unproven => (ctor Option.some [Obligation] (ctor Obligation.memberUnproven position))) else (match fact
+    | Fact.inadmissible => (ctor Option.none [Obligation])
+    | Fact.admitted cost size => (if (Gnaf::dominatedIn [Nat] (cons cost (cons size (nil Nat))) memberRows) then (ctor Option.none [Obligation]) else (ctor Option.some [Obligation] (ctor Obligation.frontierMemberOmitted position)))
+    | Fact.atLeast cost size => (if (Gnaf::dominatedIn [Nat] (cons cost (cons size (nil Nat))) memberRows) then (ctor Option.none [Obligation]) else (ctor Option.some [Obligation] (ctor Obligation.memberUnproven position)))
+    | Fact.reduces ignored117 => (ctor Option.none [Obligation])
+    | Fact.unresolved => (ctor Option.some [Obligation] (ctor Obligation.unresolvedMember position))
+    | Fact.unproven => (ctor Option.some [Obligation] (ctor Obligation.memberUnproven position))))
+}
+
+definition{
+  name: scanFrontier,
+  parameters: [
+    members : (List Nat),
+    memberRows : (List (Nat * (List Nat))),
+    facts : (List Fact),
+    position : Nat
+  ],
+  result: (Option Obligation),
+  body: (match facts
+    | List.nil => (ctor Option.none [Obligation])
+    | List.cons head rest => (match (frontierPosition (Gnaf::natIn position members) memberRows head position)
+      | Option.none => (scanFrontier members memberRows rest (position + 1))
+      | Option.some obligation => (ctor Option.some [Obligation] obligation))),
+  recursive_argument: facts
+}
+
+definition{
+  name: frontierVerdict,
+  parameters: [members : (List Nat), facts : (List Fact)],
+  result: Verdict,
+  body: (let memberRows : (List (Nat * (List Nat))) := (rowsOfMembers (factRows facts 0) members); (if (not ((ascending members 0) && (allBelow members (prim length facts : Nat)))) then (ctor Verdict.incomplete (ctor Obligation.attainersMalformed) (ctor Established.notCertified)) else (match (scanFrontier members memberRows facts 0)
+    | Option.none => (match members
+      | List.nil => (ctor Verdict.incomplete (ctor Obligation.noAdmittedMember) (ctor Established.notCertified))
+      | List.cons ignored118 ignored119 => (ctor Verdict.certified (ctor Certified.frontier members)))
+    | Option.some obligation => (ctor Verdict.incomplete obligation (ctor Established.notCertified)))))
+}
+
+definition{
+  name: scanReduction,
+  parameters: [facts : (List Fact), position : Nat],
+  result: (Option Obligation),
+  body: (match facts
+    | List.nil => (ctor Option.none [Obligation])
+    | List.cons head rest => (match (match head
+        | Fact.inadmissible => (ctor Option.none [Obligation])
+        | Fact.admitted ignored120 ignored121 => (ctor Option.none [Obligation])
+        | Fact.atLeast ignored123 ignored124 => (ctor Option.some [Obligation] (ctor Obligation.reductionIncomplete position))
+        | Fact.reduces ignored122 => (ctor Option.none [Obligation])
+        | Fact.unresolved => (ctor Option.some [Obligation] (ctor Obligation.unresolvedMember position))
+        | Fact.unproven => (ctor Option.some [Obligation] (ctor Obligation.reductionIncomplete position)))
+      | Option.none => (scanReduction rest (position + 1))
+      | Option.some obligation => (ctor Option.some [Obligation] obligation))),
+  recursive_argument: facts
+}
+
+definition{
+  name: reductionVerdict,
+  parameters: [shape : Nat, facts : (List Fact)],
+  result: Verdict,
+  body: (match (scanReduction facts 0)
+    | Option.none => (let rows : (List (Nat * (List Nat))) := (factRows facts 0); (if (shape <? 3) then (match (Gnaf::argmin [Nat] (Gnaf::scalarRows rows))
+      | Option.none => (ctor Verdict.incomplete (ctor Obligation.noAdmittedMember) (ctor Established.notCertified))
+      | Option.some found => (lowerVerdict (shape =? 2) (second found) (first found) facts)) else (match rows
+      | List.nil => (ctor Verdict.incomplete (ctor Obligation.noAdmittedMember) (ctor Established.notCertified))
+      | List.cons ignored125 ignored126 => (frontierVerdict (Gnaf::frontier [Nat] rows) facts))))
+    | Option.some obligation => (ctor Verdict.incomplete obligation (ctor Established.notCertified)))
+}
+
+definition{
+  name: bridgePosition,
+  parameters: [bridge : Bridge, fact : Fact, measuredSize : Nat, position : Nat],
+  result: (Option Obligation),
+  body: (match fact
+    | Fact.inadmissible => (ctor Option.none [Obligation])
+    | Fact.admitted cost ignored127 => (if (((prim multiply (project bridge slope) measuredSize : Nat) + (project bridge offset)) <=? cost) then (ctor Option.none [Obligation]) else (ctor Option.some [Obligation] (ctor Obligation.bridgeViolated position)))
+    | Fact.atLeast cost ignored128 => (if (((prim multiply (project bridge slope) measuredSize : Nat) + (project bridge offset)) <=? cost) then (ctor Option.none [Obligation]) else (ctor Option.some [Obligation] (ctor Obligation.bridgeUnproved position)))
+    | Fact.reduces ignored129 => (ctor Option.some [Obligation] (ctor Obligation.bridgeUnproved position))
+    | Fact.unresolved => (ctor Option.some [Obligation] (ctor Obligation.unresolvedMember position))
+    | Fact.unproven => (ctor Option.some [Obligation] (ctor Obligation.bridgeUnproved position)))
+}
+
+definition{
+  name: firstSmaller,
+  parameters: [sizes : (List Nat), limit : Nat, position : Nat],
+  result: (Option Nat),
+  body: (match sizes
+    | List.nil => (ctor Option.none [Nat])
+    | List.cons head rest => (if (head <? limit) then (ctor Option.some [Nat] position) else (firstSmaller rest limit (position + 1)))),
+  recursive_argument: sizes
+}
+
+definition{
+  name: scanBridge,
+  parameters: [bridge : Bridge, facts : (List Fact), sizes : (List Nat), position : Nat],
+  result: (Option Obligation),
+  body: (match facts
+    | List.nil => (ctor Option.none [Obligation])
+    | List.cons head rest => (match sizes
+      | List.nil => (ctor Option.some [Obligation] (ctor Obligation.bridgeUnproved position))
+      | List.cons measuredSize laterSizes => (match (bridgePosition bridge head measuredSize position)
+        | Option.none => (scanBridge bridge rest laterSizes (position + 1))
+        | Option.some obligation => (ctor Option.some [Obligation] obligation)))),
+  recursive_argument: facts
+}
+
+definition{
+  name: representationVerdict,
+  parameters: [
+    normal : Nat,
+    bridgeOption : (Option Bridge),
+    facts : (List Fact),
+    sizes : (List Nat)
+  ],
+  result: Verdict,
+  body: (match (natAt sizes normal)
+    | Option.none => (ctor Verdict.incomplete (ctor Obligation.normalOutOfRange) (ctor Established.notCertified))
+    | Option.some normalSize => (match (firstSmaller sizes normalSize 0)
+      | Option.none => (match bridgeOption
+        | Option.none => (ctor Verdict.incomplete (ctor Obligation.bridgeMissing) (ctor Established.representationMinimal normal normalSize))
+        | Option.some given => (let bridge : Bridge := given; (match (scanBridge bridge facts sizes 0)
+          | Option.none => (let limit : Nat := ((prim multiply (project bridge slope) normalSize : Nat) + (project bridge offset)); (match (factAt facts normal)
+            | Option.none => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+            | Option.some found => (match found
+              | Fact.inadmissible => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+              | Fact.admitted cost size => (if (cost =? limit) then (ctor Verdict.certified (ctor Certified.optimum (cons normal (nil Nat)) cost)) else (ctor Verdict.incomplete (ctor Obligation.boundUnattained) (ctor Established.correctOnly normal cost size)))
+              | Fact.atLeast ignored130 ignored131 => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+              | Fact.reduces ignored132 => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+              | Fact.unresolved => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+              | Fact.unproven => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified)))))
+          | Option.some obligation => (ctor Verdict.incomplete obligation (ctor Established.notCertified)))))
+      | Option.some smaller => (ctor Verdict.incomplete (ctor Obligation.normalNotMinimal smaller) (ctor Established.notCertified))))
+}
+
+definition{
+  name: normalityVerdict,
+  parameters: [
+    request : Gnaf::Request,
+    grammar : Gnaf::Grammar,
+    selectors : (List Gnaf::Selector),
+    normal : Nat,
+    facts : (List Fact)
+  ],
+  result: Verdict,
+  body: (match (factAt facts normal)
+    | Option.none => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+    | Option.some found => (match found
+      | Fact.inadmissible => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+      | Fact.admitted cost size => (match (selectorAt selectors normal)
+        | Option.none => (ctor Verdict.incomplete (ctor Obligation.normalOutOfRange) (ctor Established.notCertified))
+        | Option.some selector => (if (isNormal request grammar selector) then (ctor Verdict.incomplete (ctor Obligation.optimalityUnproved) (ctor Established.locallyNormalized normal)) else (ctor Verdict.incomplete (ctor Obligation.systemNotNormal) (ctor Established.correctOnly normal cost size))))
+      | Fact.atLeast ignored133 ignored134 => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+      | Fact.reduces ignored135 => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+      | Fact.unresolved => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))
+      | Fact.unproven => (ctor Verdict.incomplete (ctor Obligation.normalUnmeasured) (ctor Established.notCertified))))
+}
+
+definition{
+  name: claimShape,
+  parameters: [claim : Gnaf::ClaimClass],
+  result: Nat,
+  body: (match claim
+    | Gnaf::ClaimClass.exact => 0
+    | Gnaf::ClaimClass.normalForm => 0
+    | Gnaf::ClaimClass.canonical => 0
+    | Gnaf::ClaimClass.representationMinimal => 0
+    | Gnaf::ClaimClass.comparisonTheorem => 0
+    | Gnaf::ClaimClass.profileDefinedComparison ignored137 ignored138 ignored139 => 0
+    | Gnaf::ClaimClass.inputTotal => 0
+    | Gnaf::ClaimClass.globalOptimal => 1
+    | Gnaf::ClaimClass.argminComplete => 2
+    | Gnaf::ClaimClass.paretoOptimal => 3
+    | Gnaf::ClaimClass.frontierComplete => 4
+    | Gnaf::ClaimClass.pointwiseEnvelopeComplete => 0
+    | Gnaf::ClaimClass.queryFamilyAnswerComplete => 0
+    | Gnaf::ClaimClass.useCaseGlobalOptimal => 0
+    | Gnaf::ClaimClass.workloadArgminComplete => 0
+    | Gnaf::ClaimClass.workloadParetoOptimal => 0
+    | Gnaf::ClaimClass.workloadFrontierComplete => 0
+    | Gnaf::ClaimClass.familyOptimal => 0
+    | Gnaf::ClaimClass.competitiveBound => 0
+    | Gnaf::ClaimClass.competitiveOptimal => 0
+    | Gnaf::ClaimClass.asymptoticBound => 0
+    | Gnaf::ClaimClass.asymptoticOptimal => 0
+    | Gnaf::ClaimClass.useCaseClassComplete => 0
+    | Gnaf::ClaimClass.useCaseClassAnswerComplete => 0
+    | Gnaf::ClaimClass.maintainedUseCaseClass => 0
+    | Gnaf::ClaimClass.restrictedUniverseOptimal => 0
+    | Gnaf::ClaimClass.revisionPreserved => 0
+    | Gnaf::ClaimClass.bestKnown => 0
+    | Gnaf::ClaimClass.measuredBestAmongTested => 0
+    | Gnaf::ClaimClass.heuristicSelected => 0
+    | Gnaf::ClaimClass.instanceOptimal ignored140 ignored141 => 0)
+}
+
+definition{
+  name: sameObjective,
+  parameters: [left : Gnaf::Objective, right : Gnaf::Objective],
+  result: Bool,
+  body: (match left
+    | Gnaf::Objective.scalar => (match right
+      | Gnaf::Objective.scalar => true
+      | Gnaf::Objective.vector => false)
+    | Gnaf::Objective.vector => (match right
+      | Gnaf::Objective.scalar => false
+      | Gnaf::Objective.vector => true))
+}
+
+definition{
+  name: sameScope,
+  parameters: [left : Gnaf::Scope, right : Gnaf::Scope],
+  result: Bool,
+  body: (match left
+    | Gnaf::Scope.grammarUniverse => (match right
+      | Gnaf::Scope.grammarUniverse => true
+      | Gnaf::Scope.calculusPrograms => false
+      | Gnaf::Scope.rustPrograms => false)
+    | Gnaf::Scope.calculusPrograms => (match right
+      | Gnaf::Scope.grammarUniverse => false
+      | Gnaf::Scope.calculusPrograms => true
+      | Gnaf::Scope.rustPrograms => false)
+    | Gnaf::Scope.rustPrograms => (match right
+      | Gnaf::Scope.grammarUniverse => false
+      | Gnaf::Scope.calculusPrograms => false
+      | Gnaf::Scope.rustPrograms => true))
+}
+
+definition{
+  name: check,
+  parameters: [request : Gnaf::Request, certificate : Certificate],
+  result: Verdict,
+  body: (if (not (prim equal (project certificate verifier) "lexlean/gnaf-certification/1" : Bool)) then (ctor Verdict.refused (ctor Refusal.verifierMismatch)) else (match (Gnaf::validate request)
+    | Option.none => (match (project request carrier)
+      | Gnaf::Carrier.grammar grammar => (if (not (prim equal (project certificate universe) (project request universe) : Bool)) then (ctor Verdict.refused (ctor Refusal.universeMismatch)) else (if (not (sameObjective (project certificate objective) (project request objective))) then (ctor Verdict.refused (ctor Refusal.objectiveMismatch)) else (if (not ((not ((claimShape (project certificate claim)) =? 0)) && ((claimShape (project certificate claim)) =? (claimShape (project request claim))))) then (ctor Verdict.refused (ctor Refusal.claimMismatch)) else (if (not (sameScope (project certificate scope) (project request scope))) then (ctor Verdict.refused (ctor Refusal.scopeMismatch)) else (let selectors : (List Gnaf::Selector) := (Gnaf::expand grammar); (let count : Nat := (prim length selectors : Nat); (let given : Nat := (prim length (project certificate premises) : Nat); (if (given <? count) then (ctor Verdict.refused (ctor Refusal.missingPremise given)) else (if (count <? given) then (ctor Verdict.refused (ctor Refusal.extraPremise count)) else (let facts : (List Fact) := (factsOf request grammar selectors selectors (project certificate premises)); (let shape : Nat := (claimShape (project certificate claim)); (match (project certificate route)
+        | Route.lowerBound bound attainers => (if (shape <? 3) then (lowerVerdict (shape =? 2) bound attainers facts) else (ctor Verdict.refused (ctor Refusal.routeIncompatible)))
+        | Route.frontierCover members => (if (3 <=? shape) then (frontierVerdict members facts) else (ctor Verdict.refused (ctor Refusal.routeIncompatible)))
+        | Route.reduction => (reductionVerdict shape facts)
+        | Route.representation normal bridge => (if (shape =? 1) then (representationVerdict normal bridge facts (sizesOf grammar selectors)) else (ctor Verdict.refused (ctor Refusal.routeIncompatible)))
+        | Route.normality normal => (normalityVerdict request grammar selectors normal facts)))))))))))))
+      | Gnaf::Carrier.internalPlans => (ctor Verdict.refused (ctor Refusal.requestRejected (ctor Gnaf::Rejection.internalPlanUniverse)))
+      | Gnaf::Carrier.optimizerOutput => (ctor Verdict.refused (ctor Refusal.requestRejected (ctor Gnaf::Rejection.optimizerDefinedUniverse)))
+      | Gnaf::Carrier.discovered ignored136 => (ctor Verdict.refused (ctor Refusal.requestRejected (ctor Gnaf::Rejection.discoveredUniverse)))
+      | Gnaf::Carrier.cached => (ctor Verdict.refused (ctor Refusal.requestRejected (ctor Gnaf::Rejection.cachedUniverse))))
+    | Option.some rejection => (ctor Verdict.refused (ctor Refusal.requestRejected rejection)))),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

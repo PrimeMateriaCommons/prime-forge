@@ -1,0 +1,41 @@
+{
+  "schema": "pirtm/chain-integration/1",
+  "version": "0.1.0",
+  "chain_verdict": "Witnessed",
+  "integration_points": {
+    "p8.1_template_extension": {
+      "status": "defined",
+      "description": "Template cone-carrier architecture extended to .pirtm sources without modifying template preconditions for template sources.",
+      "evidence": "spec/pirtm-artifact-format.md"
+    },
+    "p8.2_lexlean_prismpm_integration": {
+      "status": "defined",
+      "description": "LexLean and PrismPM verification records reference pirtm.lock pins as evidence, not as verdicts.",
+      "evidence": "spec/pirtm-artifact-format.md#evidence-format"
+    },
+    "p8.3_phase7_evidence": {
+      "status": "defined",
+      "description": "PIRTM artifact as Phase 7 evidence item with scan_status rules.",
+      "evidence": "spec/pirtm-artifact-format.md#phase-7-chain-evidence"
+    },
+    "p8.4_documentation_cross_reference": {
+      "status": "defined",
+      "description": "Bidirectional documentation references between chain README, PIRTM README, and ADR series.",
+      "evidence": "spec/pirtm-artifact-format.md, docs/adr/artifact-family/ADR-0015"
+    },
+    "p8.5_four_party_structure": {
+      "status": "defined",
+      "description": "Four-party structure preserved: producer, consumer, auditor, governance owner.",
+      "evidence": "governance/owner-manifest.json, docs/adr/artifact-family/ADR-0015"
+    }
+  },
+  "invariants": {
+    "chain_verdict_unchanged_by_integration": true,
+    "no_pirtm_phase_advances_template_preconditions": true,
+    "evidence_not_verdict": true
+  },
+  "residuals": [
+    "P8 integration is structural; the build pipeline (P1) and packaging (P4) are not yet implemented.",
+    "The rustc → .holo translation pipeline is not yet implemented (Gap 3)."
+  ]
+}

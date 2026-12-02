@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-632"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue632"
+
+[[form]]
+id = "issue-632"
+channel = "text"
+surface = "Design proposal: speed of generated guests, SIMD codegen or kernels under contract"
+canonical_source = true
+features = ["open", "label:kind/api-change", "label:priority/important-soon", "label:area/engine", "label:area/runtime-rust", "label:stability/experimental"]
+
+[metadata]
+number = 632
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/632"
+created_at = "2026-11-12T10:53:16Z"
+updated_at = "2026-11-12T10:53:16Z"
+labels = ["kind/api-change", "priority/important-soon", "area/engine", "area/runtime-rust", "stability/experimental"]
+body = "## Summary\n\nGenerated guests have no SIMD and no threads: `prod-codegen` emits scalar checked Rust compiled for `wasm32-unknown-unknown` with no target features. An int8 inference engine written in LexLean is therefore orders of magnitude slower than a hand-written engine. This proposal weighs two routes, measured on an int8 dot product: (1) code generation that reaches wasm SIMD128 (and, if sound, shared-memory threads) from LexLean array loops; (2) a small set of external kernels called by the guest under stated contracts (pairing with the \"contracts for external code\" work in LexLean). It recommends one and implements only what it shows to be sound; no hand-written application code may enter a guest.\n\nProposal file: `docs/proposals/<this issue>-guest-speed.md` in the pull request that implements it.\n\n## Acceptance test\n\nThe proposal's spike: the same int8 dot product as generated-style scalar wasm, with SIMD128 enabled, as a SIMD kernel, as a host call, and natively, with times, binary sizes and the bound under which i32 accumulation cannot overflow.\n"

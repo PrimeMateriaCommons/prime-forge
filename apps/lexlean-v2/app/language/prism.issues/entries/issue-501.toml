@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-501"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue501"
+
+[[form]]
+id = "issue-501"
+channel = "text"
+surface = "Investigate main V&V runner disk exhaustion"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 501
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/501"
+created_at = "2026-11-03T12:29:48Z"
+updated_at = "2026-11-04T23:13:50Z"
+body = "## Observed failure\n\nMain V&V [run 41605087847, job 125813074310](https://github.com/UOR-Foundation/PrismPM/actions/runs/41605087847/job/125813074310) has a GitHub check annotation reporting `System.IO.IOException: No space left on device` while the runner was flushing `/home/runner/actions-runner/cached/2.338.2/_diag/Worker_20261103-084237-utc.log` from `Worker.RunAsync`/Tracing. The runner diagnostic file is where a write failed; it does not establish what consumed the disk. At investigation time the job log download returned `BlobNotFound`, and diagnostics were unavailable, so the full gate outcome and disk consumers cannot be reconstructed from them.\n\nThe main V&V workflow does not prepare disk before devcontainer cache import and the complete gate. Its observer retains bounded local telemetry and log excerpts but forwards gate output to Actions. None of these observations establishes the cause. #475 covers PR Fast Checks, and #465 covers release reproducibility; neither resolves this specific main V&V incident.\n\n## Investigation and acceptance\n\n- Obtain bounded, timestamped filesystem free-space and attributable disk-usage measurements across devcontainer cache import and both complete V&V passes, including the workspace, Docker/BuildKit storage, runner logs and other relevant consumers. Preserve useful observations early enough to survive runner exhaustion, without exposing secrets or allowing diagnostics themselves to consume unbounded space.\n- Establish the actual dominant consumer and capacity trajectory, or explicitly retain the uncertainty if evidence remains insufficient. Do not infer cause from the failed runner-log write alone.\n- Implement and test a targeted, safe capacity remedy supported by evidence. Preserve the pinned environment, all original checks and both complete passes; do not mark an incomplete or rerun-only result as a pass.\n- Verify the remedy with a fresh hosted full V&V run on the exact corrected commit, retaining the run, measurements, complete gate outcomes, and any remaining limitations. Add regression coverage for any changed diagnostics or workflow contracts.\n\nRelated: #475, #465, #464."

@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-11"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue11"
+
+[[form]]
+id = "issue-11"
+channel = "text"
+surface = "Task 9: Add supply-chain, operations, and recovery evidence pipeline"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 11
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/11"
+created_at = "2026-09-20T23:38:13Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nImplement current/tasks.md Task 9: supply-chain, operations, and recovery evidence.\n\n## Source of truth\n- current/tasks.md, Task 9\n- PrismPM/RELEASE-STATUS.md (oracle/vuln/evidence requirements)\n\n## Required work\n1. Generate SPDX 3.0.1 BOM closure over full release graph and verify with pinned official tooling.\n2. Emit and verify in-toto/SLSA provenance with explicit signer/builder policy.\n3. Sign release/evidence with short-lived CI identity and strict trust policy.\n4. Run vulnerability/license scans with pinned advisory inputs and freshness policy.\n5. Project/validate OpenTelemetry signals with modeled redaction.\n6. Publish signed post-deployment verification evidence as release referrer.\n7. Execute backup/restore/disaster recovery with measured RPO/RTO evidence.\n8. Execute failure/load/outage/resource/expiry scenarios with bounded measurement outputs.\n\n## Acceptance Criteria\n- BOM/provenance/signature verification is independently reproducible.\n- Policy rejects stale/tampered/unsigned/wrong-subject evidence.\n- Telemetry/redaction/health/SLO/recovery evidence binds exact deployed digest.\n- Recovery exercises prove restore correctness (not backup-only claims).\n\n## Definition of Done\n- Task 9 production evidence chain is complete and enforceable.\n"

@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-209"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue209"
+
+[[form]]
+id = "issue-209"
+channel = "text"
+surface = "Security and threat modelling a downstream system can author: prism.sec threats, controls and OSCAL output"
+canonical_source = true
+features = ["closed", "label:prism-code"]
+
+[metadata]
+number = 209
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/209"
+created_at = "2026-10-21T16:18:50Z"
+updated_at = "2026-11-01T20:37:48Z"
+closed_at = "2026-11-01T20:37:48Z"
+labels = ["prism-code"]
+body = "## Problem\n\nPrismPM's lexicons already name `sec-asset`, `sec-threat`, `sec-control`, `sec-risk`, `qual-requirement` and related terms, but a downstream system model has no documented way to state a threat model and control set and have the SDK check and emit it. prism-code's system model lists only the controls `application-acceptance`, `artifact-closure`, `source-proof`, `spdx` and the standard `SPDX-3.0.1`. #61 adds a locked OSCAL 1.1.0 structural oracle but is stacked on the session-composition branch.\n\n## Work\n\n- Publish the `Production` system-model types for assets, threats (STRIDE category), controls and their mapping in the stdlib, so a model states them in LexLean.\n- `prismpm check` validates the mapping (every threat has a control or an explicit accepted risk; every control names the evidence that realizes it).\n- `prismpm build` emits the control set as an OSCAL component definition validated by the #61 oracle.\n- Rebase #61 onto `main` without the session-composition stack.\n\n## Definition of done\n\nA downstream model authors its threat model and control mapping in LexLean, the SDK checks it, and the build produces a valid OSCAL document.\n\n## Acceptance criteria\n\n- prism-code's threat model (browser-only, no storage, no network) checks and emits an OSCAL component definition that passes the #61 oracle.\n- An unmapped threat and a control without evidence are each refused with a registered diagnostic.\n\nLinked PR: #61."

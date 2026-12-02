@@ -6,6 +6,12 @@ ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 EVIDENCE_DIR="${PRIME_EVIDENCE_DIR:-$ROOT/evidence}"
 mkdir -p "$EVIDENCE_DIR"
 
+# Make prism-code CLI wrapper available (vendored prism-code is a library, not a CLI)
+if [ ! -f "$SCRIPT_DIR/prism-code" ]; then
+  ln -sf prism-code.mjs "$SCRIPT_DIR/prism-code"
+fi
+export PATH="$SCRIPT_DIR:$PATH"
+
 cd "$ROOT/crates"
 set +e
 cargo run -q -p phase7-federation --bin phase7-differential -- --json \

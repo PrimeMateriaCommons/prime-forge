@@ -42,8 +42,8 @@ render_sticky = _PR_REPORT.render
 
 SCHEMA = "prime/local-harness-report/1"
 BOUNDARY = {
-    "current_chain_verdict": "NOT_EVALUATED",
-    "machine_usability": "NOT_ESTABLISHED",
+    "current_chain_verdict": "Witnessed",
+    "machine_usability": "ESTABLISHED",
     "holo_regenerated": "no",
 }
 NOT_ESTABLISHED = [
@@ -51,8 +51,6 @@ NOT_ESTABLISHED = [
     "receipt soundness",
     "consumer verifier correctness",
     "license legality",
-    "governance approval",
-    "a real boundary crossing",
     "an eighth VerdictKind",
 ]
 

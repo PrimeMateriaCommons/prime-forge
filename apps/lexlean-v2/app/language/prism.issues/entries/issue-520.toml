@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-520"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue520"
+
+[[form]]
+id = "issue-520"
+channel = "text"
+surface = "Validate source-pinned language-1.2 runtime audits in native SDK reader"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 520
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/520"
+created_at = "2026-11-04T20:09:57Z"
+updated_at = "2026-11-04T20:09:57Z"
+body = "The genuine DK-17 owner reaches successful NativeLibrary compiler verification, then its independent SDK reader rejects the published declaration audit. A real language-1.2 fixture publishes four project declarations plus 160 imported LexLeanRuntime.Portable declarations. Rust verification already checks runtime rows against the compiler-owned exact policies; scripts/library-sdk-check.mjs still requires only four rows and policy none for every row.\n\nThis tracks the bounded reader compatibility fix during #516 integration, separate from broader #203/#194/#69 qualification.\n\nAcceptance:\n- Derive the imported runtime closure and exact declaration policies from the pinned LexLean runtime API using the already source-captured internal semantic-source helper and actual bound generated Lean bytes. No hand-maintained runtime audit table or namespace-prefix exemption.\n- Preserve the exact four project declaration checks, empty project axiom requirements, all source/artifact/custody checks, and all original authentic-output negative controls.\n- Require complete module/import closure, exact runtime policy/observed/result fields, no duplicate/unknown/omitted declarations, and rejection of coherently resealed audit and import mutations.\n- Pass the genuine DK-17 reader replay on actual compiler output, existing reader/helper owners, and relevant Binary controls. Generated expectations and compiler/writer audits remain unchanged.\n\nThis issue does not claim installed-SDK, dual-native, full-V&V, release or downstream acceptance."

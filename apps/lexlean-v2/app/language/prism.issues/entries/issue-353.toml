@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-353"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue353"
+
+[[form]]
+id = "issue-353"
+channel = "text"
+surface = "Agent skill: a working `npx skills add` for Prism"
+canonical_source = true
+features = ["closed", "label:kind/bug", "label:priority/critical-urgent", "label:area/docs", "label:area/site", "label:module/client"]
+
+[metadata]
+number = 353
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/353"
+created_at = "2026-10-24T15:37:54Z"
+updated_at = "2026-11-01T19:16:06Z"
+closed_at = "2026-10-25T17:05:30Z"
+labels = ["kind/bug", "priority/critical-urgent", "area/docs", "area/site", "module/client"]
+body = "The site's \"For agents\" install line is `npx skills add uor/prism`. GitHub has no `uor/prism` repository, so the command fails today and agents get nothing.\n\nShip one Agent Skill (`SKILL.md`) that teaches an agent Prism in Docker words: install `prism-code`, load, run and verify a holo, where the docs and `llms.txt` live, and the MCP server once #296 lands. Host it in a repository that exists (proposed: `skills/prism/SKILL.md` in this repo); the PR settles the exact `npx skills add` source. Generate its command list from the docs generator (`sdk/docs/`) so it only names commands that ship and never drifts. Then the site's install line changes to the working command.\n\n**Done when:**\n- [ ] `npx skills add <source>` installs the skill on a clean machine, checked in CI.\n- [ ] The skill names only shipped commands, checked against the generated CLI reference.\n- [ ] The site's \"For agents\" line shows the working command.\n\n**Precedent:** Agent Skills (`SKILL.md`) and the `skills` CLI; Docker's agent docs.\n**Depends on:** nothing; the MCP section is added when #296 lands.\n"

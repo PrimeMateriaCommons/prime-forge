@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-14"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue14"
+
+[[form]]
+id = "issue-14"
+channel = "text"
+surface = "Close remaining diagnostic-boundary execution coverage for production acceptance"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 14
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/14"
+created_at = "2026-09-20T23:38:18Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nClose the documented diagnostic-boundary coverage gap for production SDK acceptance.\n\n## Source of truth\n- PrismPM/RELEASE-STATUS.md: \"Diagnostic boundary coverage\"\n\n## Required work\n1. Replace generic local-predicate probes with owning-boundary execution coverage for remaining diagnostics.\n2. Add real positive and malformed-input subsystem coverage for emitted code and runtime execution paths.\n3. Bind each diagnostic family to concrete implementation boundary tests and evidence outputs.\n\n## Acceptance Criteria\n- All public diagnostic paths required for production acceptance are tested at implementation boundaries.\n- Coverage evidence demonstrates non-vacuous rejection/acceptance behavior.\n- No diagnostic family remains covered only by generic predicate checks where owning-boundary execution is required.\n\n## Definition of Done\n- Diagnostic boundary coverage is complete per RELEASE-STATUS production acceptance expectations.\n"

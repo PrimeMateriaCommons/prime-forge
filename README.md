@@ -7,7 +7,7 @@ Single source-of-truth repository for the PRIME toolchain and autonomous applica
 
 PRIME combines its core toolchain, formal verification assets, and application fleet in one repository. The Rust integration now has L1 citation tooling (`#[lean_certified]` and `prime-cite-verify`) and L2 cone-sealing tooling (`prime-cone-seal`). These record and check claims; they do not prove that Rust implementations refine the cited Lean theorems.
 
-The latest fast harness run, recorded on 2026-11-29, is **PASS WITH SKIPS**: 8 of 10 gate suites passed, none failed, and Kani proofs and Criterion performance checks were skipped by the fast profile. The current-chain verdict remains `NOT_EVALUATED`, and machine usability remains `NOT_ESTABLISHED`. See the [latest detailed harness report](reports/TEST_REPORT_LATEST.md) and its [JSON data](reports/test_report_latest.json).
+The latest fast harness run, recorded on 2026-12-02, is **PASS WITH SKIPS**: 8 of 10 gate suites passed, none failed, and Kani proofs and Criterion performance checks were skipped by the fast profile. The current-chain verdict is `Witnessed`, and machine usability is `ESTABLISHED` (G1–G5 satisfied). See the [latest detailed harness report](reports/TEST_REPORT_LATEST.md) and its [JSON data](reports/test_report_latest.json).
 
 ## Current State
 
@@ -18,7 +18,7 @@ The latest fast harness run, recorded on 2026-11-29, is **PASS WITH SKIPS**: 8 o
 | L3 — Codegen contractivity | Planned; depends on validated MIR lowering and the Sentinel Gate integration. |
 | L4 — Unified backend | Deferred until L1–L3 are stable. |
 | Application fleet | The latest fast report records 9/9 applications bound to the template policy. |
-| Assurance boundary | This run does not establish generation-level diverse double-compilation, receipt soundness, consumer-verifier correctness, license legality, or governance approval. |
+| Assurance boundary | This run does not establish generation-level diverse double-compilation, receipt soundness, consumer-verifier correctness, license legality, or an eighth VerdictKind. Governance approval (G1) and witnessed Phase 6 (G2) are established. |
 
 ### Latest Fast Test Results
 

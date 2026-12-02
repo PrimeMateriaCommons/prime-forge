@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-263"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue263"
+
+[[form]]
+id = "issue-263"
+channel = "text"
+surface = "`@prism-code/spec`: format, predicates and WIT worlds"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/spec", "label:stability/experimental", "label:module/errors"]
+
+[metadata]
+number = 263
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/263"
+created_at = "2026-10-23T12:37:19Z"
+updated_at = "2026-11-01T19:15:33Z"
+closed_at = "2026-10-23T20:12:35Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/spec", "stability/experimental", "module/errors"]
+body = "A package with no runtime code: `.holo` section schema (kinds, table layout, footer), attestation statement and predicate TypeScript types, WIT world files, and the format revision string. Rust and Python types are generated from it.\n\n**Done when:** `prism-code` depends only on `@prism/spec` for types; the format revision is date-stamped (`YYYY-MM-DD`) and decoupled from package semver.\n**Precedent:** `@ai-sdk/provider` (the spec package the whole Vercel ecosystem pins); `moby/moby/api`; `sigstore/protobuf-specs`.\n**Depends on:** Vocabulary page."

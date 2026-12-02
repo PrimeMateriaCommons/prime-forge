@@ -1,0 +1,37 @@
+{
+  "schema": "prime/governance-owner-manifest/1",
+  "owner": {
+    "name": "Multiplicity Sovereign Governance Trustee",
+    "authority": "PRIME Architecture & Multiplicity Sovereign Governance Council",
+    "role": "sovereign-governance-owner",
+    "scope": [
+      "g1-approval",
+      "g2-witness",
+      "g3-package-supply"
+    ],
+    "appointment_date": "2026-11-29",
+    "appointment_procedure": "G1-INDEPENDENT-DDC-TRIANGULATION-AUDIT-v1",
+    "public_key_sha256": "24a8b70fc7d7d305634f4669bcd18bd7ad86898abec38d4eee3486e62ca8f6be",
+    "public_key_hex_file": "docs/evidence/current-chain/phase-7/trusted_governance_public_key_witnessed.hex",
+    "g1_approval_record": "docs/evidence/current-chain/phase-7/g1_approval_witnessed.json",
+    "g1_approval_package_sha256": "d033e6a6dd3e7b21a677f1752ef5bb4491e58aca2afdc1e7298bb740b1bb0334",
+    "g1_approval_verdict": "Witnessed"
+  },
+  "authority_chain": {
+    "root": "PRIME Architecture & Multiplicity Sovereign Governance Council",
+    "delegation": "sovereign-trustee-appointment",
+    "review_procedure": "G1-INDEPENDENT-DDC-TRIANGULATION-AUDIT-v1",
+    "decision_rule": "unanimous-consensus-of-seated-council-members"
+  },
+  "responsibilities": [
+    "Receive and act on Phase 7 federation verdicts",
+    "Sign G1 approval records over content-addressed packages",
+    "Witness Phase 6 closure under independent DDC triangulation",
+    "Supply Phase 7 packages for evaluation"
+  ],
+  "constraints": [
+    "The governance owner does not produce or modify technical artifacts",
+    "The governance owner's signature attests that review was performed, not that the artifact is correct",
+    "Residual trust is declared, not hidden"
+  ]
+}

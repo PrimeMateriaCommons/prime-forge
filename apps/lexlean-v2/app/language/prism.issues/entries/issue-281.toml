@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-281"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue281"
+
+[[form]]
+id = "issue-281"
+channel = "text"
+surface = "`prism init` / `npm create prism-code`"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-soon", "label:area/cli"]
+
+[metadata]
+number = 281
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/281"
+created_at = "2026-10-23T12:38:44Z"
+updated_at = "2026-11-01T18:58:23Z"
+labels = ["kind/feature", "priority/important-soon", "area/cli"]
+body = "`init` scaffolds `prism.toml`, a starter model, a default capability set and `prismpm.lock`; `create-prism` is the npm scaffolder calling it with templates.\n\n**Done when:** `npm create prism` to `prism check` passing takes under two minutes on a clean machine with the SDK image cached.\n**Precedent:** `supabase init` writing `config.toml`; `prisma init`; `tauri init`; `nix flake init -t`; `create-mastra`.\n**Depends on:** `prism.toml` manifest."

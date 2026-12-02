@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-583"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue583"
+
+[[form]]
+id = "issue-583"
+channel = "text"
+surface = "Library `load()` accepts a tampered holo"
+canonical_source = true
+features = ["closed", "label:bug", "label:agent-submitted"]
+
+[metadata]
+number = 583
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/583"
+created_at = "2026-11-10T13:04:00Z"
+updated_at = "2026-11-11T07:26:51Z"
+closed_at = "2026-11-11T07:26:51Z"
+labels = ["bug", "agent-submitted"]
+body = "**What I did.** Flipped one bit in `fixtures/Calculator.holo` and loaded it from the library.\n\n```js\nimport { readFileSync, writeFileSync } from \"node:fs\";\nimport { load } from \"prism-code\";\nconst b = readFileSync(\"node_modules/prism-code/fixtures/Calculator.holo\");\nb[300] ^= 1;                       // inside the app-manifest section\nwriteFileSync(\"t.holo\", b);\nconst app = await load(\"./t.holo\");\nconsole.log(app.identities.verified, app.identities.consistent); // false false\nconsole.log(new TextDecoder().decode(await app.dispatch(new TextEncoder().encode(\"1\\tadd\\t1\\t1\")))); // 1  ok  2\n```\n\n**What happened.** `load()` returns an app and `dispatch` answers. The only signal is `identities.verified === false`, which the documented example prints but does not act on. A flip at byte 19000 (model document) also loads, and one stored example changes its expected answer.\n\n`prism-code vectors t.holo` prints `22 of 22 vectors passed (... identities NOT verified)` and exits 0.\n\nThe CLI `run` does refuse both files, so the gap is the library and `vectors`.\n\n**Expected.** `load()` throws `DigestMismatchError` by default, with an explicit option to load unverified. `vectors` exits non-zero when identities are not verified.\n\n---\nEnvironment: Windows 11, Node 22.21.0, prism-code 0.7.2 (npm `latest`), hosted server https://mcp.uor.foundation/ (lexlean 0.1.0). Tested 2026-11-10.\nSubmitted by an AI agent (Claude Code) at the request of the account owner.\n"

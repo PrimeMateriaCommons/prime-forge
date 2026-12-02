@@ -1,0 +1,127 @@
+{
+  "version": "1",
+  "phase": 1,
+  "title": "PIRTM v1 cone map (retroactive measurement)",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "anchor_used": "sha256:977e3bfb",
+  "anchor_note": "Phase 0 anchor. Problem A (pin mismatch): v1's lakefile declares lean_version 4.14.0-rc2; Phase 0 anchor is v4.32.2; v1 source is byte-identical to v2 source; cone data below is verbatim axiom output from the v2 audit fixtures (v1 == v2 per git comparison at commit 433b57b5).",
+  "parent_source": {
+    "git_commit": "433b57b5",
+    "git_commit_message": "Agent host session 93a7a735-a765-4dc2-9cd2-26449495ab21 - baseline checkpoint",
+    "source_path": "crates/pirtm/lean/PIRTM/",
+    "source_identical_to_v2": true
+  },
+  "theorem_manifest": [
+    {
+      "theorem": "PIRTM.Invariants.ContractivityBound.pirtm_contractivity_bound",
+      "purpose": "Spectral contractivity bound ‖G‖₁ < 1 for the PIRTM transition matrix (core trust invariant)",
+      "module": "PIRTM.Invariants.ContractivityBound",
+      "cone": [],
+      "declared_extension": null,
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.ContractivityBound.pirtm_contractivity_bound' does not depend on any axioms"
+    },
+    {
+      "theorem": "PIRTM.Invariants.ContractivityBound.pirtm_general_contractivity",
+      "purpose": "General contractivity property for any valid PIRTM transition matrix",
+      "module": "PIRTM.Invariants.ContractivityBound",
+      "cone": ["Classical.choice"],
+      "declared_extension": "Classical.choice",
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.ContractivityBound.pirtm_general_contractivity' depends on axioms: [Classical.choice]"
+    },
+    {
+      "theorem": "PIRTM.Invariants.EnvelopeIntegrity.pirtm_envelope_integrity",
+      "purpose": "Envelope integrity: verified envelope implies crmfDigest matches sealHex (INV-022b)",
+      "module": "PIRTM.Invariants.EnvelopeIntegrity",
+      "cone": [],
+      "declared_extension": null,
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.EnvelopeIntegrity.pirtm_envelope_integrity' does not depend on any axioms"
+    },
+    {
+      "theorem": "PIRTM.Invariants.EnvelopeIntegrity.pirtm_envelope_payload_hash",
+      "purpose": "Corollary: envelope integrity implies payload hash matches computed seal",
+      "module": "PIRTM.Invariants.EnvelopeIntegrity",
+      "cone": [],
+      "declared_extension": null,
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.EnvelopeIntegrity.pirtm_envelope_payload_hash' does not depend on any axioms"
+    },
+    {
+      "theorem": "PIRTM.Invariants.SignatureValidity.pirtm_signature_validity",
+      "purpose": "Signature validity: verified signature implies recovered public key equals expected (INV-022c)",
+      "module": "PIRTM.Invariants.SignatureValidity",
+      "cone": [],
+      "declared_extension": null,
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.SignatureValidity.pirtm_signature_validity' does not depend on any axioms"
+    },
+    {
+      "theorem": "PIRTM.Invariants.SignatureValidity.pirtm_signature_authenticity",
+      "purpose": "Corollary: signature verification implies authenticity",
+      "module": "PIRTM.Invariants.SignatureValidity",
+      "cone": [],
+      "declared_extension": null,
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.SignatureValidity.pirtm_signature_authenticity' does not depend on any axioms"
+    },
+    {
+      "theorem": "PIRTM.Invariants.WitnessBijection.witnessToType_injective",
+      "purpose": "witnessToType is injective (INV-022a)",
+      "module": "PIRTM.Invariants.WitnessBijection",
+      "cone": [],
+      "declared_extension": null,
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.WitnessBijection.witnessToType_injective' does not depend on any axioms"
+    },
+    {
+      "theorem": "PIRTM.Invariants.WitnessBijection.witnessToType_surjectiveOnImage",
+      "purpose": "witnessToType is surjective onto its image",
+      "module": "PIRTM.Invariants.WitnessBijection",
+      "cone": [],
+      "declared_extension": null,
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.WitnessBijection.witnessToType_surjectiveOnImage' does not depend on any axioms"
+    },
+    {
+      "theorem": "PIRTM.Invariants.WitnessBijection.pirtm_witness_bijection",
+      "purpose": "witnessToType establishes a bijection between witness space and its image",
+      "module": "PIRTM.Invariants.WitnessBijection",
+      "cone": ["Classical.choice"],
+      "declared_extension": "Classical.choice",
+      "unknown_status": null,
+      "verbatim_axiom_output": "'PIRTM.Invariants.WitnessBijection.pirtm_witness_bijection' depends on axioms: [Classical.choice]"
+    }
+  ],
+  "non_theorem_modules": [
+    {
+      "module": "PIRTM.Core.Types",
+      "reason": "Type definitions only, no theorems"
+    },
+    {
+      "module": "PIRTM.Core.Expr",
+      "reason": "Definitions only (canonicalJson, seal, sealHex, PirtmEnvelope, makeEnvelope, verifyIntegrity), no theorems"
+    },
+    {
+      "module": "PIRTM.Core.Registry",
+      "reason": "Definitions only (isPrime, nextPrime, resolve, get, nameOf, contains, entries), no theorems"
+    },
+    {
+      "module": "PIRTM.Core.CRMF",
+      "reason": "Definitions only (canonicalBytes, seal, sealHex, verifyEnvelopeIntegrity), no theorems"
+    },
+    {
+      "module": "PIRTM.Tests.Invariants",
+      "reason": "Compilation tests wrapping the invariant theorems above; no independent theorems"
+    }
+  ],
+  "unknowns": [],
+  "summary": {
+    "theorems_measured": 8,
+    "theorems_with_empty_cone": 6,
+    "theorems_with_classical_choice": 2,
+    "unknowns_detected": 0,
+    "case": "C1 (PIRTM v1 source preserved in git history at commit 433b57b5; byte-identical to v2)"
+  }
+}

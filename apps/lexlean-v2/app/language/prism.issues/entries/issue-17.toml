@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-17"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue17"
+
+[[form]]
+id = "issue-17"
+channel = "text"
+surface = "Task 11 Dependency: Require calculator-example full SDK/system reference closure for v0.3.0"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 17
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/17"
+created_at = "2026-09-20T23:40:00Z"
+updated_at = "2026-09-24T04:07:00Z"
+closed_at = "2026-09-24T04:07:00Z"
+body = "## Scope\nTrack and verify current/tasks.md Task 11 dependency: upgrade calculator-example into the complete SDK/system reference contract required for PrismPM 0.3.0 public feature closure.\n\n## Source of truth\n- current/tasks.md, Task 11\n- PrismPM/RELEASE-STATUS.md steps 4-5\n\n## Required work\n1. Ensure calculator-example consumes PrismPM through locked SDK digest/action path (no vendored PrismPM fallback).\n2. Ensure CalculatorSystem modeled root and generated artifacts cover required service/API/event/persistence/deployment/recovery contract.\n3. Require complete Compose/Kind/GHCR/Pages and feature/diagnostic coverage matrix evidence mapped to PrismPM public features.\n4. Require migration/rollback/recovery/drift/SLO and live verification evidence against exact digests.\n\n## Acceptance Criteria\n- Calculator reference demonstrates every required PrismPM 0.3.0 public feature with positive/negative evidence.\n- Evidence binds exact SDK/release digests and is reproducible locally and CI.\n- No handwritten behavior or source-copy shortcut substitutes for modeled/generated behavior.\n\n## Definition of Done\n- Task 11 dependency is satisfied and linked from PrismPM release-closure issue before v0.3.0 completion claim.\n"

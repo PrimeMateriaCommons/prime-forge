@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-12"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue12"
+
+[[form]]
+id = "issue-12"
+channel = "text"
+surface = "Task 10: Make template and GitHub Actions the universal SDK entrypoint"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 12
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/12"
+created_at = "2026-09-20T23:38:14Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nImplement current/tasks.md Task 10: universal SDK entrypoint via UOR template + GitHub Actions.\n\n## Source of truth\n- current/tasks.md, Task 10\n- PrismPM/RELEASE-STATUS.md step 5\n\n## Required work\n1. Preserve template R1-R6 and anti-vacuity controls as versioned contract.\n2. Replace floating/bootstrap tooling with exact signed SDK image + full commit/digest pins.\n3. Provide thin pinned Action/reusable workflows that delegate to same SDK/CLI behavior.\n4. Enforce least-privilege workflow separation and protected deployment identity.\n5. Ensure build-once/digest-passthrough behavior across promotion/deploy jobs.\n6. Implement `template check` + explicit update patch flow for non-propagating template updates.\n7. Migrate in-scope repos to contract; verify both architectures and no host-tool fallback.\n8. Remove vendored PrismPM usage patterns from calculator-example per contract.\n9. Keep one minimal reviewed bootstrap workflow outside generated model output.\n\n## Acceptance Criteria\n- Fresh template-derived repo verifies/builds with host Git+Docker+devcontainer only.\n- Local and CI outputs are digest-identical for same source/lock.\n- PR jobs cannot publish/deploy; protected jobs use short-lived identity.\n- Migrated repos pass full gates using pinned SDK entrypoint.\n\n## Definition of Done\n- Task 10 template/CI bootstrap is complete, pinned, auditable, and shared across repos.\n"

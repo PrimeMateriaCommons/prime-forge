@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-62"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue62"
+
+[[form]]
+id = "issue-62"
+channel = "text"
+surface = "Qualify modeled native application execution required by hologram-live"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 62
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/62"
+created_at = "2026-10-01T14:56:22Z"
+updated_at = "2026-11-15T09:48:36Z"
+body = "Required by https://github.com/afflom/hologram-live/issues/71 (H70), especially H02, H12 and H15. This is an implementation prerequisite, not permission to defer those consumers.\n\n## Reproduced boundary\n\nThe consumer pins SDK sha256:60226bc791d4c0e5613402a6be7e63f4963d3faf7f327befcf56fc0e41d0ce21. Its installed RELEASE-STATUS explicitly identifies an unaccepted 0.3.0 candidate. Installed application profiles expose pure/text applications with empty capabilities; deployment topology is not executable native service behavior.\n\nAt source 6848308abedd184e542b39da41f8023f0b8d2f1f, holo/model_document.rs has legacy/text/browser variants, holo/validate.rs requires empty text capabilities, and holo/browser_application.rs explicitly rejects unavailable browser runtime/grants/custody/recovery (PP2011). Neither these source additions nor published v0.2.0 establish a qualified native service execution contract.\n\nHologram preserves actual listener/CAS operations and real inference/provider lifecycle requirements; literal responses or handwritten consumer dispatch cannot implement these with PrismPM.\n\n## Acceptance criteria\n\n- Derive the reusable typed state/effect/request/completion/error contract from the complete consumer inventory. Keep Hologram-specific policy in its LexLean model; do not invent domain-specific compiler primitives.\n- Implement generated executable orchestration and qualified generic bindings for authorized native listeners, durable storage, concurrency, cancellation, shutdown and non-mutating observation.\n- Support the concrete inference-provider acquisition/load/unload/completion/streaming/cancellation/session/resource contracts through qualified effect bindings. Real backend behavior and model/format semantics remain consumer-owned.\n- Preserve required native host targets and public error/security/lifecycle contracts; a browser/text substitute is not acceptance.\n- Register every public capability/diagnostic in model/*.toml, extend stdlib models and necessary generic LexLean/lean4-prod support in their owning projects, generate all Lean from LexLean.\n- Verify positive/negative real-effect cases: actual port binding and requests, authorized durable CAS effects, interruption/recovery and shutdown, real model-weight execution and cancellation. Imported authoritative protocol/format/backend oracles must cover applicable cases.\n- Publish/acquire an immutable qualified SDK containing the changes; reproduce fresh hologram-live generation and integrated effects without path patches or copied handwritten SDK/application behavior.\n\n## Definition of done\n\nReviewed source-owned contracts, complete implementation, compatible schema/CLI/stdlib/compiler identities, full conformance and negative-boundary evidence, immutable provenance and successful consuming Hologram acceptance. Pure model output, a fixture, a declaration-only profile, or CI that never executes the effects cannot satisfy completion."

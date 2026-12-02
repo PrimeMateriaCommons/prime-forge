@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-276"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue276"
+
+[[form]]
+id = "issue-276"
+channel = "text"
+surface = "`holo.verify()` and typed errors in `prism-code`"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/critical-urgent", "label:area/runtime-js", "label:stability/experimental", "label:module/verify"]
+
+[metadata]
+number = 276
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/276"
+created_at = "2026-10-23T12:38:20Z"
+updated_at = "2026-11-01T19:16:02Z"
+closed_at = "2026-10-24T17:02:11Z"
+labels = ["kind/feature", "priority/critical-urgent", "area/runtime-js", "stability/experimental", "module/verify"]
+body = "Expose verification as a first-class API call from day one: `holo.verify()` returns the same verdict as `prism check`. Error hierarchy: `PrismError` base; `VerificationError`, `ProofMismatchError`, `CapabilityDeniedError`, `DeterminismViolationError`, `ReplayError`. Client config reads a well-known env var; per-call options override client options.\n\n**Done when:** errors documented one per subclass; `verify` behind `experimental_` prefix until v0.6 freeze.\n**Precedent:** Docker only added `GET /images/{name}/attestations` in Engine API v1.55, years late; Temporal's `DeterminismViolationError` vs `ReplayError` split; OpenAI/Azure SDK error conventions.\n**Depends on:** @prism-code/verify."

@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "phase": "A",
+  "title": "xRC1 comparison (C1-Q vs xRC1)",
+  "c1_q_cone": [],
+  "xrc1_cone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "c1_q_cleaner_than_xrc1": true,
+  "matches_xrc1": false,
+  "resolution": "C1-Q cone is cleaner than xRC1: xRC1's classical cone attributed to spectral machinery, not ℚ"
+}

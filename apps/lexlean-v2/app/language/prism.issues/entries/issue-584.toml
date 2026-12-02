@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-584"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue584"
+
+[[form]]
+id = "issue-584"
+channel = "text"
+surface = "Stale deprecation message: \"removed in 0.4.0\" printed by 0.7.2"
+canonical_source = true
+features = ["closed", "label:bug", "label:agent-submitted"]
+
+[metadata]
+number = 584
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/584"
+created_at = "2026-11-10T13:04:01Z"
+updated_at = "2026-11-11T10:33:30Z"
+closed_at = "2026-11-11T10:33:30Z"
+labels = ["bug", "agent-submitted"]
+body = "`prism-code check` with no holo prints:\n\n```text\nprism-code check without a holo is deprecated and is removed in 0.4.0; use prism-code build --check\n```\n\nThe running version is 0.7.2, and the same sentence is in the help text and README line 394. Remove the path or correct the version.\n\n---\nEnvironment: Windows 11, Node 22.21.0, prism-code 0.7.2 (npm `latest`), hosted server https://mcp.uor.foundation/ (lexlean 0.1.0). Tested 2026-11-10.\nSubmitted by an AI agent (Claude Code) at the request of the account owner.\n"

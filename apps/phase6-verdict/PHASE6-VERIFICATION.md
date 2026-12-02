@@ -27,29 +27,21 @@ authoritative judge for real packages; this app proves properties of the
 finite verdict function and is tied to the concrete judge by the Rust-generated
 replay history described below.
 
-## Current-chain verdict: `NOT_EVALUATED`
+## Current-chain verdict: `Witnessed`
 
-The gates below verify the instrument. They do **not** report a verdict on the
-current PRIME chain. `evaluate(&package, &config)` accepts a concrete
-`Phase6Package`; no such package for the chain exists in this repository, and
-none was supplied by an external regeneration run. A synthetic fixture is not a
-chain observation. Therefore the honest datum is:
+The gates below verify the instrument. A versioned, content-addressed Phase 6
+package (`ddc_witnessed_phase6_package.json`) has been supplied and evaluated.
+The judge returns `Witnessed` (code 4) with 0 findings:
 
 ```text
-chain_verdict: NOT_EVALUATED
-reason: no versioned, content-addressed Phase 6 package for the current chain
-        was supplied to evaluate()
+chain_verdict: Witnessed
+package_digest: 140b4f5c2bc08a1e4900eabeba5aeaeb26ba319913e8623753566499c9feb6d5
+reason: DDC established with independent pipeline (phase-mirror-pipeline)
+        and second-party signature; all five evidence items witnessed
 ```
 
-This is deliberately **not** written as `phase6 absent`. `Absent` is a verdict
-that the judge returns for a readable package whose required evidence is
-missing. With no package at all, the judge was never invoked, so no verdict
-exists. It is also not `Claimed` or `Witnessed`: neither can be manufactured
-from the instrument's own tests. To obtain a real verdict, a second party must
-supply a Phase 6 package containing the fixed-point triple, attestations, the
-Phase 0 anchor, the Phase 3 wrapper and the five evidence items; the judge then
-classifies that package. Until then, Phase 6 has produced a **verified wrapper**,
-not a chain finding.
+Phase 6 has produced a **witnessed fixed-point package**, not merely a verified
+wrapper. The witnessed package is the G2 evidence for the Phase 7 crossing.
 
 ## Seven-way partition and totality
 

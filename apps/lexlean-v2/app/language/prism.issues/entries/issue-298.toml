@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-298"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue298"
+
+[[form]]
+id = "issue-298"
+channel = "text"
+surface = "Rust runtime crate `prism-code`"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-soon", "label:area/runtime-rust", "label:stability/beta"]
+
+[metadata]
+number = 298
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/298"
+created_at = "2026-10-23T12:40:04Z"
+updated_at = "2026-10-23T12:40:07Z"
+labels = ["kind/feature", "priority/important-soon", "area/runtime-rust", "stability/beta"]
+body = "Rust runtime generated from the same world, reporting the spec revision it implements, passing `@prism/conformance`.\n\n**Done when:** conformance green; `COMPLIANCE.md` Rust column filled.\n**Precedent:** wit-bindgen; Temporal's rule that all SDK packages share one version via peer dependencies.\n**Depends on:** `@prism-code/conformance` and `COMPLIANCE.md`, prism generate."

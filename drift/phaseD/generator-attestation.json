@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "generator_id": "tensor-expression-lang-v1",
+  "core_attestation": "sha256:core-admissibility-attestation",
+  "anchor": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+  "content_digest": "sha256:tensor-expression-lang-content-digest",
+  "toolchain": {
+    "lean": "4.32.2",
+    "lexlean": "0.4.4",
+    "prismpm": "0.1.0"
+  }
+}

@@ -4,6 +4,8 @@
 \importmodule{CanonicalBuild}
 \title{Boolean}
 \begin{semanticmodule}
+\exactaxioms{Classical.choice, Quot.sound, propext}
+
 definition{
   name: breaksSealIdentity,
   parameters: [s : CanonicalBuild::Seal],
@@ -23,7 +25,7 @@ definition{
   name: breaksSealPins,
   parameters: [s : CanonicalBuild::Seal],
   result: Bool,
-  body: ((CanonicalBuild::holoAdmitted s) && (((not ((project s kernelNamed) =? (project s kernelPinned))) || (not ((project s libraryNamed) =? (project s libraryPinned)))) || (not ((project s compilerNamed) =? (project s compilerPinned)))))
+  body: ((CanonicalBuild::holoAdmitted s) && (((not ((project s kernelNamed) =? (project s kernelPinned))) || (not ((project s libraryNamed) =? (project s libraryPinned))) || (not ((project s compilerNamed) =? (project s compilerPinned))))))
 }
 
 theorem{
@@ -38,7 +40,7 @@ definition{
   name: breaksReuse,
   parameters: [s : CanonicalBuild::Stored],
   result: Bool,
-  body: ((CanonicalBuild::termReusable s) && (((((not ((project s storedKey) =? (project s computedKey))) || (not ((project s storedKernel) =? (project s kernelPinned)))) || (not ((project s storedLibrary) =? (project s libraryPinned)))) || (not ((project s storedStatement) =? (project s statement)))) || (not ((project s storedBytes) =? (project s derivedBytes)))))
+  body: ((CanonicalBuild::termReusable s) && (((((not ((project s storedKey) =? (project s computedKey))) || (not ((project s storedKernel) =? (project s kernelPinned))) || (not ((project s storedLibrary) =? (project s libraryPinned))) || (not ((project s storedStatement) =? (project s statement))) || (not ((project s storedBytes) =? (project s derivedBytes))))))
 }
 
 theorem{
@@ -128,7 +130,7 @@ definition{
   name: breaksPolicy,
   parameters: [j : CanonicalBuild::Judged],
   result: Bool,
-  body: ((CanonicalBuild::proved j) && ((((((project j observedPropext) =? 1) && (not ((project j policyPropext) =? 1))) || (((project j observedChoice) =? 1) && (not ((project j policyChoice) =? 1)))) || (((project j observedQuot) =? 1) && (not ((project j policyQuot) =? 1)))) || (not ((project j observedOther) =? 0))))
+  body: ((CanonicalBuild::proved j) && ((((((project j observedPropext) =? 1) && (not ((project j policyPropext) =? 1))) || (((project j observedChoice) =? 1) && (not ((project j policyChoice) =? 1)))) || (((project j observedQuot) =? 1) && (not ((project j policyQuot) =? 1))) || (not ((project j observedOther) =? 0))))
 }
 
 theorem{
@@ -143,7 +145,7 @@ definition{
   name: breaksSourceBlind,
   parameters: [j : CanonicalBuild::Judged, k : CanonicalBuild::Judged],
   result: Bool,
-  body: (((((((((((((((((project j hasTerm) =? (project k hasTerm)) && ((project j termNamed) =? (project k termNamed))) && ((project j termDerived) =? (project k termDerived))) && ((project j termStatement) =? (project k termStatement))) && ((project j statement) =? (project k statement))) && ((project j kernelRan) =? (project k kernelRan))) && ((project j kernelAccepted) =? (project k kernelAccepted))) && ((project j observedPropext) =? (project k observedPropext))) && ((project j observedChoice) =? (project k observedChoice))) && ((project j observedQuot) =? (project k observedQuot))) && ((project j observedOther) =? (project k observedOther))) && ((project j policyPropext) =? (project k policyPropext))) && ((project j policyChoice) =? (project k policyChoice))) && ((project j policyQuot) =? (project k policyQuot))) && (CanonicalBuild::proved j)) && (not (CanonicalBuild::proved k)))
+  body: (((((((((((((((((project j hasTerm) =? (project k hasTerm)) && ((project j termNamed) =? (project k termNamed))) && ((project j termDerived) =? (project k termDerived))) && ((project j termStatement) =? (project k termStatement))) && ((project j statement) =? (project k statement))) && ((project j kernelRan) =? (project k kernelRan))) && ((project j kernelAccepted) =? (project k kernelAccepted))) && ((project j observedPropext) =? (project k observedPropext))) && ((project j observedChoice) =? (project k observedChoice))) && ((project j observedQuot) =? (project k observedQuot))) && ((project j observedOther) =? (project k observedOther))) && ((project j policyPropext) =? (project k policyPropext))) && ((project j policyChoice) =? (project k policyChoice))))
 }
 
 theorem{

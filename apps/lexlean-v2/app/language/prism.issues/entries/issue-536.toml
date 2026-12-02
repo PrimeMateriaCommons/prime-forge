@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-536"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue536"
+
+[[form]]
+id = "issue-536"
+channel = "text"
+surface = "fix(prism-code): restore npm package budget without changing runtime or distributed files"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 536
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/536"
+created_at = "2026-11-05T01:04:55Z"
+updated_at = "2026-11-05T11:24:59Z"
+closed_at = "2026-11-05T11:24:59Z"
+body = "The npm prism-code workflow exceeds its unchanged 1,114,112-byte unpacked package budget across 113 files. [Run 41944605314](https://github.com/UOR-Foundation/PrismPM/actions/runs/41944605314) fails size after preceding tests pass: [Linux job](https://github.com/UOR-Foundation/PrismPM/actions/runs/41944605314/job/126973575161) reports 1,130,557 bytes; [Windows job](https://github.com/UOR-Foundation/PrismPM/actions/runs/41944605314/job/126973575429) reports 1,132,216 due to CRLF in unprotected text files. Both platform byte budgets must pass.\n\nThis is inherited: main ecb594bd5640f3cb4bdc567c096c20f03209bd0d and PR #535 head 1e7034a8400e32cc0751f293bad12da4b5ef6b39 share sdk/npm/prism-code tree 0c54ae416cc9669819ccf08fc0e3eaaa4cc964e2 and npm workflow blob b4f9223688884a700e8358dbb80cbcfcc9a4ef29. It is separate from source authoring and release construction. Existing open issues and PRs were checked; no dedicated package-budget fix was found.\n\nAcceptance:\n- Restore the existing cap without changing public functionality, runtime behavior, dependencies, supported Node/OS combinations or required distributed files.\n- Preserve documentation information and offline operational instructions; respect generated/vendor ownership and site-doc vocabulary scope.\n- Add a regression for npm's actual package budget and preserve existing tests/content checks.\n- Run real npm pack, package tests, entry-point/import and reference-replay checks on the resulting source, including Windows CRLF packaging. Record original/final byte sizes and file-list differences.\n- Independent review and an issue-closing draft PR against main; no SDK construction, npm publication, approval or merge.\n\nImplementation and exact-source validation: draft PR #537. The issue remains open until its PR is merged."

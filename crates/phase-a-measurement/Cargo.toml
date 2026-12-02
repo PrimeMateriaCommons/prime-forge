@@ -1,0 +1,19 @@
+[package]
+name = "phase-a-measurement"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = "0.10"
+clap = { workspace = true, features = ["derive"] }
+
+[[bin]]
+name = "phase-a-measure"
+path = "bin/phase-a-measure.rs"

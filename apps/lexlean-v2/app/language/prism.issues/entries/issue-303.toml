@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-303"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue303"
+
+[[form]]
+id = "issue-303"
+channel = "text"
+surface = "Release automation, RELEASES.md, SECURITY.md"
+canonical_source = true
+features = ["closed", "label:kind/cleanup", "label:priority/important-soon", "label:area/process"]
+
+[metadata]
+number = 303
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/303"
+created_at = "2026-10-23T12:40:30Z"
+updated_at = "2026-11-01T17:54:45Z"
+closed_at = "2026-11-01T17:54:45Z"
+labels = ["kind/cleanup", "priority/important-soon", "area/process"]
+body = "Conventional Commits; release-please (or changesets) producing the changelog and tags; `RELEASES.md` (support windows, RC rules) and `SECURITY.md`.\n\n**Done when:** a tag is cut by automation from main with no manual changelog edit.\n**Precedent:** Conventional Commits; release-please `bump-minor-pre-major`; CNCF graduation template; OCI image-spec RELEASES.md.\n**Depends on:** CHANGELOG and the 1.0 migration guide."

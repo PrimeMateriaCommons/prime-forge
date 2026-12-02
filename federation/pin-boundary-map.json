@@ -1,0 +1,31 @@
+{
+  "version": "1",
+  "phase": "E",
+  "title": "Pin-boundary map (ADR-0021)",
+  "artifacts": [
+    {
+      "id": "core/admissibility",
+      "birth_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "consumable_under": ["pin-v4.32.2", "pin-v4.36.0"],
+      "recheck_required": "cone-conformance",
+      "declared_extensions": ["Classical.choice", "Quot.sound", "propext"],
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "id": "backend/tensor-expression-lang",
+      "birth_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "consumable_under": ["pin-v4.32.2", "pin-v4.36.0"],
+      "recheck_required": "cone-conformance",
+      "declared_extensions": ["Classical.choice", "Quot.sound", "propext"],
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "id": "witness/schema",
+      "birth_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "consumable_under": ["pin-v4.32.2", "pin-v4.36.0"],
+      "recheck_required": "receipt-validity",
+      "declared_extensions": [],
+      "license": "Apache-2.0 OR MIT"
+    }
+  ]
+}

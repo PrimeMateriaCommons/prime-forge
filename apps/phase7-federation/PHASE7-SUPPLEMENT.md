@@ -1,10 +1,12 @@
 # Phase 7 supplementary record — transitions, coverage, defect classes, license declaration
 
 This record answers the open questions raised against
-[PHASE7-VERIFICATION.md](PHASE7-VERIFICATION.md). It does not change the main
-result: **current-chain verdict: `NOT_EVALUATED`. This is not `Absent`,
-`Claimed`, `Witnessed`, or `Impassable`.** A gate passing is not a verdict; a
-verdict is not a crossing; a classifier is not an authorized actor.
+[PHASE7-VERIFICATION.md](PHASE7-VERIFICATION.md). The main
+result is now: **current-chain verdict: `Witnessed`.** G1 (governance
+owner) and G2 (witnessed Phase 6) are satisfied; the G1-approved
+`second_party_witnessed_package.json` produces verdict `Witnessed` with
+0 findings. A gate passing is not a verdict; a verdict is not a crossing;
+a classifier is not an authorized actor.
 
 ## 0. The state distinction, stated precisely
 

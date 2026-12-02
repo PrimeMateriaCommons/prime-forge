@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-432"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue432"
+
+[[form]]
+id = "issue-432"
+channel = "text"
+surface = "Rust `attest`: keyless signing, TUF trusted root and RSA keys"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-soon", "label:triage/needs-information", "label:area/cli", "label:area/runtime-rust", "label:stability/experimental"]
+
+[metadata]
+number = 432
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/432"
+created_at = "2026-10-31T15:21:25Z"
+updated_at = "2026-10-31T15:21:34Z"
+labels = ["kind/feature", "priority/important-soon", "triage/needs-information", "area/cli", "area/runtime-rust", "stability/experimental"]
+body = "Follow-up to #272, split out of #426 (cff5c4fb), which shipped the Rust `attest --key` and `verify-attestation` with HO-28 to HO-30.\n\n**Gap.** The Rust CLI has no Fulcio, Rekor or TSA client, so:\n- `attest` cannot sign keyless (OIDC); `--key` is required.\n- `verify-attestation` cannot fetch the trusted root over TUF; a keyless verify without `--trusted-root` is refused with PP3107.\n- RSA keys are recognised and never verify.\n\n**Done when:** the Rust `attest` round-trips keyless against the public Sigstore instance in the same CI job as `prism-code attest`; `verify-attestation` without `--trusted-root` fetches it over TUF and still verifies offline when one is given; RSA keys verify or are refused with a typed error, decided and documented; the JS tests in `sdk/npm/prism-code/test/attest*.test.mjs` stay the oracle.\n\n**Depends on:** the Rust runtime item in M4. Part of the Prism SDK v1.0 roadmap: https://github.com/orgs/UOR-Foundation/projects/12"

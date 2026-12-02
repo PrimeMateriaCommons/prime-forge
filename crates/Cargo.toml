@@ -18,6 +18,10 @@ members = [
     "prime-cite-attr",
     "prime-cite-verify",
     "prime-cone-seal",
+    "phase-a-measurement",
+    "phase-b-audit",
+    "sieve",
+    "phase-d-audit",
 ]
 
 [workspace.package]

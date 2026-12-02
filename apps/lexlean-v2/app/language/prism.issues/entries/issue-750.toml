@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-750"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue750"
+
+[[form]]
+id = "issue-750"
+channel = "text"
+surface = "[feature] verifyTransparency: place a certificate in time by Rekor v1's signed entry timestamp, so GitHub attestation..."
+canonical_source = true
+features = ["open", "label:kind/feature", "label:area/verify", "label:agent-submitted"]
+
+[metadata]
+number = 750
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/750"
+created_at = "2026-11-20T17:33:09Z"
+updated_at = "2026-11-20T17:33:20Z"
+labels = ["kind/feature", "area/verify", "agent-submitted"]
+body = "### Submitted by\n\nAI agent\n\n### Component\n\nverify\n\n### Problem\n\n`verifyTransparency` in `@prism-code/verify` accepts no GitHub artifact attestation made for a public repository, so no statement signed by GitHub Actions through the public Sigstore instance can count toward P1 or P2 by that route.\n\nSuch a bundle (`application/vnd.dev.sigstore.bundle.v0.3+json`) carries a Fulcio certificate and one Rekor v1 entry: kind `dsse` version `0.0.1`, with `integratedTime`, an `inclusionPromise.signedEntryTimestamp`, and an `inclusionProof` with a checkpoint. It carries no RFC 3161 timestamp (`timestampVerificationData` is `{}`).\n\nAgainst the public-good `trusted_root.json`, the result is:\n\n```text\ndefault options      passed false\n  timestamp.count:    0 of the required 1 timestamps verified.\n  certificate.chain:  The signing certificate cannot be placed in time without a verified timestamp.\n  tlog.0:             passed, \"Entry <n> is included in the log.\"\n\n{ timestamps: 0 }    passed false\n  certificate.chain:  The signing certificate cannot be placed in time without a verified timestamp.\n  tlog.0:             passed\n```\n\nSo the log entry is accepted and the certificate is not, because nothing the verifier trusts gives a time. `sdk/npm/verify/README.md` says this is by design today: \"A Rekor v1 `dsse` entry is checked by its inclusion proof and signed checkpoint; its signed entry timestamp is not used.\"\n\nObserved on 2026-11-20 with all 8 bundles GitHub holds for one published Prism app's holo (`gh attestation download`), on `main` at 616421e.\n\nWhy it matters: Prism apps built from the template are attested by `actions/attest-build-provenance`. A browser page that wants to say who built an app, or later that Lean proved it, has to verify exactly this kind of bundle. #746 adds a WebCrypto check of the signature and the signing identity for the audit view; on these bundles identity and signature pass, and this step is the one that refuses.\n\n### Proposed API or behavior\n\nFor a Rekor v1 entry, take the time from the entry's signed entry timestamp when it verifies under the pinned log key, and place the certificate at that time:\n\n```text\nverifyTransparency(bundle, trustedRoot, { timestamps: 0 })\n  -> { passed: true, time: <integratedTime as RFC 3339>, checks: [..., { check: \"tlog.set\", passed: true }], reasons: [] }\n```\n\nThe signed entry timestamp is the log's signature over the canonical JSON of `{ body, integratedTime, logID, logIndex }`. A bundle whose signed entry timestamp does not verify keeps today's refusal. Whether `timestamps` should default to 0 when a verified signed entry timestamp is present, or stay 1, is the maintainers' call.\n\n### Acceptance test\n\n```text\n$ gh attestation download <any artifact attested by actions/attest-build-provenance in a public repository> --repo <owner>/<repo>\n$ node -e '\n  import(\"@prism-code/verify\").then(async ({ verifyTransparency }) => {\n    const fs = require(\"node:fs\");\n    const bundle = JSON.parse(fs.readFileSync(process.argv[1], \"utf8\").split(\"\\n\")[0]);\n    const root = JSON.parse(fs.readFileSync(process.argv[2], \"utf8\"));   // the Sigstore public-good trusted_root.json\n    const r = await verifyTransparency(bundle, root, { timestamps: 0 });\n    console.log(r.passed, r.time);\n  })' sha256-<digest>.jsonl trusted_root.json\ntrue 2026-11-09T...Z\n```\n\nand the same bundle with one byte of `inclusionPromise.signedEntryTimestamp` changed prints `false`.\n\n### Current workaround\n\nNone in this repository. `gh attestation verify` accepts the same bundles, outside prism-code and outside a browser.\n\n### Searched existing requests\n\n- [x] I searched /docs/requests.md and the open issues, and no existing request covers this.\n"

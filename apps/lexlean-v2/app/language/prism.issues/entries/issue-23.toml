@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-23"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue23"
+
+[[form]]
+id = "issue-23"
+channel = "text"
+surface = "Oracle Interop: Complete independent Hologram Calculator/Text interoperability acceptance evidence"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 23
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/23"
+created_at = "2026-09-21T02:32:18Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nComplete independent Hologram oracle interoperability acceptance (Calculator and Text) required by PrismPM 0.3.0 release status.\n\n## Source of truth\n- PrismPM/RELEASE-STATUS.md: \"executable Calculator and Text interoperability checks remain required\"\n\n## Required work\n1. Execute and verify pinned independent Hologram oracle interoperability checks for Calculator and Text artifacts.\n2. Bind oracle executable/source identities and test transcripts to immutable acceptance evidence.\n3. Ensure interoperability checks remain isolated validation oracles (not application authority) and are replayable offline from locked inputs.\n4. Add negative probes for stale/wrong-subject/wrong-edition oracle execution failures.\n\n## Acceptance Criteria\n- Calculator and Text interoperability checks both pass with pinned independent oracle identities.\n- Evidence is digest-bound, reproducible, and linked to release-closure records.\n- Failure probes prove non-vacuous oracle enforcement.\n\n## Definition of Done\n- Remaining independent Hologram interoperability requirement is fully closed in release evidence.\n"

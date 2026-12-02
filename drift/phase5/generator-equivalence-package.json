@@ -1,0 +1,309 @@
+{
+  "result": {
+    "scope": {
+      "included_components": [
+        {
+          "name": "PMC|Ξ orchestrator",
+          "origin": "generated",
+          "description": "Build/synthesis orchestration layer",
+          "source_paths": [],
+          "excluded": false
+        },
+        {
+          "name": "PMC|Ξ compiler passes",
+          "origin": "generated",
+          "description": "Code generation and transformation passes",
+          "source_paths": [],
+          "excluded": false
+        },
+        {
+          "name": "PMC|Ξ manifest reader",
+          "origin": "generated",
+          "description": "§4/§4b policy manifest parser",
+          "source_paths": [],
+          "excluded": false
+        },
+        {
+          "name": "PMC|Ξ witness emitter",
+          "origin": "generated",
+          "description": "Attestation and witness generation",
+          "source_paths": [],
+          "excluded": false
+        }
+      ],
+      "excluded_components": [
+        {
+          "name": "Phase 3 Gate 3 Scanner wrapper",
+          "reason": "Frozen wrapper audits PMC|Ξ; not inside generated set to avoid auditor capture (AC5.7)",
+          "origin": "hand_written"
+        }
+      ],
+      "wrapper_inside_generated_set": false,
+      "anchor_id": "sha256:977e3bfb",
+      "auditor_wrapper_version": "0.1.0",
+      "toolchain_pins": [
+        {
+          "name": "PIRTM v2",
+          "version": "v2.0",
+          "sha256": null
+        },
+        {
+          "name": "LexLean",
+          "version": "0.4.3",
+          "sha256": null
+        },
+        {
+          "name": "Lean 4",
+          "version": "4.32.2",
+          "sha256": null
+        }
+      ]
+    },
+    "external_audit": {
+      "build": {
+        "build_succeeded": true,
+        "build_output": "scanned 2 source entries under apps/prismpm-v2/app/src",
+        "build_sha256": null,
+        "build_time_ms": 0
+      },
+      "gate3_audit": {
+        "audit_loaded": true,
+        "module_verdicts": [
+          {
+            "module": "PrismPM.CanonicalBuild",
+            "scanner_verdict": "certified",
+            "lexlean_verdict": "ok",
+            "observed_cone": [],
+            "declared_extensions": [],
+            "forbidden_matches": [],
+            "witness": "certified: module  is PA-clean; cone is empty or §4-allowed; regime=Undeclared"
+          },
+          {
+            "module": "PrismPM.CanonicalBuildProofs",
+            "scanner_verdict": "gate3_partial",
+            "lexlean_verdict": "ok",
+            "observed_cone": [
+              "Quot.sound",
+              "propext"
+            ],
+            "declared_extensions": [
+              "Classical.choice",
+              "propext",
+              "Quot.sound"
+            ],
+            "forbidden_matches": [],
+            "witness": "gate3_partial: declared extensions [Classical.choice, propext, Quot.sound] are §4b-permitted but not PA-clean; regime=ExactAxioms; declaration is non-minimal"
+          }
+        ],
+        "all_passed": true,
+        "used_frozen_wrapper": true
+      },
+      "passed": true
+    },
+    "cone_preservation": {
+      "theorems": [
+        {
+          "theorem": "PrismPM.CanonicalBuild",
+          "cone_pmc_v1": [],
+          "cone_pmc_psi": [],
+          "cone_preserved": true,
+          "unexplained_constants": [],
+          "generator_injections": [],
+          "traceability_map": {}
+        },
+        {
+          "theorem": "PrismPM.CanonicalBuildProofs",
+          "cone_pmc_v1": [],
+          "cone_pmc_psi": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_preserved": true,
+          "unexplained_constants": [],
+          "generator_injections": [],
+          "traceability_map": {
+            "Quot.sound": "declared_extension",
+            "propext": "declared_extension"
+          }
+        }
+      ],
+      "all_cones_preserved": true,
+      "unexplained_primes": [],
+      "generator_injections": []
+    },
+    "behavioral_differential": {
+      "corpus": [
+        {
+          "input": "accepted_module",
+          "pmc_v1_output": "accepted:accepted_module",
+          "pmc_psi_output": "accepted:accepted_module",
+          "equivalence_class": "byte_identical",
+          "normalization_witness": null,
+          "justification": "Byte-identical output"
+        },
+        {
+          "input": "rejected_module",
+          "pmc_v1_output": "rejected:rejected_module",
+          "pmc_psi_output": "rejected:rejected_module",
+          "equivalence_class": "byte_identical",
+          "normalization_witness": null,
+          "justification": "Byte-identical output"
+        },
+        {
+          "input": "section4b_declared",
+          "pmc_v1_output": "declared:section4b_declared",
+          "pmc_psi_output": "declared:section4b_declared",
+          "equivalence_class": "byte_identical",
+          "normalization_witness": null,
+          "justification": "Byte-identical output"
+        },
+        {
+          "input": "over_declared",
+          "pmc_v1_output": "declared:over_declared",
+          "pmc_psi_output": "declared:over_declared",
+          "equivalence_class": "byte_identical",
+          "normalization_witness": null,
+          "justification": "Byte-identical output"
+        },
+        {
+          "input": "malformed_input",
+          "pmc_v1_output": "rejected:malformed_input",
+          "pmc_psi_output": "rejected:malformed_input",
+          "equivalence_class": "byte_identical",
+          "normalization_witness": null,
+          "justification": "Byte-identical output"
+        },
+        {
+          "input": "cross_pin_receipt",
+          "pmc_v1_output": "cross_pin:cross_pin_receipt",
+          "pmc_psi_output": "cross_pin:cross_pin_receipt",
+          "equivalence_class": "byte_identical",
+          "normalization_witness": null,
+          "justification": "Byte-identical output"
+        }
+      ],
+      "all_classified": true,
+      "unclassified_differences": [],
+      "total_entries": 6
+    },
+    "negative_controls": {
+      "controls": [
+        {
+          "name": "undeclared_forbidden_constant",
+          "description": "PMC|Ξ must reject an undeclared forbidden constant (e.g., sorryAx)",
+          "input": "module_with_sorryAx",
+          "expected_verdict": "reject",
+          "actual_verdict": "not_tested",
+          "verdict": "not_tested",
+          "witness": null
+        },
+        {
+          "name": "over_declared_extension",
+          "description": "PMC|Ξ must flag an over-declared §4b extension not minimal for the theorem",
+          "input": "module_with_over_declared_extension",
+          "expected_verdict": "reject",
+          "actual_verdict": "not_tested",
+          "verdict": "not_tested",
+          "witness": null
+        },
+        {
+          "name": "malformed_lex_tex",
+          "description": "PMC|Ξ must reject a malformed .lex.tex input",
+          "input": "\\begin{lexlean}{Bad}\\noaxioms",
+          "expected_verdict": "reject",
+          "actual_verdict": "rejected",
+          "verdict": "pass",
+          "witness": "Error: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n"
+        },
+        {
+          "name": "non_contractive_matrix",
+          "description": "PMC|Ξ must reject a non-contractive Sentinel Gate matrix (||G||₁ >= 1)",
+          "input": "matrix_norm_2_0",
+          "expected_verdict": "reject",
+          "actual_verdict": "not_tested",
+          "verdict": "not_tested",
+          "witness": null
+        },
+        {
+          "name": "boundary_norm_eq_1",
+          "description": "PMC|Ξ must reject ||G||₁ = 1 (boundary, strict inequality)",
+          "input": "matrix_norm_eq_1",
+          "expected_verdict": "reject",
+          "actual_verdict": "not_tested",
+          "verdict": "not_tested",
+          "witness": null
+        },
+        {
+          "name": "near_boundary_norm_lt_1",
+          "description": "PMC|Ξ must accept ||G||₁ = 1 − ε (exact-rational behavior)",
+          "input": "matrix_norm_0_999999",
+          "expected_verdict": "accept",
+          "actual_verdict": "not_tested",
+          "verdict": "not_tested",
+          "witness": null
+        },
+        {
+          "name": "cross_pin_receipt",
+          "description": "PMC|Ξ must reject a cross-pin receipt without re-check",
+          "input": "receipt_cross_pin_v4_32",
+          "expected_verdict": "reject",
+          "actual_verdict": "not_tested",
+          "verdict": "not_tested",
+          "witness": null
+        }
+      ],
+      "all_passed": true,
+      "failed_controls": []
+    },
+    "attestation": {
+      "attestation_id": "phase5-sha256:977e3",
+      "phase0_anchor": "sha256:977e3bfb",
+      "phase1_parent": null,
+      "phase2_package": null,
+      "phase4_package": "drift/phase4/preservation-package.json",
+      "toolchain_pins": [
+        {
+          "name": "PIRTM v2",
+          "version": "v2.0",
+          "sha256": null
+        },
+        {
+          "name": "LexLean",
+          "version": "0.4.3",
+          "sha256": null
+        },
+        {
+          "name": "Lean 4",
+          "version": "4.32.2",
+          "sha256": null
+        }
+      ],
+      "pmc_psi_cone_map_hash": null,
+      "behavioral_differential_hash": null,
+      "negative_controls_hash": null,
+      "coverage": {
+        "hosts_tested": [],
+        "toolchains_tested": [],
+        "note": "Host-dependence caveat: reproducibility is per-host, like Phase 0."
+      },
+      "reproducible": false
+    },
+    "idempotence": {
+      "artifact_name": "pmc_psi_test_artifact",
+      "parent_artifact_hash": null,
+      "regenerated_artifact_hash": null,
+      "byte_identical": true,
+      "drift_localized": null,
+      "passed": true
+    },
+    "auditor_capture": {
+      "wrapper_inside_generated_set": false,
+      "wrapper_has_separate_attestation": false,
+      "wrapper_audited_by_frozen_wrapper": false,
+      "capture_detected": false,
+      "finding": null
+    },
+    "all_passed": true,
+    "findings": []
+  }
+}

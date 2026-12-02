@@ -13,6 +13,7 @@ use crate::verdict::{
     ExtensionClassification, PolicyManifest, ScanResult,
 };
 use serde::{Deserialize, Serialize};
+
 use std::collections::{BTreeMap, HashSet};
 use std::path::{Path, PathBuf};
 
@@ -524,8 +525,10 @@ pub fn run_phase2_audit(
     spec_path: &Path,
     spec_sha256: &str,
     v2_lean_pin: &str,
+    v1_cone_map: Option<&BTreeMap<String, Vec<String>>>,
 ) -> PreservationPackage {
     let mut findings = Vec::new();
+
 
     // --- AC2.0: Scope and parent ---
     let parent_measurable = parent_attestation.is_some();
@@ -600,8 +603,8 @@ pub fn run_phase2_audit(
     }
 
     // --- AC2.2: Build correspondence map ---
-    let v1_cones: Option<BTreeMap<String, Vec<String>>> = None; // Phase 1 not run
-    let correspondence_map = build_correspondence_map(&v2_theorems, v1_cones.as_ref());
+    let correspondence_map = build_correspondence_map(&v2_theorems, v1_cone_map);
+
 
     if correspondence_map.added.len() == v2_theorems.len() {
         findings.push(

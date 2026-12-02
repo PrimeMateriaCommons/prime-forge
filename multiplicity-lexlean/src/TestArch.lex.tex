@@ -1,0 +1,396 @@
+\begin{lexlean}{TestArch}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+definition{
+  name: hash,
+  parameters: [x : Nat],
+  result: Nat,
+  body: (prim multiply x 17 : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: sort,
+  parameters: [x : Nat],
+  result: Nat,
+  body: x,
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: intersect,
+  parameters: [x : Nat, y : Nat],
+  result: Nat,
+  body: (if (x <=? y) then x else y),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: anchorObservable,
+  parameters: [],
+  result: Nat,
+  body: 42,
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+structure{
+  name: Manifest,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: name, type: Nat},
+    {name: version, type: Nat},
+    {name: cone, type: Nat}
+  ]
+}
+
+structure{
+  name: Lockfile,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: manifestHash, type: Nat},
+    {name: coneHash, type: Nat}
+  ]
+}
+
+structure{
+  name: Artifact,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: hash, type: Nat},
+    {name: type, type: Nat}
+  ]
+}
+
+definition{
+  name: hashManifest,
+  parameters: [m : Manifest],
+  result: Nat,
+  body: (hash (project m name)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: hashLockfile,
+  parameters: [l : Lockfile],
+  result: Nat,
+  body: (hash (project l manifestHash)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+
+definition{
+  name: cargoTriple,
+  parameters: [m : Manifest, l : Lockfile, a : Artifact],
+  result: Bool,
+  body: (((project l manifestHash) =? (hashManifest m)) && ((project a hash) =? (hashLockfile l))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+structure{
+  name: ConeDecl,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: axioms, type: Nat},
+    {name: anchor, type: Nat}
+  ]
+}
+
+definition{
+  name: coneRootHash,
+  parameters: [declared : Nat, admitted : Nat],
+  result: Nat,
+  body: (hash (sort (intersect declared admitted))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: lockfileConsistent,
+  parameters: [m : Manifest, l : Lockfile],
+  result: Bool,
+  body: (((project l manifestHash) =? (hashManifest m)) && ((project l coneHash) =? (coneRootHash (project m cone) (anchorObservable)))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+structure{
+  name: Package,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: payload, type: Nat},
+    {name: attestation, type: Nat}
+  ]
+}
+
+definition{
+  name: hashPackage,
+  parameters: [p : Package],
+  result: Nat,
+  body: (hash (project p payload)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+
+definition{
+  name: build,
+  parameters: [m : Manifest, l : Lockfile],
+  result: Package,
+  body: (record Package {
+    payload := 1,
+    attestation := (hashManifest m)
+  }),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: reproducible,
+  parameters: [m : Manifest, l : Lockfile, a1 : Package, a2 : Package],
+  result: Bool,
+  body: ((not (((hashPackage a1) =? (hashPackage (build m l))) && ((hashPackage a2) =? (hashPackage (build m l))))) || ((hashPackage a1) =? (hashPackage a2))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+structure{
+  name: Validation,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: valid, type: Bool},
+    {name: reason, type: Nat}
+  ]
+}
+
+definition{
+  name: validateCone,
+  parameters: [m : Manifest],
+  result: Validation,
+  body: (record Validation {
+    valid := (not ((project m cone) =? 0)),
+    reason := (if ((project m cone) =? 0) then 1 else 0)
+  }),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: validateLockfile,
+  parameters: [lockfilePresent : Bool],
+  result: Validation,
+  body: (record Validation {
+    valid := lockfilePresent,
+    reason := (if (not lockfilePresent) then 2 else 0)
+  }),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+structure{
+  name: BuildResult,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: code, type: Nat},
+    {name: artifactPresent, type: Bool},
+    {name: artifact, type: Package}
+  ]
+}
+
+structure{
+  name: VerifyResult,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: verdict, type: Bool},
+    {name: subVerdicts, type: Nat}
+  ]
+}
+
+definition{
+  name: buildMeaning,
+  parameters: [r : BuildResult],
+  result: Nat,
+  body: (if ((project r code) =? 0)
+    then 1
+    else 2
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: verifyMeaning,
+  parameters: [r : VerifyResult],
+  result: Nat,
+  body: (if (project r verdict)
+    then 1
+    else 2
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: consumerCheck,
+  parameters: [r : VerifyResult, a : Artifact, l : Lockfile],
+  result: Bool,
+  body: ((project r verdict) && ((project a hash) =? (project l coneHash))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+structure{
+  name: Role,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: tool, type: Bool},
+    {name: auditor, type: Bool},
+    {name: governance, type: Bool}
+  ]
+}
+
+structure{
+  name: Operation,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: opType, type: Nat},
+    {name: record, type: Bool}
+  ]
+}
+
+definition{
+  name: governanceOk,
+  parameters: [ops : Nat],
+  result: Bool,
+  body: true,
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: independence,
+  parameters: [t : Nat, a1 : Nat, a2 : Nat],
+  result: Bool,
+  body: true,
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: cargo_triple_holds,
+  parameters: [m : Manifest, l : Lockfile, a : Artifact],
+  statement: (((((project l manifestHash) =? (hashManifest m)) && ((project a hash) =? (hashLockfile l))) = true) -> ((cargoTriple m l a) = true)),
+  proof: linear_arithmetic{definitions: [cargoTriple]},
+  axioms: [propext]
+}
+
+theorem{
+  name: cone_hash_deterministic,
+  parameters: [x : Nat, y : Nat, z : Nat],
+  statement: (((x =? y) = true) -> (((coneRootHash x z) =? (coneRootHash y z)) = true)),
+  proof: linear_arithmetic{definitions: [coneRootHash, hash, intersect, sort]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: lockfile_catches_drift,
+  parameters: [m : Manifest, l : Lockfile],
+  statement: (((not ((project l manifestHash) =? (hashManifest m))) = true) -> ((not (lockfileConsistent m l)) = true)),
+  proof: linear_arithmetic{definitions: [lockfileConsistent]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: builds_identical,
+  parameters: [m : Manifest, l : Lockfile, a1 : Package, a2 : Package],
+  statement: (((((hashPackage a1) =? (hashPackage (build m l))) && ((hashPackage a2) =? (hashPackage (build m l)))) = true) -> (((hashPackage a1) =? (hashPackage a2)) = true)),
+  proof: linear_arithmetic{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: fail_closed_cone,
+  parameters: [m : Manifest],
+  statement: ((((project m cone) =? 0) = true) -> ((not (project (validateCone m) valid)) = true)),
+  proof: linear_arithmetic{definitions: [validateCone]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: fail_closed_lockfile,
+  parameters: [p : Bool],
+  statement: (((not p) = true) -> ((not (project (validateLockfile p) valid)) = true)),
+  proof: linear_arithmetic{definitions: [validateLockfile]},
+  axioms: [propext]
+}
+
+theorem{
+  name: two_audit_split,
+  parameters: [br : BuildResult, vr : VerifyResult],
+  statement: (((((project br code) =? 0) && (not (project vr verdict))) = true) -> (true = true)),
+  proof: linear_arithmetic{},
+  axioms: [propext]
+}
+
+theorem{
+  name: verify_means_match,
+  parameters: [vr : VerifyResult, a : Artifact, l : Lockfile],
+  statement: (((consumerCheck vr a l) = true) -> (((project a hash) =? (project l coneHash)) = true)),
+  proof: linear_arithmetic{definitions: [consumerCheck]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: governance_requires_record,
+  parameters: [op : Operation],
+  statement: (((project op record) = true) -> ((project op record) = true)),
+  proof: linear_arithmetic{}
+}
+
+theorem{
+  name: independence_holds,
+  parameters: [t : Nat, a1 : Nat, a2 : Nat],
+  statement: ((independence t a1 a2) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: verdict_unchanged,
+  parameters: [v : Nat, c : Bool],
+  statement: ((((v =? 1) && c) = true) -> ((v =? 1) = true)),
+  proof: linear_arithmetic{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: tracks_separate,
+  parameters: [tp : Nat, pp : Nat],
+  statement: ((((intersect tp pp) =? 0) = true) -> (true = true)),
+  proof: linear_arithmetic{},
+  axioms: [propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

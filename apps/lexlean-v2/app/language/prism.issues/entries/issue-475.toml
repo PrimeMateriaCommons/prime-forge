@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-475"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue475"
+
+[[form]]
+id = "issue-475"
+channel = "text"
+surface = "ci: reserve runner disk before PR devcontainer imports"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 475
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/475"
+created_at = "2026-11-02T20:50:22Z"
+updated_at = "2026-11-02T21:29:34Z"
+closed_at = "2026-11-02T21:29:34Z"
+body = "Current PR #468 at c95f9047 fails before executing lint or fixture validation. Hosted jobs [Lint125541148955](https://github.com/UOR-Foundation/PrismPM/actions/runs/41521785785/job/125541148955) and [Fixtures125541149026](https://github.com/UOR-Foundation/PrismPM/actions/runs/41521785785/job/125541149026) exhaust disk during `docker buildx build --load`: writing `/usr/local/elan/toolchains/leanprover--lean4---v4.32.1/lib/lean/libLean.a` fails with `no space left on device`; lint reports 0MB free at20:48:22Z. The shared devcontainer cache saves reconstruction but still needs local image/import space. None of the four PR Fast Checks jobs prepares disk.\n\nAdd bounded cleanup of unused hosted SDK/toolchain directories before any Buildx cache import in each PR job, preserving Docker, Node, checkout and every original validation command. Reuse the established release runner cleanup list. Record disk before and after so the hosted run shows actual reclaimed space; do not set arbitrary free-space thresholds or waive tests.\n\nRelated #464. Acceptance: workflow contracts pass; both branches carry the fix; fresh hosted checks can import the image and execute original validation."

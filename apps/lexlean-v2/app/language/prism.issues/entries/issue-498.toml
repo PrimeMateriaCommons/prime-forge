@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-498"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue498"
+
+[[form]]
+id = "issue-498"
+channel = "text"
+surface = "Rust SplitExact rendering adds an invalid second borrow to record-field delimiters"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 498
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/498"
+created_at = "2026-11-03T08:25:41Z"
+updated_at = "2026-11-04T12:58:10Z"
+body = "A modeled `prim split_exact quotation (project node value) (3 : UInt32)` passes source checking and Lean verification, but application compilation fails E0277/E0599: `&&String: Pattern` is not satisfied. The generated Rust assigns a borrowed record field to `__delimiter`, then calls `__value.split(&__delimiter)`.\n\nReproduction comes from PrismLegal's source-owned literal-slot extraction. The renderer is `Expr::SplitExact` in vendor/lean4-prod/rust/prod-codegen/src/lib.rs. Normalize the delimiter through `AsRef::<str>::as_ref`, as the existing byte operations normalize borrowed operands, and cover owned and borrowed record delimiters with generated-code compile/execution tests. Keep the split count and empty-delimiter semantics unchanged. This is a generic existing primitive defect, not a legal-domain capability request."

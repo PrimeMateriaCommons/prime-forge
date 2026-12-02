@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-327"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue327"
+
+[[form]]
+id = "issue-327"
+channel = "text"
+surface = "Docs claims bound to conformance checks, with a vocabulary lint"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-soon", "label:area/spec", "label:area/docs", "label:stability/beta"]
+
+[metadata]
+number = 327
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/327"
+created_at = "2026-10-23T13:36:18Z"
+updated_at = "2026-10-23T13:36:18Z"
+labels = ["kind/feature", "priority/important-soon", "area/spec", "area/docs", "stability/beta"]
+body = "Make the hand-written pages (Get started, Guides) checkable without generating their prose.\n\n**Claims.** Every sentence in a guide that states what the product does (\"a tampered program blob fails `check`\", \"`run` refuses a holo below the policy level\") carries a conformance check id in a trailing reference. The docs build resolves every id against the conformance suite's results: a missing id or a red check fails the build and names the page and sentence. This reuses the project's existing claim-register mechanism that already renders the conformance page.\n\n**Vocabulary lint.** The vocabulary page is the allow-list of nouns and verbs. The build fails on any banned word (internal project names, hash-function nicknames, internal tooling names) anywhere under `docs/`, and on any CLI verb, flag, API name, error type or manifest key that does not exist in the spec or the CLI description.\n\n**Agents.** Each page keeps its Markdown export (append `.md` to the URL). Claims and their check ids are rendered as machine-readable metadata so an agent can read a guide and know which statements are backed by a passing check.\n\n**Done when:** every Guides and Get started page builds with zero unresolved claims and zero lint hits; removing a conformance check that a guide cites fails the docs build; the lint rejects a page containing an internal project name.\n\n**Precedent:** the project's own conformance page rendered from claim registers; OpenTelemetry's spec compliance matrix; Vale-style prose linting.\n\n**Depends on:** the conformance suite (#287), the vocabulary page (#260), generated reference (#300).\n\nPart of the Prism SDK v1.0 roadmap, M4: https://github.com/orgs/UOR-Foundation/projects/12\n"

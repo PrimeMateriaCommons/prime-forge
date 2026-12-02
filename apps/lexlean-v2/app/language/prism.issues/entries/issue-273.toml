@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-273"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue273"
+
+[[form]]
+id = "issue-273"
+channel = "text"
+surface = "`@prism-code/verify`: offline verification in the browser"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/important-soon", "label:area/runtime-js", "label:stability/experimental", "label:module/verify"]
+
+[metadata]
+number = 273
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/273"
+created_at = "2026-10-23T12:38:06Z"
+updated_at = "2026-11-01T19:15:59Z"
+closed_at = "2026-10-24T11:05:34Z"
+labels = ["kind/feature", "priority/important-soon", "area/runtime-js", "stability/experimental", "module/verify"]
+body = "Browser-safe package that verifies a holo's bundle, provenance and proof predicate without the runtime. Used by the docs playground and by `prism-code`.\n\n**Done when:** verifies both reference archives in Node and in a browser with no network when the trust root is bundled.\n**Precedent:** sigstore client libraries; `cosign verify-blob --bundle`.\n**Depends on:** @prism-code/spec, Attestation bundle inside the `.holo`."

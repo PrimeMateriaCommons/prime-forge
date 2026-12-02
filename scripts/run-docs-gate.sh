@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 EVIDENCE_DIR="${PRIME_EVIDENCE_DIR:-$ROOT/evidence}"
 mkdir -p "$EVIDENCE_DIR"
+mkdir -p /tmp/opencode
 
 cd "$ROOT"
 set +e

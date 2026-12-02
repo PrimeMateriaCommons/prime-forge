@@ -1,0 +1,10 @@
+name = "LexLeanV2Workspace"
+version = "0.1.0"
+
+[[lean_lib]]
+name = "LexLeanRuntime"
+src_dir = "runtime/src"
+
+[[lean_lib]]
+name = "LexLeanV2"
+src_dir = "src"

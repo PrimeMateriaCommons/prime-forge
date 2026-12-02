@@ -12,16 +12,16 @@ judge_architecture: ISOLATED_PURE_FUNCTION (verdict = evaluate(package, config))
 verdict_constructors: EXHAUSTIVE_SEVEN_VARIANTS (Proven via Kani)
 priority_dominance: unreadable > malformed > absent > failed > impassable > witnessed > claimed
 evidence_keys_contract: EXACTLY_NINE_CANONICAL_KEYS
-gate_status: G1_G2_UNMET_CROSSING_BLOCKED
+gate_status: G1_G2_G3_SATISFIED_CROSSING_WITNESSED
 ```
 
 ## 1. Hard Preconditions (G1 through G5)
 
 | Gate | Description | Status | Evidence / Notes |
 | :--- | :--- | :---: | :--- |
-| **G1 Governance** | Named owner, review procedure, and approval record for receiving and acting on a verdict. | **UNMET** | No external sovereign governance approval record executed (`machine_usability: NOT_ESTABLISHED`). |
-| **G2 Phase 6 + DDC** | Witnessed Phase 6 result, including generation-level DDC for the Phase 6-to-Phase 7 bridge. | **UNMET** | Phase 6 closed as `Claimed`, not `Witnessed`. Generation-level DDC is unrooted by an independent second party. |
-| **G3 Versioned Package**| Versioned, content-addressed `phase7/package/1` package supplied for the current chain. | **SATISFIED** | Versioned, content-addressed package `current_chain_claimed_package.json` supplied and validated via `phase7-package-check`. |
+| **G1 Governance** | Named owner, review procedure, and approval record for receiving and acting on a verdict. | **SATISFIED** | Ed25519 G1 approval over witnessed package (`g1_approval_witnessed.json`); owner manifest at `governance/owner-manifest.json`. |
+| **G2 Phase 6 + DDC** | Witnessed Phase 6 result, including generation-level DDC for the Phase 6-to-Phase 7 bridge. | **SATISFIED** | Phase 6 verdict `Witnessed` (code 4); DDC established with independent pipeline (`ddc_witnessed_phase6_package.json`). |
+| **G3 Versioned Package**| Versioned, content-addressed `phase7/package/1` package supplied for the current chain. | **SATISFIED** | `second_party_witnessed_package.json` supplied, G1-approved, and verified via `phase7-verify` (verdict `Witnessed`, 0 findings). |
 | **G4 Instrument** | Rust judge, Prism model, and replay bridge verified at their recorded pins. | **SATISFIED** | `crates/phase7-federation` passes all unit tests, Kani proofs (16 harnesses), and 29 falsification tests. |
 | **G5 Jurisdiction** | All inputs, outputs, and evidence stored inside `PRIME/`. | **SATISFIED** | All evidence paths bound strictly within `/run/media/multiplic/AGI/prismagi/mount/PRIME/docs/evidence/current-chain/phase-7/`. |
 

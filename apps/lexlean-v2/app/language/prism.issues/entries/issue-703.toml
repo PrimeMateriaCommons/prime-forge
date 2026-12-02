@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-703"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue703"
+
+[[form]]
+id = "issue-703"
+channel = "text"
+surface = "Source V&V drift: 14 acceptance owners fail on main once the parts actually run"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 703
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/703"
+created_at = "2026-11-16T16:14:11Z"
+updated_at = "2026-11-16T16:15:01Z"
+body = "`vv.yml` was cancelled on every push to main, so the normative acceptance parts stopped running and their owning tests drifted. #691 carries the eight parts on the Prism delegation. Its first full dispatch, [run 43835379870](https://github.com/UOR-Foundation/prismpm/actions/runs/43835379870), ran every part to completion in the built SDK and devcontainer images.\n\n**Passed:** vv-conformance and vv-dk-0-1.\n\n**Fixed in #691:** vv-source. The SDK image left out two modules that its in-image tests import.\n\n**Failing from source drift, not the factory.** #697 (and #680 for EchoServer) already addresses much of this. The run is a check of what is left on main at 32d53c1f. Main's own last `vv.yml` (run 43825526778) never got this far because it failed on an apt 503.\n\n| Part | Owner | What fails |\n|---|---|---|\n| dk-2 | DK-28 | `sdk/metadata-evidence.test.mjs` still expects the 0.4.0 image label (#697) |\n| st-sy | SY-08 | expects browser-export/1, but the build has shipped closure v2 since 898dcdf6 (#697) |\n| dk-3 | DK-31, DK-38 | browser fixtures' theme fields no longer match the stdlib DesignTokens record (LLT4001) |\n| dk-3 | DK-42 | Rust runtime check counts: verify 26 vs 24 |\n| dk-3 | DK-44 | owning test inventory 17 vs 16 |\n| ho-oc | HO-01 | expected magic `HOLO\\x04\\x00`, got `UORC\\x02\\x01` |\n| ho-oc | HO-12 | pinned Hologram oracle did not return complete portable browser acceptance (PP5301) |\n| ho-oc | HO-15, HO-16 | source-free conditional capture fails |\n| ho-oc | HO-20, HO-31 | owning test inventories 33 vs 30 and 41 vs 40 |\n| ho-oc | HO-22 | server host declared effects 5 vs 3 |\n| ho-oc | HO-38, HO-39 | the server example's `Foundation/Bytes.lex.tex` differs from the stdlib, and its `lexlean.lock` is stale (LLC0102) |\n| ho-oc | HO-42 | see the run log |\n\nvv-gates was still running when this was filed.\n\nOnce #691 merges, every push to main runs these parts on the factory, so each fix is proven by the next push or by a dispatch of `prism-delegation.yml`, and a receipt keeps it from being re-run."

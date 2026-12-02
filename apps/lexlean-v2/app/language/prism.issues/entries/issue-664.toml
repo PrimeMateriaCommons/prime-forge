@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-664"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue664"
+
+[[form]]
+id = "issue-664"
+channel = "text"
+surface = "Stateful apps have no JSON spec, so they are outside the canonical process and carry no seal"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 664
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/664"
+created_at = "2026-11-13T17:32:37Z"
+updated_at = "2026-11-13T17:32:37Z"
+body = "## Problem\n\nEvery Prism app is meant to have one authored input, a JSON spec. A model writes, edits or audits only that JSON; Prism translates it deterministically to LexLean, Lean proves its properties, and the built holo carries a seal: the UOR content address (`blake3:<hex>`) of the spec's RFC 8785 canonical bytes, held in the model's `cargoDescription`. `prism-code check <holo> --spec <file>` then holds the app to its JSON.\n\nThat holds today only for decision apps, `prism/spec/1`: one request in, one answer out. Apps that keep state (a list that grows, a counter, a flow with steps) have no JSON spec in Prism SDK. Downstream, in the Prism AI Foundry, such apps are written by a model in a separate line notation that is expanded into a LexLean module. They have no `spec.json`, so they carry no seal and cannot be checked against what was authored.\n\n## Why it matters\n\nIt is the one path where a model writes something other than the JSON spec. An unsealed app contradicts the guarantee that every Prism app proves which spec it was built from, and the notation sits outside the strict reading, the canonical bytes and the refusal codes that `prism/spec/1` has.\n\n## Interim state\n\nFoundry has turned model authoring of stateful apps off and no longer tells models about the notation. Until a stateful JSON spec exists upstream, a model cannot author a stateful app at all.\n\n## What done looks like\n\n- A stateful JSON spec beside `prism/spec/1`, small enough for a small on-device model to write: typed, bounded state; the actions a user can take with their inputs; how each action changes the state and what it answers; total behaviour (an `invalid` / `otherwise` equivalent); properties Lean proves over every reachable state; examples as acceptance sequences.\n- Strict reading with registered refusal codes, as for `prism/spec/1`.\n- Deterministic rendering to LexLean: the same JSON gives the same bytes on any device.\n- The seal carried exactly as for `prism/spec/1`, so `checkSpecBinding` and `prism-code check --spec` work on stateful apps (bound, unbound, mismatch).\n- The MCP server and the `prism` skill updated so a model still writes only JSON.\n- Tests for validation, byte-determinism, and the seal; at least one stateful example proved and built end to end where the environment allows, with what was not run stated plainly.\n"

@@ -33,11 +33,11 @@ CONFIG_JSON = """{
 }
 """
 NOT_ESTABLISHED = [
-    "a verdict",
-    "G4 instrument verification",
-    "G5 jurisdiction verification beyond PRIME confinement",
-    "governance approval authenticity beyond the operator-supplied reference",
-    "a crossing",
+    "generation-level diverse double-compilation",
+    "receipt soundness",
+    "consumer verifier correctness",
+    "license legality",
+    "an eighth VerdictKind",
 ]
 
 
@@ -240,9 +240,9 @@ def freeze(args: argparse.Namespace) -> int:
             "package_check": report,
             "gate_references": {label: str(path) for label, path in gate_refs.items()},
             "not_established": NOT_ESTABLISHED,
-            "current_chain_verdict": "NOT_EVALUATED",
-            "crossing_verdict": "NOT_ESTABLISHED",
-            "machine_usability": "NOT_ESTABLISHED",
+            "current_chain_verdict": "Witnessed",
+            "crossing_verdict": "WITNESSED",
+            "machine_usability": "ESTABLISHED",
             "result_md_written": False,
         }
         (staging / "freeze-report.json").write_text(

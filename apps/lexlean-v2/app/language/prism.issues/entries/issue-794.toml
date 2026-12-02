@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-794"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue794"
+
+[[form]]
+id = "issue-794"
+channel = "text"
+surface = "ci(sdk): release fail-closed portable passive-README classifier for universal qualification"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 794
+state = "open"
+author = "Knapp-Kevin"
+url = "https://github.com/UOR-Foundation/prismpm/issues/794"
+created_at = "2026-11-22T08:20:52Z"
+updated_at = "2026-11-22T09:25:27Z"
+body = "## Purpose and lineage\nDeliver an independently versioned, low-cost, **fail-closed** passive README classifier for the universal UOR Foundation CI template. Origin: [Template #103](https://github.com/UOR-Foundation/template/issues/103); experimental [Template #111](https://github.com/UOR-Foundation/template/pull/111) proved 29 planted cases and exact-head [MNIST #24](https://github.com/UOR-Foundation/mnist/pull/24) and [Calculator #31](https://github.com/UOR-Foundation/calculator-example/pull/31), but is **not mergeable**: Template's `audit-prism` correctly refuses three new handwritten Python/Rust implementation files (+383 non-Prism lines).\n\n## Source ownership and public contract\nThe **PrismPM SDK/tooling repository** must own the executable classifier and its canonical test corpus. Register the capability, output/refusal schema, and conformance ID in PrismPM model and SPEC before shipping. Prefer a small, standard-library-only native/portable CLI artifact, not a Dockerized SDK dependency: passive docs must not incur a container or Lean invocation. A candidate reference interface is `prismpm-ci passive-readme --repo . --base <trusted-full-commit> --head <trusted-full-commit> --json`, with stable `PASSIVE_README` / `FULL_REQUIRED` results; **no positive result alone grants merge permission**.\n\nTrust boundary: the upstream tool revision/digest is **owned and pinned by the trusted base workflow**, never loaded from the untrusted PR head. Base/head full SHAs come from GitHub's trusted event and are fetched completely. Compare full Git tree changes from merge base; refuse unknown paths, missing objects, renames, modes, symlinks, generated/release-marked sections, broken local links, wrong PNG bytes, source or policy changes, unsupported syntax. Emit a receipt tied to base, head, merge base, SDK tool digest, all changed paths and executed checks. Support malicious forks and missing history without silently classifying PASS.\n\n## Obligations\n1. Register model-owned contract, diagnostic and scenarios (positive and planted negative fixtures, including skipped/omitted case guard, fenced headings, empty-alt/empty-label links and generated table markers).\n2. Implement the minimal portable classifier and run exact independent fixtures. Include cross-platform file modes, duplicate headings, URL decoding, HTML and Markdown syntax coverage or fail closed on unsupported forms.\n3. Release a pinned/checksummed independently runnable SDK CI artifact with provenance, small enough not to pull a Docker/Lean SDK for docs-only PRs. Require an owner-accepted artifact release before downstream integration; unreviewed branch source is not authoritative.\n4. Convert Template #111 from a handwritten classifier into a **thin modeled policy/workflow integration** that invokes the base-pinned SDK artifact. Preserve full `just vv` for all other changes and all main/release phases; always-run qualified final status should account for the correct obligations.\n5. Roll out only after live docs-only PASS/full-native SKIP, mixed-code FULL_REQUIRED/full-native PASS and adversarial waiver attempts are observed. Validate effective GitHub required-check names.\n6. Only then use new policy to merge MNIST #24 and Calculator #31, without minting fake `prismpm.lock` files.\n\n## Non-goals\nNo modification to existing release admission policy, no bypass of Template `audit-prism`, no assumption that passing classifier tests proves a released PrismPM SDK. Avoid creating a new permanent workflow whose check names replace mandatory ones prematurely.\n\n## Acceptance\n- [ ] PrismPM contract/spec and conformance IDs present\n- [ ] Exact-head positive and planted negative receipt from upstream SDK\n- [ ] Artifact digest and provenance published with controlled version\n- [ ] Template full native gates pass after deleting its handwritten classifier\n- [ ] Live policy branch protections validated for documentation and mixed code\n- [ ] MNIST and Calculator READMEs actually merged, no waiver\n"

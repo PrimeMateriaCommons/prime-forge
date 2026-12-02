@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Consumer Witness Format (Phase E — ADR-0021)",
+  "description": "Consumer-side witness, distinct from producer's receipt. Signed/attested by consumer's verifier.",
+  "type": "object",
+  "required": ["consumer_witness"],
+  "properties": {
+    "consumer_witness": {
+      "type": "object",
+      "required": ["artifact_id", "producer_pin", "consumer_pin", "consumer_anchor", "recheck_performed", "verdict", "residual_trust"],
+      "properties": {
+        "artifact_id": { "type": "string" },
+        "producer_pin": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "consumer_pin": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "consumer_anchor": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "recheck_performed": {
+          "type": "object",
+          "required": ["wrapper_version", "manifest_version", "recheck_type"],
+          "properties": {
+            "wrapper_version": { "type": "string" },
+            "manifest_version": { "type": "string" },
+            "recheck_type": {
+              "type": "string",
+              "enum": ["cone-conformance", "behavioral-equivalence", "receipt-validity", "full-wrapper"]
+            }
+          }
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["certified", "gate3_partial", "rejected", "unknown_escalated"]
+        },
+        "residual_trust": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "consumer_signature": { "type": "string" }
+      }
+    }
+  }
+}

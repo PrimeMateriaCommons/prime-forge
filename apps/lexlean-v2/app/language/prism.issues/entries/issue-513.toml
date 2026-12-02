@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-513"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue513"
+
+[[form]]
+id = "issue-513"
+channel = "text"
+surface = "Fix writable offline Cargo startup in the build-only SDK"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 513
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/513"
+created_at = "2026-11-04T16:27:17Z"
+updated_at = "2026-11-13T00:29:12Z"
+closed_at = "2026-11-13T00:29:12Z"
+body = "Bounded follow-up for draft #512, supporting #439. The existing contributor owns the image implementation; this issue records the startup fixes and their acceptance without closing the broader Codespaces work.\n\nStatic review at `cef7fb15439034dc14ceb87b7c1c44fc34657d68`: [review note](https://github.com/UOR-Foundation/PrismPM/pull/512#issuecomment-6635839290).\n\n- The new default `PRISMPM_EPHEMERAL_HOME=1` seeds a root-owned `/tmp/prismpm-cargo-0` before the initializer drops to UID 1000. Only the owner is granted write permission, so the command inherits an unwritable Cargo home.\n- `sdk/profile.sh` resets `CARGO_HOME` to `/home/vscode/.cargo`, which the new image empties. Login shells therefore discard the ephemeral seed and lose offline dependencies.\n\nDone when the actual `sdk-build` target preserves a writable, correctly seeded Cargo home for the final execution identity through default startup, explicit non-root startup and login-shell execution, with a genuine offline build regression check. Existing source/inventory/provenance checks remain intact. Masking files in the full image is useful preliminary evidence but does not execute the new target.\n\nThe completing PR should include `Closes #513`. #439 remains open for Codespaces startup, consumer check/build, prebuilds and timing. This does not expand the frozen v0.4 release scope or establish #501's disk-exhaustion cause."

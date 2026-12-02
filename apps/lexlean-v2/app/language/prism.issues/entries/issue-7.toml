@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-7"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue7"
+
+[[form]]
+id = "issue-7"
+channel = "text"
+surface = "Task 5: Package PrismPM as one reproducible multi-platform SDK"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 7
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/7"
+created_at = "2026-09-20T23:38:07Z"
+updated_at = "2026-09-22T06:08:03Z"
+closed_at = "2026-09-22T06:08:03Z"
+body = "## Scope\nImplement current/tasks.md Task 5: package PrismPM as one reproducible SDK.\n\n## Source of truth\n- current/tasks.md, Task 5\n- PrismPM/RELEASE-STATUS.md (SDK acceptance requirements)\n\n## Required work\n1. Define SDK composition and canonical inventory for every command/executable digest.\n2. Build and sign multi-platform OCI SDK images (`amd64`, `arm64`) from immutable inputs.\n3. Publish native CLI archives and `prismpm` crate per task contract.\n4. Implement committed consumer `prismpm.lock` and explicit lock-update proposal workflow.\n5. Make `fetch --locked` explicit and ensure offline operation for all core commands after fetch.\n6. Execute the defined bootstrap process (prior SDK verification + clean-root rebuild + independent evidence verification).\n\n## Acceptance Criteria\n- SDK runs by digest on fresh hosts without host-language fallback.\n- Native and container executions are output-equivalent for platform-independent results.\n- Lock/update semantics are deterministic and reviewable.\n- Tampering/PATH injection/base drift/self-attestation cycles are detected and rejected.\n\n## Definition of Done\n- Task 5 SDK artifacts are published, reproducible, policy-verifiable, and consumable by downstream repos.\n"

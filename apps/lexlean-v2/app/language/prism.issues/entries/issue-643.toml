@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-643"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue643"
+
+[[form]]
+id = "issue-643"
+channel = "text"
+surface = "A failed application build stage is reported as PP5008 about exporter retirement, hiding the stage's own diagnostic"
+canonical_source = true
+features = ["closed", "label:kind/bug", "label:area/engine", "label:agent-submitted"]
+
+[metadata]
+number = 643
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/643"
+created_at = "2026-11-12T19:00:30Z"
+updated_at = "2026-11-12T23:14:33Z"
+closed_at = "2026-11-12T23:14:33Z"
+labels = ["kind/bug", "area/engine", "agent-submitted"]
+body = "When a stage of the application build fails and the private exporter directory then refuses to retire, `prismpm verify` reports the retirement, not the failure. The code is `PP5008` and the real cause is the tail of the message.\n\n## Reproduction\n\nSDK image `ghcr.io/uor-foundation/prismpm-sdk-candidate@sha256:cd3b47d7a370c4a26b8285f5e9c3bb15e639973c55505c3809ddbe55352fea58` (`prismpm 0.3.0`). Any application whose generated crate fails `cargo check` shows it. The one used here is the model in #644, where the stage `application-cargo-check` exits 101.\n\n```\n$ prismpm --project . verify\nPP5008: failed private exporter retirement: PP5008: private exporter retirement identity is uncertain; cleanup refused; original failure: application-cargo-check exited 101: stdout=\"\"; stderr=\"   Unpacking prism-stdlib v0.2.0 ... error[E0428]: the name `answer` is defined multiple times ...\"\n```\n\n## Expected\n\nThe diagnostic is the one the failed stage raises: `PP4102`, with the stage name, its exit status and the compiler's message. A refused retirement is reported with it, not in place of it.\n\n## Actual\n\nThe diagnostic is `PP5008`. `ERRORS.md` describes `PP5008` as \"A pinned verification executable or source package is missing or unreadable\", which is not what happened. A reader who looks up the code is sent to the exporter, and the stage that failed is named only after two retirement messages.\n\n## Cause\n\nFrom reading `crates/prismpm/src/exporter/owner.rs`, `generate_for`. When generation fails it calls `abort()`. If `abort()` fails too, it returns the retirement error and appends the first error's message to it, so the first error's code is lost:\n\n```rust\nif result.is_err() {\n    if let Err(mut cleanup) = self.abort() {\n        cleanup.message.push_str(&format!(\n            \"; original failure: {}\",\n            result.as_ref().err().expect(\"failed generation\").message\n        ));\n        return Err(cleanup);\n    }\n}\n```\n\nWhy retirement is refused after this particular failure is not established here. `crates/prismpm/src/exporter/directory.rs` says that an explicit close follows a successful operation and that uncertain ownership is never recursive deletion, so the refusal itself may be intended. This issue is only about which failure is reported.\n"

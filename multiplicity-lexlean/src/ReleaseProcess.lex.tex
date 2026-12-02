@@ -1,0 +1,182 @@
+\begin{lexlean}{ReleaseProcess}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: ReleaseRecord,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: versionMajor, type: Nat},
+    {name: versionMinor, type: Nat},
+    {name: versionPatch, type: Nat},
+    {name: hasChangelogEntry, type: Nat},
+    {name: changelogComplete, type: Nat},
+    {name: migrationCorpusVerified, type: Nat},
+    {name: binaryReproducible, type: Nat},
+    {name: releaseTagConsistent, type: Nat}
+  ]
+}
+
+structure{
+  name: CompatibilityEntry,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: fromMajor, type: Nat},
+    {name: toMajor, type: Nat},
+    {name: status, type: Nat}
+  ]
+}
+
+structure{
+  name: MigrationTest,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: fromEdition, type: Nat},
+    {name: toEdition, type: Nat},
+    {name: dryRunMatches, type: Nat},
+    {name: byteForByteMatch, type: Nat}
+  ]
+}
+
+definition{
+  name: releaseGatePasses,
+  parameters: [r : ReleaseRecord],
+  result: Nat,
+  body: (if ((project r hasChangelogEntry) =? 1) then (if ((project r changelogComplete) =? 1) then (if ((project r migrationCorpusVerified) =? 1) then (if ((project r binaryReproducible) =? 1) then (if ((project r releaseTagConsistent) =? 1) then 1 else 0) else 0) else 0) else 0) else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isEditionDeprecated,
+  parameters: [e : CompatibilityEntry],
+  result: Nat,
+  body: (if (((project e fromMajor) + 2) <=? (project e toMajor)) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: migrationToolCorrect,
+  parameters: [m : MigrationTest],
+  result: Nat,
+  body: (if ((project m dryRunMatches) =? 1) then (if ((project m byteForByteMatch) =? 1) then 1 else 0) else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: changelogValid,
+  parameters: [r : ReleaseRecord],
+  result: Nat,
+  body: (if ((project r hasChangelogEntry) =? 1) then (if ((project r changelogComplete) =? 1) then 1 else 0) else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: release_without_changelog_fails,
+  parameters: [r : ReleaseRecord],
+  statement: (((project r hasChangelogEntry) = 0) -> ((releaseGatePasses r) = 0)),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: changelog_incomplete_fails_release,
+  parameters: [r : ReleaseRecord],
+  statement: (((project r changelogComplete) = 0) -> ((releaseGatePasses r) = 0)),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: release_without_migration_corpus_fails,
+  parameters: [r : ReleaseRecord],
+  statement: (((project r migrationCorpusVerified) = 0) -> ((releaseGatePasses r) = 0)),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: release_not_reproducible_fails,
+  parameters: [r : ReleaseRecord],
+  statement: (((project r binaryReproducible) = 0) -> ((releaseGatePasses r) = 0)),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: release_tag_inconsistent_fails,
+  parameters: [r : ReleaseRecord],
+  statement: (((project r releaseTagConsistent) = 0) -> ((releaseGatePasses r) = 0)),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: edition_outside_deprecation_window_unsupported,
+  parameters: [e : CompatibilityEntry],
+  statement: (((((project e fromMajor) + 2) <=? (project e toMajor)) = true) -> ((isEditionDeprecated e) = 1)),
+  proof: linear_arithmetic{definitions: [isEditionDeprecated]},
+  axioms: [propext]
+}
+
+theorem{
+  name: migration_tool_dry_run_and_byte_match_imply_correct,
+  parameters: [m : MigrationTest],
+  statement: (((project m dryRunMatches) = 1) -> (((project m byteForByteMatch) = 1) -> ((migrationToolCorrect m) = 1))),
+  proof: linear_arithmetic{definitions: [migrationToolCorrect]},
+  axioms: [propext]
+}
+
+theorem{
+  name: migration_corpus_required_for_release,
+  parameters: [r : ReleaseRecord],
+  statement: (((releaseGatePasses r) = 1) -> ((project r migrationCorpusVerified) = 1)),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: binary_reproducibility_required_for_release,
+  parameters: [r : ReleaseRecord],
+  statement: (((releaseGatePasses r) = 1) -> ((project r binaryReproducible) = 1)),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: changelog_required_for_release,
+  parameters: [r : ReleaseRecord],
+  statement: (((releaseGatePasses r) = 1) -> (((project r hasChangelogEntry) = 1) -> ((project r changelogComplete) = 1))),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: tag_consistency_required_for_release,
+  parameters: [r : ReleaseRecord],
+  statement: (((releaseGatePasses r) = 1) -> ((project r releaseTagConsistent) = 1)),
+  proof: linear_arithmetic{definitions: [releaseGatePasses]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: byte_for_byte_match_required_for_migration_correctness,
+  parameters: [m : MigrationTest],
+  statement: (((migrationToolCorrect m) = 1) -> ((project m byteForByteMatch) = 1)),
+  proof: linear_arithmetic{definitions: [migrationToolCorrect]},
+  axioms: [Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

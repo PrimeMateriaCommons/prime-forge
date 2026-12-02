@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-293"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue293"
+
+[[form]]
+id = "issue-293"
+channel = "text"
+surface = "CLI plugins (`prism-<name>` on PATH)"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/important-soon", "label:area/cli", "label:stability/beta"]
+
+[metadata]
+number = 293
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/293"
+created_at = "2026-10-23T12:39:39Z"
+updated_at = "2026-10-29T01:12:18Z"
+closed_at = "2026-10-29T01:12:06Z"
+labels = ["kind/feature", "priority/important-soon", "area/cli", "stability/beta"]
+body = "A binary named `prism-<name>` is invoked as `prism <name>`; hooks run on command failure.\n\n**Done when:** plugin discovery documented; one first-party plugin (`prism-studio`) ships this way.\n**Precedent:** Docker CLI plugins (buildx, compose, model); Engine 29.3.0 plugin hooks.\n**Depends on:** none."

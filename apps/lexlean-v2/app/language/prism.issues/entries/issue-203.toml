@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-203"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue203"
+
+[[form]]
+id = "issue-203"
+channel = "text"
+surface = "Build the SDK on LexLean v0.4 (language 1.2 notation sources)"
+canonical_source = true
+features = ["closed", "label:v0.4", "label:prism-code"]
+
+[metadata]
+number = 203
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/203"
+created_at = "2026-10-21T16:18:09Z"
+updated_at = "2026-10-29T00:13:58Z"
+closed_at = "2026-10-29T00:13:58Z"
+labels = ["v0.4", "prism-code"]
+body = "## Problem\n\nThe SDK, its stdlib, the `prism.arch` / `prism.qual` / `prism.sec` lexicons, and `examples/Calculator` are all language 1.1 data form (`\\semanticdata{...}`). LexLean v0.4 refuses the data form under language 1.2 (LexLean #149, `LLP2003`), and prism-code v0.1 is to be developed on LexLean v0.4. The compiler imports in #78 and #93 pinned intermediate LexLean commits (`d2c2aa18`, `ff92e75e`); #184 reconciles the compiler pair. None of them pins a LexLean v0.4 release.\n\n## Work\n\n- Pin the LexLean v0.4 release (crate and compiler-semantics IDs) in the SDK image and compiler locks once LexLean #34 closes; until then pin `release/v0.4` at a named commit.\n- Accept language-1.2 projects (`lexlean/lock/2`) in `prismpm check/build/verify`, keeping language-1.1 projects building unchanged.\n- Re-express the SDK's own 1.2 sources (stdlib, `Foundation.View.Text.*`, `Production.*`, lexicons) in notation using the LexLean migration command; regenerate goldens once.\n- Ship lexicon packages that a 1.2 project can `\\useglossary` (version bumps where the import closure changes).\n\n## Definition of done\n\nA language-1.2 project in notation, including the prism-code model after its migration (UOR-Foundation/prism-code#5), checks, builds and verifies with the SDK, and language-1.1 projects (Calculator) still produce identical artifacts.\n\n## Acceptance criteria\n\n- `prismpm check/build/verify` succeed on a 1.2 copy of `examples/Calculator` and on prism-code's migrated model.\n- The 1.1 Calculator build digest is unchanged from the pre-change build.\n- A data-form 1.2 source is refused with LexLean's diagnostic, surfaced unchanged by `prismpm`.\n- One VV run on the merge candidate (no repeated full passes, see #210).\n\nRelated PRs: #184 (compiler pair reconciliation), #78, #93 (earlier LexLean imports; close or fold into #184). Related issue: #194. Depends on UOR-Foundation/LexLean#34 and UOR-Foundation/LexLean#257 (migration command)."

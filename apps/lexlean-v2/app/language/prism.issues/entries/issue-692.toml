@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-692"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue692"
+
+[[form]]
+id = "issue-692"
+channel = "text"
+surface = "Prove and build a Prism app with no Docker"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 692
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/692"
+created_at = "2026-11-16T09:46:39Z"
+updated_at = "2026-11-16T09:46:39Z"
+body = "## Problem\n\nProving and building a Prism app on a user's machine needs one Docker image: about 5.5 GB to download, 20.9 GB unpacked, 1.4 GB more per project, and ten minutes or more for a first build. Builds also stall under load with no exit code. The image exists to hold a compiler chain still: Lean elaboration, a Lean export, a Rust compile to WebAssembly, and a second Rust program compiled per project to test the result.\n\n## Goal\n\nA user proves and builds with nothing beyond `npx`, in seconds, on Windows, macOS and Linux, with the same spec giving the same holo byte for byte. Docker stays in CI.\n\n## Proposal\n\nA design proposal follows as a draft pull request: `docs/proposals/<this issue>-dockerless-build.md`. In short: stop compiling each app. Ship one interpreter guest, one decision procedure proved sound once in Lean, and one small proof kernel as WebAssembly, each named by its hash. A build becomes data, a kernel check and a pack.\n\nIt extends #647, which proposes the kernel half for the browser.\n\n## Evidence so far\n\n- Inventory of the SDK image against the build steps, with source references.\n- An experiment: the three theorems of the parking-fee demo proved by one lemma applied to data, with no tactic search, accepted by Lean 4.32.1, and a planted defect refused. The simple procedure stops scaling at four fields; the proposal names the fix.\n\n## Open questions\n\nListed in section 12 of the proposal. The first: where the pinned Lean library lives, given that `AGENTS.md` forbids handwritten Lean in this repository.\n"

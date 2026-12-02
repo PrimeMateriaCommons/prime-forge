@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-67"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue67"
+
+[[form]]
+id = "issue-67"
+channel = "text"
+surface = "Qualify portable View oracle response correlation and keyboard submission lifecycle"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 67
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/67"
+created_at = "2026-10-02T02:24:46Z"
+updated_at = "2026-11-04T15:55:23Z"
+body = "Supports afflom/hologram-live#5 and #9; blocks full verification of #64. Full VV run36891766152 at e9469d31 failed gate8 Text Request keyboard submission with PP5301: response.body Network.getResponseBody could not retrieve the resource. Diagnostic artifact11194766210: all181conformance tests passed, firstpass exit1, no secondpass; no sampledOOM and at least18,735,394,816free disk bytes. Causality is not established.\n\nAcceptance criteria:\n- Reproduce the original failure or establish its specific cause through bounded real browser/request/frame/body evidence on exact Prism-generated artifacts. Do not label unexplained failure harmless flakiness.\n- Correlate each response to the actual initiating request, method, and modeled payload; require complete response-envelope and rendered-output assertions, exactly one invocation, and no unintended navigation.\n- Preserve the first body-read failure. Do not swallow missing bodies, substitute expected output, extend timeouts, retry until green, or reduce the existing oracle journeys.\n- Require real controls and completed busy state; retain bounded diagnostics for initialization, fill, request/body, rendering and completion failures without leaking payloads.\n- Exercise actual pinned browser behavior: click/keyboard, wrong method/payload, duplicate calls, navigation, missing controls, delayed completion, body-read and trigger failures. Negative infrastructure probes supplement, never replace actual upstream session execution.\n- Verify both Calculator and Text Request against exact current generated artifacts; repeated targeted executions must retain all outcomes, not select successful attempts.\n- Rerun both complete VV passes on the corrected integrated source, retaining exact artifact/model/compiler/oracle identities. Historical artifacts and syntax checks are diagnostic only.\n\nDefinition of done: independent adversarial review, all required CI and both fullVV passes green, no mock/canned product acceptance, no weakened oracle, correction consumed by SDK qualification and Hologram. Root-cause diagnosis and any remaining uncertainty must be explicit."

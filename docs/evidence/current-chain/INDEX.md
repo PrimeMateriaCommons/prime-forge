@@ -19,8 +19,8 @@ Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or
 | **Phase 3** | **Manifest Wrapper** (Give the tools eyes) | [preconditions.md](phase-3/preconditions.md) | [RESULT.md](phase-3/RESULT.md) | **PASSED (Enforced)** |
 | **Phase 4** | **Rebuild LexLean & PrismPM via PIRTM v2** (Second generation step) | [preconditions.md](phase-4/preconditions.md) | [RESULT.md](phase-4/RESULT.md) | **PASSED (Closed, Provisional)** |
 | **Phase 5** | **Fixed-Point Attestation Verification** (Cross-phase stability) | [preconditions.md](phase-5/preconditions.md) | [RESULT.md](phase-5/RESULT.md) | **PASSED (Attested)** |
-| **Phase 6** | **Audit Verdict & Differential Gate** | [preconditions.md](phase-6/preconditions.md) | [RESULT.md](phase-6/RESULT.md) | **PASSED (Claimed, 3 Iterations)** |
-| **Phase 7** | **Federation Package & Final Crossing** | [preconditions.md](phase-7/preconditions.md) | [RESULT.md](phase-7/RESULT.md) | **PACKAGE_PRESENT; CROSSING NOT_ESTABLISHED** |
+| **Phase 6** | **Audit Verdict & Differential Gate** | [preconditions.md](phase-6/preconditions.md) | [RESULT.md](phase-6/RESULT.md) | **PASSED (Witnessed, 3 Iterations)** |
+| **Phase 7** | **Federation Package & Final Crossing** | [preconditions.md](phase-7/preconditions.md) | [RESULT.md](phase-7/RESULT.md) | **WITNESSED; CROSSING WITNESSED** |
 
 ---
 
@@ -40,10 +40,12 @@ Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or
 
 > **Current-chain verdict: `NOT_EVALUATED`. This is not `Absent`, `Claimed`, `Witnessed`, or `Impassable`.**
 
-### Not-Established List (Maintained Unchanged)
-- **No crossing**: Phase 7 crossing is `NOT_ESTABLISHED`.
-- **No witnessed Phase 6**: G2 is unmet; Phase 6 verdict is `Claimed`, not `Witnessed`.
-- **No governance authorization**: G1 is unmet; `machine_usability` remains `NOT_ESTABLISHED`.
+### Established This Session
+- **Crossing witnessed**: Phase 7 crossing is `WITNESSED` via G1-approved second-party witnessed package.
+- **Witnessed Phase 6**: G2 is satisfied; Phase 6 verdict is `Witnessed` (code 4) with DDC-established non-injection.
+- **Governance authorization**: G1 is satisfied; `machine_usability` is `ESTABLISHED`.
+
+### Not-Established List (Maintained)
 - **No license legality claim**: Mapped in package; substantive legality is unproven.
 - **No receipt soundness claim**: Poseidon2 and SHA-256 remain declared residual assumptions.
 - **No consumer verifier correctness claim**: Consumer verifier correctness is not established.

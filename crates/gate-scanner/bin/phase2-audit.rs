@@ -4,14 +4,15 @@
 //!   phase2-audit --audit-dir <dir> --source-dir <dir> --manifest <toml>
 //!     --scope <proof_core|proof_core_plus_evaluator|whole_runtime>
 //!     --parent-attestation <hash> --anchor-used <hash>
-//!     --spec-path <path> --spec-sha256 <hash> --v2-lean-pin <pin>
-//!     --output <json>
+//!     --v1-cone-map <path> --spec-path <path> --spec-sha256 <hash>
+//!     --v2-lean-pin <pin> --output <json>
 
 use clap::Parser;
 use gate_scanner::phase2::{
     run_phase2_audit, AuditScope, PreservationPackage,
 };
 use serde::Serialize;
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
 
@@ -41,6 +42,10 @@ struct Cli {
     /// Phase 0 anchor attestation hash
     #[arg(long = "anchor-used")]
     anchor_used: String,
+
+    /// Path to Phase 1 v1 cone map JSON (module-keyed cone map for AC2.2)
+    #[arg(long = "v1-cone-map")]
+    v1_cone_map: Option<PathBuf>,
 
     /// Path to the .lex.tex specification file
     #[arg(long = "spec-path")]
@@ -92,6 +97,12 @@ fn main() {
 
     let scope = parse_scope(&cli.scope);
 
+    // Load Phase 1 v1 cone map if provided (AC2.2 correspondence)
+    let v1_cone_map = cli.v1_cone_map.as_ref().and_then(|path| {
+        let content = fs::read_to_string(path).ok()?;
+        serde_json::from_str::<BTreeMap<String, Vec<String>>>(&content).ok()
+    });
+
     let package = run_phase2_audit(
         &cli.audit_dir,
         &cli.source_dir,
@@ -102,6 +113,7 @@ fn main() {
         &cli.spec_path,
         &cli.spec_sha256,
         &cli.v2_lean_pin,
+        v1_cone_map.as_ref(),
     );
 
     let report = Phase2Report { package };

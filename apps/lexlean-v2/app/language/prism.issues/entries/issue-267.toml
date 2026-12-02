@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-267"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue267"
+
+[[form]]
+id = "issue-267"
+channel = "text"
+surface = "Attestation bundle inside the `.holo`"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/holo-format", "label:stability/experimental", "label:module/verify"]
+
+[metadata]
+number = 267
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/267"
+created_at = "2026-10-23T12:37:37Z"
+updated_at = "2026-11-01T19:15:51Z"
+closed_at = "2026-10-30T11:20:04Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/holo-format", "stability/experimental", "module/verify"]
+body = "Add a section kind holding a Sigstore-style bundle: verification material, DSSE envelope, in-toto Statement v1 with `subject[{name, digest}]`. On push the same bundle becomes an OCI referrer; offline the archive carries it.\n\n**Done when:** a `.holo` with and without the section both load; `prism inspect` lists statements; footer BLAKE3 still covers the body.\n**Precedent:** sigstore model-transparency `model.sig` beside the model and as a bundle; BuildKit attestation manifests as OCI 1.1 referrers.\n**Depends on:** @prism-code/spec, Decide dual digests (dual digest)."

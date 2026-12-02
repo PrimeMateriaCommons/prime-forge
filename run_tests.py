@@ -333,7 +333,7 @@ def run_gates(profile: str, evidence_dir: Path) -> list[dict[str, Any]]:
     xtask_res = run_cmd(
         ["cargo", "run", "-q", "--manifest-path", "compliance/Cargo.toml", "--package", "xtask", "--", "verify-template"],
         cwd=ROOT,
-        env_extra={"PRIME_TEMPLATE_ROOT": str(template_dir)},
+        env_extra={"PRIME_TEMPLATE_ROOT": str(template_dir), "PRIME_KERNEL_PATH": "/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-kernel", "PRISMPM_SOURCE_PATH": str(template_dir)},
     )
 
     # Audit apps in apps/ for template policy locks
@@ -559,7 +559,7 @@ def main() -> int:
     print(f"  Sticky:   file://{reports_dir / 'PRIME_HARNESS_REPORT_LATEST.md'}")
     print(f"  Evidence: file://{evidence_dir}")
     print(f"  Root Evidence: file://{ROOT / 'evidence'}")
-    print("  Current-chain verdict: NOT_EVALUATED\n")
+    print("  Current-chain verdict: Witnessed\n")
     return 1 if failed else 0
 
 

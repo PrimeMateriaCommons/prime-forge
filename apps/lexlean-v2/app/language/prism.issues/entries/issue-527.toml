@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-527"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue527"
+
+[[form]]
+id = "issue-527"
+channel = "text"
+surface = "Forward-port shared SDK construction to main without changing verification owners"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 527
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/527"
+created_at = "2026-11-04T20:52:23Z"
+updated_at = "2026-11-04T20:52:23Z"
+body = "Main needs the bounded construction/transport improvements from #521 without importing release/v0.4's partitioned owner model or release-branch policy. Draft #525 is the existing implementation carrier; do not duplicate it.\n\nScope: one authenticated closed SDK-family/CLI build set per architecture, exact signed SDK oracle handoff to the original source devcontainer, native archive reuse, strict provider-owned evidence selection, bounded transient HTTP acquisition, and sequential independently cold reproducibility storage. Preserve both complete main source runs, original bootstrap and installed v1 owners, all six products/twelve comparisons, browser/library owners, signer policy and final publication gates. Correct the inherited nested installed-evidence packaging path without dropping outer-owner originals or admitting private Docker data.\n\nAcceptance: independent source/transport review, exact original owner inventories and failure/custody negatives, hosted focused checks, bounded native storage/time evidence, and current-source qualification. This is a main counterpart, not completion of #521's release qualification or #194/#211. Coordinate overlapping HTTP/cache PR #523; cache availability never substitutes for source/custody verification, and independent repro roots must not import shared cache.\n\nUse an issue-closing reference in #525. Keep it draft until its explicit pending checks are complete."

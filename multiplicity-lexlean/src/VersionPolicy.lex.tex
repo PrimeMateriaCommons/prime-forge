@@ -1,0 +1,128 @@
+\begin{lexlean}{VersionPolicy}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: VersionChange,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: hasBreakingChange, type: Nat},
+    {name: hasAdditiveChange, type: Nat},
+    {name: hasPatchChange, type: Nat},
+    {name: bumpType, type: Nat},
+    {name: hasMigrationCorpus, type: Nat}
+  ]
+}
+
+structure{
+  name: EditionSupportQuery,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: currentMajor, type: Nat},
+    {name: targetMajor, type: Nat}
+  ]
+}
+
+definition{
+  name: evaluateVersionBumpGate,
+  parameters: [vc : VersionChange],
+  result: Nat,
+  body: (
+    if ((project vc bumpType) =? 1)
+    then (
+      if (((project vc hasBreakingChange) =? 1) && ((project vc hasMigrationCorpus) =? 1))
+      then 1
+      else 0
+    )
+    else (
+      if ((project vc bumpType) =? 2)
+      then (
+        if (((project vc hasBreakingChange) =? 0) && ((project vc hasAdditiveChange) =? 1))
+        then 1
+        else 0
+      )
+      else (
+        if ((project vc bumpType) =? 3)
+        then (
+          if (((project vc hasBreakingChange) =? 0) && (((project vc hasAdditiveChange) =? 0) && ((project vc hasPatchChange) =? 1)))
+          then 1
+          else 0
+        )
+        else 0
+      )
+    )
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isEditionSupported,
+  parameters: [q : EditionSupportQuery],
+  result: Nat,
+  body: (
+    if (((project q targetMajor) <=? (project q currentMajor)) && ((project q currentMajor) <=? ((project q targetMajor) + 1)))
+    then 1
+    else 0
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: major_bump_requires_breaking_change,
+  parameters: [vc : VersionChange],
+  statement: (((project vc bumpType) = 1) -> ((((project vc hasBreakingChange) =? 0) = true) -> ((evaluateVersionBumpGate vc) = 0))),
+  proof: linear_arithmetic{definitions: [evaluateVersionBumpGate]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: major_bump_requires_migration_corpus,
+  parameters: [vc : VersionChange],
+  statement: (((project vc bumpType) = 1) -> ((((project vc hasMigrationCorpus) =? 0) = true) -> ((evaluateVersionBumpGate vc) = 0))),
+  proof: linear_arithmetic{definitions: [evaluateVersionBumpGate]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: minor_bump_forbids_breaking_change,
+  parameters: [vc : VersionChange],
+  statement: (((project vc bumpType) = 2) -> ((((project vc hasBreakingChange) =? 1) = true) -> ((evaluateVersionBumpGate vc) = 0))),
+  proof: linear_arithmetic{definitions: [evaluateVersionBumpGate]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: patch_bump_forbids_breaking_change,
+  parameters: [vc : VersionChange],
+  statement: (((project vc bumpType) = 3) -> ((((project vc hasBreakingChange) =? 1) = true) -> ((evaluateVersionBumpGate vc) = 0))),
+  proof: linear_arithmetic{definitions: [evaluateVersionBumpGate]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: patch_bump_forbids_additive_change,
+  parameters: [vc : VersionChange],
+  statement: (((project vc bumpType) = 3) -> ((((project vc hasAdditiveChange) =? 1) = true) -> ((evaluateVersionBumpGate vc) = 0))),
+  proof: linear_arithmetic{definitions: [evaluateVersionBumpGate]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: deprecation_window_bounds_support,
+  parameters: [q : EditionSupportQuery],
+  statement: (((((project q targetMajor) + 2) <=? (project q currentMajor)) = true) -> ((isEditionSupported q) = 0)),
+  proof: linear_arithmetic{definitions: [isEditionSupported]},
+  axioms: [Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

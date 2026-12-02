@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-312"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue312"
+
+[[form]]
+id = "issue-312"
+channel = "text"
+surface = "SDK contracts described in LexLean"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/backlog", "label:area/spec", "label:stability/experimental"]
+
+[metadata]
+number = 312
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/312"
+created_at = "2026-10-23T12:41:10Z"
+updated_at = "2026-10-23T12:41:13Z"
+labels = ["kind/feature", "priority/backlog", "area/spec", "stability/experimental"]
+body = "Describe the SDK's own contracts as LexLean models, so every language runtime is generated from one proved source: the `.holo` format (already a LexLean model, `Foundation.Holo.V1.Wire`), the attestation predicates `prism/proof/v1` and `prism/replay/v1`, the assurance levels P0 to P3, and the `@prism-code/spec` package.\n\n**Done when:** `@prism-code/spec` and the Rust and Python spec types are generated from LexLean models; the conformance suite is derived from the same models.\n\n**Precedent:** PrismPM stdlib and the `.holo` wire codec, both LexLean-generated; MCP's schema-first spec repo.\n\n**Not in scope:** rewriting the compiler, CLI or runtimes in LexLean. Full self-hosting is a post-1.0 track that depends on LexLean #27 (self-hosting), which LexLean's owner has not scheduled (ruling 2026-10-22). The honest claim until then: every application ships with machine-checked proofs of its model; the toolchain is attested and reproducible, not proven."

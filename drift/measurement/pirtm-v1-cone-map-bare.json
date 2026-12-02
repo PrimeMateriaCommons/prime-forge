@@ -1,0 +1,11 @@
+{
+  "PIRTM.Core.CRMF": [],
+  "PIRTM.Core.Expr": [],
+  "PIRTM.Core.Registry": [],
+  "PIRTM.Core.Types": [],
+  "PIRTM.Invariants.ContractivityBound": ["Classical.choice"],
+  "PIRTM.Invariants.EnvelopeIntegrity": [],
+  "PIRTM.Invariants.SignatureValidity": [],
+  "PIRTM.Invariants.WitnessBijection": ["Classical.choice"],
+  "PIRTM.Tests.Invariants": []
+}

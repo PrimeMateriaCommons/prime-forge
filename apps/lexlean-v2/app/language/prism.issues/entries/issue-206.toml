@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-206"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue206"
+
+[[form]]
+id = "issue-206"
+channel = "text"
+surface = "Shared action and supply-chain fixes so downstream template instances can run the SDK"
+canonical_source = true
+features = ["closed", "label:v0.4", "label:prism-code"]
+
+[metadata]
+number = 206
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/206"
+created_at = "2026-10-21T16:18:31Z"
+updated_at = "2026-10-22T15:10:35Z"
+closed_at = "2026-10-22T15:10:35Z"
+labels = ["v0.4", "prism-code"]
+body = "## Problem\n\nDownstream instances (lexlean-matmul now, prism-code next) fail before any product check runs:\n\n- the shared Action's 1 GiB `/tmp` cannot hold the SDK's 1.17 GiB private Cargo home (ENOSPC before `prismpm --version`);\n- Buildx writes into the read-only credential mount when `BUILDX_CONFIG` is not passed;\n- advisory-image Docker children drop `BUILDX_CONFIG` / `DOCKER_CONFIG` (`PP7801`);\n- supply-chain inventory reads normalized `$PROJECT/...` Cargo manifest paths as literal paths (`PP7801`);\n- OSV scanner staging fills bounded `/tmp` on consumer bootstrap (fixed inside #195).\n\n## Work\n\nLand the open fixes, each small and independent, on `main` (after the main repair):\n\n- #196 raise the Action CLI tmpfs to 2 GiB\n- #199 isolate private Buildx configuration in the Action\n- #198 preserve Docker child configuration\n- #197 resolve normalized local Cargo manifest paths\n- the scanner-storage part of #195\n\nThese are currently stacked on #195; retarget them to `main` so they can merge without waiting for the text-application/2 work.\n\n## Definition of done\n\nA template instance pinned to the v0.4 SDK and Action runs `fetch`, `check`, `verify`, `build` through the shared Action on both GitHub-hosted architectures without storage or credential-mount failures.\n\n## Acceptance criteria\n\n- Each fix has its existing fail-first regression test passing on `main`.\n- prism-code's first bound bootstrap run passes `check` and `verify` through the Action.\n\nLinked PRs: #195, #196, #197, #198, #199."

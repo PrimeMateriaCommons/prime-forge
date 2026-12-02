@@ -1,0 +1,26 @@
+spec = "lexlean/entry/1"
+id = "issue-374"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue374"
+
+[[form]]
+id = "issue-374"
+channel = "text"
+surface = "fetch --locked fails: standards.lock pins OSV snapshot generations that the publisher deletes"
+canonical_source = true
+features = ["open"]
+
+[metadata]
+number = 374
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/374"
+created_at = "2026-10-26T20:07:21Z"
+updated_at = "2026-10-30T09:12:31Z"
+body = "## Problem\n\n`prismpm fetch --locked` is the fetch step of the action and of the `publish-pages` starter. It downloads every authority in `standards.lock`, and fails with PP5401 (curl 404) because these pinned URLs no longer exist:\n\n- `https://osv-vulnerabilities.storage.googleapis.com/crates.io/all.zip?generation=1792096384043606`\n- `.../npm/all.zip?generation=1792124305700257`\n- `.../Go/all.zip?generation=1792097294361139`\n- `.../Debian/all.zip?generation=1792130564825991`\n- `.../Ubuntu/all.zip?generation=1791997399062112`\n\nOSV rewrites these objects continually and does not keep old GCS generations, so any lock that pins a generation goes stale within days. The digest pin is sound; the source URL is what fails. Every downstream project whose workflow runs `fetch` breaks. For example, prism-code's first Pages deploy (UOR-Foundation/prism-code run 40390790299) failed this way.\n\n## Options\n\n1. Mirror the pinned OSV archives somewhere immutable that we control (a release asset or an OCI artifact by digest), and point `standards.lock` there.\n2. Make `fetch` fetch only the authorities the requested command needs, so build and publish-pages don't touch OSV.\n3. Ship the OSV snapshots inside the SDK image, since they are already pinned by digest.\n\nprism-code has worked around it by dropping `fetch` from its Pages workflow (UOR-Foundation/prism-code#56). The starter `action/starter/publish-pages.yml` still has the step."

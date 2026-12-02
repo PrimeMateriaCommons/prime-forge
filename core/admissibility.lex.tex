@@ -1,0 +1,38 @@
+\begin{lexlean}{Admissibility}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Admissibility core — contractivity and conservation}
+
+\begin{semanticmodule}
+\exactaxioms{Classical.choice, Quot.sound, propext}
+
+definition{
+  name: contractive,
+  parameters: [g : Matrix],
+  result: Bool,
+  body: (spectralNorm1 g) < 1
+}
+
+theorem{
+  name: contractivity_bound,
+  parameters: [g : Matrix],
+  statement: ((contractive g) = true),
+  proof: linear_arithmetic{definitions: [contractive, spectralNorm1]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: preservesConservation,
+  parameters: [g : Matrix, v : Vector],
+  result: Bool,
+  body: (sum (map (fun i => sum (map (fun j => (entry g i j) * (entry v j)) (range n))) (range m))) = (sum v)
+}
+
+theorem{
+  name: conservation_law,
+  parameters: [g : Matrix, v : Vector],
+  statement: ((preservesConservation g v) = true),
+  proof: linear_arithmetic{definitions: [preservesConservation]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

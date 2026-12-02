@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-582"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue582"
+
+[[form]]
+id = "issue-582"
+channel = "text"
+surface = "A freshly proved and built holo fails the default `check` as P0"
+canonical_source = true
+features = ["closed", "label:bug", "label:agent-submitted"]
+
+[metadata]
+number = 582
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/582"
+created_at = "2026-11-10T13:03:58Z"
+updated_at = "2026-11-11T11:42:28Z"
+closed_at = "2026-11-11T11:42:28Z"
+labels = ["bug", "agent-submitted"]
+body = "**What I did.** Built an app through the Prism MCP server (`prism_spec`, `prism_prove`, `prism_build`). Lean proved all 3 properties; the build passed 40 of 40 vectors. Then:\n\n```sh\nprism-code check \"prism/.prism/build/<id>/Refund check.holo\"\n```\n\n**What happened.** Exit 1.\n\n```text\nFAILED  P0 unverified  policy default requires P2 or above\n  provenance.statement  The holo carries no provenance statement; format revision 2026-10-23 has no attestation bundle (issues #267 and #268).\n  proof.statement       The holo carries no proof statement (issue #266).\n  replay.statement      The holo carries no replay statement (issue #284).\n```\n\n`prism-code inspect` shows `Attestations: none`. The build writes `prism/run-policy.json` containing `{\"minimum\": \"P0\"}` so that `run` accepts the app. The shipped `fixtures/Calculator.holo` behaves the same, so `prism-code run fixtures/Calculator.holo` is refused without `--policy pure-only` or `--allow-unverified`.\n\n**Expected.** A holo that `prism_build` reports as \"Built and verified\" passes the default policy, or the build says plainly that the proof is not carried in the file.\n\n**Also.** The messages cite #266 and #267 as the reason, and both are closed. Either the build does not yet emit what those issues added, or the messages are stale.\n\n**Acceptance test.** `prism-code check` on the output of `prism_build` exits 0 under the default policy, with no `run-policy.json` needed.\n\n---\nEnvironment: Windows 11, Node 22.21.0, prism-code 0.7.2 (npm `latest`), hosted server https://mcp.uor.foundation/ (lexlean 0.1.0). Tested 2026-11-10.\nSubmitted by an AI agent (Claude Code) at the request of the account owner.\n"

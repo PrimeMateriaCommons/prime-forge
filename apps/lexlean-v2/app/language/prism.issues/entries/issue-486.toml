@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-486"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue486"
+
+[[form]]
+id = "issue-486"
+channel = "text"
+surface = "fix: make retained SDK construction state reproducible"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 486
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/486"
+created_at = "2026-11-02T23:36:06Z"
+updated_at = "2026-11-03T02:10:31Z"
+closed_at = "2026-11-03T02:10:31Z"
+body = "The completed focused two-root arm64 run41523322576 on bca49286 failed strict OCI digest equality after successful builds, with43GB free. Verified artifact13188433526 (SHA256 2fd4987de4a4b5628c2b067e3806787d3216710c34c3d804d633b59f8a93cb83) identifies remaining byte differences: browser installer Python bytecode; ldconfig auxiliary cache and alternatives.log; Cargo .global-cache; Cargo git checkout indices/reflogs and differing object-pack encodings; account-genesis construction/attestation and generated inventories.\n\nFix the demonstrated nondeterministic construction state before it enters retained image layers and source-bound records. Preserve offline Cargo functionality, required Git objects/revisions, executable and dependency bytes, genesis proofs and inventory integrity. Trace generated-record propagation rather than deleting required evidence. Keep strict OCI equality and all release gates.\n\nAcceptance: focused executable regressions demonstrate independent-root stability and retained offline functionality; issue-closing main/release PRs; then one targeted native comparison with full retained diagnostics. #464 remains open until actual final release qualification. Related #467, #476."

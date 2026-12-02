@@ -1,0 +1,184 @@
+{
+  "package": {
+    "scope": {
+      "scope": "proof_core",
+      "parent_attestation": "sha256:ced3542e2546a24bc73889ac26c419cdc124ed3d78354f2a7da9d5cd4c22fcc8",
+      "anchor_used": "sha256:977e3bfb",
+      "spec_source": {
+        "path": "crates/gate-scanner/tests/fixtures/pirtm-v2/PIRTM.Invariants.ContractivityBound.lex.tex",
+        "sha256": "placeholder",
+        "commit": null
+      },
+      "parent_measurable": true
+    },
+    "correspondence_map": {
+      "entries": [
+        {
+          "v1_theorem": "PIRTM.Core.CRMF",
+          "v2_theorem": "PIRTM.Core.CRMF",
+          "status": "same_name",
+          "cone_v1": [],
+          "cone_v2": [],
+          "cone_preserved": true,
+          "semantic_note": null
+        },
+        {
+          "v1_theorem": "PIRTM.Core.Expr",
+          "v2_theorem": "PIRTM.Core.Expr",
+          "status": "same_name",
+          "cone_v1": [],
+          "cone_v2": [],
+          "cone_preserved": true,
+          "semantic_note": null
+        },
+        {
+          "v1_theorem": "PIRTM.Core.Registry",
+          "v2_theorem": "PIRTM.Core.Registry",
+          "status": "same_name",
+          "cone_v1": [],
+          "cone_v2": [],
+          "cone_preserved": true,
+          "semantic_note": null
+        },
+        {
+          "v1_theorem": "PIRTM.Core.Types",
+          "v2_theorem": "PIRTM.Core.Types",
+          "status": "same_name",
+          "cone_v1": [],
+          "cone_v2": [],
+          "cone_preserved": true,
+          "semantic_note": null
+        },
+        {
+          "v1_theorem": "PIRTM.Invariants.ContractivityBound",
+          "v2_theorem": "PIRTM.Invariants.ContractivityBound",
+          "status": "same_name",
+          "cone_v1": [
+            "Classical.choice"
+          ],
+          "cone_v2": [
+            "Classical.choice"
+          ],
+          "cone_preserved": true,
+          "semantic_note": null
+        },
+        {
+          "v1_theorem": "PIRTM.Invariants.EnvelopeIntegrity",
+          "v2_theorem": "PIRTM.Invariants.EnvelopeIntegrity",
+          "status": "same_name",
+          "cone_v1": [],
+          "cone_v2": [],
+          "cone_preserved": true,
+          "semantic_note": null
+        },
+        {
+          "v1_theorem": "PIRTM.Invariants.SignatureValidity",
+          "v2_theorem": "PIRTM.Invariants.SignatureValidity",
+          "status": "same_name",
+          "cone_v1": [],
+          "cone_v2": [],
+          "cone_preserved": true,
+          "semantic_note": null
+        },
+        {
+          "v1_theorem": "PIRTM.Invariants.WitnessBijection",
+          "v2_theorem": "PIRTM.Invariants.WitnessBijection",
+          "status": "same_name",
+          "cone_v1": [
+            "Classical.choice"
+          ],
+          "cone_v2": [
+            "Classical.choice"
+          ],
+          "cone_preserved": true,
+          "semantic_note": null
+        },
+        {
+          "v1_theorem": "PIRTM.Tests.Invariants",
+          "v2_theorem": "PIRTM.Tests.Invariants",
+          "status": "same_name",
+          "cone_v1": [],
+          "cone_v2": [],
+          "cone_preserved": true,
+          "semantic_note": null
+        }
+      ],
+      "removed": [],
+      "added": [],
+      "all_preserved": true
+    },
+    "expansion_report": {
+      "declared_expansions": [
+        {
+          "theorem": "PIRTM.Invariants.ContractivityBound",
+          "constant": "Classical.choice",
+          "classification": "necessary",
+          "minimal": false
+        },
+        {
+          "theorem": "PIRTM.Invariants.WitnessBijection",
+          "constant": "Classical.choice",
+          "classification": "necessary",
+          "minimal": false
+        }
+      ],
+      "undeclared_expansions": [],
+      "all_classified": true
+    },
+    "control_suite": {
+      "tests": [
+        {
+          "test_name": "positive",
+          "input": "‖G‖₁ = 0.5",
+          "expected": "Accept",
+          "actual": "Accept",
+          "passed": true
+        },
+        {
+          "test_name": "boundary",
+          "input": "‖G‖₁ = 1.0",
+          "expected": "Reject",
+          "actual": "Reject",
+          "passed": true
+        },
+        {
+          "test_name": "near_miss",
+          "input": "‖G‖₁ = 1 − 10⁻⁶",
+          "expected": "Accept",
+          "actual": "Accept",
+          "passed": true
+        },
+        {
+          "test_name": "negative",
+          "input": "‖G‖₁ = 2.0",
+          "expected": "Reject",
+          "actual": "Reject",
+          "passed": true
+        }
+      ],
+      "all_passed": true
+    },
+    "faithfulness": {
+      "coverage": [],
+      "behavior_corpus": [],
+      "partial_spec_declared": false,
+      "omitted_fragments": [
+        "PIRTM v1 spec not available for comparison"
+      ]
+    },
+    "toolchain_pins": {
+      "v1_lean": null,
+      "v2_lean": "leanprover/lean4:v4.32.2",
+      "lexlean": "0.1.0",
+      "prismpm": "unknown"
+    },
+    "host": {
+      "hostname": null,
+      "note": "Host-dependence caveat: reproducibility is per-host, like Phase 0."
+    },
+    "provisional": false,
+    "findings": [
+      "AC2.6 FINDING: Spec faithfulness cannot be verified without PIRTM v1 .lex.tex spec. Marked as unverified."
+    ]
+  }
+}

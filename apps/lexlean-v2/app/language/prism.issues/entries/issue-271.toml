@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-271"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue271"
+
+[[form]]
+id = "issue-271"
+channel = "text"
+surface = "`prism inspect`"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/important-soon", "label:area/cli", "label:module/images"]
+
+[metadata]
+number = 271
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/271"
+created_at = "2026-10-23T12:37:56Z"
+updated_at = "2026-11-01T19:15:46Z"
+closed_at = "2026-10-27T13:23:55Z"
+labels = ["kind/feature", "priority/important-soon", "area/cli", "module/images"]
+body = "Prints manifest, section kinds and digests, format revision, declared world and attestation statements without instantiating. `--format` with a Go-template-style selector.\n\n**Done when:** output is stable enough to diff in CI; documented in Reference.\n**Precedent:** `docker buildx imagetools inspect --format '{{json .Provenance.SLSA}}'`; `cosign bundle inspect`.\n**Depends on:** Attestation bundle inside the `.holo`."

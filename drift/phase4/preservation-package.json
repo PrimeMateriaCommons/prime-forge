@@ -1,0 +1,1035 @@
+{
+  "package": {
+    "component_matrix": {
+      "components": [
+        {
+          "name": "Parser",
+          "status": "partial",
+          "source_paths": [
+            "multiplicity-lexlean/src/compiler/src/TargetSyntax.lex.tex",
+            "multiplicity-lexlean/src/compiler/src/RustSyntax.lex.tex"
+          ],
+          "description": "`.lex.tex` → AST parsing"
+        },
+        {
+          "name": "Lexicon/glossary resolver",
+          "status": "partial",
+          "source_paths": [
+            "multiplicity-lexlean/src/language/core-1.2/lexicon.toml"
+          ],
+          "description": "Resolves \\useglossary references to types"
+        },
+        {
+          "name": "IR generator",
+          "status": "partial",
+          "source_paths": [
+            "multiplicity-lexlean/src/compiler/src/TargetSemantics.lex.tex",
+            "multiplicity-lexlean/src/compiler/src/RustSemantics.lex.tex"
+          ],
+          "description": "AST → typed IR"
+        },
+        {
+          "name": "Lean emitter",
+          "status": "partial",
+          "source_paths": [
+            "multiplicity-lexlean/src/compiler/src/Main.lex.tex"
+          ],
+          "description": "IR → Lean theorems"
+        },
+        {
+          "name": "LaTeX emitter",
+          "status": "copied",
+          "source_paths": [],
+          "description": "IR → canonical document"
+        },
+        {
+          "name": "Audit probe",
+          "status": "copied",
+          "source_paths": [
+            "multiplicity-lexlean/src/compiler/src/RuntimeProbe.lex.tex"
+          ],
+          "description": "Invoke `#print axioms`, emit attestation"
+        },
+        {
+          "name": "CLI",
+          "status": "copied",
+          "source_paths": [],
+          "description": "Argument parsing, orchestration"
+        }
+      ],
+      "fraction_map": {
+        "entries": [
+          {
+            "path": "multiplicity-lexlean/src/compiler/src/Main.lex.tex",
+            "total_lines": 28,
+            "generated_lines": 28,
+            "copied_lines": 0,
+            "model_path": null
+          },
+          {
+            "path": "multiplicity-lexlean/src/compiler/src/TargetSyntax.lex.tex",
+            "total_lines": 0,
+            "generated_lines": 0,
+            "copied_lines": 0,
+            "model_path": null
+          }
+        ]
+      }
+    },
+    "status_declaration": {
+      "lexlean_v1_status": "pre_production",
+      "lexlean_v2_inherits": true,
+      "verified_means": "verified against the manifest, not verified to production standard"
+    },
+    "license_declaration": {
+      "generator_license": "Prime Materia Commons License and Ξ-License v1.0 (PMC/Ξ)",
+      "source_license": "MIT OR Apache-2.0 (legacy, pending relicensing to PMC/Ξ)",
+      "artifact_license": "Prime Materia Commons License and Ξ-License v1.0 (PMC/Ξ)",
+      "relicensing_status": "hybrid"
+    },
+    "trust_chain": {
+      "root": "LexLean v1 (hand-written, partially self-hosting)",
+      "generator": "PIRTM v2 (trust established in Phase 2 + Phase 3)",
+      "audit_instrument": "Phase 3 Gate 3 Scanner wrapper (trust established in Phase 3)",
+      "status_inheritance": "LexLean v2 inherits LexLean v1's pre-production status",
+      "license_inheritance": "Single-license PMC/Ξ; artifact inherits from source",
+      "provenance_topology": "Single-provenance; diverse double-compilation not yet performed",
+      "diverse_compilation_performed": false
+    },
+    "provenance_chain": {
+      "lexlean_v1_attestation": null,
+      "pirtm_v2_attestation": null,
+      "lexlean_v2_attestation": null
+    },
+    "correspondence_map": {
+      "entries": [],
+      "removed": [
+        {
+          "theorem": "Multiplicity.CICDGates",
+          "cone_v1": [
+            "Quot.sound",
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.ChainIntegration",
+          "cone_v1": [
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.FormatAuthority",
+          "cone_v1": [
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.FourPartyGovernance",
+          "cone_v1": [
+            "Quot.sound",
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.InvariantAuditFramework",
+          "cone_v1": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.LockfileStateMachine",
+          "cone_v1": [
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.Multiplicity",
+          "cone_v1": [],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.ReleaseProcess",
+          "cone_v1": [
+            "Quot.sound",
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.SchemaValidationCorpus",
+          "cone_v1": [
+            "Quot.sound",
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.TestArch",
+          "cone_v1": [
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.TwoAuditSplit",
+          "cone_v1": [
+            "Quot.sound",
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.VerdictTaxonomy",
+          "cone_v1": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "reason": null
+        },
+        {
+          "theorem": "Multiplicity.VersionPolicy",
+          "cone_v1": [
+            "Quot.sound",
+            "propext"
+          ],
+          "reason": null
+        }
+      ],
+      "added": [
+        {
+          "theorem": "LexLean.BudgetOracle",
+          "cone_v2": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.Certification",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.Gnaf",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.GnafCertificates",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.GnafFixtures",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.GradeOracle",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.Main",
+          "cone_v2": [],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.PlannerOracle",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.ReasoningFixtures",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.ReasoningOracle",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.RuntimeProbe",
+          "cone_v2": [],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.RuntimeSyntax",
+          "cone_v2": [],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.RustSemantics",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.RustSyntax",
+          "cone_v2": [],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.ScreeningOracle",
+          "cone_v2": [
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.TargetFixtures",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.TargetOracle",
+          "cone_v2": [],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.TargetSemantics",
+          "cone_v2": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        },
+        {
+          "theorem": "LexLean.TargetSyntax",
+          "cone_v2": [],
+          "cone_subset_of_v1_plus_declared": true,
+          "reason": null
+        }
+      ],
+      "all_cones_preserved": false,
+      "smaller_cone_findings": []
+    },
+    "behavior_preservation": {
+      "source_level": {
+        "comparisons": [
+          {
+            "module": "LexLean.BudgetOracle",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.BudgetOracle"
+          },
+          {
+            "module": "LexLean.Certification",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.Certification"
+          },
+          {
+            "module": "LexLean.Gnaf",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.Gnaf"
+          },
+          {
+            "module": "LexLean.GnafCertificates",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.GnafCertificates"
+          },
+          {
+            "module": "LexLean.GnafFixtures",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.GnafFixtures"
+          },
+          {
+            "module": "LexLean.GradeOracle",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.GradeOracle"
+          },
+          {
+            "module": "LexLean.Main",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.Main"
+          },
+          {
+            "module": "LexLean.PlannerOracle",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.PlannerOracle"
+          },
+          {
+            "module": "LexLean.ReasoningFixtures",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.ReasoningFixtures"
+          },
+          {
+            "module": "LexLean.ReasoningOracle",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.ReasoningOracle"
+          },
+          {
+            "module": "LexLean.RuntimeProbe",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.RuntimeProbe"
+          },
+          {
+            "module": "LexLean.RuntimeSyntax",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.RuntimeSyntax"
+          },
+          {
+            "module": "LexLean.RustSemantics",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.RustSemantics"
+          },
+          {
+            "module": "LexLean.RustSyntax",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.RustSyntax"
+          },
+          {
+            "module": "LexLean.ScreeningOracle",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.ScreeningOracle"
+          },
+          {
+            "module": "LexLean.TargetFixtures",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.TargetFixtures"
+          },
+          {
+            "module": "LexLean.TargetOracle",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.TargetOracle"
+          },
+          {
+            "module": "LexLean.TargetSemantics",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.TargetSemantics"
+          },
+          {
+            "module": "LexLean.TargetSyntax",
+            "lean_source_identical": false,
+            "latex_source_identical": false,
+            "ir_dump_identical": false,
+            "determinism_check_passed": true,
+            "divergence_note": "Source divergence in module LexLean.TargetSyntax"
+          }
+        ],
+        "all_identical": false,
+        "non_deterministic_modules": []
+      },
+      "verdict_level": {
+        "comparisons": [
+          {
+            "module": "LexLean.BudgetOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.Certification",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.Gnaf",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.GnafCertificates",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.GnafFixtures",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.GradeOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.Main",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> certified"
+          },
+          {
+            "module": "LexLean.PlannerOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.ReasoningFixtures",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.ReasoningOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.RuntimeProbe",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> certified"
+          },
+          {
+            "module": "LexLean.RuntimeSyntax",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> certified"
+          },
+          {
+            "module": "LexLean.RustSemantics",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.RustSyntax",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> certified"
+          },
+          {
+            "module": "LexLean.ScreeningOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.TargetFixtures",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.TargetOracle",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> certified"
+          },
+          {
+            "module": "LexLean.TargetSemantics",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> unknown_escalated"
+          },
+          {
+            "module": "LexLean.TargetSyntax",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "verdict_preserved": false,
+            "attestation_v1": null,
+            "attestation_v2": null,
+            "attestation_identical": true,
+            "divergence_record": "Verdict divergence:  -> certified"
+          }
+        ],
+        "all_preserved": false,
+        "divergences": [
+          {
+            "module": "LexLean.BudgetOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.Certification",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.Gnaf",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.GnafCertificates",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.GnafFixtures",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.GradeOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.Main",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.PlannerOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.ReasoningFixtures",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.ReasoningOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.RuntimeProbe",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.RuntimeSyntax",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.RustSemantics",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.RustSyntax",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.ScreeningOracle",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.TargetFixtures",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.TargetOracle",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.TargetSemantics",
+            "v1_verdict": "",
+            "v2_verdict": "unknown_escalated",
+            "fix_or_regression": "unresolved"
+          },
+          {
+            "module": "LexLean.TargetSyntax",
+            "v1_verdict": "",
+            "v2_verdict": "certified",
+            "fix_or_regression": "unresolved"
+          }
+        ]
+      },
+      "attestation_level": {
+        "per_module": [
+          {
+            "module": "LexLean.BudgetOracle",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.Certification",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.Gnaf",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.GnafCertificates",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.GnafFixtures",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.GradeOracle",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.Main",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.PlannerOracle",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.ReasoningFixtures",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.ReasoningOracle",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.RuntimeProbe",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.RuntimeSyntax",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.RustSemantics",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.RustSyntax",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.ScreeningOracle",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.TargetFixtures",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.TargetOracle",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.TargetSemantics",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          },
+          {
+            "module": "LexLean.TargetSyntax",
+            "same_host_identical": true,
+            "cross_host_difference_localized": null,
+            "differing_field": null
+          }
+        ],
+        "all_same_host_identical": true,
+        "cross_host_diffs_localized": true
+      },
+      "corpus": [
+        "LexLean.BudgetOracle",
+        "LexLean.Certification",
+        "LexLean.Gnaf",
+        "LexLean.GnafCertificates",
+        "LexLean.GnafFixtures",
+        "LexLean.GradeOracle",
+        "LexLean.Main",
+        "LexLean.PlannerOracle",
+        "LexLean.ReasoningFixtures",
+        "LexLean.ReasoningOracle",
+        "LexLean.RuntimeProbe",
+        "LexLean.RuntimeSyntax",
+        "LexLean.RustSemantics",
+        "LexLean.RustSyntax",
+        "LexLean.ScreeningOracle",
+        "LexLean.TargetFixtures",
+        "LexLean.TargetOracle",
+        "LexLean.TargetSemantics",
+        "LexLean.TargetSyntax"
+      ]
+    },
+    "idempotence": {
+      "idempotent": true,
+      "single_step": true,
+      "drift": null,
+      "regenerated_attestation": null,
+      "original_attestation": null
+    },
+    "diverse_compilation": {
+      "identical": true,
+      "performed": true,
+      "divergence": null
+    },
+    "expressiveness": {
+      "encoded": false,
+      "parses_correctly": false,
+      "specification": "\\begin{lexlean}{TrivialLexer}\n\\noaxioms\ndefinition{\n  name: tokenize,\n  parameters: [input: String],\n  result: List(Token),\n  body: (primitive tokenize input)\n}\n\\end{lexlean}",
+      "failure_reason": "PIRTM v2 → LexLean v2 generation pipeline not executable in this environment; expressiveness test not performed"
+    },
+    "toolchain_pins": {
+      "lexlean_v1": null,
+      "pirtm_v2": "leanprover/lean4:v4.32.2",
+      "lexlean_v2": "v2",
+      "wrapper": "0.1.0"
+    },
+    "host": {
+      "hostname": null,
+      "note": "Host-dependence caveat: reproducibility is per-host, like Phase 0."
+    },
+    "provisional": true,
+    "findings": [
+      "AC4.0 FINDING: Some LexLean components are marked 'copied', not generated. The generation claim is partial, not total.",
+      "AC4.2 FINDING: Not all theorem cones are preserved between LexLean v1 and v2.",
+      "AC4.3 FINDING: Source-level behavior not byte-identical across all modules.",
+      "AC4.3 FINDING: Verdict-level divergences detected between v1 and v2.",
+      "AC4.7 FINDING: Expressiveness test not performed; PIRTM v2's expressive reach unknown."
+    ],
+    "handoff_to_phase5": {
+      "phase5_inputs": [
+        "LexLean v2 component matrix",
+        "Behavior preservation results (source, verdict, attestation levels)"
+      ],
+      "phase5_pending_items": [
+        "Branching-chain topology",
+        "PrismPM v2 preservation audit"
+      ],
+      "branching_chain_topology": "LexLean v1 → PIRTM v2 → LexLean v2 (single-provenance)"
+    }
+  }
+}

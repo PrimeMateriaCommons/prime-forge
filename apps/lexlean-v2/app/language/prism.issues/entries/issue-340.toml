@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-340"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue340"
+
+[[form]]
+id = "issue-340"
+channel = "text"
+surface = "Spec PRs must not conflict: no committed generated docs or pin, auto-discovered spec exports"
+canonical_source = true
+features = ["closed", "label:kind/cleanup", "label:priority/important-soon", "label:area/docs"]
+
+[metadata]
+number = 340
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/340"
+created_at = "2026-10-24T08:14:02Z"
+updated_at = "2026-10-24T14:06:08Z"
+closed_at = "2026-10-24T14:04:20Z"
+labels = ["kind/cleanup", "priority/important-soon", "area/docs"]
+body = "Any two pull requests that touch the spec package conflict today, so they land one per 25-minute CI and queue pass. On 2026-10-24 six M2 PRs had to be combined by hand into one, and the combined PR needed an extra pass when main moved. Two separate causes, both fixed here.\n\n## 1. Stop committing generated docs and the pin\nEach spec PR regenerates `docs/generated/**` and rewrites the pin `sdk/docs/spec.lock.json`, so the same files change in every PR.\n\n**Change.** Generate the docs in CI from the spec in the same checkout and commit neither the pages nor the pin.\n- PR CI runs the generator and fails if generation fails, if any executed example fails, or if the vocabulary lint fails. This replaces the \"generated docs are current\" drift check, which has nothing left to compare.\n- The generator reads the spec from the checkout it runs in, so no pin and no `--pin` step.\n- The docs site deploys from the generator's output on every push to main. No manual publish step.\n- CI attaches the changed pages as an artifact or PR comment, so reviewers still see doc diffs.\n- Generated pages keep their footer naming the source and the commit they were generated from.\n\n## 2. Auto-discover the spec package's shared registries\nFour PRs also collided on files that every new schema edits by hand.\n\n**Change.** Make these derive from the directory contents.\n- Exports: a pattern in `package.json` `exports` plus a generated type index, instead of hand-edited `sdk/npm/spec/index.mjs` and `index.d.ts`.\n- Tests: the schema test iterates the schema folders and fixture folders instead of listing each file in `sdk/npm/spec/test/schemas.test.mjs`.\n- README: the predicate and schema tables are generated from each schema's `$id` and title, not edited by hand.\n- Rule enforced by a test: a new schema is added by adding files only.\n\n## Done when\n- Two PRs that add different schemas to the spec package merge through the queue back to back, with no regeneration or re-pin step in the second and no conflict.\n- A deliberate schema change that breaks a documented example still fails CI, naming the page.\n- Docs deploy from main with no committed generated output.\n\n## Out of scope\nPath-filtering the heavy required checks so docs and JavaScript PRs skip the 25-minute container build. That changes the project's CI and is proposed to afflom separately.\n\n**Depends on:** the docs generator (merged, #331) and the combined M2 PR (#341), so there is one stable spec package to refactor. Part of #300. Replaces the earlier option list in this issue.\n\nPart of the Prism SDK v1.0 roadmap, M4: https://github.com/orgs/UOR-Foundation/projects/12\n"

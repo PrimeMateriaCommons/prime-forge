@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-261"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue261"
+
+[[form]]
+id = "issue-261"
+channel = "text"
+surface = "Labels, issue templates and board conventions"
+canonical_source = true
+features = ["closed", "label:kind/cleanup", "label:priority/important-soon", "label:area/process"]
+
+[metadata]
+number = 261
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/261"
+created_at = "2026-10-23T12:37:10Z"
+updated_at = "2026-10-23T16:09:53Z"
+closed_at = "2026-10-23T16:09:50Z"
+labels = ["kind/cleanup", "priority/important-soon", "area/process"]
+body = "Create the label set in section 2, the two templates in section 3, and a GitHub Project with Docker's four columns and Pulumi's quarter view.\n\n**Done when:** every open issue carries one `kind/`, one `priority/`, one `area/`; board filter shows the current milestone.\n**Precedent:** kubernetes/test-infra label_sync; docker/roadmap feature_request.md; Pulumi public roadmap.\n**Depends on:** none."

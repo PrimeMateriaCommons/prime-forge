@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-5"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue5"
+
+[[form]]
+id = "issue-5"
+channel = "text"
+surface = "Task 2: Define production-system contracts, schemas, and conformance model"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 5
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/5"
+created_at = "2026-09-20T23:38:03Z"
+updated_at = "2026-09-22T06:08:00Z"
+closed_at = "2026-09-22T06:08:00Z"
+body = "## Scope\nImplement current/tasks.md Task 2: production-system contracts, schemas, conformance model, and diagnostic allocation.\n\n## Source of truth\n- current/tasks.md, Task 2\n- PrismPM/SPEC.md, CONFORMANCE.md, ERRORS.md generation model\n\n## Required work\n1. Extend SPEC/registers with AU, SY, DK, OC, LC, DP, OP, SC, TM capability suites and diagnostic ranges.\n2. Define closed canonical schemas for:\n   - `prismpm/system-model/1`\n   - `prismpm/authority-binding/1`\n   - `prismpm/standards-lock/1`\n   - `prismpm/sdk-lock/1`\n   - `prismpm/product-release/1`\n   - `prismpm/product-release-result/1`\n   - `prismpm/deployment-plan/1`\n   - `prismpm/deployment-state/1`\n   - `prismpm/deployment-evidence/1`\n   - `prismpm/production-acceptance/1`\n3. Preserve compatibility for existing project/model/application contracts.\n4. Define identity participation, compatibility, closure, and failure semantics.\n5. Specify CLI/API state machine and promotion/deploy constraints.\n6. Regenerate conformance/errors/appendix docs from model with bijection enforcement.\n\n## Acceptance Criteria\n- New schemas are canonical, closed, size-bounded, and unknown-field rejecting.\n- Capability ↔ scenario ↔ named-test ↔ SPEC section bijection is complete.\n- Existing accepted Calculator v1 artifacts remain compatible.\n- Documentation regeneration is idempotent and fully model-driven.\n\n## Definition of Done\n- Task 2 artifacts merged with reproducible schema and doc generation evidence.\n"

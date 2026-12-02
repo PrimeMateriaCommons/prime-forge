@@ -1,0 +1,29 @@
+{
+  "schema": "pirtm/governance-integration/1",
+  "version": "0.1.0",
+  "g1_owner": {
+    "name": "Multiplicity Sovereign Governance Trustee",
+    "authority": "PRIME Architecture & Multiplicity Sovereign Governance Council",
+    "manifest": "governance/owner-manifest.json",
+    "public_key_sha256": "24a8b70fc7d7d305634f4669bcd18bd7ad86898abec38d4eee3486e62ca8f6be"
+  },
+  "pirtm_artifacts": [
+    {
+      "id": "pirtm-envelope-v1",
+      "type": "envelope",
+      "source": "crates/pirtm/src/envelope.rs",
+      "cone_root_hash": "sha256:declared",
+      "governance_status": "registered",
+      "g1_approval_required": false,
+      "notes": "Envelope integrity is self-verifying via CRMF seal; no G1 approval needed for envelope format."
+    }
+  ],
+  "governance_rules": [
+    "PIRTM artifacts are registered with the governance owner but do not require G1 approval unless used as Phase 7 evidence.",
+    "When a PIRTM artifact is used as Phase 7 evidence, it inherits the G1 approval of the Phase 7 package.",
+    "The governance owner's role is to receive and act on verdicts, not to produce or modify PIRTM artifacts."
+  ],
+  "residuals": [
+    "P7 governance integration is structural; operational use requires a Phase 7 package that includes PIRTM evidence."
+  ]
+}

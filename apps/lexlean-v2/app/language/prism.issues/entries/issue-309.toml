@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-309"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue309"
+
+[[form]]
+id = "issue-309"
+channel = "text"
+surface = "Host plugins"
+canonical_source = true
+features = ["open", "label:kind/feature", "label:priority/important-longterm", "label:area/runtime-rust", "label:stability/experimental"]
+
+[metadata]
+number = 309
+state = "open"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/309"
+created_at = "2026-10-23T12:40:57Z"
+updated_at = "2026-10-23T12:40:59Z"
+labels = ["kind/feature", "priority/important-longterm", "area/runtime-rust", "stability/experimental"]
+body = "Rust crate `prism-plugin-<name>` paired with npm `@prism/plugin-<name>`, each with its own permission file and platform-support metadata.\n\n**Done when:** plugin template repo and one reference plugin published.\n**Precedent:** Tauri `tauri-plugin-{name}` + `@scope/plugin-{name}`.\n**Depends on:** Capability sets, deny by default, Rust runtime crate `prism-code`."

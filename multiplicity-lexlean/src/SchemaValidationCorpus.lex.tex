@@ -1,0 +1,154 @@
+\begin{lexlean}{SchemaValidationCorpus}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: ValidationResult,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: isValid, type: Bool},
+    {name: reasonClass, type: Nat}
+  ]
+}
+
+structure{
+  name: ManifestDocument,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: syntaxValid, type: Nat},
+    {name: hasProject, type: Nat},
+    {name: hasCone, type: Nat},
+    {name: hasAdmitted, type: Nat},
+    {name: admittedIsArray, type: Nat},
+    {name: knownAxiomsValid, type: Nat},
+    {name: coneEdited, type: Nat},
+    {name: hasGovernanceRecord, type: Nat}
+  ]
+}
+
+structure{
+  name: CorpusSuiteResult,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: positivePassed, type: Nat},
+    {name: negativeRefusalsTyped, type: Nat},
+    {name: boundaryPassed, type: Nat}
+  ]
+}
+
+definition{
+  name: computeValidationClass,
+  parameters: [doc : ManifestDocument],
+  result: Nat,
+  body: (
+    if ((project doc syntaxValid) =? 0)
+    then 1
+    else (
+      if ((project doc hasProject) =? 0)
+      then 2
+      else (
+        if (((project doc hasCone) =? 0) || ((project doc hasAdmitted) =? 0))
+        then 2
+        else (
+          if ((project doc admittedIsArray) =? 0)
+          then 1
+          else (
+            if ((project doc knownAxiomsValid) =? 0)
+            then 3
+            else (
+              if (((project doc coneEdited) =? 1) && ((project doc hasGovernanceRecord) =? 0))
+              then 3
+              else 0
+            )
+          )
+        )
+      )
+    )
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: validateManifestDocument,
+  parameters: [doc : ManifestDocument],
+  result: ValidationResult,
+  body: (record ValidationResult {
+    isValid := ((computeValidationClass doc) =? 0),
+    reasonClass := (computeValidationClass doc)
+  }),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateCorpusGate,
+  parameters: [suite : CorpusSuiteResult],
+  result: Bool,
+  body: (
+    ((project suite positivePassed) =? 1) &&
+    (((project suite negativeRefusalsTyped) =? 1) &&
+    ((project suite boundaryPassed) =? 1))
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: malformed_syntax_refused_as_malformed,
+  parameters: [doc : ManifestDocument],
+  statement: ((((project doc syntaxValid) =? 0) = true) -> ((project (validateManifestDocument doc) reasonClass) = 1)),
+  proof: linear_arithmetic{definitions: [computeValidationClass, validateManifestDocument]},
+  axioms: [propext]
+}
+
+theorem{
+  name: missing_project_refused_as_absent,
+  parameters: [doc : ManifestDocument],
+  statement: (((project doc syntaxValid) = 1) -> ((((project doc hasProject) =? 0) = true) -> ((project (validateManifestDocument doc) reasonClass) = 2))),
+  proof: linear_arithmetic{definitions: [computeValidationClass, validateManifestDocument]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: missing_cone_refused_as_absent,
+  parameters: [doc : ManifestDocument],
+  statement: (((project doc syntaxValid) = 1) -> (((project doc hasProject) = 1) -> ((((project doc hasCone) =? 0) = true) -> ((project (validateManifestDocument doc) reasonClass) = 2)))),
+  proof: linear_arithmetic{definitions: [computeValidationClass, validateManifestDocument]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: wrong_type_refused_as_malformed,
+  parameters: [doc : ManifestDocument],
+  statement: (((project doc syntaxValid) = 1) -> (((project doc hasProject) = 1) -> (((project doc hasCone) = 1) -> (((project doc hasAdmitted) = 1) -> ((((project doc admittedIsArray) =? 0) = true) -> ((project (validateManifestDocument doc) reasonClass) = 1)))))),
+  proof: linear_arithmetic{definitions: [computeValidationClass, validateManifestDocument]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: protected_cone_edit_requires_governance,
+  parameters: [doc : ManifestDocument],
+  statement: (((project doc syntaxValid) = 1) -> (((project doc hasProject) = 1) -> (((project doc hasCone) = 1) -> (((project doc hasAdmitted) = 1) -> (((project doc admittedIsArray) = 1) -> (((project doc knownAxiomsValid) = 1) -> (((project doc coneEdited) = 1) -> ((((project doc hasGovernanceRecord) =? 0) = true) -> ((project (validateManifestDocument doc) isValid) = false))))))))),
+  proof: linear_arithmetic{definitions: [computeValidationClass, validateManifestDocument]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: corpus_gate_requires_typed_negative_refusals,
+  parameters: [suite : CorpusSuiteResult],
+  statement: (((evaluateCorpusGate suite) = true) -> (((project suite negativeRefusalsTyped) =? 1) = true)),
+  proof: linear_arithmetic{definitions: [evaluateCorpusGate]},
+  axioms: [Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

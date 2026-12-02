@@ -1,0 +1,19 @@
+{
+  "version": "1",
+  "phase": 1,
+  "title": "PIRTM v1 cone map — module-keyed for Phase 2 correspondence",
+  "source": "commit 433b57b5, crates/pirtm/lean/PIRTM/ (byte-identical to v2)",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "note": "Module-keyed cone map. Key = fully qualified module name; value = union of axiom cones of all theorems in that module. Matches build_correspondence_map's BTreeMap<String, Vec<String>> input.",
+  "cone_map": {
+    "PIRTM.Core.CRMF": [],
+    "PIRTM.Core.Expr": [],
+    "PIRTM.Core.Registry": [],
+    "PIRTM.Core.Types": [],
+    "PIRTM.Invariants.ContractivityBound": ["Classical.choice"],
+    "PIRTM.Invariants.EnvelopeIntegrity": [],
+    "PIRTM.Invariants.SignatureValidity": [],
+    "PIRTM.Invariants.WitnessBijection": ["Classical.choice"],
+    "PIRTM.Tests.Invariants": []
+  }
+}

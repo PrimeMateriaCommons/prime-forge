@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-4"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue4"
+
+[[form]]
+id = "issue-4"
+channel = "text"
+surface = "Task 1: Seal Calculator baseline and production bootstrap record"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 4
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/4"
+created_at = "2026-09-20T23:38:02Z"
+updated_at = "2026-09-22T06:07:59Z"
+closed_at = "2026-09-22T06:07:59Z"
+body = "## Scope\nImplement current/tasks.md Task 1: seal the accepted Calculator baseline and production-line bootstrap as immutable input to PrismPM 0.3.0 acceptance.\n\n## Source of truth\n- current/tasks.md, Task 1\n- PrismPM/RELEASE-STATUS.md (remaining acceptance prerequisites)\n\n## Required work\n1. Reproduce accepted Calculator source/crate/holo/View/browser/Page hashes from clean devcontainers.\n2. Run all required repository gates twice and record discrepancies between historical plan, tags/releases, and deployed bytes.\n3. Create canonical `prismpm/calculator-baseline/1` record with exact commits, artifact identities, and evidence.\n4. Correct Calculator rendering defects only through modeled View/renderer path and re-verify behavior/accessibility/live Pages evidence.\n5. Establish explicit immutable bootstrap SDK input digest.\n\n## Acceptance Criteria\n- Canonical baseline record exists and binds all required identities and evidence.\n- Required gates pass from clean devcontainers with replayable transcripts.\n- Any unavailable historical public item is explicitly recorded as absent (not backfilled by claim).\n- Formatting fixes are model/renderer generated only and pass regression checks.\n\n## Definition of Done\n- Task 1 evidence is committed, reproducible, and linked from release-status tracking.\n- Baseline becomes enforced regression input for subsequent production-system tasks.\n"

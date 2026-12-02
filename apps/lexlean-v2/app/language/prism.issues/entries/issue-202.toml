@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-202"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue202"
+
+[[form]]
+id = "issue-202"
+channel = "text"
+surface = "Repair main: remove the replayed commit's conflict markers"
+canonical_source = true
+features = ["closed", "label:v0.4", "label:prism-code"]
+
+[metadata]
+number = 202
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/202"
+created_at = "2026-10-21T16:17:58Z"
+updated_at = "2026-10-21T19:51:31Z"
+closed_at = "2026-10-21T19:48:02Z"
+labels = ["v0.4", "prism-code"]
+body = "## Problem\n\n`main` at `590ec8a9` descends from `09f8b916`, which replayed already-integrated OSV/CI changes and committed unresolved merge markers in 13 tracked files (see #129). Every v0.4 branch either inherits that tree or has to work around it, and prism-code cannot bind an SDK built from it.\n\n## Work\n\nLand the repair in #129 (or an equivalent minimal revert to the `05e231fb` tree plus the reviewed OSV input refresh). Keep it to the repair: CI changes from #188 that #129 later absorbed belong in #187's scope.\n\n## Definition of done\n\n`main` has no conflict markers and builds; the v0.4 PR stack is rebased onto it.\n\n## Acceptance criteria\n\n- `git grep -nE '^(<<<<<<<|=======|>>>>>>>)( |$)'` on `main` returns nothing.\n- `cargo build --locked` and the ordinary CI workflow pass once on the merge commit.\n- #184 and #195 show no conflict against the new `main`.\n\nLinked PR: #129. Needed by UOR-Foundation/prism-code v0.1."

@@ -1,9 +1,9 @@
-spec = "lexlean/project/1"
+spec = "lexlean/project/2"
 name = "multiplicity-lexlean"
 language = "1.2"
 module_prefix = "Multiplicity"
 source_roots = ["src"]
-entrypoints = ["src/Multiplicity.lex.tex"]
+entrypoints = ["src/CICDGates.lex.tex", "src/ChainIntegration.lex.tex", "src/FormatAuthority.lex.tex", "src/FourPartyGovernance.lex.tex", "src/InvariantAuditFramework.lex.tex", "src/LockfileStateMachine.lex.tex", "src/Multiplicity.lex.tex", "src/ReleaseProcess.lex.tex", "src/SchemaValidationCorpus.lex.tex", "src/TwoAuditSplit.lex.tex", "src/VerdictTaxonomy.lex.tex", "src/VersionPolicy.lex.tex"]
 build_root = ".lexlean"
 lockfile = "lexlean.lock"
 lean_workspace = "."
@@ -11,11 +11,13 @@ lean_toolchain = "leanprover/lean4:v4.32.2"
 
 [[lexicon_source]]
 package = "lexlean.std.bool"
-kind = "builtin"
+kind = "path"
+path = "language/bool-1.2"
 
 [[lexicon_source]]
 package = "lexlean.std.nat"
-kind = "builtin"
+kind = "path"
+path = "language/nat-1.2"
 
 [[lexicon_source]]
 package = "prism.arch"
@@ -43,4 +45,4 @@ max_scope_depth = 1024
 max_import_depth = 128
 max_diagnostics = 256
 max_child_output_bytes = 16777216
-child_timeout_ms = 300000
+child_timeout_ms = 3600000

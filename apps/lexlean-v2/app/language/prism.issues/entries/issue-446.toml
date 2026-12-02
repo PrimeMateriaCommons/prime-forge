@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-446"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue446"
+
+[[form]]
+id = "issue-446"
+channel = "text"
+surface = "Module: prism.system, contract and code ownership"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/cli", "label:area/engine", "label:stability/experimental", "label:module/system"]
+
+[metadata]
+number = 446
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/446"
+created_at = "2026-11-01T19:14:31Z"
+updated_at = "2026-11-12T11:33:46Z"
+closed_at = "2026-11-12T11:33:45Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/cli", "area/engine", "stability/experimental", "module/system"]
+body = "Part of the nine-module architecture in #440. This issue holds the contract and code ownership of `system`. M2 defines the contract; the issues listed below own the implementation.\n\n**Purpose:** Information about the installation, plus housekeeping. This is not the production-system model, whose Rust module is being renamed.\n\n**Docker equivalent:** System (`info`, `version`, `events`, `df`, `prune`)\n\n**API surface:** `prism.system.info`, `version`, `events`, `df`, `prune`\n\n**Prism difference:** It also reports the pinned toolchain and builder image.\n\n**Code that moves here**\n\n- Rust (`crates/prismpm/src`): `sdk::verify_environment`\n- JavaScript (`sdk/npm/prism-code/src`): `plugins`, `bin/prism-doctor`\n\nThis map follows the agreed design in [`docs/proposals/440-nine-modules.md`](https://github.com/UOR-Foundation/PrismPM/blob/main/docs/proposals/440-nine-modules.md), under Code ownership. A file that will split keeps its current owner until it does. Confirm each row when the code moves.\n\n**May depend on:** `errors`, `verify`, `images`, `containers`, `networks`, `volumes`\n\n**Implemented by:** #347 (namespace), #349 (image store and garbage collection)\n\n**Done when:** Every verb above works in the SDK and the CLI with tests; `prune` never removes an image that a container still references. Each public capability and diagnostic is registered in `model/*.toml` and covered by conformance fixtures.\n\n**Depends on:** #440.\n\nPart of the Prism SDK v1.0 roadmap: https://github.com/orgs/UOR-Foundation/projects/12\n"

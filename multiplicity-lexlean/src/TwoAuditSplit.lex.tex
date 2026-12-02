@@ -1,0 +1,126 @@
+\begin{lexlean}{TwoAuditSplit}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: BuildAuditReport,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: exitCode, type: Nat},
+    {name: claimsProofValidity, type: Nat}
+  ]
+}
+
+structure{
+  name: VerifySubVerdicts,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: artifactReadable, type: Nat},
+    {name: bodyDigestMatch, type: Nat},
+    {name: artifactBlake3Match, type: Nat},
+    {name: coneMatchesAdmitted, type: Nat},
+    {name: attestationValid, type: Nat}
+  ]
+}
+
+structure{
+  name: VerifyAuditReport,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: verdict, type: Nat},
+    {name: claimsRuntimeCorrectness, type: Nat}
+  ]
+}
+
+definition{
+  name: computeVerifyVerdict,
+  parameters: [sv : VerifySubVerdicts],
+  result: Nat,
+  body: (
+    if ((project sv artifactReadable) =? 0)
+    then 3
+    else (
+      if (((project sv bodyDigestMatch) =? 1) && (((project sv artifactBlake3Match) =? 1) && (((project sv coneMatchesAdmitted) =? 1) && ((project sv attestationValid) =? 1))))
+      then 1
+      else (
+        if (((project sv bodyDigestMatch) =? 1) || (((project sv artifactBlake3Match) =? 1) || (((project sv coneMatchesAdmitted) =? 1) || ((project sv attestationValid) =? 1))))
+        then 2
+        else 3
+      )
+    )
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isConsumerTrusted,
+  parameters: [b : BuildAuditReport, v : VerifyAuditReport],
+  result: Nat,
+  body: (
+    if (((project b exitCode) =? 0) && ((project v verdict) =? 1))
+    then 1
+    else 0
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: verified_requires_all_five_subverdicts,
+  parameters: [sv : VerifySubVerdicts],
+  statement: (((project sv artifactReadable) = 1) -> (((project sv bodyDigestMatch) = 1) -> (((project sv artifactBlake3Match) = 1) -> (((project sv coneMatchesAdmitted) = 1) -> (((project sv attestationValid) = 1) -> ((computeVerifyVerdict sv) = 1)))))),
+  proof: linear_arithmetic{definitions: [computeVerifyVerdict]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: unreadable_artifact_cannot_be_verified,
+  parameters: [sv : VerifySubVerdicts],
+  statement: ((((project sv artifactReadable) =? 0) = true) -> ((computeVerifyVerdict sv) = 3)),
+  proof: linear_arithmetic{definitions: [computeVerifyVerdict]},
+  axioms: [propext]
+}
+
+theorem{
+  name: cone_mismatch_denies_verified,
+  parameters: [sv : VerifySubVerdicts],
+  statement: (((project sv artifactReadable) = 1) -> (((project sv bodyDigestMatch) = 1) -> ((((project sv coneMatchesAdmitted) =? 0) = true) -> ((computeVerifyVerdict sv) = 2)))),
+  proof: linear_arithmetic{definitions: [computeVerifyVerdict]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: partial_verdict_is_not_trusted,
+  parameters: [b : BuildAuditReport, v : VerifyAuditReport],
+  statement: ((((project v verdict) =? 2) = true) -> ((isConsumerTrusted b v) = 0)),
+  proof: linear_arithmetic{definitions: [isConsumerTrusted]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: build_success_alone_is_not_trusted,
+  parameters: [b : BuildAuditReport, v : VerifyAuditReport],
+  statement: (((project b exitCode) = 0) -> ((((project v verdict) =? 3) = true) -> ((isConsumerTrusted b v) = 0))),
+  proof: linear_arithmetic{definitions: [isConsumerTrusted]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: consumer_trust_requires_verified_verdict,
+  parameters: [b : BuildAuditReport, v : VerifyAuditReport],
+  statement: (((isConsumerTrusted b v) = 1) -> ((project v verdict) = 1)),
+  proof: linear_arithmetic{definitions: [isConsumerTrusted]},
+  axioms: [Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

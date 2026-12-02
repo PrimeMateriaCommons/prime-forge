@@ -1,0 +1,306 @@
+\begin{lexlean}{VerdictTaxonomy}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: VerdictRecord,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: toolingTrack, type: Nat},
+    {name: chainTrack, type: Nat}
+  ]
+}
+
+definition{
+  name: verdictIsAbsent,
+  parameters: [v : VerdictRecord],
+  result: Nat,
+  body: (if ((project v toolingTrack) =? 0) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: verdictIsClaimed,
+  parameters: [v : VerdictRecord],
+  result: Nat,
+  body: (if ((project v toolingTrack) =? 1) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: verdictIsWitnessed,
+  parameters: [v : VerdictRecord],
+  result: Nat,
+  body: (if ((project v toolingTrack) =? 2) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: verdictIsNotEvaluated,
+  parameters: [v : VerdictRecord],
+  result: Nat,
+  body: (if ((project v chainTrack) =? 0) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: verdictIsImpassable,
+  parameters: [v : VerdictRecord],
+  result: Nat,
+  body: (if ((project v chainTrack) =? 1) then 1 else 0),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isValidVerdict,
+  parameters: [v : VerdictRecord],
+  result: Nat,
+  body: (
+    if (((project v toolingTrack) =? 0) && ((project v chainTrack) =? 0))
+    then 0
+    else 1
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isValidTransition,
+  parameters: [v : VerdictRecord, trigger : Nat],
+  result: Nat,
+  body: (
+    if ((trigger =? 0) && ((project v toolingTrack) =? 0))
+    then 1
+    else (
+      if ((trigger =? 1) && ((project v toolingTrack) =? 1))
+      then 1
+      else (
+        if ((trigger =? 2) && ((project v toolingTrack) =? 1))
+        then 1
+        else (
+          if ((trigger =? 2) && ((project v toolingTrack) =? 2))
+          then 1
+          else (
+            if ((trigger =? 3) && ((project v chainTrack) =? 0))
+            then 1
+            else (
+              if ((trigger =? 4) && ((project v chainTrack) =? 0))
+              then 1
+              else (
+                if ((trigger =? 5) && ((project v chainTrack) =? 1))
+                then 1
+                else 0
+              )
+            )
+          )
+        )
+      )
+    )
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: nextToolingTrack,
+  parameters: [v : VerdictRecord, trigger : Nat],
+  result: Nat,
+  body: (
+    if ((trigger =? 0) && ((project v toolingTrack) =? 0))
+    then 1
+    else (
+      if ((trigger =? 1) && ((project v toolingTrack) =? 1))
+      then 2
+      else (
+        if ((trigger =? 4) && ((project v chainTrack) =? 0))
+        then 1
+        else (
+          if ((trigger =? 5) && ((project v chainTrack) =? 1))
+          then 1
+          else (project v toolingTrack)
+        )
+      )
+    )
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: nextChainTrack,
+  parameters: [v : VerdictRecord, trigger : Nat],
+  result: Nat,
+  body: (
+    if ((trigger =? 2) && ((project v toolingTrack) =? 1))
+    then 0
+    else (
+      if ((trigger =? 2) && ((project v toolingTrack) =? 2))
+      then 0
+      else (
+        if ((trigger =? 3) && ((project v chainTrack) =? 0))
+        then 1
+        else (
+          if ((trigger =? 4) && ((project v chainTrack) =? 0))
+          then 0
+          else (
+            if ((trigger =? 5) && ((project v chainTrack) =? 1))
+            then 0
+            else (project v chainTrack)
+          )
+        )
+      )
+    )
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: not_evaluated_excludes_impassable,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsNotEvaluated v) = 1) -> ((verdictIsImpassable v) = 0)),
+  proof: linear_arithmetic{definitions: [verdictIsImpassable, verdictIsNotEvaluated]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: impassable_excludes_not_evaluated,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsImpassable v) = 1) -> ((verdictIsNotEvaluated v) = 0)),
+  proof: linear_arithmetic{definitions: [verdictIsImpassable, verdictIsNotEvaluated]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: valid_verdict_excludes_absent_and_not_evaluated,
+  parameters: [v : VerdictRecord],
+  statement: (((isValidVerdict v) = 1) -> (((verdictIsAbsent v) = 1) -> ((verdictIsNotEvaluated v) = 0))),
+  proof: linear_arithmetic{definitions: [isValidVerdict, verdictIsAbsent, verdictIsNotEvaluated]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: claimed_not_evaluated_is_valid,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsClaimed v) = 1) -> (((verdictIsNotEvaluated v) = 1) -> ((isValidVerdict v) = 1))),
+  proof: linear_arithmetic{definitions: [isValidVerdict, verdictIsClaimed, verdictIsNotEvaluated]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: witnessed_not_evaluated_is_valid,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsWitnessed v) = 1) -> (((verdictIsNotEvaluated v) = 1) -> ((isValidVerdict v) = 1))),
+  proof: linear_arithmetic{definitions: [isValidVerdict, verdictIsNotEvaluated, verdictIsWitnessed]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: not_evaluated_is_neutral_not_impassable,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsNotEvaluated v) = 1) -> ((verdictIsImpassable v) = 0)),
+  proof: linear_arithmetic{definitions: [verdictIsImpassable, verdictIsNotEvaluated]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: supply_artifact_transition_absent_to_claimed,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsAbsent v) = 1) -> (((isValidTransition v 0) = 1) -> ((nextToolingTrack v 0) = 1))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextToolingTrack, verdictIsAbsent]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: external_audit_transition_claimed_to_witnessed,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsClaimed v) = 1) -> (((isValidTransition v 1) = 1) -> ((nextToolingTrack v 1) = 2))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextToolingTrack, verdictIsClaimed]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: claimed_queue_evaluation_transition_to_not_evaluated,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsClaimed v) = 1) -> (((isValidTransition v 2) = 1) -> ((nextChainTrack v 2) = 0))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextChainTrack, verdictIsClaimed]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: witnessed_queue_evaluation_transition_to_not_evaluated,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsWitnessed v) = 1) -> (((isValidTransition v 2) = 1) -> ((nextChainTrack v 2) = 0))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextChainTrack, verdictIsWitnessed]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: chain_reject_transition_not_evaluated_to_impassable,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsNotEvaluated v) = 1) -> (((isValidTransition v 3) = 1) -> ((nextChainTrack v 3) = 1))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextChainTrack, verdictIsNotEvaluated]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: re_evaluate_transition_not_evaluated_to_claimed,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsNotEvaluated v) = 1) -> (((isValidTransition v 4) = 1) -> (((nextToolingTrack v 4) = 1) -> ((nextChainTrack v 4) = 0)))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextChainTrack, nextToolingTrack, verdictIsNotEvaluated]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: new_version_after_impassable_transition,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsImpassable v) = 1) -> (((isValidTransition v 5) = 1) -> (((nextToolingTrack v 5) = 1) -> ((nextChainTrack v 5) = 0)))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextChainTrack, nextToolingTrack, verdictIsImpassable]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: absent_rejects_queue_evaluation,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsAbsent v) = 1) -> ((isValidTransition v 2) = 0)),
+  proof: linear_arithmetic{definitions: [isValidTransition, verdictIsAbsent]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: impassable_rejects_chain_reject,
+  parameters: [v : VerdictRecord],
+  statement: (((verdictIsImpassable v) = 1) -> ((isValidTransition v 3) = 0)),
+  proof: linear_arithmetic{definitions: [isValidTransition, verdictIsImpassable]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: invalid_transition_preserves_tooling_track,
+  parameters: [v : VerdictRecord, trigger : Nat],
+  statement: ((((isValidTransition v trigger) =? 0) = true) -> ((nextToolingTrack v trigger) = (project v toolingTrack))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextToolingTrack]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+theorem{
+  name: invalid_transition_preserves_chain_track,
+  parameters: [v : VerdictRecord, trigger : Nat],
+  statement: ((((isValidTransition v trigger) =? 0) = true) -> ((nextChainTrack v trigger) = (project v chainTrack))),
+  proof: linear_arithmetic{definitions: [isValidTransition, nextChainTrack]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-13"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue13"
+
+[[form]]
+id = "issue-13"
+channel = "text"
+surface = "Release Status Closure: Complete remaining steps 1-6 for PrismPM v0.3.0"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 13
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/13"
+created_at = "2026-09-20T23:38:16Z"
+updated_at = "2026-09-22T06:08:01Z"
+closed_at = "2026-09-22T06:08:01Z"
+body = "## Scope\nExecute and close PrismPM RELEASE-STATUS.md remaining release acceptance steps 1-6 with linked immutable evidence.\n\n## Source of truth\n- PrismPM/RELEASE-STATUS.md: \"Remaining release acceptance\"\n\n## Required work\n1. Complete archive-codec replacement + dependency closure verification (including LexLean/lean4-prod release identities and independent Holo oracle acceptance).\n2. Reproduce full PrismPM dependency closure and all package/golden/source/image checks.\n3. Pass every PrismPM gate twice without cleanup; publish and independently verify OCI SDK/runtime/adapters/oracles/native packages on both platform inventories.\n4. Bind Foundry to verified SDK, complete authorized functional core publication/verification, then complete first-party Cargo closure.\n5. Bind template and calculator locks/workflows to immutable artifacts and run full local/CI acceptance including release/deploy/rollback/recovery/Pages.\n6. Verify complete `prismpm/ecosystem-release/2` then date changelog, tag release, and claim completion.\n\n## Acceptance Criteria\n- Each of the six steps has explicit pass evidence linked in this issue.\n- No step is replaced by component-only evidence or development-candidate smoke checks.\n- Final release claims are made only after complete manifest verification.\n\n## Definition of Done\n- RELEASE-STATUS section \"Remaining release acceptance\" is fully closed with immutable receipts.\n"

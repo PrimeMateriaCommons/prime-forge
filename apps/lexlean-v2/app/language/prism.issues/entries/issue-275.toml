@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-275"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue275"
+
+[[form]]
+id = "issue-275"
+channel = "text"
+surface = "Transparency log entries and signed timestamps"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/important-longterm", "label:area/verify", "label:stability/experimental", "label:module/verify"]
+
+[metadata]
+number = 275
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/275"
+created_at = "2026-10-23T12:38:16Z"
+updated_at = "2026-11-01T19:16:00Z"
+closed_at = "2026-10-25T14:47:38Z"
+labels = ["kind/feature", "priority/important-longterm", "area/verify", "stability/experimental", "module/verify"]
+body = "Keyless signing with OIDC identity, Rekor v2 entry, signed timestamp in the bundle. Bundle format is the default; no legacy flags.\n\n**Done when:** `prism verify` checks the log inclusion proof offline from the bundle.\n**Precedent:** cosign v3.0.5 and v3.1.1 defaults.\n**Depends on:** Attestation bundle inside the `.holo`."

@@ -1,0 +1,132 @@
+{
+  "schema": "prime/modified-kernel-witness-correspondence/1",
+  "phase": "G",
+  "title": "Witness-format correspondence: prime-kernel forbidden surface -> prime_signature.delta (Gap 2)",
+  "generated": "2026-12-02",
+  "sources": {
+    "prime_kernel": "/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-kernel",
+    "forbidden_set_definition": "prime-forge/crates/gate-scanner/src/verdict.rs (ForbiddenSet::default)",
+    "forbidden_set_match": "prime-forge/crates/gate-scanner/src/audit.rs (is_forbidden, matches_pattern)",
+    "sieve_extraction": "prime-forge/crates/sieve/src/lib.rs (run_sieve)",
+    "witness_schema": "prime-forge/witness/schema.json (prime_signature.delta: array of string)",
+    "policy_superset": "prime-kernel/test/Preflight.lean; prime-kernel/Lean Kernel Axioms Analysis.tex (section 4)",
+    "declared_primes": "prime-forge/drift/phaseB/axiom-delta.json"
+  },
+  "forbidden_surface": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice",
+    "sorryAx",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler",
+    "*.native_decide.ax_*"
+  ],
+  "forbidden_surface_classes": {
+    "always_forbidden": ["sorryAx"],
+    "regime_forbidden_noaxioms": ["Classical.choice", "propext", "Quot.sound"],
+    "pattern_rules": ["*.native_decide.ax_*"],
+    "policy_superset_unobservable": ["Lean.ofReduceBool", "Lean.trustCompiler"]
+  },
+  "delta_mapping": {
+    "propext": {
+      "forbidden_class": "regime_forbidden_noaxioms",
+      "matched_by": "regime_forbidden (exact)",
+      "extractable_by_sieve": true,
+      "appears_in_delta_when_in_cone": true,
+      "empirically_observed_on_4.32.2": true,
+      "notes": "Kernel primitive axiom. is_forbidden() returns true under \\noaxioms; run_sieve pushes it into delta whenever it is in the observed cone."
+    },
+    "Quot.sound": {
+      "forbidden_class": "regime_forbidden_noaxioms",
+      "matched_by": "regime_forbidden (exact)",
+      "extractable_by_sieve": true,
+      "appears_in_delta_when_in_cone": true,
+      "empirically_observed_on_4.32.2": true,
+      "notes": "Kernel primitive axiom (quotient soundness). Same exact-match path as propext."
+    },
+    "Classical.choice": {
+      "forbidden_class": "regime_forbidden_noaxioms",
+      "matched_by": "regime_forbidden (exact)",
+      "extractable_by_sieve": true,
+      "appears_in_delta_when_in_cone": true,
+      "empirically_observed_on_4.32.2": true,
+      "notes": "Non-constructive choice. Same exact-match path; also the value observed in drift/phaseC synthetic rejects."
+    },
+    "sorryAx": {
+      "forbidden_class": "always_forbidden",
+      "matched_by": "always_forbidden (exact, regime-independent)",
+      "extractable_by_sieve": true,
+      "appears_in_delta_when_in_cone": true,
+      "empirically_observed_on_4.32.2": true,
+      "notes": "Proof abandonment. Forbidden in every regime, so is_forbidden() is true unconditionally; run_sieve extracts it from any cone."
+    },
+    "Lean.ofReduceBool": {
+      "forbidden_class": "policy_superset_unobservable",
+      "matched_by": "pattern_rules (*.native_decide.ax_*) + policy superset",
+      "extractable_by_sieve": true,
+      "appears_in_delta_when_in_cone": true,
+      "empirically_observed_on_4.32.2": false,
+      "notes": "Refuted on 4.32.2 (native_decide does not emit this literal). Retained as defensive policy superset. If a future pin emits it, is_forbidden() matches it via the native_decide pattern rule and run_sieve extracts it into delta."
+    },
+    "Lean.trustCompiler": {
+      "forbidden_class": "policy_superset_unobservable",
+      "matched_by": "policy superset (no exact/pattern rule in ForbiddenSet::default)",
+      "extractable_by_sieve": false,
+      "appears_in_delta_when_in_cone": true,
+      "empirically_observed_on_4.32.2": false,
+      "notes": "Unobservable via #print axioms: it is an elaboration-trace marker, never a member of any theorem proof cone. The implication 'in cone -> in delta' holds vacuously. It is NOT in ForbiddenSet::default, so it is not an extractable forbidden constant; enforcement is the policy rule 'no native_decide in \\noaxioms modules'. Declared as residual R1."
+    },
+    "*.native_decide.ax_*": {
+      "forbidden_class": "pattern_rules",
+      "matched_by": "pattern_rules (glob, matches_pattern)",
+      "extractable_by_sieve": true,
+      "appears_in_delta_when_in_cone": true,
+      "empirically_observed_on_4.32.2": false,
+      "notes": "Glob pattern covering native_decide auxiliary axioms (e.g. name.native_decide.ax_*). Any concrete constant matching the glob is forbidden by is_forbidden() and extracted verbatim into delta by run_sieve. The concrete instance is the delta entry, not the pattern string."
+    }
+  },
+  "correspondence_proof": {
+    "claim": "For every forbidden constant c that appears in an observed dependency cone, run_sieve(cone, forbidden_set) places c into prime_signature.delta.",
+    "argument": [
+      "run_sieve iterates the cone and, for each constant, executes: if forbidden_set.contains(constant) && !delta.contains(constant) { delta.push(constant.clone()) } (sieve/src/lib.rs:34-54).",
+      "The gate-scanner's forbidden_set is ForbiddenSet::default (verdict.rs:146-162) unless a manifest overrides it; is_forbidden() (audit.rs:132-159) returns true for c iff c is in always_forbidden, matches a pattern_rule via matches_pattern, or (under \\noaxioms) is in regime_forbidden.",
+      "Therefore the set of constants the gate-scanner flags as forbidden_matches over a cone is exactly the set run_sieve copies into delta for the same cone and forbidden_set. delta == forbidden_matches (as sets; run_sieve additionally sorts and de-duplicates).",
+      "Consequently every forbidden constant present in the cone appears in delta, and extraction_method is 'cone-structure-sieve' whenever delta is non-empty (invariant !(delta==[] && method!='none') holds by construction, check_invariant).",
+      "Vacuous case: a forbidden constant that never appears in any cone (Lean.trustCompiler, unobservable) satisfies the implication trivially; it is recorded as residual R1, not a correspondence failure."
+    ],
+    "delta_equals_forbidden_matches": true,
+    "extraction_method_when_nonempty": "cone-structure-sieve",
+    "extraction_method_when_empty": "none",
+    "invariant_holds": true
+  },
+  "all_correspond": true,
+  "residual": [
+    {
+      "id": "R1",
+      "constant": "Lean.trustCompiler",
+      "kind": "unobservable_via_print_axioms",
+      "detail": "Lean.trustCompiler is an elaboration-trace marker and never appears in #print axioms output, so it can never enter a cone and thus never delta. The 'in cone -> in delta' correspondence holds vacuously. Enforcement is the policy rule prohibiting native_decide under \\noaxioms, not cone extraction. Not a sieve defect.",
+      "blocks_all_correspond": false
+    },
+    {
+      "id": "R2",
+      "constant": "Lean.ofReduceBool",
+      "kind": "policy_superset_absent_on_pin",
+      "detail": "Absent on the pinned toolchain (4.32.2); native_decide does not emit this literal. Retained as a defensive policy superset. If a future pin emits it (or any *.native_decide.ax_* constant), the pattern rule extracts it into delta. Correspondence is forward-guaranteed but not empirically exercised on this pin.",
+      "blocks_all_correspond": false
+    },
+    {
+      "id": "R3",
+      "constant": "*.native_decide.ax_*",
+      "kind": "pattern_not_concretely_exercised",
+      "detail": "The glob pattern is enforced by matches_pattern and extracted verbatim; no concrete native_decide axiom is emitted on 4.32.2, so the pattern branch is not exercised by the current corpus. Covered by negative control NegativeControls.lean (native_decide under \\noaxioms) which is rejected via the pattern/global audit.",
+      "blocks_all_correspond": false
+    }
+  ],
+  "declared_primes_reference": {
+    "source": "drift/phaseB/axiom-delta.json",
+    "declared_primes": ["Classical.choice", "Quot.sound", "propext"],
+    "subset_of_forbidden_surface": true,
+    "note": "The three declared primes are exactly the regime_forbidden_noaxioms class; all three are extractable into delta."
+  }
+}

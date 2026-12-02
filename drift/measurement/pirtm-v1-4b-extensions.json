@@ -1,0 +1,39 @@
+{
+  "version": "1",
+  "phase": 1,
+  "title": "PIRTM v1 §4b declared extensions (per-theorem classification)",
+  "source": "commit 433b57b5, crates/pirtm/lean/PIRTM/",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "policy_layer_extensions": {
+    "source": "crates/gate-scanner/policy.toml §4b",
+    "declared": [
+      { "name": "Classical.choice", "classification": "necessary" },
+      { "name": "propext", "classification": "necessary" },
+      { "name": "Quot.sound", "classification": "necessary" }
+    ],
+    "note": "Policy-layer declarations apply globally; PIRTM v1's own §4b below is per-theorem."
+  },
+  "pirtm_v1_extensions": [
+    {
+      "name": "Classical.choice",
+      "classification": "necessary",
+      "theorems": [
+        "PIRTM.Invariants.ContractivityBound.pirtm_general_contractivity",
+        "PIRTM.Invariants.WitnessBijection.pirtm_witness_bijection"
+      ],
+      "justification": "pirtm_general_contractivity uses Classical.choice implicitly via `List.maximum` on column sums and `aesop`/by_cases reasoning; pirtm_witness_bijection uses Classical.choice via `by_cases` on existence of a witness preimage. Both theorems require classical reasoning; no constructive alternative was stated.",
+      "minimal": false,
+      "minimality_check": "declared_unminimized — the minimality check (restating theorems to avoid Classical.choice) has not been performed; declaration is honest but not yet closed per AC1.2 residual."
+    }
+  ],
+  "declared_but_unused_by_v1": [
+    { "name": "propext", "note": "Declared in policy-layer §4b but not used by any PIRTM v1 theorem; candidate for removal from PIRTM-specific scope." },
+    { "name": "Quot.sound", "note": "Declared in policy-layer §4b but not used by any PIRTM v1 theorem; candidate for removal from PIRTM-specific scope." }
+  ],
+  "unknowns": [],
+  "summary": {
+    "extensions_used": 1,
+    "extensions_declared_but_unused": 2,
+    "unknowns_detected": 0
+  }
+}

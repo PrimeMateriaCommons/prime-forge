@@ -1,0 +1,46 @@
+{
+  "version": "1",
+  "phase": "A",
+  "title": "Trust-base staircase (Phase A measurement closure)",
+  "anchor_used": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+  "rows": [
+    {
+      "condition": "C1-Q",
+      "pa_clean": true,
+      "non_pa_extension": [],
+      "declared_extension": false,
+      "cone_hash": "sha256:1e86c1ed143fc5181728615fc74e9abcd7788846555cffa08a695434c70d73d4",
+      "anchor_used": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "finding": "C1-Q PA-clean: xRC1 classical cone attributed to spectral machinery"
+    },
+    {
+      "condition": "C1-zmod5",
+      "pa_clean": true,
+      "non_pa_extension": [],
+      "declared_extension": false,
+      "cone_hash": "sha256:5d3de66dc5c3f56b291d75572e96cf35c500bb24ae031d981d36f6470ddb6011",
+      "anchor_used": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "finding": "C1-zmod5 PA-clean: first (a)-pass on non-trivial domain"
+    },
+    {
+      "condition": "C1-S3",
+      "pa_clean": true,
+      "non_pa_extension": [],
+      "declared_extension": false,
+      "cone_hash": "sha256:b0b7c75acafad3053c248d8bba814b178664220248bd172c078d41b3372e056e",
+      "anchor_used": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "finding": "C1-S3 PA-clean: non-commutative inverse is constructive"
+    },
+    {
+      "condition": "C3",
+      "pa_clean": true,
+      "non_pa_extension": [],
+      "declared_extension": false,
+      "cone_hash": "sha256:89815f953aa2bfd448911e76ebf337ad855a7fbcf9bfe69d1b9a8467a5215bb1",
+      "anchor_used": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "finding": "C3 PA-clean: composition closure is definitional"
+    }
+  ],
+  "xrc1_ambiguity_resolved": true,
+  "xrc1_resolution": "C1-Q is PA-clean (empty cone); xRC1's classical cone is attributed to spectral machinery, not ℚ"
+}

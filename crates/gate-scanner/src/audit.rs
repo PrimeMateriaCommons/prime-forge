@@ -312,7 +312,7 @@ pub fn parse_declared_extensions(source: &str) -> Vec<(String, crate::verdict::E
     // In production, this would parse the actual policy block structure
     for line in source.lines() {
         let trimmed = line.trim();
-        if trimmed.contains("\\axioms") || trimmed.contains("axioms:") {
+        if trimmed.contains("\\axioms") || trimmed.contains("axioms:") || trimmed.contains("\\exactaxioms") {
             // Extract names between braces or brackets
             if let Some(start) = trimmed.find('{') {
                 if let Some(end) = trimmed[start + 1..].find('}') {

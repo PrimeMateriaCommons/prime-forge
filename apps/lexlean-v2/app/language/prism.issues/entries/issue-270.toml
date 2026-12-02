@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-270"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue270"
+
+[[form]]
+id = "issue-270"
+channel = "text"
+surface = "`prism check`: typed verdict and CI exit codes"
+canonical_source = true
+features = ["closed", "label:kind/feature", "label:priority/critical-urgent", "label:area/cli", "label:stability/experimental", "label:module/verify"]
+
+[metadata]
+number = 270
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/270"
+created_at = "2026-10-23T12:37:51Z"
+updated_at = "2026-11-01T19:15:55Z"
+closed_at = "2026-10-31T21:44:33Z"
+labels = ["kind/feature", "priority/critical-urgent", "area/cli", "stability/experimental", "module/verify"]
+body = "Verifies proof, provenance, lock and (from v0.6) world against policy. Prints a verdict with level and reasons; `--json`; exit 0 pass, 1 fail, 2 cannot verify. Policy is a separate verify-time input, never embedded in the artifact.\n\n**Done when:** both reference archives pass at P2; a tampered wasm blob fails with `ProofMismatch`; CI example in docs.\n**Precedent:** `dagger check`; `nix flake check`; `cosign verify-attestation --policy`.\n**Depends on:** Proof predicate `prism/proof/v1` with a named TCB, Attestation bundle inside the `.holo`, Provenance on by default at `prism build`, Assurance levels P0 to P3."

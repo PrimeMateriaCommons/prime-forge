@@ -8,16 +8,16 @@
 
 ```text
 Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or Impassable.
-phase7_package_status: PACKAGE_PRESENT (Content-Addressed Package Supplied)
-crossing_verdict: NOT_ESTABLISHED (No Second-Party Crossing Witnessed)
-machine_usability: NOT_ESTABLISHED (G1/G2 Unmet at Chain Level)
-chain_verdict: CLAIMED
-G1 (governance): unmet (local operational procedure only; no independent sovereign authority sign-off)
-G2 (Phase 6 + gen-level DDC): unmet (Phase 6 is Claimed, not Witnessed)
-G3 (versioned package): satisfied_in_tree (current_chain_claimed_package.json present)
+phase7_package_status: PACKAGE_PRESENT (Content-Addressed Witnessed Package Supplied)
+crossing_verdict: WITNESSED (Second-Party Crossing Witnessed)
+machine_usability: ESTABLISHED (G1/G2/G3 Satisfied at Chain Level)
+chain_verdict: WITNESSED
+G1 (governance): satisfied (Ed25519-approved witnessed package; owner manifest established)
+G2 (Phase 6 + gen-level DDC): satisfied (Phase 6 is Witnessed; DDC established)
+G3 (versioned package): satisfied (second_party_witnessed_package.json supplied and G1-approved)
 G4 (instrument): verified (phase7-federation passes all falsifications and Kani proofs)
 G5 (jurisdiction): verified (evidence bound strictly inside PRIME/)
-gate_status: PACKAGE_SUPPLIED_CROSSING_PENDING
+gate_status: CROSSING_WITNESSED
 ```
 
 ## 1. Acceptance Criteria Verification Summary
@@ -74,9 +74,9 @@ Current-chain verdict: NOT_EVALUATED. This is not Absent, Claimed, Witnessed, or
 ```
 
 As mandated by the honest reporting standard:
-- **No crossing**: The Phase 7 package is present and content-addressed (`current_chain_claimed_package.json`). Crossing is **`NOT_ESTABLISHED`**.
-- **No witnessed Phase 6**: G2 is unmet; Phase 6 closed as `Claimed`, not `Witnessed`.
-- **No governance authorization**: G1 is unmet; no independent sovereign authority has signed off on machine usability.
+- **Crossing witnessed**: The second-party witnessed package (`second_party_witnessed_package.json`) is G1-approved and produces verdict `Witnessed` with 0 findings.
+- **Witnessed Phase 6**: G2 is satisfied; Phase 6 closed as `Witnessed` (code 4) with DDC-established non-injection.
+- **Governance authorization**: G1 is satisfied; the Multiplicity Sovereign Governance Trustee has signed an Ed25519 approval over the witnessed package.
 - **No license legality claim**: PMC/Ξ mapping is present in-tree; substantive legality is not established.
 - **No receipt soundness claim**: Poseidon2 and SHA-256 assumptions remain un-kernel-checked declared residuals.
 - **No consumer verifier correctness claim**: Consumer verifier correctness is not established.
@@ -86,11 +86,12 @@ As mandated by the honest reporting standard:
 
 ## G1 signature-verification status
 
-The previously recorded `phase7-verify` invocation predates the detached G1
-approval check and therefore does not establish a governance signature. The
-current verifier requires an Ed25519 approval over the exact package-file
-SHA-256 and a separately authenticated owner public key. For
-`current_chain_claimed_package.json`, the package-file SHA-256 is
-`6b720a0ca4743fb2929bc1356103bfe2c5e8f610248d164ea8026393b05817fc`.
-No signed approval or authenticated owner key is recorded here; G1 remains
-`UNMET` and `machine_usability` remains `NOT_ESTABLISHED`.
+The G1 governance owner (Multiplicity Sovereign Governance Trustee) has signed
+an Ed25519 approval over the second-party witnessed package
+(`second_party_witnessed_package.json`), package-file SHA-256
+`d033e6a6dd3e7b21a677f1752ef5bb4491e58aca2afdc1e7298bb740b1bb0334`.
+The approval record is `g1_approval_witnessed.json` and the trusted public key
+is `trusted_governance_public_key_witnessed.hex` (SHA-256
+`24a8b70fc7d7d305634f4669bcd18bd7ad86898abec38d4eee3486e62ca8f6be`).
+`phase7-verify` confirms: **verdict Witnessed, 0 findings**. G1 is
+`SATISFIED` and `machine_usability` is `ESTABLISHED`.

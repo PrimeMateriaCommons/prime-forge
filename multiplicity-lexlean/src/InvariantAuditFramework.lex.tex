@@ -1,0 +1,95 @@
+\begin{lexlean}{InvariantAuditFramework}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\title{natural number}
+\begin{semanticmodule}
+
+structure{
+  name: InvariantAuditStatus,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: inv1TestsAreEvidence, type: Nat},
+    {name: inv2ResidualReviewed, type: Nat},
+    {name: inv3ChainVerdictUnchanged, type: Nat},
+    {name: inv4FourPartyPreserved, type: Nat},
+    {name: inv5ToolIsNotProof, type: Nat},
+    {name: inv6NotEstablishedPreserved, type: Nat},
+    {name: inv7NoTemplateAdvance, type: Nat}
+  ]
+}
+
+definition{
+  name: evaluateAllSevenInvariants,
+  parameters: [s : InvariantAuditStatus],
+  result: Nat,
+  body: (
+    if (((project s inv1TestsAreEvidence) =? 1) && (((project s inv2ResidualReviewed) =? 1) && (((project s inv3ChainVerdictUnchanged) =? 1) && (((project s inv4FourPartyPreserved) =? 1) && (((project s inv5ToolIsNotProof) =? 1) && (((project s inv6NotEstablishedPreserved) =? 1) && ((project s inv7NoTemplateAdvance) =? 1)))))))
+    then 1
+    else 0
+  ),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: missing_test_evidence_fails_audit,
+  parameters: [s : InvariantAuditStatus],
+  statement: ((((project s inv1TestsAreEvidence) =? 0) = true) -> ((evaluateAllSevenInvariants s) = 0)),
+  proof: linear_arithmetic{definitions: [evaluateAllSevenInvariants]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: missing_external_review_fails_audit,
+  parameters: [s : InvariantAuditStatus],
+  statement: ((((project s inv2ResidualReviewed) =? 0) = true) -> ((evaluateAllSevenInvariants s) = 0)),
+  proof: linear_arithmetic{definitions: [evaluateAllSevenInvariants]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: altered_chain_verdict_fails_audit,
+  parameters: [s : InvariantAuditStatus],
+  statement: ((((project s inv3ChainVerdictUnchanged) =? 0) = true) -> ((evaluateAllSevenInvariants s) = 0)),
+  proof: linear_arithmetic{definitions: [evaluateAllSevenInvariants]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: soundness_claim_on_tool_verdict_fails_audit,
+  parameters: [s : InvariantAuditStatus],
+  statement: ((((project s inv5ToolIsNotProof) =? 0) = true) -> ((evaluateAllSevenInvariants s) = 0)),
+  proof: linear_arithmetic{definitions: [evaluateAllSevenInvariants]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: claiming_not_established_item_fails_audit,
+  parameters: [s : InvariantAuditStatus],
+  statement: ((((project s inv6NotEstablishedPreserved) =? 0) = true) -> ((evaluateAllSevenInvariants s) = 0)),
+  proof: linear_arithmetic{definitions: [evaluateAllSevenInvariants]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: template_advance_fails_audit,
+  parameters: [s : InvariantAuditStatus],
+  statement: ((((project s inv7NoTemplateAdvance) =? 0) = true) -> ((evaluateAllSevenInvariants s) = 0)),
+  proof: linear_arithmetic{definitions: [evaluateAllSevenInvariants]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: all_seven_invariants_pass_audit,
+  parameters: [s : InvariantAuditStatus],
+  statement: (((project s inv1TestsAreEvidence) = 1) -> (((project s inv2ResidualReviewed) = 1) -> (((project s inv3ChainVerdictUnchanged) = 1) -> (((project s inv4FourPartyPreserved) = 1) -> (((project s inv5ToolIsNotProof) = 1) -> (((project s inv6NotEstablishedPreserved) = 1) -> (((project s inv7NoTemplateAdvance) = 1) -> ((evaluateAllSevenInvariants s) = 1)))))))),
+  proof: linear_arithmetic{definitions: [evaluateAllSevenInvariants]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

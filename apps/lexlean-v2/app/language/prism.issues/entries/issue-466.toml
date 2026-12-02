@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-466"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue466"
+
+[[form]]
+id = "issue-466"
+channel = "text"
+surface = "ci: fail fast on native release contract drift before building SDKs"
+canonical_source = true
+features = ["closed"]
+
+[metadata]
+number = 466
+state = "closed"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/466"
+created_at = "2026-11-02T20:41:53Z"
+updated_at = "2026-11-02T21:54:14Z"
+closed_at = "2026-11-02T21:54:14Z"
+body = "#464 reports stale native diagnostic expectations and archive version validation surfacing about 14 hours into the rehearsal. These are source-level contract mismatches that need no container build to detect.\n\nAdd a dependency-free Node regression test exercising the existing native invocation and evidence validator against the registered PP6101 exit class and workspace release version for both architectures. Run it in release policy before source-V&V/build fan-out, using the existing pinned Node version. Keep actual native/container execution and all evidence validation later in the release pipeline. Do not add a second full acceptance pass or replace release validation with synthetic evidence.\n\nAcceptance: the preflight fails independently for the existing exit-class mismatch and stale 0.3.0 archive rule, passes with #465 fixed, and has a measured short runtime on the host. Related: #210, #464, #465."

@@ -1,0 +1,27 @@
+spec = "lexlean/entry/1"
+id = "issue-66"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue66"
+
+[[form]]
+id = "issue-66"
+channel = "text"
+surface = "Bound SDK lock acquisition without materializing both full platform images"
+canonical_source = true
+features = ["open", "label:module/images"]
+
+[metadata]
+number = 66
+state = "open"
+author = "afflom"
+url = "https://github.com/UOR-Foundation/prismpm/issues/66"
+created_at = "2026-10-01T16:37:55Z"
+updated_at = "2026-11-01T19:15:37Z"
+labels = ["module/images"]
+body = "Required by afflom/hologram-live#5 and #71; complements #63.\n\n## Reproduced gap\nSDK-owned capture pulls both full architecture images to read inventory.json and standards.lock. The installed native SDK occupies 30.5 GB; this host has about 41 GiB free. Downloading another complete arm64 SDK just for metadata is not a safe acquisition strategy. Candidate8715 does not promise a terminal layer containing both required files; selecting convenient arbitrary-layer contents would ignore OCI replacement/link/whiteout semantics.\n\n## Acceptance criteria\n- Define a versioned SDK-owned bounded acquisition profile, not a consumer-generated lock or sidecar success flag. Preserve existing lock and migration review contracts.\n- Publish exact installed inventory.json and standards.lock in one bounded terminal filesystem layer, with their ancestor directories and no links, devices, sparse entries, whiteouts, duplicate paths or unrelated entries. Ensure no later filesystem layer can replace them.\n- Verify pinned index, exact platform child descriptors, bounded manifest/configuration bytes, digests and sizes, platform identities, layer ordering and rootfs.diff_ids. Reject volume declarations intersecting evidence paths.\n- Fetch only the declared metadata layer; bound compressed/decompressed bytes, tar entry/path/file sizes, output, time, redirects, authentication, retries and scratch storage. Verify complete compressed digest and uncompressed DiffID. Parse the complete archive without general filesystem extraction.\n- Validate canonical original inventory bytes, cross-platform artifact identities and identical original standards bytes matching the requested digest. Produce the ordinary lock through SDK tooling; do not fabricate image-inspection results.\n- Handle older images explicitly. No silent fallback to full-image pulling that can exhaust host storage. Any full-image mode must have an explicit adequate resource budget and truthful uncertainty/cleanup reporting.\n- Verify real two-platform OCI images: metadata acquisition matches normally materialized installed files byte-for-byte. Include wrong index/config/platform/digest/DiffID, oversize/compression bomb, truncated/trailing archive, links/whiteouts/duplicates/path traversal, missing ancestors and intersecting volumes. Execute applicable pinned official OCI oracles and failure mutations.\n- Register the profile, diagnostics/contracts and conformance; qualify both native installed images and consume the immutable SDK in Hologram. Metadata integrity is not executable-inventory verification, full VV or release acceptance.\n\n## Definition of done\nAll criteria pass with source-bound real-image evidence, independent adversarial review, green CI and successful bounded consumer acquisition. Amend SPEC explicitly: its current capture contract uses full-image capture. Do not retrospectively label old candidates as compliant or waive installed-SDK/product qualification.\n\nAuthorities: OCI image layer.md and config.md in the repository-pinned image-spec edition; SDK SPEC section 12."

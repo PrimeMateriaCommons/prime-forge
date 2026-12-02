@@ -1,0 +1,28 @@
+spec = "lexlean/entry/1"
+id = "issue-278"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "Production.Issues"
+component = "Issue278"
+
+[[form]]
+id = "issue-278"
+channel = "text"
+surface = "WIT world as the holo's contract"
+canonical_source = true
+features = ["closed", "label:kind/api-change", "label:priority/critical-urgent", "label:area/spec", "label:stability/experimental"]
+
+[metadata]
+number = 278
+state = "closed"
+author = "humuhumu33"
+url = "https://github.com/UOR-Foundation/prismpm/issues/278"
+created_at = "2026-10-23T12:38:29Z"
+updated_at = "2026-10-31T15:17:16Z"
+closed_at = "2026-10-31T15:17:16Z"
+labels = ["kind/api-change", "priority/critical-urgent", "area/spec", "stability/experimental"]
+body = "Every Core-Wasm module targets a declared WIT world: imports = allowed capabilities, exports = the dispatch surface. The world hash is in the lock and the `.holo` manifest. WIT carries no HTTP, retry or auth semantics; those stay in the outer JS layer.\n\n**Done when:** both reference archives declare a world; `prism inspect` prints it; world hash mismatch fails `prism check`.\n**Precedent:** WIT worlds (Component Model); wasmCloud interfaces.\n**Depends on:** @prism-code/spec."

@@ -1,0 +1,15 @@
+{
+  "declared_primes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "generated_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exact_match": true,
+  "delta": [],
+  "delta_finding": null
+}
