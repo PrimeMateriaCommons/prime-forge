@@ -1,26 +1,24 @@
 {
   "boundary": {
-    "current_chain_verdict": "NOT_EVALUATED",
+    "current_chain_verdict": "Witnessed",
     "holo_regenerated": "no",
-    "machine_usability": "NOT_ESTABLISHED"
+    "machine_usability": "ESTABLISHED"
   },
-  "evidence_dir": "/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/reports/evidence/20261130T055443",
+  "evidence_dir": "/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/reports/evidence/20261202T043704",
   "git": {
     "branch": "main",
-    "head": "521ebe1d",
+    "head": "2fcf87cf",
     "hooks_path": ".githooks",
     "remotes": [
       "prime-forge"
     ]
   },
-  "iso_time": "2026-11-30T05:54:43-05:00",
+  "iso_time": "2026-12-02T04:37:04-05:00",
   "not_established": [
     "generation-level diverse double-compilation",
     "receipt soundness",
     "consumer verifier correctness",
     "license legality",
-    "governance approval",
-    "a real boundary crossing",
     "an eighth VerdictKind"
   ],
   "profile": "fast",
@@ -28,7 +26,7 @@
   "suites": [
     {
       "detail": "cargo check exit 0; clippy exit 0; two named style lints allowed",
-      "duration": 2.025,
+      "duration": 0.605,
       "id": "HG-01",
       "name": "cargo check + clippy",
       "status": "PASS",
@@ -36,7 +34,7 @@
     },
     {
       "detail": "98 tests passed across 14 targets",
-      "duration": 2.715,
+      "duration": 1.509,
       "id": "HG-02",
       "name": "Harness tests",
       "status": "PASS",
@@ -60,7 +58,7 @@
     },
     {
       "detail": "pass: scope=90 sampled cases, all seven codes covered statement_divergence=0",
-      "duration": 1.673,
+      "duration": 0.767,
       "id": "HG-05",
       "name": "Replay identity",
       "status": "PASS",
@@ -68,7 +66,7 @@
     },
     {
       "detail": "pass: drift clean; executable samples and relative links pass",
-      "duration": 0.33,
+      "duration": 0.313,
       "id": "HG-06",
       "name": "Documentation gate",
       "status": "PASS",
@@ -76,7 +74,7 @@
     },
     {
       "detail": "8/8 self-test modules passed",
-      "duration": 4.919,
+      "duration": 3.291,
       "id": "HG-07",
       "name": "Gate self-tests",
       "status": "PASS",
@@ -84,7 +82,7 @@
     },
     {
       "detail": "ci topology: pass \u2014 6 required checks, report is sole PR writer",
-      "duration": 0.083,
+      "duration": 0.081,
       "id": "HG-08",
       "name": "CI topology",
       "status": "PASS",
@@ -92,7 +90,7 @@
     },
     {
       "detail": "template verify exit 0; 9/9 apps bound in apps/",
-      "duration": 3.727,
+      "duration": 1.842,
       "id": "HG-09",
       "name": "Template enforcement & fleet conformance",
       "status": "PASS",
@@ -100,7 +98,7 @@
     },
     {
       "detail": "compliance runner exit 0; 7/9 suites passed",
-      "duration": 2.291,
+      "duration": 1.969,
       "id": "HG-10",
       "name": "Compliance verification & authorization",
       "status": "PASS",
@@ -148,12 +146,12 @@
       "verdict": "pass"
     }
   ],
-  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge",
-  "timestamp": "20261130T055443",
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge",
+  "timestamp": "20261202T043704",
   "toolchain": {
     "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
     "kani": "Kani Rust Verifier 0.68.0 (cargo plugin)",
-    "node": "v26.3.1",
+    "node": "v24.22.3",
     "python": "Python 3.15.2",
     "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
   }

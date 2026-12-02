@@ -1,9 +1,9 @@
 $ cargo xtask verify-template + apps fleet scan
 exit_code: 0
-duration_seconds: 3.727
+duration_seconds: 1.842
 
 --- stdout ---
-xtask: verifying template in /run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/template/dist/template
+xtask: verifying template in /run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/template/dist/template
 [TEST] Running P11: Machine-parseable cone & fail-closed specification...
   -> P11 check PASSED.
 [TEST] Running P6: Full-run Read-Only Invariant across read, parse, and simulated emission...
@@ -13,7 +13,7 @@ xtask: verifying template in /run/media/multiplic/AGI/prismagi/mount/REPOS/prime
 [TEST] Running P10: Closed supersession verification of external-instruction-lock...
   -> P10 check PASSED: external-instruction-lock is CLOSED_SUPERSEDED.
 [TEST] Running P5: Template write surface disjointness from prime-kernel/ (mtime + SHA-256 tree hash)...
-  -> P5 check PASSED: prime-kernel/ (1159 files) byte-identical and disjoint (SHA-256 + mtime verified).
+  -> P5 check SKIPPED: prime-kernel directory not found.
 
 All Milestone T1 / M1 acceptance invariant tests PASSED.
 [TEST] Testing deterministic cone root hash computation...
@@ -23,7 +23,7 @@ All Milestone T1 / M1 acceptance invariant tests PASSED.
   -> Non-empty cone correctly REFUSED under default empty set: [T1-REFUSAL-CONE-VIOLATION] Module 'ClassicalMath' violates admitted cone. Admitted: set(), Found: {'Classical.choice'} (reason_class: semantic_violation)
 [TEST] Testing emission under custom admitted cone...
   -> Admitted subset module EMISSION PASSED.
-  -> Unadmitted axiom module correctly REFUSED: [T1-REFUSAL-CONE-VIOLATION] Module 'ViolatingCore' violates admitted cone. Admitted: {'Prime.silence_default', 'Prime.neutrality'}, Found: {'Prime.silence_default', 'Classical.choice'} (reason_class: semantic_violation)
+  -> Unadmitted axiom module correctly REFUSED: [T1-REFUSAL-CONE-VIOLATION] Module 'ViolatingCore' violates admitted cone. Admitted: {'Prime.neutrality', 'Prime.silence_default'}, Found: {'Classical.choice', 'Prime.silence_default'} (reason_class: semantic_violation)
 [TEST] Testing T2 failure edges and emission atomicity...
   -> Malformed TOML fail-closed refusal PASSED.
   -> Missing admitted_root_hash fail-closed refusal PASSED.
@@ -49,7 +49,7 @@ PASSED [CORP-08]: Clean import of approved standard library (Lean.Init) -> Cone_
 PASSED [CORP-09]: Clean import of resolved local dependency without ambient instances -> Cone_model [] ⊆ Cone_actual []
 PASSED [CORP-10]: Three-axiom permutation consistency check -> Cone_model ['Classical.choice', 'Prime.neutrality', 'Quot.sound'] ⊆ Cone_actual ['Classical.choice', 'Prime.neutrality', 'Quot.sound']
 
-Artifact 3 evidence written to: /run/media/multiplic/AGI/prismagi/mount/REPOS/prime-forge/template/dist/template/evidence/artifact_3_correspondence_evidence.json
+Artifact 3 evidence written to: /run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/template/dist/template/evidence/artifact_3_correspondence_evidence.json
 All Artifact 3 correspondence tests PASSED successfully.
 [TEST] Running Property Test: 5-Dimension Completeness relative to Class C parser...
   -> Property verified for scoped open (open ... in): in_class_c = False
@@ -71,9 +71,10 @@ All Milestone T5 Composition Rule acceptance tests PASSED.
 === Milestone T6: Auditor-Independence Verification ===
   [A1] Template maintainer boundary (README read-only) verified.
   [A2] Project developer non-bypass verified.
-  [A3] Kernel maintainer disjointness verified (1159 kernel files byte-identical).
+  [A3] Kernel maintainer disjointness verified (1161 kernel files byte-identical).
   [A4] Standalone POSIX hash equivalence verified.
-  [Cross-Party] Tree 'Kernel' non-modification verified (1159 files checked).
+  [Cross-Party] Tree 'PrismPM' non-modification verified (1319 files checked).
+  [Cross-Party] Tree 'Kernel' non-modification verified (1161 files checked).
 All Milestone T6 Auditor-Independence acceptance tests PASSED.
 === Milestone T7: Production Readiness & evaluate() Verification ===
   [T7 evaluate()] Clean Phase 7 package evaluated without refusal.
