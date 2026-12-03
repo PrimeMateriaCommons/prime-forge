@@ -298,13 +298,13 @@ def run_gates(profile: str, evidence_dir: Path) -> list[dict[str, Any]]:
 
     print(f"{Colors.BOLD}[HG-02] harness unit and integration tests{Colors.RESET}")
     test = run_cmd(
-        ["cargo", "test", "-p", "phase6-audit", "-p", "phase7-federation", "-p", "prime-av-parser", "-p", "prime-av-lockfile"],
+        ["cargo", "test", "-p", "phase6-audit", "-p", "phase7-federation", "-p", "prime-av-parser", "-p", "prime-av-lockfile", "-p", "prime-av-transport"],
         cwd=CRATES,
     )
     write_log(evidence_dir, "test", test)
     counts = [int(value) for value in re.findall(r"test result: ok\. (\d+) passed", test["stdout"])]
     detail = f"{sum(counts)} tests passed across {len(counts)} targets" if counts else f"cargo test exit {test['exit_code']}"
-    append_suite(suites, "HG-02", "Harness tests", "cd crates && cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile", "PASS" if test["exit_code"] == 0 else "FAIL", test["duration"], detail)
+    append_suite(suites, "HG-02", "Harness tests", "cd crates && cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile -p prime-av-transport", "PASS" if test["exit_code"] == 0 else "FAIL", test["duration"], detail)
 
     if profile == "fast":
         print(f"{Colors.BOLD}[HG-03] Kani proofs{Colors.RESET}")
