@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pirtm.example/schemas/av.lock.schema.json",
+  "title": "av.lock — generated, content-addressed lockfile for .av content layer",
+  "type": "object",
+  "required": ["lock", "content", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "lock": {
+      "type": "object",
+      "required": ["state", "lockfile_version"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "type": "string", "enum": ["pre-build", "post-build", "stale"] },
+        "lockfile_version": { "type": "integer", "const": 2 }
+      }
+    },
+    "content": {
+      "type": "object",
+      "required": ["name", "version", "source_pirtm"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "source_pirtm": { "type": "string", "minLength": 1 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["manifest_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "manifest_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "holo_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  },
+  "$comment": "attestation.content_hash is the SHA-256 of the .av payload bytes (content address / destination); content.source_pirtm (and .av source_pirtm_hash) is the origin pin; attestation.holo_hash is the pinned .holo proof hash.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lock": {
+            "properties": { "state": { "const": "pre-build" } },
+            "required": ["state"]
+          }
+        },
+        "required": ["lock"]
+      },
+      "then": {
+        "properties": {
+          "attestation": {
+            "not": { "required": ["content_hash"] }
+          }
+        },
+        "errorMessage": "attestation.content_hash forbidden in pre-build state"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lock": {
+            "properties": { "state": { "const": "post-build" } },
+            "required": ["state"]
+          }
+        },
+        "required": ["lock"]
+      },
+      "then": {
+        "required": ["attestation"],
+        "properties": {
+          "attestation": {
+            "required": ["content_hash", "holo_hash"]
+          }
+        },
+        "errorMessage": "attestation.content_hash and attestation.holo_hash required in post-build state"
+      }
+    }
+  ]
+}

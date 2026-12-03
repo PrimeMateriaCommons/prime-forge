@@ -1,0 +1,15 @@
+$ cargo run -q -p phase-e-audit
+exit_code: 0
+duration_seconds: 0.147
+
+--- stdout ---
+
+--- stderr ---
+recheck core/admissibility under pin-v4.32.2: verdict=unknown_escalated explained=true
+recheck core/admissibility under pin-v4.36.0: verdict=unknown_escalated explained=true
+recheck backend/tensor-expression-lang under pin-v4.32.2: verdict=unknown_escalated explained=true
+recheck backend/tensor-expression-lang under pin-v4.36.0: verdict=unknown_escalated explained=true
+recheck witness/schema under pin-v4.32.2: verdict=unknown_escalated explained=true
+recheck witness/schema under pin-v4.36.0: verdict=unknown_escalated explained=true
+Phase E: cross_pin_count=6 all_verdicts_explained=true
+Phase E exit gate met: every verdict explained under a declared consumer pin

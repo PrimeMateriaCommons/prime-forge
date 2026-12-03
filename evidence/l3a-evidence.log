@@ -1,0 +1,9 @@
+$ cargo run -q -p prime-mir-lower --bin prime-sentinel-xtask
+exit_code: 0
+duration_seconds: 0.151
+
+--- stdout ---
+
+--- stderr ---
+L3a evidence: operator=G norm_1=1/2 gate=Accept contractive=true
+Sentinel Gate passed; evidence written to evidence/sentinel-gate.json

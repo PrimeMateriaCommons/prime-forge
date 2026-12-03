@@ -1,0 +1,25 @@
+{
+  "contractive": true,
+  "fixed_point": 549755813888,
+  "format": "prism/sentinel-gate-evidence/1",
+  "gate_verdict": "Accept",
+  "lowered_stmts": 1,
+  "lowering_residual": "MIR-to-MLIR lowering is a PRIME-side trust point; correctness established by differential test suite, not by Lean proof.",
+  "norm_1": "1/2",
+  "operator": "G",
+  "phase": "3a",
+  "section": {
+    "crate_name": "prime-forge",
+    "format": "prism/contractivity/1",
+    "gate_verdict": {
+      "contractive": true,
+      "norm_1": "1/2",
+      "operator": "G",
+      "sentinel_gate_version": "0.9.1"
+    },
+    "lowering_residual": "MIR-to-MLIR lowering is a PRIME-side trust point; correctness established by differential test suite, not by Lean proof.",
+    "phase": "3b",
+    "rustc_channel": "nightly-2026-09-17",
+    "version": "prime-mir-lower"
+  }
+}

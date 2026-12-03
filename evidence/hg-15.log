@@ -1,0 +1,14 @@
+$ cargo run -q -p prime-core --bin prime-s1-differential
+exit_code: 0
+duration_seconds: 0.150
+
+--- stdout ---
+
+--- stderr ---
+case contractive_1_2: norm=1/2 lean_bound=1/2 gate=Accept rational=Accept agrees=true
+case boundary_1: norm=1 lean_bound=1 gate=Reject rational=Reject agrees=true
+case expansive_2: norm=2 lean_bound=2 gate=Reject rational=Reject agrees=true
+case degenerate_0: norm=0 lean_bound=0 gate=Accept rational=Accept agrees=true
+case thirds_sum_1: norm=1 lean_bound=1 gate=Reject rational=Reject agrees=true
+case near_miss_1_minus_1e-6: norm=999999/1000000 lean_bound=999999/1000000 gate=Accept rational=Accept agrees=true
+S1 differential met: 6 cases, gate verdict == exact-rational bound

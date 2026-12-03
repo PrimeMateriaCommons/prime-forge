@@ -1,10 +1,10 @@
 # PRIME Local Harness Verification Report
 
 **Status**: SKIPPED — PASS WITH SKIPS  
-**Execution Timestamp**: `2026-12-02T05:23:28-05:00`  
+**Execution Timestamp**: `2026-12-03T10:48:22-05:00`  
 **Runner Profile**: `fast`  
 **Target Directory**: `/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge`  
-**Evidence Directory**: `/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/reports/evidence/20261202T052328`
+**Evidence Directory**: `/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/reports/evidence/20261203T104822`
 
 This is local engineering evidence from the harness gates. It is not a chain verdict,
 governance approval, or generation-level DDC.
@@ -15,11 +15,33 @@ governance approval, or generation-level DDC.
 
 | Metric | Value | Status |
 | :--- | :--- | :--- |
-| Gate suites | 10 | PASS WITH SKIPS |
-| Suites passed | 8 / 10 | PASS |
+| Gate suites | 18 | PASS WITH SKIPS |
+| Suites passed | 16 / 18 | PASS |
 | Suites failed | 0 | PASS |
 | Suites skipped / noise | 2 | NOISE |
-| Current-chain verdict | `Witnessed` | pre-judge reporting state |
+| Current-chain verdict | `Witnessed` | derived from phase-7 package via phase7-verify judge |
+
+---
+
+## 1b. Three verdict levels
+
+| Surface | Verdict | Source |
+| :--- | :--- | :--- |
+| Phase 6 record | claimed | phase6_verdict.json |
+| Phase 7 package | Witnessed* | phase7-verify judge |
+| Chain | NOT_EVALUATED | unchanged by this fix |
+
+Witnessed* means "Witnessed, with the `derived_from` provenance field present,
+for the subject the provenance names." A Witnessed without the asterisk is the
+hardcoded assertion this fix removed; the Witnessed* is the derived verdict with
+its provenance attached. The asterisk is the typographic form of the fix. The
+chain-level invariant (NOT_EVALUATED) is unchanged; this fix is at the
+phase-7 package level only.
+
+Residuals: the docs that claimed `WITNESSED (code 4)` were wrong for some
+time; this fix corrects the current state but does not retroactively notify
+readers who acted on them. The process that produced the wrong docs
+(hand-written, not derived from evidence) is not itself corrected here.
 
 ---
 
@@ -27,16 +49,24 @@ governance approval, or generation-level DDC.
 
 | Suite ID | Name | Target / Command | Result | Duration | Detail |
 | :--- | :--- | :--- | :--- | ---: | :--- |
-| `HG-01` | cargo check + clippy | `cd crates && cargo check --workspace --all-targets && cargo clippy ...` | PASS | 1.901s | cargo check exit 0; clippy exit 0; two named style lints allowed |
-| `HG-02` | Harness tests | `cd crates && cargo test -p phase6-audit -p phase7-federation` | PASS | 2.445s | 98 tests passed across 14 targets |
+| `HG-01` | cargo check + clippy | `cd crates && cargo check --workspace --all-targets && cargo clippy ...` | PASS | 0.650s | cargo check exit 0; clippy exit 0; two named style lints allowed |
+| `HG-02` | Harness tests | `cd crates && cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile` | PASS | 2.202s | 123 tests passed across 20 targets |
 | `HG-03` | Kani proofs | `bash scripts/run-kani-gate.sh` | NOISE | 0.000s | skipped by runner profile fast |
 | `HG-04` | Criterion performance gate | `bash scripts/run-performance-gate.sh` | NOISE | 0.000s | skipped by runner profile fast |
-| `HG-05` | Replay identity | `bash scripts/run-replay-gate.sh` | PASS | 1.001s | pass: scope=90 sampled cases, all seven codes covered statement_divergence=0 |
-| `HG-06` | Documentation gate | `bash scripts/run-docs-gate.sh` | PASS | 0.337s | pass: drift clean; executable samples and relative links pass |
-| `HG-07` | Gate self-tests | `python3 <self-test modules> -v` | PASS | 3.256s | 8/8 self-test modules passed |
-| `HG-08` | CI topology | `python3 scripts/check_ci_topology.py` | PASS | 0.084s | ci topology: pass — 6 required checks, report is sole PR writer |
-| `HG-09` | Template enforcement & fleet conformance | `cargo xtask verify-template && scan apps/*` | PASS | 4.432s | template verify exit 0; 9/9 apps bound in apps/ |
-| `HG-10` | Compliance verification & authorization | `python3 compliance/run_tests.py` | PASS | 2.297s | compliance runner exit 0; 7/9 suites passed |
+| `HG-05` | Replay identity | `bash scripts/run-replay-gate.sh` | PASS | 0.751s | pass: scope=90 sampled cases, all seven codes covered statement_divergence=0 |
+| `HG-06` | Documentation gate | `bash scripts/run-docs-gate.sh` | PASS | 0.300s | pass: drift clean; executable samples and relative links pass |
+| `HG-07` | Gate self-tests | `python3 <self-test modules> -v` | PASS | 3.051s | 8/8 self-test modules passed |
+| `HG-08` | CI topology | `python3 scripts/check_ci_topology.py` | PASS | 0.076s | ci topology: pass — 6 required checks, report is sole PR writer |
+| `HG-09` | Template enforcement & fleet conformance | `cargo xtask verify-template && scan apps/*` | PASS | 2.076s | template verify exit 0; 9/9 apps bound in apps/ |
+| `HG-10` | Compliance verification & authorization | `python3 compliance/run_tests.py` | PASS | 2.063s | compliance runner exit 0; 7/9 suites passed |
+| `HG-11` | Phase B axiom-delta | `cd crates && cargo run -p phase-b-audit` | PASS | 0.154s | exit 0; exact_match=True (want True) |
+| `HG-12` | Phase C reject witness | `cd crates && cargo run -p sieve` | PASS | 0.148s | exit 0; all_invariants_hold=True (want True) |
+| `HG-13` | Phase D cone audit | `cd crates && cargo run -p phase-d-audit` | PASS | 0.154s | exit 0; classification='Match' (want 'Match') |
+| `HG-14` | Phase E cross-pin re-check | `cd crates && cargo run -p phase-e-audit` | PASS | 0.147s | exit 0; all_verdicts_explained=True (want True) |
+| `HG-15` | S1 gate differential | `cd crates && cargo run -p prime-core --bin prime-s1-differential` | PASS | 0.150s | exit 0; all_agree=True (want True) |
+| `HG-16` | S2/S3/S4 L3 preconditions | `cargo test -p rustc_codegen_pirtm` | PASS | 0.081s | scaffold exit 0; all present |
+| `HG-17` | Phase T L3 implementation | `cargo test -p pirtm-attr -p prime-mir-lower` | PASS | 0.314s | 29 tests passed across 6 targets |
+| `HG-18` | L3a sentinel-gate evidence | `cargo run -p prime-mir-lower --bin prime-sentinel-xtask` | PASS | 0.151s | exit 0; contractive=True |
 
 ---
 
@@ -54,7 +84,7 @@ governance approval, or generation-level DDC.
 ## 4. Local Git and Toolchain Context
 
 - **git.branch**: `main`
-- **git.head**: `7904c64d`
+- **git.head**: `9fea9ded`
 - **git.remotes**: `['prime-forge']`
 - **git.hooks_path**: `.githooks`
 - **toolchain.cargo**: `cargo 1.97.1 (c980f4866 2026-06-30)`

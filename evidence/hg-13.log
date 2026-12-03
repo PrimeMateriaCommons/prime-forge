@@ -1,0 +1,10 @@
+$ cargo run -q -p phase-d-audit
+exit_code: 0
+duration_seconds: 0.154
+
+--- stdout ---
+
+--- stderr ---
+Phase D cone-audit: classification=Match
+Phase D generator-attestation written
+Phase D exit gate met: classification=Match

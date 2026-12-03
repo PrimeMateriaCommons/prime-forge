@@ -1,0 +1,10 @@
+$ cargo run -q -p phase-b-audit
+exit_code: 0
+duration_seconds: 0.154
+
+--- stdout ---
+
+--- stderr ---
+Phase B axiom-delta: exact_match=true
+Phase B coverage: encoding_gap=true
+  FINDING: Encoding gap: 2 operations outside fragment: ["spectral_norm_1", "real_number_arithmetic"]
