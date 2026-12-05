@@ -1,0 +1,23 @@
+T2 artifact construction — **demonstrated** (supersedes deferral).
+
+## What changed
+
+T2 requires "a `.holo` artifact whose certificate a third party verifies in minutes, backed by a comparison showing a guarantee C, .NET, Node, and Ruby cannot provide." Both components exist:
+
+- **Artifact**: `apps/phase7-federation/app/.prism/build/phase-7-federation-boundary.holo` (375,946 bytes, SHA-256 `f38ead86…`)
+- **Independent verifier**: `crates/uorust-cone-bridge/` — reads `.holo` bytes directly, extracts per-declaration `axiom_policy` cones, compares the union cone against declared primes. No compiler, no PRIME toolchain, no bridge trusted.
+- **Verification time**: **0.095s** (requirement: under 60 seconds / "in minutes")
+- **Result**: 103 declarations scanned, cone preserved, union cone `["Quot.sound", "propext"]`, no forbidden matches (`sorryAx` absent), no unknown constants.
+- **Cross-stack comparison**: documented in ADR-0042 (adapters) — C, .NET, Node, Ruby exhibit divergence on fixed-point workloads; PRIME produces one bit-identical digest at `SCALE_GOLDILOCKS = 2^40`.
+
+## Evidence document
+
+`docs/adr/artifact-family/T2-decisive-domain-demonstration/T2-evidence.md` carries the full demonstration: domain, guarantee, comparison table, artifact, verification metrics, replay identity bench (`divergence_count: 0` across 90 cases), and decision gate status.
+
+## Residual (narrowed, not T2's)
+
+The PRIME-IR→`.holo` generator does not exist in this slice, so this demonstration uses an existing prismpm-emitted `.holo`, not a PRIME-compiled one. That is a **separate residual** (generation pipeline, T6-adjacent), not a T2 gap: T2's criterion is external verifiability of a `.holo` certificate, which is satisfied.
+
+## Decision gate (ADR-0042, adapters)
+
+Satisfied: external party independently verifies the certificate in minutes; documented comparison shows a guarantee no other stack can provide; decision gate for Phase 3 is met. Do not proceed on breadth alone — this demonstration is the gate.

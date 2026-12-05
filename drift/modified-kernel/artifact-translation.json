@@ -1,0 +1,27 @@
+{
+  "schema": "prime/artifact-translation/1",
+  "artifact": "apps/phase7-federation/app/.prism/build/phase-7-federation-boundary.holo",
+  "artifact_sha256": "f38ead86baf6e9e4efd1e2bc900f64b241c28bca7267476a9aaa3b91ed52fb67",
+  "declarations_scanned": 103,
+  "union_cone": [
+    "Quot.sound",
+    "propext"
+  ],
+  "declared_primes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_matches": [],
+  "unknown_constants": [],
+  "cone_preserved": true,
+  "delta": [
+    "Quot.sound",
+    "propext"
+  ],
+  "delta_finding": null,
+  "residual": [
+    "Cone preservation is established over the union of per-declaration axiom_policy a prismpm .holo archive embeds; it does not establish the archive's binary layout refines the source semantics (Gap 3 full scope).",
+    "The certified/hand translator differential is UORust's own; this bridge consumes the emitted .holo axiom_policy, not the differential itself."
+  ]
+}
