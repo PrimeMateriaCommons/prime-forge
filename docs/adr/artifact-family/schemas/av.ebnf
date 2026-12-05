@@ -4,12 +4,12 @@
 
 av-file = header tensor-block metadata trailer .
 
-header  = "av:" magic " " version " " content-hash " " holo-hash " " source-pirtm-hash newline .
+header  = "av:" magic " " version " " content-hash " " holo-hash " " source-hash newline .
 magic   = "PIRTM-AV" .
 version = digit { digit } .
 content-hash = 64*hexdigit .   ; SHA-256 of canonical content bytes
 holo-hash    = 64*hexdigit .   ; SHA-256 of associated .holo proof carrier
-source-pirtm-hash = 64*hexdigit . ; SHA-256 of .pirtm source that produced content
+source-hash = 64*hexdigit . ; SHA-256 of the source artifact that produced content
 newline = "\n" | "\r\n" .
 
 tensor-block = "tensors:" newline { tensor-result newline } .

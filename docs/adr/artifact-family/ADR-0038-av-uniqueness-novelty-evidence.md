@@ -50,7 +50,7 @@ We state uniqueness and novelty as **claims with tests**, not as descriptions:
 | 2 | Addressing model: `.av` uses SHA-256 `content_hash` pinned in `av.lock`; `*.holo` uses distributed BLAKE3 layer kappas | ✅ |
 | 3 | Header form: `.av` text header `av: PIRTM-AV ...`; `*.holo` binary `HOLO` magic + u32 | ✅ |
 | 4 | Grammar class: `.av` Class C grammar (ADR-0035); `*.holo` binary archive, no text grammar spec | ✅ |
-| 5 | Source tracking: `.av` has `source_pirtm_hash` binding to `.pirtm` source layer; `*.holo` has `source_id`/`semantic_id` but no explicit source-text hash binding | ❌ interpretive |
+| 5 | Source tracking: `.av` has `source_hash` binding to source layer; `*.holo` has `source_id`/`semantic_id` but no explicit source-text hash binding | ❌ interpretive |
 
 Item 5 ("Source tracking") is **interpretive**, not byte-verified: it compares a concrete `.av` field against a subjective description of `*.holo`'s metadata. That is the one interpretive difference in the set of 5 — 4 are byte-verified, 1 is interpretive (not 4 verified + 1 interpretive + 1 separate).
 

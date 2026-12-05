@@ -35,7 +35,7 @@ The tensor block is the section between the `tensors:` header line and the `meta
 
 - **Strong content-address claim**: hashing only the tensor block makes `content_hash` a pure function of the payload, independent of header/metadata/trailer noise (timestamps, provenance strings). Two `.av` files with identical tensor blocks but different timestamps share the same `content_hash`.
 - **`destination` mapping (ADR-0040)**: `content_hash` is the content's address / `destination`. An address should identify the payload, not the envelope.
-- **`source_pirtm_hash` and `holo_hash` already carry the other two pins** (source traceability and proof binding), so `content_hash` does not need to be composite.
+- **`source_hash` and `holo_hash` already carry the other two pins** (source traceability and proof binding), so `content_hash` does not need to be composite.
 
 We add a corpus test in `crates/prime-av-parser/tests/content_hash.rs` that parses `reference.av`, extracts the tensor-block bytes, computes SHA-256, and asserts it equals the header's `content_hash` field (`ced568…`). Until that test passes, the checked-in `reference.av` header value must be regenerated to match the pinned semantics (or the semantics adjusted to match a verified byte range — this ADR selects tensor-block-only and requires the corpus to conform).
 
@@ -58,7 +58,7 @@ We add a corpus test in `crates/prime-av-parser/tests/content_hash.rs` that pars
 - The checked-in `reference.av` header `content_hash` must be regenerated to equal SHA-256 of its tensor-block bytes (`0532f8…` per current measurement), or the corpus regenerated. This is a one-time data fix, not a semantic change.
 
 ### Neutral
-- `source_pirtm_hash` (SHA-256 of `.pirtm` source bytes) and `holo_hash` (SHA-256 of `.holo` bytes) semantics are unchanged and already whole-file hashes of their respective artifacts.
+- **`source_hash` (SHA-256 of `.pirtm` source bytes)** and `holo_hash` (SHA-256 of `.holo` bytes) semantics are unchanged and already whole-file hashes of their respective artifacts.
 
 ## Does Not Establish
 - That the tensor block is the "right" canonicalization for all PIRTM tensor operations (completeness residual).

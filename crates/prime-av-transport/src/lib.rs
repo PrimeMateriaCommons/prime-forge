@@ -140,16 +140,16 @@ impl TransportFrame {
     /// Verify this frame against a `.av` transport record source string.
     ///
     /// Checks:
-    /// 1. `av.header.source_pirtm_hash == self.origin`
+    /// 1. `av.header.source_hash == self.origin`
     /// 2. `av.header.content_hash == self.payload_sha256()`
     /// 3. `av.header.holo_hash == self.bill_of_lading.holo_hash`
     pub fn verify_against_av(&self, av_source: &str) -> Result<(AvFile, TransportVerdict), TransportError> {
         let av = prime_av_parser::parse(av_source)?;
 
-        if av.header.source_pirtm_hash != self.origin.as_str() {
+        if av.header.source_hash != self.origin.as_str() {
             return Err(TransportError::OriginMismatch {
                 expected: self.origin.as_str().to_string(),
-                actual: av.header.source_pirtm_hash,
+                actual: av.header.source_hash,
             });
         }
 

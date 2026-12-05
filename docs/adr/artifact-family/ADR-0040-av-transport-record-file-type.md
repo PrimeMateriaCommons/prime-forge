@@ -40,7 +40,7 @@ The `.av` transport record declares the media type `application/vnd.pirtm.av+jso
 
 ## Hash Semantics
 
-In the `.av` header (ADR-0035) and `av.lock` (ADR-0036): `content_hash` is the SHA-256 of the `.av` payload bytes (the tensor block, i.e., the content address / `destination` in transport terms), `source_pirtm_hash` is the SHA-256 of the source `.pirtm` family pin (`origin` in transport terms), and `holo_hash` is the SHA-256 of the pinned `.holo` proof (`proof_reference` in transport terms).
+In the `.av` header (ADR-0035) and `av.lock` (ADR-0036): `content_hash` is the SHA-256 of the `.av` payload bytes (the tensor block, i.e., the content address / `destination` in transport terms), `source_hash` is the SHA-256 of the source `.pirtm` family pin (`origin` in transport terms), and `holo_hash` is the SHA-256 of the pinned `.holo` proof (`proof_reference` in transport terms).
 
 ## Completion Criteria (binary)
 
@@ -81,7 +81,7 @@ In the `.av` header (ADR-0035) and `av.lock` (ADR-0036): `content_hash` is the S
 
 | ADR-0040 field | `.av` header / `av.lock` field | Role |
 |---|---|---|
-| `origin` | `source_pirtm_hash` | SHA-256 of the source `.pirtm` family pin |
+| `origin` | `source_hash` | SHA-256 of the source `.pirtm` family pin |
 | `destination` | `content_hash` | SHA-256 of the `.av` payload bytes (content address) |
 | `proof_reference` | `holo_hash` | SHA-256 of the pinned `.holo` proof |
 

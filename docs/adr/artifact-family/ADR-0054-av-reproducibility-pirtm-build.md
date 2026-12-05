@@ -23,9 +23,9 @@ pirtm build --source file.pirtm --manifest av.toml --lockfile av.lock --output f
 
 Behavior:
 - Parses the `.pirtm` source (existing `LatexParser` path).
-- Emits `.av` content per the ADR-0035 grammar (header `av: PIRTM-AV <version> <content_hash> <holo_hash> <source_pirtm_hash>`, tensor block, metadata, trailer).
+- Emits `.av` content per the ADR-0035 grammar (header `av: PIRTM-AV <version> <content_hash> <holo_hash> <source_hash>`, tensor block, metadata, trailer).
 - `content_hash` = SHA-256 of the canonical `.av` content bytes (semantics pinned by ADR-0055).
-- `source_pirtm_hash` = SHA-256 of the `.pirtm` source bytes.
+- `source_hash` = SHA-256 of the `.pirtm` source bytes.
 - `holo_hash` = zeros (unattested) unless `--proof file.holo` is supplied, in which case it is SHA-256 of the `.holo`; `av.lock` is written in `pre-build` state when unattested, `post-build` when attested (ADR-0036 state machine).
 - Writes `av.toml` per ADR-0036 schema and `av.lock` per ADR-0036 schema.
 - Exit codes follow ADR-0009: `0` success, `1` validation failure, `2` compilation failure, `3` cone violation, `4` internal error.
