@@ -1,0 +1,10 @@
+av: PIRTM-AV 1 0532f8b3796f580f0eacfb6f5f9fd615540ed72a379b62658d4a201271e00082 a1cb88a874127cd3fe7285446178661c4e64a6abc9118e316db5f240cf91999d 0b8e2abfab458acab90e86eac25e9e0d363054dc2ed4c30c77d28a4f1e6797c6
+tensors:
+  activation_map: [0.1, 0.2, 0.3, 0.4]
+  weight_delta: {layer: "conv1", delta: -0.05}
+  bias: 0.01
+meta:
+  provenance: "sovereign-ceremony-2026-12-03"
+  build_toolchain: "pirtm-toolchain-0.1.0"
+  timestamp: "2026-12-03T00:00:00Z"
+end:

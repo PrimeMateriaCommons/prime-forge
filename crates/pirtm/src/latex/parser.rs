@@ -84,7 +84,7 @@ impl<'a> LatexParser<'a> {
 
     /// Parses the complete input, asserting no trailing unconsumed tokens remain (Fix B4 / parse completeness).
     pub fn parse_complete(&mut self) -> Result<PirtmExpr, LatexParserError> {
-        let expr = self.parse_bp(0)?;
+        let expr = self.parse_bp(0, false)?;
         if let Some(t) = self.peek() {
             if *t != TokenKind::Eof {
                 return Err(LatexParserError::TrailingTokens(self.current_offset()));
@@ -93,8 +93,10 @@ impl<'a> LatexParser<'a> {
         Ok(expr)
     }
 
-    /// Precedence climbing (Pratt) parser (Fix B3).
-    fn parse_bp(&mut self, min_bp: u8) -> Result<PirtmExpr, LatexParserError> {
+    /// `is_rhs` is true when parsing the right operand of an explicit binary operator;
+    /// implicit multiplication (juxtaposition) is disabled in RHS position so that
+    /// trailing tokens are not silently absorbed (e.g. `1 + 2 trailing_garbage`).
+    fn parse_bp(&mut self, min_bp: u8, is_rhs: bool) -> Result<PirtmExpr, LatexParserError> {
         let mut lhs = self.parse_prefix()?;
         // Track whether the current LHS is a simple atom. Implicit multiplication (juxtaposition) is only allowed
         // when the left-hand side is an atom; this prevents consuming trailing identifiers after a complete binary
@@ -117,8 +119,8 @@ impl<'a> LatexParser<'a> {
                 Some(TokenKind::Cdot) | Some(TokenKind::Star) => (Some(BinOpKind::Mul), 5, 6),
                 Some(TokenKind::Equals) => (None, 1, 2),
                 Some(TokenKind::Lt) => (None, 1, 2),
-                // Implicit multiplication only if the left‑hand side is an atom.
-                Some(t) if self.is_atom_start(t) && is_atom => (Some(BinOpKind::Mul), 5, 6),
+                // Implicit multiplication only if the left‑hand side is an atom AND we are not in RHS position.
+                Some(t) if !is_rhs && self.is_atom_start(t) && is_atom => (Some(BinOpKind::Mul), 5, 6),
                 _ => break,
             };
 
@@ -134,10 +136,10 @@ impl<'a> LatexParser<'a> {
 
             let rhs = if next_is_minus {
                 // lhs - rhs  ==\>  lhs + (Scale(-1, rhs))
-                let sub_rhs = self.parse_bp(r_bp)?;
+                let sub_rhs = self.parse_bp(r_bp, true)?;
                 PirtmExpr::scale(BigRational::from_integer(BigInt::from(-1)), sub_rhs)
             } else {
-                self.parse_bp(r_bp)?
+                self.parse_bp(r_bp, true)?
             };
 
             lhs = match op {
@@ -185,22 +187,22 @@ impl<'a> LatexParser<'a> {
         match token.kind {
             // Unary minus (Fix B6)
             TokenKind::Minus => {
-                let operand = self.parse_bp(7)?;
+                let operand = self.parse_bp(7, false)?;
                 Ok(PirtmExpr::scale(BigRational::from_integer(BigInt::from(-1)), operand))
             }
             // Parentheses (Fix B6)
             TokenKind::LParen => {
-                let inner = self.parse_bp(0)?;
+                let inner = self.parse_bp(0, false)?;
                 self.expect(&TokenKind::RParen, ")")?;
                 self.parse_scripts(inner)
             }
             TokenKind::EscapedLBrace => {
-                let inner = self.parse_bp(0)?;
+                let inner = self.parse_bp(0, false)?;
                 self.expect(&TokenKind::EscapedRBrace, "\\}")?;
                 self.parse_scripts(inner)
             }
             TokenKind::LBrace => {
-                let inner = self.parse_bp(0)?;
+                let inner = self.parse_bp(0, false)?;
                 self.expect(&TokenKind::RBrace, "}")?;
                 self.parse_scripts(inner)
             }
@@ -316,7 +318,7 @@ impl<'a> LatexParser<'a> {
         let offset = self.current_offset();
         if self.peek() == Some(&TokenKind::LBrace) {
             self.advance();
-            let inner = self.parse_bp(0)?;
+            let inner = self.parse_bp(0, false)?;
             self.expect(&TokenKind::RBrace, "}")?;
             Ok(inner)
         } else {
@@ -349,13 +351,13 @@ impl<'a> LatexParser<'a> {
     fn parse_frac(&mut self, offset: usize) -> Result<PirtmExpr, LatexParserError> {
         self.expect(&TokenKind::LBrace, "{")
             .map_err(|_| LatexParserError::ArityMismatch("frac".into(), 2, offset))?;
-        let num_expr = self.parse_bp(0)?;
+        let num_expr = self.parse_bp(0, false)?;
         self.expect(&TokenKind::RBrace, "}")
             .map_err(|_| LatexParserError::ArityMismatch("frac".into(), 2, offset))?;
 
         self.expect(&TokenKind::LBrace, "{")
             .map_err(|_| LatexParserError::ArityMismatch("frac".into(), 2, offset))?;
-        let den_expr = self.parse_bp(0)?;
+        let den_expr = self.parse_bp(0, false)?;
         self.expect(&TokenKind::RBrace, "}")
             .map_err(|_| LatexParserError::ArityMismatch("frac".into(), 2, offset))?;
 
@@ -404,7 +406,7 @@ impl<'a> LatexParser<'a> {
         self.expect(&TokenKind::Dot, ".")?;
 
         self.bound_stack.push(var_name);
-        let body = self.parse_bp(0)?;
+        let body = self.parse_bp(0, false)?;
         self.bound_stack.pop();
 
         // Calculate default Lipschitz constant heuristic
@@ -441,7 +443,7 @@ impl<'a> LatexParser<'a> {
             }
         }
 
-        let body = self.parse_bp(5)?;
+        let body = self.parse_bp(5, false)?;
         let prime = self.registry.resolve(op_name);
         let node = PirtmExpr::tensor_node(op_name, prime, subs, sups, body, None);
         self.parse_scripts(node)

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-04",
+  "chain_verdict": "NOT_EVALUATED",
+  "tooling_track": {
+    "av_adoption": {
+      "status": "Claimed",
+      "criteria": {
+        "1_grammar": "test-passing",
+        "2_av_toml_schema": "test-passing",
+        "3_av_lock_state_machine": "test-passing",
+        "4_mime_type": "declared",
+        "5_verifier_path": "test-passing",
+        "6_reproducibility": "blocked-ADR-0054",
+        "7_uniqueness": "structure-complete-claim-residual",
+        "8_novelty": "structure-complete-claim-residual"
+      },
+      "evidence": [
+        "crates/pirtm/tests/verify_av.rs",
+        "crates/pirtm/tests/uniqueness.rs",
+        "crates/pirtm/tests/novelty.rs",
+        "crates/pirtm/tests/reproducibility.rs",
+        "crates/prime-av-parser/src/lib.rs",
+        "crates/prime-av-lockfile/tests/",
+        "crates/prime-av-transport/src/lib.rs"
+      ],
+      "residuals": [
+        "ADR-0054: pirtm build subcommand (criterion 6)",
+        "ADR-0055: content_hash semantics",
+        "ADR-0056: uniqueness/novelty claims residual",
+        "ADR-0058: pirtm parser trailing-token fix (HG-02 gating)"
+      ]
+    }
+  },
+  "trust_track": {
+    "status": "NOT_EVALUATED",
+    "evaluation_queue_position": null,
+    "witnessed": false,
+    "witness_attestation": null
+  }
+}
