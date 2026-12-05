@@ -77,6 +77,21 @@ In the `.av` header (ADR-0035) and `av.lock` (ADR-0036): `content_hash` is the S
 - ADR-0037 — `.av` Verifier Path and Reproducibility Test
 - ADR-0039 — Transport Frame
 
+## Hash mapping (restated from pre-flight)
+
+| ADR-0040 field | `.av` header / `av.lock` field | Role |
+|---|---|---|
+| `origin` | `source_pirtm_hash` | SHA-256 of the source `.pirtm` family pin |
+| `destination` | `content_hash` | SHA-256 of the `.av` payload bytes (content address) |
+| `proof_reference` | `holo_hash` | SHA-256 of the pinned `.holo` proof |
+
+## Earned-closure conditions
+
+1. Crates anchoring items 1–3 are untracked (`??`); continuity is with the working tree.
+2. Working tree carries 57 modified tracked files incl. 19 governance files.
+3. PartialEq/Eq removal and `verify_lockfile` wiring are uncommitted decisions.
+4. The pre-flight checklist is itself untracked (`??`).
+
 ## Changelog
 
 | Version | Date | Changes |
