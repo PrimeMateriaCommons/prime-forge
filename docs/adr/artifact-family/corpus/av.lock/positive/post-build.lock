@@ -6,7 +6,7 @@
   "content": {
     "name": "example-content",
     "version": "1.0.0",
-    "source_pirtm": "example.pirtm"
+    "source": "example.pirtm"
   },
   "source": {
     "manifest_hash": "ced56822c9d903538dd01523d781a41ec601c9c2f942a286d8fd3adbcacbb11d"

@@ -1,0 +1,44 @@
+; ADR-0035: .av Grammar Specification (Class C)
+; Hybrid structured syntax + controlled natural language annotations.
+; A .av file is a transport record: origin → payload → proof reference.
+
+av-file = header tensor-block metadata trailer .
+
+header  = "av:" magic " " version " " content-hash " " holo-hash " " source-pirtm-hash newline .
+magic   = "PIRTM-AV" .
+version = digit { digit } .
+content-hash = 64*hexdigit .   ; SHA-256 of canonical content bytes
+holo-hash    = 64*hexdigit .   ; SHA-256 of associated .holo proof carrier
+source-pirtm-hash = 64*hexdigit . ; SHA-256 of .pirtm source that produced content
+newline = "\n" | "\r\n" .
+
+tensor-block = "tensors:" newline { tensor-result newline } .
+tensor-result = tensor-name ":" tensor-value [ cnl-annotation ] .
+tensor-name = identifier .
+tensor-value = number | string-literal | tensor-array | tensor-object .
+tensor-array = "[" tensor-value { "," tensor-value } "]" .
+tensor-object = "{" tensor-field { "," tensor-field } "}" .
+tensor-field = identifier ":" tensor-value .
+
+metadata  = "meta:" newline { metadata-field newline } .
+metadata-field = identifier ":" string-literal .
+
+trailer   = "end:" newline .
+
+identifier = letter { letter | digit | "_" | "-" } .
+letter = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M"
+       | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+       | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m"
+       | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z" .
+digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" .
+hexdigit = digit | "A" | "B" | "C" | "D" | "E" | "F" | "a" | "b" | "c" | "d" | "e" | "f" .
+
+string-literal = '"' { char - '"' - control } '"' .
+cnl-annotation = '"' natural-language-text '"' .
+number = digit { digit } [ "." digit { digit } ] .
+control = %x00-1F | %x7F .
+
+; Semantics (ADR-0040):
+;   content_hash  — address of canonical content bytes (origin traceability)
+;   holo_hash     — two-layer pin to .holo proof carrier (bill of lading)
+;   source_hash — traceability back to the source artifact layer

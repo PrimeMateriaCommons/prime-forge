@@ -1,0 +1,17 @@
+[content]
+name = "example-content"
+version = "1.0.0"
+source = "example.pirtm"
+origin = "ced56822c9d903538dd01523d781a41ec601c9c2f942a286d8fd3adbcacbb11d"
+destination = "arch-vector://example-content/1.0.0"
+
+[cone]
+admitted = ["Quot.sound", "propext"]
+
+[governance]
+owner = "governance/owner-manifest.json"
+review_procedure = "G1-INDEPENDENT-DDC-TRIANGULATION-AUDIT-v1"
+
+[build]
+toolchain = "pirtm-toolchain-v1"
+lockfile = "av.lock"

@@ -1,0 +1,18 @@
+{
+  "lock": {
+    "state": "post-build",
+    "lockfile_version": 2
+  },
+  "content": {
+    "name": "example-content",
+    "version": "1.0.0",
+    "source": "example.pirtm"
+  },
+  "source": {
+    "manifest_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "attestation": {
+    "content_hash": "ced56822c9d903538dd01523d781a41ec601c9c2f942a286d8fd3adbcacbb11d",
+    "holo_hash": "a1cb88a874127cd3fe7285446178661c4e64a6abc9118e316db5f240cf91999d"
+  }
+}

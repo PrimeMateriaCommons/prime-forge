@@ -17,12 +17,12 @@
     },
     "content": {
       "type": "object",
-      "required": ["name", "version", "source_pirtm"],
+      "required": ["name", "version", "source"],
       "additionalProperties": false,
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-        "source_pirtm": { "type": "string", "minLength": 1 }
+        "source": { "type": "string", "minLength": 1 }
       }
     },
     "source": {
@@ -42,7 +42,7 @@
       }
     }
   },
-  "$comment": "attestation.content_hash is the SHA-256 of the .av payload bytes (content address / destination); content.source_pirtm (and .av source_pirtm_hash) is the origin pin; attestation.holo_hash is the pinned .holo proof hash.",
+  "$comment": "attestation.content_hash is the SHA-256 of the .av payload bytes (content address / destination); content.source (and .av source_hash) is the origin pin; attestation.holo_hash is the pinned .holo proof hash.",
   "allOf": [
     {
       "if": {

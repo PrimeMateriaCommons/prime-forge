@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pirtm.example/schemas/av.toml.schema.json",
+  "title": "av.toml — human-authored manifest for .av content layer",
+  "type": "object",
+  "required": ["content", "cone", "governance", "build"],
+  "additionalProperties": false,
+  "properties": {
+    "content": {
+      "type": "object",
+      "required": ["name", "version", "source", "origin", "destination"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "source": { "type": "string", "minLength": 1 },
+        "origin": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "destination": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cone": {
+      "type": "object",
+      "required": ["admitted"],
+      "additionalProperties": false,
+      "properties": {
+        "admitted": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": ["owner", "review_procedure"],
+      "additionalProperties": false,
+      "properties": {
+        "owner": { "type": "string", "minLength": 1 },
+        "review_procedure": { "type": "string", "minLength": 1 }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["toolchain", "lockfile"],
+      "additionalProperties": false,
+      "properties": {
+        "toolchain": { "type": "string", "minLength": 1 },
+        "lockfile": { "type": "string", "const": "av.lock" }
+      }
+    }
+  }
+}

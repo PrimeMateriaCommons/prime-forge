@@ -1,0 +1,17 @@
+{
+  "lock": {
+    "state": "pre-build",
+    "lockfile_version": 2
+  },
+  "content": {
+    "name": "example-content",
+    "version": "1.0.0",
+    "source": "example.pirtm"
+  },
+  "source": {
+    "manifest_hash": "ced56822c9d903538dd01523d781a41ec601c9c2f942a286d8fd3adbcacbb11d"
+  },
+  "attestation": {
+    "content_hash": "ced56822c9d903538dd01523d781a41ec601c9c2f942a286d8fd3adbcacbb11d"
+  }
+}
