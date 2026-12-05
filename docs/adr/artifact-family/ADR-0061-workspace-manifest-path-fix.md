@@ -49,6 +49,7 @@ Remove the broken `mount/REPOS/rh-zero-multi-brane/foundry_surface_rh_zmb` entry
 
 The primary ADR record for this decision is `ADR-0028` at `/run/media/multiplic/AGI/prismagi/docs/adr/0028-fix-workspace-manifest-member-path.md`. However, `prismagi/` is gitignored at the parent AGI repo level (`/run/media/multiplic/AGI/.git/info/exclude` line 32), so ADR-0028 and the `Cargo.toml` fix are **disk-only, not in git history**. This ADR-0061 entry exists so the decision is documented in a tracked repo (prime-forge). To make it reproducible from a clone, either remove/adjust the exclude rule and commit ADR-0028 + the manifest fix, or keep ADR-0061 as the canonical record here.
 
+The HG-10 compliance fix (lexlean `spec`/`language` and lockfile in `compliance/app/`) shares the same limitation: `compliance/` is an unpopulated gitlink (tracked at commit `8122d66f`) inside prime-forge, so that fix is also disk-only until the submodule is initialized and committed separately.
 ## Alternatives
 
 1. **Correct the path** to `mount/MATHEMATICS/rh-zero-multi-brane/foundry_surface_rh_zmb` — rejected pending verification that the crate is workspace-compatible (edition, dependency alignment). Can be revisited as a follow-up.
