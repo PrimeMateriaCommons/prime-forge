@@ -18,14 +18,16 @@ pub mod ir;
 pub mod refinement;
 pub mod sentinel;
 pub mod standardization;
-pub mod verification_layer;
 pub mod wasm;
+pub mod verification_layer;
+pub mod differential;
 
 pub use adapters::{
     AdapterManifest, AdapterMatrixEntry, AdapterRegistry, AdapterTier, HostEnvironmentAbi,
 };
 pub use budget::{BotBudgetPolicy, BotBudgetTracker, BudgetError};
 pub use cert::{CertificateV0, DischargedObligation, HostAssumptionManifest, CERTIFICATE_V0_FORMAT_VERSION};
+pub use differential::{run_differential, standard_corpus};
 pub use domain_demo::{
     ControlState, CrossStackComparator, CrossStackDivergenceReport, SpectralDynamicsSystem,
 };

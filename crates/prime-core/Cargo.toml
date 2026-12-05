@@ -10,5 +10,7 @@ description = "PRIME core foundational AST, Certificate v0 serialization, and bo
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = "0.10"
+num-rational = { version = "0.4", features = ["serde"] }
+num-traits = "0.2"
 
 [dev-dependencies]
