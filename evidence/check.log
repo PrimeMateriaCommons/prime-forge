@@ -1,27 +1,33 @@
 $ cargo check --workspace --all-targets
 cargo clippy -p phase6-audit -p phase7-federation --all-targets -- -D warnings -A clippy::collapsible_if -A clippy::if_same_then_else
 exit_code: 0
-duration_seconds: 10.272
+duration_seconds: 0.823
 
 --- stdout ---
 
 
 --- stderr ---
-    Checking regex v1.13.1
-    Checking bit-vec v0.6.3
-   Compiling time-core v0.1.9
-    Checking scopeguard v1.2.0
-   Compiling num-conv v0.2.2
-    Checking parking_lot_core v0.9.12
-    Checking nom v8.0.0
-    Checking deranged v0.5.9
-    Checking lock_api v0.4.14
-    Checking bit-set v0.5.3
-    Checking powerfmt v0.2.1
-   Compiling time-macros v0.2.32
-    Checking fancy-regex v0.13.0
-    Checking criterion v0.5.1
-    Checking parking_lot v0.12.5
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+ --> prime-av-parser/src/av_schema.rs:5:18
+  |
+5 | use jsonschema::{JSONSchema, ValidationError};
+  |                  ^^^^^^^^^^
+  |
+  = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+   --> prime-av-parser/src/av_schema.rs:148:32
+    |
+148 | pub fn load_schema() -> Result<JSONSchema, ValidatorError> {
+    |                                ^^^^^^^^^^
+
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+   --> prime-av-parser/src/av_schema.rs:155:50
+    |
+155 | pub fn validate_av_file(path: &PathBuf, schema: &JSONSchema) -> Result<(), ValidatorError> {
+    |                                                  ^^^^^^^^^^
+
+warning: `prime-av-parser` (lib) generated 3 warnings
 warning: fields `path` and `cone` are never read
   --> prime-cite-verify/src/main.rs:65:5
    |
@@ -49,19 +55,6 @@ warning: field `provisional_citations` is never read
    = note: `ConeSealReport` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
 
 warning: `prime-cite-verify` (bin "prime-cite-verify") generated 2 warnings
-warning: field `path` is never read
-  --> prime-cite-verify/src/main.rs:65:5
-   |
-61 | struct CitationRecord {
-   |        -------------- field in this struct
-...
-65 |     path: String,
-   |     ^^^^
-   |
-   = note: `CitationRecord` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: `prime-cite-verify` (bin "prime-cite-verify" test) generated 2 warnings (1 duplicate)
 warning: multiple fields are never read
   --> phase5-audit/bin/phase5-audit.rs:29:5
    |
@@ -122,8 +115,18 @@ warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `
    |
    = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
 
-warning: `phase5-audit` (bin "phase5-audit" test) generated 3 warnings
-warning: `phase5-audit` (bin "phase5-audit") generated 3 warnings (3 duplicates)
+warning: field `path` is never read
+  --> prime-cite-verify/src/main.rs:65:5
+   |
+61 | struct CitationRecord {
+   |        -------------- field in this struct
+...
+65 |     path: String,
+   |     ^^^^
+   |
+   = note: `CitationRecord` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
 warning: field `modules_scanned` is never read
   --> oscal-gen/src/main.rs:39:5
    |
@@ -172,8 +175,19 @@ warning: field `lexlean_fail` is never read
    |
    = note: `ScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
 
+warning: `phase5-audit` (bin "phase5-audit" test) generated 3 warnings
+warning: `prime-cite-verify` (bin "prime-cite-verify" test) generated 2 warnings (1 duplicate)
+warning: `phase5-audit` (bin "phase5-audit") generated 3 warnings (3 duplicates)
 warning: `oscal-gen` (bin "oscal-gen") generated 3 warnings
 warning: `oscal-gen` (bin "oscal-gen" test) generated 3 warnings (3 duplicates)
+warning: unused import: `num_rational::BigRational`
+  --> pirtm/src/envelope.rs:57:9
+   |
+57 |     use num_rational::BigRational;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
 warning: multiple fields are never read
   --> phase4-audit/bin/phase4-audit.rs:30:5
    |
@@ -232,51 +246,16 @@ warning: fields `certified`, `gate3_partial`, `rejected`, `unknown_escalated`, `
    |
    = note: `GateScanSummary` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
 
-warning: `phase4-audit` (bin "phase4-audit" test) generated 3 warnings
-warning: `phase4-audit` (bin "phase4-audit") generated 3 warnings (3 duplicates)
-warning: unused import: `num_rational::BigRational`
-  --> pirtm/src/envelope.rs:57:9
-   |
-57 |     use num_rational::BigRational;
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
-   |
-   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
 warning: `pirtm` (lib test) generated 1 warning (run `cargo fix --lib -p pirtm --tests` to apply 1 suggestion)
-warning: unused import: `TrustChainDeclaration`
-   --> phase4-audit/src/preservation_package.rs:191:63
-    |
-191 |     use crate::trust_chain::{default_trust_chain_declaration, TrustChainDeclaration};
-    |                                                               ^^^^^^^^^^^^^^^^^^^^^
-    |
-    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: `phase4-audit` (lib test) generated 1 warning (run `cargo fix --lib -p phase4-audit --tests` to apply 1 suggestion)
-    Checking time v0.3.55
-    Checking phase6-audit v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/crates/phase6-audit)
-    Checking phase7-federation v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/crates/phase7-federation)
-    Checking iso8601 v0.6.6
-    Checking jsonschema v0.20.0
-    Checking prime-av-parser v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/crates/prime-av-parser)
-warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
- --> prime-av-parser/src/av_schema.rs:5:18
+warning: `phase4-audit` (bin "phase4-audit") generated 3 warnings
+warning: `phase4-audit` (bin "phase4-audit" test) generated 3 warnings (3 duplicates)
+warning: unused import: `av_to_json`
+ --> prime-av-parser/src/bin/av-schema-validate.rs:7:34
   |
-5 | use jsonschema::{JSONSchema, ValidationError};
-  |                  ^^^^^^^^^^
+7 | use prime_av_parser::av_schema::{av_to_json, load_schema, validate_av_file};
+  |                                  ^^^^^^^^^^
   |
-  = note: `#[warn(deprecated)]` on by default
-
-warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
-   --> prime-av-parser/src/av_schema.rs:148:32
-    |
-148 | pub fn load_schema() -> Result<JSONSchema, ValidatorError> {
-    |                                ^^^^^^^^^^
-
-warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
-   --> prime-av-parser/src/av_schema.rs:155:50
-    |
-155 | pub fn validate_av_file(path: &PathBuf, schema: &JSONSchema) -> Result<(), ValidatorError> {
-    |                                                  ^^^^^^^^^^
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
   --> prime-av-parser/src/lib.rs:27:52
@@ -292,19 +271,18 @@ warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` 
 5 | use jsonschema::{JSONSchema, ValidationError};
   |                  ^^^^^^^^^^
 
-warning: `prime-av-parser` (lib) generated 3 warnings
-    Checking av-sync v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/crates/av-sync)
+warning: `prime-av-parser` (bin "av-schema-validate") generated 1 warning (run `cargo fix --bin "av-schema-validate" -p prime-av-parser` to apply 1 suggestion)
+warning: `prime-av-parser` (bin "av-schema-validate" test) generated 1 warning (1 duplicate)
 warning: `prime-av-parser` (lib test) generated 4 warnings (2 duplicates)
-warning: unused import: `av_to_json`
- --> prime-av-parser/src/bin/av-schema-validate.rs:7:34
-  |
-7 | use prime_av_parser::av_schema::{av_to_json, load_schema, validate_av_file};
-  |                                  ^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+warning: unused import: `TrustChainDeclaration`
+   --> phase4-audit/src/preservation_package.rs:191:63
+    |
+191 |     use crate::trust_chain::{default_trust_chain_declaration, TrustChainDeclaration};
+    |                                                               ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
-warning: `prime-av-parser` (bin "av-schema-validate" test) generated 1 warning (run `cargo fix --bin "av-schema-validate" -p prime-av-parser --tests` to apply 1 suggestion)
-warning: `prime-av-parser` (bin "av-schema-validate") generated 1 warning (1 duplicate)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.65s
+warning: `phase4-audit` (lib test) generated 1 warning (run `cargo fix --lib -p phase4-audit --tests` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.44s
 
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
