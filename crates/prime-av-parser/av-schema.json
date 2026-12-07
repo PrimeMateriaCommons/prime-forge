@@ -16,18 +16,18 @@
         { "const": "1", "description": "Version" },
         {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "description": "content_hash: 64-char lowercase hex"
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "content_hash: κ-label sha256:<64hex lowercase>"
         },
         {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "description": "holo_hash: 64-char lowercase hex (zero sentinel allowed)"
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "holo_hash: κ-label sha256:<64hex lowercase> (zero sentinel allowed as sha256:000...000)"
         },
         {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "description": "source_hash: 64-char lowercase hex"
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "source_hash: κ-label sha256:<64hex lowercase>"
         }
       ]
     },
