@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://prismagi.org/schemas/av/1.0/av-manifest.json",
+  "title": "PIRTM-AV 1.0 Manifest Schema",
+  "type": "object",
+  "required": ["av", "tensors", "meta", "end"],
+  "additionalProperties": false,
+  "properties": {
+    "av": {
+      "type": "array",
+      "description": "Header line: [magic, version, content_hash, holo_hash, source_hash]",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": [
+        { "const": "PIRTM-AV", "description": "Magic string" },
+        { "const": "1", "description": "Version" },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "content_hash: 64-char lowercase hex"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "holo_hash: 64-char lowercase hex (zero sentinel allowed)"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "source_hash: 64-char lowercase hex"
+        }
+      ]
+    },
+    "tensors": {
+      "type": "object",
+      "description": "Tensor block: name -> TensorValue",
+      "additionalProperties": {
+        "type": ["number", "string", "array", "object"],
+        "description": "TensorValue: Number | String | Array<TensorValue> | Object<TensorValue>"
+      },
+      "minProperties": 1
+    },
+    "meta": {
+      "type": "object",
+      "description": "Metadata block: string keys -> string values only",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "end": {
+      "const": true,
+      "description": "End marker"
+    }
+  }
+}

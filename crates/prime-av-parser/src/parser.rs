@@ -629,4 +629,51 @@ mod tests {
         let err = parse(input).unwrap_err();
         assert!(err.is_malformed());
     }
+    #[test]
+    fn schema_validates_positive_corpus() {
+        // Schema validator must accept all positive corpus files
+        let schema = crate::av_schema_validator().expect("schema loads");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/positive/reference.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(schema.is_valid(&json), "schema must accept reference.av");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/positive/minimal.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(schema.is_valid(&json), "schema must accept minimal.av");
+    }
+
+    #[test]
+    fn schema_rejects_negative_corpus() {
+        // Schema validator must reject all negative corpus files
+        let schema = crate::av_schema_validator().expect("schema loads");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/negative/missing-content-hash.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(!schema.is_valid(&json), "schema must reject missing-content-hash.av");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/negative/missing-holo-hash.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(!schema.is_valid(&json), "schema must reject missing-holo-hash.av");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/negative/missing-source-pirtm-hash.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(!schema.is_valid(&json), "schema must reject missing-source-pirtm-hash.av");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/negative/invalid-hash-length.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(!schema.is_valid(&json), "schema must reject invalid-hash-length.av");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/negative/empty-tensor-block.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(!schema.is_valid(&json), "schema must reject empty-tensor-block.av");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/negative/trailing-bytes.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(!schema.is_valid(&json), "schema must reject trailing-bytes.av");
+        
+        let input = include_str!("../../../docs/adr/artifact-family/corpus/av/negative/unknown-field.av");
+        let json = crate::av_to_json_for_schema(input).expect("converts to JSON");
+        assert!(!schema.is_valid(&json), "schema must reject unknown-field.av");
+    }
 }

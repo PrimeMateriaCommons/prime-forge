@@ -1,6 +1,6 @@
 $ cargo xtask verify-template + apps fleet scan
 exit_code: 0
-duration_seconds: 4.791
+duration_seconds: 4.586
 
 --- stdout ---
 xtask: verifying template in /run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/template/dist/template
