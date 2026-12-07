@@ -1,6 +1,6 @@
 $ cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile -p pirtm -p av-scan -p av-compile -p av-gen -p av-sync
 exit_code: 0
-duration_seconds: 3.175
+duration_seconds: 4.217
 
 --- stdout ---
 
@@ -20,9 +20,9 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 4 tests
 test tests::generate_produces_bindings_for_each_adapter ... ok
+test tests::report_json_is_valid ... ok
 test tests::run_tests_py_contains_digest ... ok
 test tests::ci_workflow_has_test_job ... ok
-test tests::report_json_is_valid ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -36,8 +36,8 @@ running 5 tests
 test tests::detect_media_type_from_extension ... ok
 test tests::newline_normalization ... ok
 test tests::scan_text_file_computes_digests ... ok
-test tests::scan_unknown_file_still_produces_envelope ... ok
 test tests::envelope_json_is_valid ... ok
+test tests::scan_unknown_file_still_produces_envelope ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -49,8 +49,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 3 tests
 test tests::catalog_entries_have_required_fields ... ok
-test tests::sha256_hex_is_deterministic ... ok
 test tests::uor_addr_format_is_sha256_prefixed ... ok
+test tests::sha256_hex_is_deterministic ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -61,45 +61,45 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 running 37 tests
-test ac61_iteration::tests::broken_parent_cone_link_is_refused ... ok
-test ac60_scope::tests::version_string_pin_is_refused ... ok
 test ac60_scope::tests::premature_phase6_is_refused ... ok
 test ac60_scope::tests::a_valid_scope_has_no_findings ... ok
-test ac61_iteration::tests::contiguous_rounds_pass ... ok
-test ac63_cross_tool::tests::inconsistent_lexlean_without_justification_is_refused ... ok
 test ac61_iteration::tests::skipped_round_is_refused ... ok
-test ac62_comparison::tests::undeclared_cone_expansion_is_refused ... ok
+test ac61_iteration::tests::contiguous_rounds_pass ... ok
+test ac60_scope::tests::version_string_pin_is_refused ... ok
+test ac61_iteration::tests::broken_parent_cone_link_is_refused ... ok
 test ac62_comparison::tests::byte_fixed_point_is_supported_when_nothing_changes ... ok
-test ac63_cross_tool::tests::justified_difference_is_accepted ... ok
 test ac62_comparison::tests::unclassified_difference_is_refused ... ok
-test ac64_convergence::tests::shrinking_differences_are_convergent_not_yet ... ok
-test ac63_cross_tool::tests::matching_paths_pass ... ok
-test ac64_convergence::tests::stable_triple_is_fixed_point ... ok
-test ac65_manifest::tests::certified_conforming_cone_passes ... ok
-test abstraction::tests::abstraction_matches_the_judge_on_the_valid_fixture ... ok
-test ac66_thompson::tests::ddc_without_independence_is_refused ... ok
-test ac65_manifest::tests::accidental_section4b_fails ... ok
+test ac63_cross_tool::tests::inconsistent_lexlean_without_justification_is_refused ... ok
+test ac63_cross_tool::tests::justified_difference_is_accepted ... ok
+test ac62_comparison::tests::undeclared_cone_expansion_is_refused ... ok
 test ac64_convergence::tests::oscillation_labeled_fixed_point_is_refused ... ok
+test ac63_cross_tool::tests::matching_paths_pass ... ok
+test ac65_manifest::tests::accidental_section4b_fails ... ok
+test ac64_convergence::tests::shrinking_differences_are_convergent_not_yet ... ok
+test ac66_thompson::tests::ddc_without_independence_is_refused ... ok
+test ac65_manifest::tests::certified_conforming_cone_passes ... ok
 test ac65_manifest::tests::cone_outside_manifest_is_stably_dirty ... ok
+test abstraction::tests::abstraction_matches_the_judge_on_the_valid_fixture ... ok
+test ac64_convergence::tests::stable_triple_is_fixed_point ... ok
 test ac66_thompson::tests::missing_thompson_item_is_refused ... ok
-test ac66_thompson::tests::declared_residual_passes_when_honest ... ok
-test ac67_host::tests::mixed_host_class_is_refused ... ok
 test ac67_host::tests::consistent_host_class_passes ... ok
+test ac67_host::tests::mixed_host_class_is_refused ... ok
 test ac68_attestation::tests::tampered_payload_is_refused ... ok
-test ac66_thompson::tests::non_injection_overclaim_is_refused ... ok
 test checks::tests::every_registered_id_is_prefixed_and_unique ... ok
-test ac69_termination::tests::exhausted_budget_fixed_point_is_refused ... ok
+test ac66_thompson::tests::non_injection_overclaim_is_refused ... ok
+test ac66_thompson::tests::declared_residual_passes_when_honest ... ok
 test ac68_attestation::tests::witnessed_without_signature_is_refused ... ok
-test producer::tests::witnessed_evidence_requires_a_signature ... ok
-test ac69_termination::tests::closed_fixed_point_passes ... ok
-test ac69_termination::tests::unrecorded_nonconvergence_is_refused ... ok
-test producer::tests::producer_seals_a_package_without_verdict_logic ... ok
 test ac68_attestation::tests::complete_package_passes ... ok
+test ac69_termination::tests::closed_fixed_point_passes ... ok
+test producer::tests::witnessed_evidence_requires_a_signature ... ok
+test ac69_termination::tests::unrecorded_nonconvergence_is_refused ... ok
+test ac69_termination::tests::exhausted_budget_fixed_point_is_refused ... ok
+test producer::tests::producer_seals_a_package_without_verdict_logic ... ok
 test verdict::tests::verdict_is_a_pure_function_of_package_and_config ... ok
 test differential::tests::partial_ddc_evidence_does_not_close_witnessed ... ok
 test differential::tests::every_generated_case_agrees_with_its_projection ... ok
 
-test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
 
 
 running 0 tests
@@ -119,19 +119,19 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 15 tests
 test corrupt_body_digest_is_malformed_not_failed ... ok
-test byte_claim_with_different_hashes_fails ... ok
 test a_manifest_conforming_fixed_point_closes_claimed ... ok
+test byte_claim_with_different_hashes_fails ... ok
 test cross_tool_inconsistency_fails ... ok
-test corrupt_evidence_digest_is_malformed_not_absent ... ok
 test fully_witnessed_ddc_closes_witnessed ... ok
-test host_mixed_evidence_fails ... ok
+test corrupt_evidence_digest_is_malformed_not_absent ... ok
 test divergent_record_terminates_without_finding ... ok
-test oscillation_labeled_fixed_point_fails ... ok
-test unrecognized_package_format_is_cannot_read ... ok
 test hidden_thompson_residual_is_absent_not_failed ... ok
-test unrecognized_pin_is_cannot_read_not_a_failure ... ok
+test unrecognized_package_format_is_cannot_read ... ok
+test host_mixed_evidence_fails ... ok
 test premature_phase6_fails ... ok
 test undeclared_cone_expansion_fails ... ok
+test unrecognized_pin_is_cannot_read_not_a_failure ... ok
+test oscillation_labeled_fixed_point_fails ... ok
 test version_string_pin_is_refused ... ok
 
 test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
@@ -140,19 +140,19 @@ test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 running 13 tests
 test checks::tests::every_id_is_prefixed_and_unique ... ok
 test governance::tests::rejects_a_different_package_digest ... ok
+test governance::tests::rejects_an_untrusted_public_key ... ok
 test governance::tests::rejects_synthetic_signature_markers ... ok
 test producer::tests::independent_producer_requires_a_signature ... ok
-test governance::tests::rejects_an_untrusted_public_key ... ok
 test verdict::tests::all_codes_are_distinct_and_exhaustive ... ok
 test producer::tests::producer_only_seals_and_never_judges ... ok
 test abstraction::tests::abstraction_has_thirty_five_digits ... ok
 test governance::tests::rejects_signature_metadata_tampering ... ok
 test governance::tests::verifies_signature_over_package_digest_and_review_record ... ok
+test differential::tests::replay_set_has_curated_and_seeded_cases ... ok
 test differential::tests::every_verdict_code_is_exercised ... ok
 test differential::tests::every_case_is_a_valid_thirty_five_digit_projection ... ok
-test differential::tests::replay_set_has_curated_and_seeded_cases ... ok
 
-test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
 
 
 running 0 tests
@@ -166,9 +166,9 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 running 4 tests
+test tests::rejects_body_digest_tamper ... ok
 test tests::rejects_extra_and_missing_evidence_keys ... ok
 test tests::accepts_canonical_fixture ... ok
-test tests::rejects_body_digest_tamper ... ok
 test tests::rejects_wrong_format ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
@@ -185,35 +185,35 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 running 29 tests
-test corrupt_body_digest_is_malformed ... ok
 test absent_evidence_is_absent_not_failed ... ok
-test closes_witnessed_with_all_evidence_and_a_distinct_consumer ... ok
-test corrupt_evidence_digest_is_malformed ... ok
-test absent_phase4_license_declaration_is_absent_not_claimed ... ok
 test closes_claimed_without_a_second_party ... ok
-test evidence_statuses_are_a_sorted_total_map ... ok
 test blind_recheck_is_falsified ... ok
+test absent_phase4_license_declaration_is_absent_not_claimed ... ok
+test corrupt_body_digest_is_malformed ... ok
+test corrupt_evidence_digest_is_malformed ... ok
+test closes_witnessed_with_all_evidence_and_a_distinct_consumer ... ok
 test declared_impassable_license_boundary_is_a_verdict_not_a_silent_step ... ok
+test hidden_transparency_absence_is_falsified ... ok
+test phase4_license_declaration_mismatch_is_falsified ... ok
+test evidence_statuses_are_a_sorted_total_map ... ok
 test genuine_cross_pin_failure_blocks_a_crossing_claim ... ok
 test evaluation_is_pure_and_has_no_timestamps ... ok
-test phase4_license_declaration_mismatch_is_falsified ... ok
-test pin_drift_is_not_portability ... ok
-test hidden_transparency_absence_is_falsified ... ok
-test license_record_for_an_unknown_artifact_is_falsified ... ok
-test receipt_as_kernel_proof_is_falsified ... ok
 test incomplete_phase4_license_declaration_is_absent_not_witnessed ... ok
+test license_record_for_an_unknown_artifact_is_falsified ... ok
+test pin_drift_is_not_portability ... ok
 test portable_artifact_without_a_named_recheck_is_falsified ... ok
-test silent_trust_transfer_is_falsified ... ok
-test revocation_island_is_falsified ... ok
 test premature_federation_is_falsified ... ok
+test receipt_as_kernel_proof_is_falsified ... ok
+test revocation_island_is_falsified ... ok
+test silent_trust_transfer_is_falsified ... ok
 test receipt_without_a_trust_assumption_is_falsified ... ok
 test unrecognized_format_is_unreadable ... ok
-test unrecognized_pin_is_unreadable ... ok
-test undeclared_impassable_license_is_falsified ... ok
 test unbounded_replay_window_is_falsified ... ok
+test undeclared_impassable_license_is_falsified ... ok
+test unrecognized_pin_is_unreadable ... ok
+test unexplained_cross_pin_verdict_is_falsified ... ok
 test witnessed_claim_without_a_witnessed_phase6_is_falsified ... ok
 test witness_that_is_only_a_receipt_is_falsified ... ok
-test unexplained_cross_pin_verdict_is_falsified ... ok
 
 test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 
@@ -221,24 +221,24 @@ test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 running 20 tests
 test latex::command::tests::test_classify_command ... ok
 test latex::parser::tests::test_frac_arity_mismatch ... ok
-test latex::parser::tests::test_fixpoint_half_x_plus_one ... ok
 test latex::parser::tests::test_precedence_and_paren ... ok
+test latex::parser::tests::test_fixpoint_half_x_plus_one ... ok
 test crmf::seal::tests::test_seal_stability ... ok
-test latex::parser::tests::test_rejects_unknown ... ok
-test latex::parser::tests::test_rejects_trailing ... ok
 test latex::tokenizer::tests::test_comments_and_escaped_braces ... ok
-test registry::tests::test_prime_generation ... ok
+test latex::parser::tests::test_rejects_unknown ... ok
 test latex::tokenizer::tests::test_scan_numbers ... ok
-test registry::tests::test_primes_unique ... ok
-test tensor::tests::test_tensor_builder ... ok
 test envelope::tests::test_envelope_roundtrip_and_integrity ... ok
+test latex::parser::tests::test_rejects_trailing ... ok
 test registry::tests::test_resolve_and_determinism ... ok
+test registry::tests::test_primes_unique ... ok
+test registry::tests::test_prime_generation ... ok
+test tensor::tests::test_tensor_builder ... ok
+test latex::tokenizer::tests::test_environment_skipping ... ok
 test verify::tests::missing_av_returns_absent ... ok
 test verify::tests::missing_holo_returns_absent ... ok
 test verify::tests::content_hash_mismatch_returns_malformed ... ok
 test verify::tests::missing_lock_returns_malformed ... ok
 test verify::tests::valid_av_and_holo_returns_witnessed ... ok
-test latex::tokenizer::tests::test_environment_skipping ... ok
 
 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -249,18 +249,18 @@ test tests::check_chain_verdict_fail_when_wrong_content ... ok
 test tests::check_ci_workflow_fail_when_missing ... ok
 test tests::check_ci_workflow_fail_when_empty ... ok
 test tests::check_chain_verdict_pass_when_not_evaluated ... ok
-test tests::check_kani_pin_fail_when_files_missing ... ok
-test tests::check_lean_pin_fail_when_files_missing ... ok
-test tests::check_ci_workflow_pass_when_workflow_present ... ok
-test tests::check_pirtm_lock_fail_when_missing ... ok
 test tests::check_gate_decide_fail_when_binary_missing ... ok
-test tests::doctor_report_format_shows_pass_and_fail ... ok
+test tests::check_kani_pin_fail_when_files_missing ... ok
+test tests::check_pirtm_lock_fail_when_missing ... ok
+test tests::check_ci_workflow_pass_when_workflow_present ... ok
 test tests::check_pirtm_lock_pass_when_present ... ok
+test tests::check_lean_pin_fail_when_files_missing ... ok
 test tests::check_lean_pin_pass_when_files_present ... ok
+test tests::doctor_report_format_shows_pass_and_fail ... ok
 test tests::check_kani_pin_pass_when_file_present ... ok
 test tests::doctor_passes_on_valid_project ... ok
 
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 
 running 4 tests
@@ -289,9 +289,9 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 6 tests
 test missing_av_returns_absent ... ok
 test missing_holo_returns_absent ... ok
-test missing_lock_returns_malformed ... ok
-test holo_hash_mismatch_returns_malformed ... ok
 test content_hash_mismatch_returns_malformed ... ok
+test holo_hash_mismatch_returns_malformed ... ok
+test missing_lock_returns_malformed ... ok
 test valid_av_and_holo_returns_witnessed ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -309,40 +309,40 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 9 tests
 test av_toml_missing_content_fails ... ok
-test av_toml_missing_cone_fails ... ok
-test av_toml_unknown_field_fails ... ok
-test av_toml_invalid_origin_hash_fails ... ok
 test av_toml_missing_origin_fails ... ok
+test av_toml_unknown_field_fails ... ok
 test av_toml_missing_admitted_fails ... ok
-test av_toml_missing_destination_fails ... ok
 test valid_av_toml_passes_schema ... ok
+test av_toml_missing_cone_fails ... ok
+test av_toml_invalid_origin_hash_fails ... ok
+test av_toml_missing_destination_fails ... ok
 test valid_pre_build_lock_passes_schema ... ok
 
 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
 
 
 running 6 tests
-test post_build_without_attestation_is_malformed ... ok
 test pre_build_lockfile_validates ... ok
-test origin_hash_is_content_hash_of_av_bytes ... ok
-test pre_build_with_attestation_is_malformed ... ok
-test stale_manifest_hash_is_stale_not_malformed ... ok
+test post_build_without_attestation_is_malformed ... ok
 test post_build_lockfile_validates ... ok
+test origin_hash_is_content_hash_of_av_bytes ... ok
+test stale_manifest_hash_is_stale_not_malformed ... ok
+test pre_build_with_attestation_is_malformed ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
 
 
 running 12 tests
+test parser::tests::rejects_empty_tensor_block ... ok
+test parser::tests::rejects_missing_content_hash ... ok
 test parser::tests::parses_minimal_av ... ok
 test parser::tests::parses_reference_av ... ok
-test parser::tests::rejects_empty_tensor_block ... ok
 test parser::tests::rejects_invalid_hash_length ... ok
-test parser::tests::rejects_missing_content_hash ... ok
 test parser::tests::rejects_missing_holo_hash ... ok
 test parser::tests::rejects_trailing_bytes ... ok
-test parser::tests::rejects_missing_source_hash ... ok
 test parser::tests::rejects_unknown_field ... ok
 test tests::mime_type_is_declared ... ok
+test parser::tests::rejects_missing_source_hash ... ok
 test parser::tests::schema_rejects_negative_corpus ... ok
 test parser::tests::schema_validates_positive_corpus ... ok
 
@@ -405,6 +405,16 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 --- stderr ---
+   Compiling prime-av-parser v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/crates/prime-av-parser)
+warning: unused import: `num_rational::BigRational`
+  --> pirtm/src/envelope.rs:57:9
+   |
+57 |     use num_rational::BigRational;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `pirtm` (lib test) generated 1 warning (run `cargo fix --lib -p pirtm --tests` to apply 1 suggestion)
 warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
  --> prime-av-parser/src/av_schema.rs:5:18
   |
@@ -439,17 +449,8 @@ warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` 
 5 | use jsonschema::{JSONSchema, ValidationError};
   |                  ^^^^^^^^^^
 
+   Compiling av-sync v0.1.0 (/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/crates/av-sync)
 warning: `prime-av-parser` (lib) generated 3 warnings
-warning: `prime-av-parser` (lib test) generated 4 warnings (2 duplicates)
-warning: unused import: `num_rational::BigRational`
-  --> pirtm/src/envelope.rs:57:9
-   |
-57 |     use num_rational::BigRational;
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
-   |
-   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: `pirtm` (lib test) generated 1 warning (run `cargo fix --lib -p pirtm --tests` to apply 1 suggestion)
 warning: unused import: `av_to_json`
  --> prime-av-parser/src/bin/av-schema-validate.rs:7:34
   |
@@ -459,7 +460,8 @@ warning: unused import: `av_to_json`
   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: `prime-av-parser` (bin "av-schema-validate" test) generated 1 warning (run `cargo fix --bin "av-schema-validate" -p prime-av-parser --tests` to apply 1 suggestion)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.27s
+warning: `prime-av-parser` (lib test) generated 4 warnings (2 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.27s
      Running unittests src/lib.rs (target/debug/deps/av_compile-485d1b12464369d8)
      Running unittests bin/av-compile.rs (target/debug/deps/av_compile-c11b245120ec6324)
      Running unittests src/lib.rs (target/debug/deps/av_gen-3ff78648b6ddb995)
