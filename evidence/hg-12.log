@@ -1,12 +1,12 @@
 $ cargo run -q -p sieve
 exit_code: 0
-duration_seconds: 0.126
+duration_seconds: 0.141
 
 --- stdout ---
 
 --- stderr ---
-Synthetic reject 1: module=NonContractive verdict=rejected invariant=true schema_violations=0
-Synthetic reject 2: module=ContractiveComposition verdict=certified invariant=true schema_violations=0
-Synthetic reject 3: module=PartialEncoding verdict=rejected invariant=true schema_violations=0
+Synthetic reject 1: module=NonContractive verdict=rejected invariant=true
+Synthetic reject 2: module=ContractiveComposition verdict=certified invariant=true
+Synthetic reject 3: module=PartialEncoding verdict=rejected invariant=true
 Witness determinism: true
-Phase C exit gate met: all invariants hold, schema conforms, witnesses deterministic
+Phase C exit gate met: all invariants hold, witnesses deterministic

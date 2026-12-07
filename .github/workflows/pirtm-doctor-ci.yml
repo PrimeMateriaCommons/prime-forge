@@ -1,0 +1,95 @@
+name: PIRTM Doctor CI Matrix
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  av:
+    name: av tooling suite (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.99.1"
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates -> crates/target
+
+      - name: Build av-scan binary
+        run: cargo build --manifest-path crates/av-scan/Cargo.toml --bin av-scan
+
+      - name: Build av-compile binary
+        run: cargo build --manifest-path crates/av-compile/Cargo.toml --bin av-compile
+
+      - name: Build av-gen binary
+        run: cargo build --manifest-path crates/av-gen/Cargo.toml --bin av-gen
+
+      - name: Build av-sync binary
+        run: cargo build --manifest-path crates/av-sync/Cargo.toml --bin av-sync
+
+      - name: Test av-scan
+        run: cargo test --manifest-path crates/av-scan/Cargo.toml
+
+      - name: Test av-compile
+        run: cargo test --manifest-path crates/av-compile/Cargo.toml
+
+      - name: Test av-gen
+        run: cargo test --manifest-path crates/av-gen/Cargo.toml
+
+      - name: Test av-sync
+        run: cargo test --manifest-path crates/av-sync/Cargo.toml
+
+  pirtm-install:
+    name: pirtm init + install + doctor (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.99.1"
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates -> crates/target
+
+      - name: Build pirtm binary
+        run: cargo build --manifest-path crates/pirtm/Cargo.toml --bin pirtm
+
+      - name: Scaffold project with pirtm init
+        run: |
+          mkdir -p pirtm-ci-verify
+          cd pirtm-ci-verify
+          ../crates/target/debug/pirtm init
+
+      - name: Install toolchain with pirtm install
+        run: |
+          cd pirtm-ci-verify
+          ../crates/target/debug/pirtm install
+
+      - name: Verify pirtm doctor passes all 6 checks
+        run: |
+          cd pirtm-ci-verify
+          ../crates/target/debug/pirtm doctor

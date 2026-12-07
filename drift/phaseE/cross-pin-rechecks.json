@@ -8,16 +8,50 @@
       "producer_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
       "consumer_pin": "pin-v4.32.2",
       "verdict": "unknown_escalated",
-      "explanation": "Cone contains Classical.choice, Quot.sound, propext — declared extensions under ADR-0016 option (a). Consumer manifest recognizes these as §4b declared extensions. Verdict explained by pin-boundary map."
+      "explained": true,
+      "explanation": "Cone [\"Classical.choice\", \"Quot.sound\", \"propext\"] is covered by declared extensions [\"Classical.choice\", \"Quot.sound\", \"propext\"] under consumer pin pin-v4.32.2. Verdict explained by the pin-boundary map."
     },
     {
       "artifact": "core/admissibility",
       "producer_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
       "consumer_pin": "pin-v4.36.0",
       "verdict": "unknown_escalated",
-      "explanation": "Same cone as pin-v4.32.2 re-check. Verdict consistent across pins — declared extensions are pin-independent."
+      "explained": true,
+      "explanation": "Cone [\"Classical.choice\", \"Quot.sound\", \"propext\"] is covered by declared extensions [\"Classical.choice\", \"Quot.sound\", \"propext\"] under consumer pin pin-v4.36.0. Verdict explained by the pin-boundary map."
+    },
+    {
+      "artifact": "backend/tensor-expression-lang",
+      "producer_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "consumer_pin": "pin-v4.32.2",
+      "verdict": "unknown_escalated",
+      "explained": true,
+      "explanation": "Cone [\"Classical.choice\", \"Quot.sound\", \"propext\"] is covered by declared extensions [\"Classical.choice\", \"Quot.sound\", \"propext\"] under consumer pin pin-v4.32.2. Verdict explained by the pin-boundary map."
+    },
+    {
+      "artifact": "backend/tensor-expression-lang",
+      "producer_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "consumer_pin": "pin-v4.36.0",
+      "verdict": "unknown_escalated",
+      "explained": true,
+      "explanation": "Cone [\"Classical.choice\", \"Quot.sound\", \"propext\"] is covered by declared extensions [\"Classical.choice\", \"Quot.sound\", \"propext\"] under consumer pin pin-v4.36.0. Verdict explained by the pin-boundary map."
+    },
+    {
+      "artifact": "witness/schema",
+      "producer_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "consumer_pin": "pin-v4.32.2",
+      "verdict": "unknown_escalated",
+      "explained": true,
+      "explanation": "Cone [] is covered by declared extensions [] under consumer pin pin-v4.32.2. Verdict explained by the pin-boundary map."
+    },
+    {
+      "artifact": "witness/schema",
+      "producer_pin": "sha256:977e3bfb4eeeca01b3ca9e4d631fd4cc9e07703462c7fff32357314be68477f1",
+      "consumer_pin": "pin-v4.36.0",
+      "verdict": "unknown_escalated",
+      "explained": true,
+      "explanation": "Cone [] is covered by declared extensions [] under consumer pin pin-v4.36.0. Verdict explained by the pin-boundary map."
     }
   ],
   "all_verdicts_explained": true,
-  "cross_pin_count": 2
+  "cross_pin_count": 6
 }

@@ -1,0 +1,62 @@
+{
+  "schema": "prism/av/1",
+  "id": "adr-0064-gate-decide",
+  "title": "ADR-0064 Deterministic Binary Gate (gate-decide)",
+  "crate": "crates/gate-decide",
+  "decision_outputs": ["ACCEPT", "HALT"],
+  "thresholds": {
+    "contractivity": {
+      "rho": "< 1.0 (declared, not derived)",
+      "lipschitz_k": "<= 1.0 (declared, not derived)",
+      "xi_norm": "<= 1.0 (declared, not derived)"
+    },
+    "demarc": {
+      "epistemic_tier": ["S", "A", "H", "C"],
+      "has_sorry_ax": false,
+      "kani_unwind_ok": true
+    },
+    "attestation_registry": {
+      "attestation_digest": "64-char hex shape check (256-bit Poseidon commitment or SHA-256 .av content_hash)",
+      "signer_id": "non-empty",
+      "attestation_revoked": "false (caller-supplied local snapshot, bounded by snapshot epoch)"
+    },
+    "mtpi_core": {
+      "mtpi_epoch": "> 0",
+      "coherence_score": ">= 0.95 (declared, not derived)",
+      "pas": ">= 75 (MTPI_Core.sol / SpiralCore/Core.lean:57-94 thetaEmit=75)",
+      "drift": "<= 10 (MTPI_Core.sol / SpiralCore/Core.lean:57-94 epsilonDrift=10)"
+    }
+  },
+  "fault_vectors": [
+    {"id": "F01_NON_CONTRACTIVE_RHO", "expected": "HALT"},
+    {"id": "F02_LIPSCHITZ_OVERFLOW", "expected": "HALT"},
+    {"id": "F03_XI_NORM_EXCEEDED", "expected": "HALT"},
+    {"id": "F04_DEMARC_SORRY_AX", "expected": "HALT"},
+    {"id": "F05_DEMARC_UNBOUNDED_KANI", "expected": "HALT"},
+    {"id": "F06_DEMARC_INVALID_TIER", "expected": "HALT"},
+    {"id": "F07_ATTESTATION_MISSING_DIGEST", "expected": "HALT"},
+    {"id": "F08_ATTESTATION_REVOKED", "expected": "HALT"},
+    {"id": "F09_ATTESTATION_UNTRUSTED_SIGNER", "expected": "HALT"},
+    {"id": "F10_MTPI_ZERO_EPOCH", "expected": "HALT"},
+    {"id": "F11_MTPI_LOW_COHERENCE", "expected": "HALT"},
+    {"id": "F12_MTPI_DRIFT_EXCEEDED", "expected": "HALT"}
+  ],
+  "valid_vectors": [
+    {"id": "valid-S", "epistemic_tier": "S", "expected": "ACCEPT"},
+    {"id": "valid-A", "epistemic_tier": "A", "expected": "ACCEPT"},
+    {"id": "valid-H", "epistemic_tier": "H", "expected": "ACCEPT"},
+    {"id": "valid-C", "epistemic_tier": "C", "expected": "ACCEPT"}
+  ],
+  "does_not_establish": [
+    "Does not verify the contractivity theorem; evaluates bounds on given values.",
+    "Does not check live on-chain revocation; relies on caller-supplied snapshot.",
+    "Does not establish provenance of declared thresholds (rho, lipschitz_k, xi_norm, coherence_score).",
+    "Does not replace TypeSafe AI's calibrated layer; it is the deterministic fallback beneath it."
+  ],
+  "verification": {
+    "command": "cargo test && cargo run --quiet",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "cli_exit_code": 0
+  }
+}

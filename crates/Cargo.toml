@@ -26,9 +26,10 @@ members = [
     "uorust-cone-bridge",
     "pirtm-attr",
     "prime-mir-lower",
-    "prime-av-parser",
-    "prime-av-lockfile",
-    "prime-av-transport",
+    "av-compile",
+    "av-gen",
+    "av-scan",
+    "av-sync",
 ]
 # rustc_codegen_pirtm pins its own nightly toolchain (ADR-0058 S3); it must not
 # be a workspace member or the workspace would resolve the stable channel.

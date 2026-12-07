@@ -1,6 +1,6 @@
 $ cargo run -q -p prime-core --bin prime-s1-differential
 exit_code: 0
-duration_seconds: 0.133
+duration_seconds: 0.146
 
 --- stdout ---
 

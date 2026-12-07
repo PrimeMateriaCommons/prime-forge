@@ -1,20 +1,19 @@
 {
   "boundary": {
     "current_chain_verdict": "Witnessed",
-    "derived_from": "phase7-verify judge",
     "holo_regenerated": "no",
     "machine_usability": "ESTABLISHED"
   },
-  "evidence_dir": "/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/reports/evidence/20261203T105559",
+  "evidence_dir": "/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/reports/evidence/20261206T222448",
   "git": {
     "branch": "main",
-    "head": "6572d907",
+    "head": "4a65c3e5",
     "hooks_path": ".githooks",
     "remotes": [
       "prime-forge"
     ]
   },
-  "iso_time": "2026-12-03T10:55:59-05:00",
+  "iso_time": "2026-12-06T22:24:48-05:00",
   "not_established": [
     "generation-level diverse double-compilation",
     "receipt soundness",
@@ -27,19 +26,19 @@
   "suites": [
     {
       "detail": "cargo check exit 0; clippy exit 0; two named style lints allowed",
-      "duration": 0.515,
+      "duration": 1.854,
       "id": "HG-01",
       "name": "cargo check + clippy",
       "status": "PASS",
       "target": "cd crates && cargo check --workspace --all-targets && cargo clippy ..."
     },
     {
-      "detail": "126 tests passed across 22 targets",
-      "duration": 2.221,
+      "detail": "188 tests passed across 41 targets",
+      "duration": 5.527,
       "id": "HG-02",
       "name": "Harness tests",
       "status": "PASS",
-      "target": "cd crates && cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile -p prime-av-transport"
+      "target": "cd crates && cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile -p pirtm -p av-scan -p av-compile -p av-gen -p av-sync"
     },
     {
       "detail": "skipped by runner profile fast",
@@ -59,7 +58,7 @@
     },
     {
       "detail": "pass: scope=90 sampled cases, all seven codes covered statement_divergence=0",
-      "duration": 0.761,
+      "duration": 0.826,
       "id": "HG-05",
       "name": "Replay identity",
       "status": "PASS",
@@ -67,7 +66,7 @@
     },
     {
       "detail": "pass: drift clean; executable samples and relative links pass",
-      "duration": 0.304,
+      "duration": 0.313,
       "id": "HG-06",
       "name": "Documentation gate",
       "status": "PASS",
@@ -75,7 +74,7 @@
     },
     {
       "detail": "8/8 self-test modules passed",
-      "duration": 3.039,
+      "duration": 3.116,
       "id": "HG-07",
       "name": "Gate self-tests",
       "status": "PASS",
@@ -91,7 +90,7 @@
     },
     {
       "detail": "template verify exit 0; 9/9 apps bound in apps/",
-      "duration": 1.808,
+      "duration": 4.791,
       "id": "HG-09",
       "name": "Template enforcement & fleet conformance",
       "status": "PASS",
@@ -99,7 +98,7 @@
     },
     {
       "detail": "compliance runner exit 0; 7/9 suites passed",
-      "duration": 1.933,
+      "duration": 2.161,
       "id": "HG-10",
       "name": "Compliance verification & authorization",
       "status": "PASS",
@@ -107,7 +106,7 @@
     },
     {
       "detail": "exit 0; exact_match=True (want True)",
-      "duration": 0.13,
+      "duration": 0.152,
       "id": "HG-11",
       "name": "Phase B axiom-delta",
       "status": "PASS",
@@ -115,7 +114,7 @@
     },
     {
       "detail": "exit 0; all_invariants_hold=True (want True)",
-      "duration": 0.126,
+      "duration": 0.141,
       "id": "HG-12",
       "name": "Phase C reject witness",
       "status": "PASS",
@@ -123,7 +122,7 @@
     },
     {
       "detail": "exit 0; classification='Match' (want 'Match')",
-      "duration": 0.121,
+      "duration": 0.133,
       "id": "HG-13",
       "name": "Phase D cone audit",
       "status": "PASS",
@@ -131,7 +130,7 @@
     },
     {
       "detail": "exit 0; all_verdicts_explained=True (want True)",
-      "duration": 0.125,
+      "duration": 0.153,
       "id": "HG-14",
       "name": "Phase E cross-pin re-check",
       "status": "PASS",
@@ -139,7 +138,7 @@
     },
     {
       "detail": "exit 0; all_agree=True (want True)",
-      "duration": 0.133,
+      "duration": 0.146,
       "id": "HG-15",
       "name": "S1 gate differential",
       "status": "PASS",
@@ -147,7 +146,7 @@
     },
     {
       "detail": "scaffold exit 0; all present",
-      "duration": 0.068,
+      "duration": 4.108,
       "id": "HG-16",
       "name": "S2/S3/S4 L3 preconditions",
       "status": "PASS",
@@ -155,7 +154,7 @@
     },
     {
       "detail": "29 tests passed across 6 targets",
-      "duration": 0.259,
+      "duration": 0.462,
       "id": "HG-17",
       "name": "Phase T L3 implementation",
       "status": "PASS",
@@ -163,7 +162,7 @@
     },
     {
       "detail": "exit 0; contractive=True",
-      "duration": 0.147,
+      "duration": 0.155,
       "id": "HG-18",
       "name": "L3a sentinel-gate evidence",
       "status": "PASS",
@@ -212,7 +211,7 @@
     }
   ],
   "target_directory": "/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge",
-  "timestamp": "20261203T105559",
+  "timestamp": "20261206T222448",
   "toolchain": {
     "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
     "kani": "Kani Rust Verifier 0.68.0 (cargo plugin)",

@@ -1,0 +1,58 @@
+{
+  "all_agree": true,
+  "cases": [
+    {
+      "agrees": true,
+      "case": "contractive_1_2",
+      "gate_verdict": "Accept",
+      "lean_bound": "1/2",
+      "norm": "1/2",
+      "rational_verdict": "Accept"
+    },
+    {
+      "agrees": true,
+      "case": "boundary_1",
+      "gate_verdict": "Reject",
+      "lean_bound": "1",
+      "norm": "1",
+      "rational_verdict": "Reject"
+    },
+    {
+      "agrees": true,
+      "case": "expansive_2",
+      "gate_verdict": "Reject",
+      "lean_bound": "2",
+      "norm": "2",
+      "rational_verdict": "Reject"
+    },
+    {
+      "agrees": true,
+      "case": "degenerate_0",
+      "gate_verdict": "Accept",
+      "lean_bound": "0",
+      "norm": "0",
+      "rational_verdict": "Accept"
+    },
+    {
+      "agrees": true,
+      "case": "thirds_sum_1",
+      "gate_verdict": "Reject",
+      "lean_bound": "1",
+      "norm": "1",
+      "rational_verdict": "Reject"
+    },
+    {
+      "agrees": true,
+      "case": "near_miss_1_minus_1e-6",
+      "gate_verdict": "Accept",
+      "lean_bound": "999999/1000000",
+      "norm": "999999/1000000",
+      "rational_verdict": "Accept"
+    }
+  ],
+  "corpus_size": 6,
+  "method": "L1 norm computed in exact rational arithmetic; gate fixed-point verdict pinned to it",
+  "phase": "S",
+  "title": "Sentinel Gate exact-rational differential (ADR-0058)",
+  "version": "1"
+}

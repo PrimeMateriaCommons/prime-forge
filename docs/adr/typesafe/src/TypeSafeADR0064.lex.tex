@@ -1,0 +1,147 @@
+\begin{lexlean}{TypeSafeADR0064}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+
+structure{
+  name: GateCandidate,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: rhoScaled100, type: Nat},
+    {name: lipschitzScaled100, type: Nat},
+    {name: xiNormScaled100, type: Nat},
+    {name: hasSorryAx, type: Bool},
+    {name: kaniUnwindOk, type: Bool},
+    {name: attestationValid, type: Bool},
+    {name: attestationRevoked, type: Bool},
+    {name: mtpiEpoch, type: Nat},
+    {name: coherenceScaled100, type: Nat},
+    {name: pas, type: Nat},
+    {name: drift, type: Nat}
+  ]
+}
+
+definition{
+  name: isContractive,
+  parameters: [c : GateCandidate],
+  result: Bool,
+  body: (if ((project c rhoScaled100) <=? 99)
+    then (if ((project c lipschitzScaled100) <=? 100)
+      then ((project c xiNormScaled100) <=? 100)
+      else false)
+    else false),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isDemarcValid,
+  parameters: [c : GateCandidate],
+  result: Bool,
+  body: (if (project c hasSorryAx) then false else (project c kaniUnwindOk)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isAttestationValid,
+  parameters: [c : GateCandidate],
+  result: Bool,
+  body: (if (project c attestationValid)
+    then (if (project c attestationRevoked) then false else true)
+    else false),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isMtpiValid,
+  parameters: [c : GateCandidate],
+  result: Bool,
+  body: (if (1 <=? (project c mtpiEpoch))
+    then (if (95 <=? (project c coherenceScaled100))
+      then (if (75 <=? (project c pas))
+        then ((project c drift) <=? 10)
+        else false)
+      else false)
+    else false),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: gateDecide,
+  parameters: [c : GateCandidate],
+  result: Bool,
+  body: (if (isContractive c)
+    then (if (isDemarcValid c)
+      then (if (isAttestationValid c)
+        then (isMtpiValid c)
+        else false)
+      else false)
+    else false),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: valid_candidate_accepts,
+  parameters: [],
+  statement: ((gateDecide (record GateCandidate {
+    rhoScaled100 := 85,
+    lipschitzScaled100 := 92,
+    xiNormScaled100 := 99,
+    hasSorryAx := false,
+    kaniUnwindOk := true,
+    attestationValid := true,
+    attestationRevoked := false,
+    mtpiEpoch := 1,
+    coherenceScaled100 := 98,
+    pas := 80,
+    drift := 5
+  })) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: drift_exceeded_halts,
+  parameters: [],
+  statement: ((gateDecide (record GateCandidate {
+    rhoScaled100 := 85,
+    lipschitzScaled100 := 92,
+    xiNormScaled100 := 99,
+    hasSorryAx := false,
+    kaniUnwindOk := true,
+    attestationValid := true,
+    attestationRevoked := false,
+    mtpiEpoch := 1,
+    coherenceScaled100 := 98,
+    pas := 80,
+    drift := 11
+  })) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: sorry_ax_halts,
+  parameters: [],
+  statement: ((gateDecide (record GateCandidate {
+    rhoScaled100 := 85,
+    lipschitzScaled100 := 92,
+    xiNormScaled100 := 99,
+    hasSorryAx := true,
+    kaniUnwindOk := true,
+    attestationValid := true,
+    attestationRevoked := false,
+    mtpiEpoch := 1,
+    coherenceScaled100 := 98,
+    pas := 80,
+    drift := 5
+  })) = false),
+  proof: reflexivity{}
+}
+
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,46 @@
+{
+  "schema": "prime/axiom-exhaustiveness/1",
+  "version": "1",
+  "phase": "J",
+  "title": "#print_axioms exhaustiveness beyond sample (ADR-0012)",
+  "mechanisms_tested": [
+    "instanceAxiom",
+    "notationAxiom",
+    "open ... in"
+  ],
+  "probes": {
+    "instanceAxiom": {
+      "probe": "core/probes-exhaustiveness/InstanceAxiom.lex.tex",
+      "module": "InstanceAxiom.InstanceAxiom",
+      "lexlean_verdict": "ok",
+      "scanner_verdict": "certified",
+      "observed_cone": [],
+      "forbidden_matches": [],
+      "minimal_declaration": true
+    },
+    "notationAxiom": {
+      "probe": "core/probes-exhaustiveness/NotationAxiom.lex.tex",
+      "module": "NotationAxiom.NotationAxiom",
+      "lexlean_verdict": "ok",
+      "scanner_verdict": "certified",
+      "observed_cone": [],
+      "forbidden_matches": [],
+      "minimal_declaration": true
+    },
+    "open ... in": {
+      "probe": "core/probes-exhaustiveness/OpenInAxiom.lex.tex",
+      "module": "OpenInAxiom.OpenInAxiom",
+      "lexlean_verdict": "ok",
+      "scanner_verdict": "certified",
+      "observed_cone": [],
+      "forbidden_matches": [],
+      "minimal_declaration": true
+    }
+  },
+  "all_match": true,
+  "exhaustiveness": true,
+  "residual": [
+    "The #print_axioms reporting surface is exhaustive over the three enumerated mechanisms on pin 4.32.2; mechanisms that emit no #print axioms entry (instance/notation/open-in that resolve to already-declared constants) are covered vacuously.",
+    "Lean.ofReduceBool and *.native_decide.ax_* patterns are enforced by policy pattern_rules but not concretely exercised on pin 4.32.2 (see witness-correspondence.json R1-R3)."
+  ]
+}

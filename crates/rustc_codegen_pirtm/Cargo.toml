@@ -1,0 +1,22 @@
+# Own workspace: the crate pins a nightly toolchain (ADR-0058 S3) and must not
+# be absorbed into the prime-forge workspace or any ancestor workspace.
+[workspace]
+
+[package]
+name = "rustc_codegen_pirtm"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["dylib"]
+
+[dependencies]
+# PIRTM-side gate. The backend is a PRIME component (ADR-0053); the lowering
+# table it will consume is fixed by ADR-0059.
+prime-core = { path = "../prime-core" }
+
+[package.metadata.rustc]
+# The nightly that carries rustc-dev, per toolchain/toolchain.ts (ADR-0058 S3).
+# Phase 3b (the rustc_codegen_ssa implementation) requires this toolchain;
+# the scaffold builds on stable so CI is not coupled to nightly.
+toolchain = "nightly-2026-09-17"

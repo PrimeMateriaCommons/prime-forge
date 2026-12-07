@@ -1,0 +1,8 @@
+{
+  "operations_outside_fragment": [
+    "spectral_norm_1",
+    "real_number_arithmetic"
+  ],
+  "encoding_gap": true,
+  "finding": "Encoding gap: 2 operations outside fragment: [\"spectral_norm_1\", \"real_number_arithmetic\"]"
+}

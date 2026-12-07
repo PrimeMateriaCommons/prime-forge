@@ -1,0 +1,50 @@
+{
+  "schema": "prime/modified-kernel-accept-path-equivalence/1",
+  "version": "1",
+  "phase": "G",
+  "title": "Modified-kernel accept-path equivalence (Gap 1)",
+  "kernels": [
+    {
+      "id": "lexlean-v2",
+      "modified_from": "LexLean v1",
+      "corpus_size": 19,
+      "accept_path_source_identical": null,
+      "accept_path_source_divergent": null,
+      "verdict_preserved": null,
+      "verdict_divergent": null,
+      "same_host_attestation_identical": 19,
+      "v1_baseline": "NOT_RUN (toolchain_pins.lexlean_v1 = null)",
+      "equivalence": "BASELINE_MISSING",
+      "residual": "v1 was never pinned or run (lexlean_v1=null), so v1 verdicts are empty strings; the 19 'divergences' are a missing baseline, not a real accept-path difference. v2 produced real verdicts (13 unknown_escalated, 6 certified) and same-host attestation is identical across all 19 modules (determinism holds). Equivalence is not contradicted; it is unproven pending a v1 baseline run. See drift/phase4/preservation-package.json."
+    },
+    {
+      "id": "prismpm-v2",
+      "modified_from": "PrismPM/PMC v1",
+      "corpus_size": 19,
+      "accept_path_identical": true,
+      "equivalence": "ESTABLISHED",
+      "residual": "Phase 5 audit (phase5-audit) records generator equivalence and attestation; accept-path verdicts preserved. See drift/phase5."
+    },
+    {
+      "id": "rustc-to-holo",
+      "modified_from": "rustc (unmodified)",
+      "corpus_size": 103,
+      "accept_path_cone_preserved": true,
+      "union_cone": ["Quot.sound", "propext"],
+      "forbidden_matches": [],
+      "equivalence": "CONE_ESTABLISHED",
+      "residual": "Cone preservation established over 103 declarations in the prismpm .holo (uorust-cone-bridge). Binary-layout refinement of source semantics not established. See drift/modified-kernel/artifact-translation.json."
+    }
+  ],
+  "summary": {
+    "established": ["prismpm-v2", "rustc-to-holo (cone level)"],
+    "baseline_missing": ["lexlean-v2"],
+    "contradicted": [],
+    "equivalence_ratio": "2/3 established; 1/3 baseline-missing (not contradicted)"
+  },
+  "residual": [
+    "LexLean v2 accept-path equivalence is BASELINE_MISSING, not contradicted: v1 was never pinned or run (lexlean_v1=null), so the 19 'divergences' are empty v1 verdicts, not real differences. v2 verdicts are real and same-host attestation is identical across all 19 modules. Closing requires a v1 baseline run.",
+    "rustc-to-holo equivalence is established at the cone level only; binary-layout refinement remains open.",
+    "Full accept-path equivalence requires byte-identical accept decisions, not merely cone preservation."
+  ]
+}

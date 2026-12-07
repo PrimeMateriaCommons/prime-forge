@@ -1,0 +1,15 @@
+[package]
+name = "prime-mir-lower"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "MIR text -> PIRTM MLIR lowering (ADR-0003 Phase 3a, ADR-0059 table)"
+
+[dependencies]
+pirtm = { path = "../pirtm" }
+prime-core = { path = "../prime-core" }
+num-rational = "0.4"
+num-traits = "0.2"
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
