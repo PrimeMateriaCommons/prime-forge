@@ -322,6 +322,7 @@ mod tests {
             digest: "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef".into(),
             holo_proof: "sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210".into(),
             crates: vec![],
+            xi_license: None,
         };
         let err = verify_holo_proof(&av_path, &env).unwrap_err();
         assert!(matches!(err, ToolchainError::MissingHoloFile(_)));

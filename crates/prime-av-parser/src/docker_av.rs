@@ -48,6 +48,8 @@ pub struct DockerAvEnvelope {
     pub holo_proof: String,
     #[serde(default)]
     pub crates: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub xi_license: Option<String>,
 }
 
 impl DockerAvEnvelope {
@@ -79,6 +81,11 @@ impl DockerAvEnvelope {
         }
         if !is_valid_kappa_sha256(&self.holo_proof) {
             return Err(DockerAvError::MissingHoloProof);
+        }
+        if let Some(ref lic) = self.xi_license {
+            if !is_valid_kappa_sha256(lic) {
+                return Err(DockerAvError::InvalidDigest(lic.clone()));
+            }
         }
         Ok(())
     }
