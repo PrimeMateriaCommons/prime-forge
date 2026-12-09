@@ -17,6 +17,12 @@ serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 sha2 = "0.10"
 clap = { workspace = true }
+prime-av-parser = { path = "../prime-av-parser" }
+uorust-cone-bridge = { path = "../uorust-cone-bridge" }
+oci-client = "0.14"
+tar = "0.4"
+flate2 = "1.0"
+tokio = { version = "1", features = ["rt-multi-thread"] }
 
 [dev-dependencies]
 kani-verifier = "0.68"

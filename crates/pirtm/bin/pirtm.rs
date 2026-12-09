@@ -26,8 +26,13 @@ enum Commands {
     /// Scaffold a minimal PIRTM project: pirtm.toml, pirtm.lock skeleton, src/,
     Init,
     /// Install the pinned toolchain into ~/.pirtm/: Lean 4 pin, Kani pin, the pirtm crate,
-    /// gate-decide, and per-target adapters declared in pirtm.lock
-    Install,
+    /// gate-decide, and per-target adapters declared in pirtm.lock, or pull a digest-pinned
+    /// OCI toolchain image from a docker.av envelope.
+    Install {
+        /// Path to a docker.av envelope for digest-pinned OCI toolchain installation
+        #[arg(long, value_name = "DOCKER_AV")]
+        toolchain: Option<PathBuf>,
+    },
     /// Verify the environment: toolchain pins match lockfile, gate-decide runs,
     /// chain-verdict.txt exists at NOT_EVALUATED, CI workflow present. Exits 0
     /// on a clean machine for every supported platform.
@@ -77,7 +82,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 std::process::exit(1);
             }
         }
-        Commands::Install => {
+        Commands::Install { toolchain } => {
+            if let Some(docker_av_path) = toolchain {
+                install_toolchain(&docker_av_path)?;
+                std::process::exit(0);
+            }
             let report = install()?;
             print!("{}", report);
             if report.passed {
@@ -94,6 +103,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// Returns `~/.pirtm/`, where `pirtm install` places the toolchain.
 fn pirtm_home() -> PathBuf {
     PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(".pirtm")
+}
+
+/// Pulls a digest-pinned OCI toolchain image declared in a `docker.av` envelope (Milestone 1.5, ADR-0158).
+fn install_toolchain(docker_av_path: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    let dest = pirtm_home().join("toolchain");
+    pirtm::toolchain::install_from_docker_av(docker_av_path, &dest)?;
+    println!("[OK] Installed toolchain to {}", dest.display());
+    Ok(())
 }
 
 struct DoctorReport {
@@ -933,5 +950,34 @@ mod tests {
         items.push(check_ci_workflow(root));
         let passed = items.iter().all(|i| i.ok);
         Ok(DoctorReport { passed, items })
+    }
+
+    #[test]
+    fn install_toolchain_dry_run_accepts_valid_docker_av() {
+        use sha2::{Digest, Sha256};
+        let dir = tempfile::tempdir().unwrap();
+        let holo_bytes = b"stub-holo-proof";
+        let mut hasher = Sha256::new();
+        hasher.update(holo_bytes);
+        let holo_digest = format!("sha256:{:x}", hasher.finalize());
+
+        let holo_path = dir.path().join("docker.holo");
+        fs::write(&holo_path, holo_bytes).unwrap();
+
+        let path = dir.path().join("docker.av");
+        let content = format!(
+            r#"{{
+            "schema": "prism/av/1",
+            "image_ref": "ghcr.io/primemateriacommons/pirtm-toolchain",
+            "digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+            "holo_proof": "{holo_digest}",
+            "crates": ["prime-av-parser", "gate-decide"]
+        }}"#
+        );
+        fs::write(&path, content).unwrap();
+        std::env::set_var("PIRTM_DRY_RUN", "1");
+        let res = install_toolchain(&path);
+        std::env::remove_var("PIRTM_DRY_RUN");
+        assert!(res.is_ok(), "expected dry-run install_toolchain to succeed: {res:?}");
     }
 }
