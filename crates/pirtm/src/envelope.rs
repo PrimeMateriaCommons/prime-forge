@@ -54,8 +54,6 @@ impl PirtmEnvelope {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use num_rational::BigRational;
-
     #[test]
     fn test_envelope_roundtrip_and_integrity() {
         let mut reg = PrimeRegistry::new();

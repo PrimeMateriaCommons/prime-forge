@@ -100,9 +100,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-/// Returns `~/.pirtm/`, where `pirtm install` places the toolchain.
+/// Returns `~/.pirtm/` (or `%USERPROFILE%\.pirtm\` on Windows), where `pirtm install` places the toolchain.
 fn pirtm_home() -> PathBuf {
-    PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(".pirtm")
+    let home = std::env::var("HOME")
+        .or_else(|_| std::env::var("USERPROFILE"))
+        .unwrap_or_default();
+    PathBuf::from(home).join(".pirtm")
 }
 
 /// Pulls a digest-pinned OCI toolchain image declared in a `docker.av` envelope (Milestone 1.5, ADR-0158).
