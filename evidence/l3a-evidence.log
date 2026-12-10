@@ -1,6 +1,6 @@
 $ cargo run -q -p prime-mir-lower --bin prime-sentinel-xtask
 exit_code: 0
-duration_seconds: 0.268
+duration_seconds: 0.332
 
 --- stdout ---
 
