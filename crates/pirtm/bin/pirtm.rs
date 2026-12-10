@@ -844,8 +844,11 @@ mod tests {
         assert_eq!(item.name, "gate-decide");
     }
 
+    static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
     #[test]
     fn check_lean_pin_fail_when_files_missing() {
+        let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         // Use an empty HOME so pirtm_home() resolves to an empty dir (no installed pins).
         let prev_home = std::env::var("HOME").ok();
         let tmp = tempfile::tempdir().expect("create temp dir");
@@ -862,6 +865,7 @@ mod tests {
 
     #[test]
     fn check_lean_pin_pass_when_files_present() {
+        let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let tmp = tempfile::tempdir().expect("create temp dir");
         let rel = "apps/phase-mirror/packages/crates/PIRTM/lean-toolchain";
         let path = tmp.path().join(rel);
@@ -878,6 +882,7 @@ mod tests {
 
     #[test]
     fn check_kani_pin_fail_when_files_missing() {
+        let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         // Use an empty HOME so pirtm_home() resolves to an empty dir (no installed pins).
         let prev_home = std::env::var("HOME").ok();
         let tmp = tempfile::tempdir().expect("create temp dir");
@@ -894,6 +899,7 @@ mod tests {
 
     #[test]
     fn check_kani_pin_pass_when_file_present() {
+        let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let tmp = tempfile::tempdir().expect("create temp dir");
         let rel = "apps/phase-mirror/packages/crates/PIRTM/rust/pirtm-tensor/tests/kani_pinc_cdt.rs";
         let path = tmp.path().join(rel);
