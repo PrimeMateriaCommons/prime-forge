@@ -114,7 +114,10 @@ fn verify_csl(path: &PathBuf) -> Result<(), String> {
         return Err("XI_LICENSE_REQUIRED: missing or invalid license".into());
     }
     let op = operator.ok_or("SILENCE_UNKNOWN_OPERATOR: missing operator")?;
-    if !matches!(op.as_str(), "xi_cursor_standard_v1" | "pirtm_verify_v1") {
+    if !matches!(
+        op.as_str(),
+        "xi_cursor_standard_v1" | "pirtm_verify_v1" | "communication_v1"
+    ) {
         return Err(format!("SILENCE_UNKNOWN_OPERATOR: '{op}' not in Operator Atlas"));
     }
     let intent_str = intent.unwrap_or_default();
