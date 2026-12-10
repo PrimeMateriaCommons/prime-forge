@@ -3,10 +3,12 @@ use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// Computes the lowercase SHA-256 hex digest of a file's bytes.
+/// Computes the UOR-ADDR κ-label for a file's bytes: `sha256:<64hex lowercase>`.
+/// The `sha256:` prefix makes the address typed and comparable across encoders
+/// (ADR-0069 / ADR-0071).
 fn content_hash(path: &Path) -> String {
     let bytes = fs::read(path).expect("read input");
-    format!("{:x}", Sha256::digest(&bytes))
+    format!("sha256:{:x}", Sha256::digest(&bytes))
 }
 
 /// Emits a `prism/av/1` `.av` transport record manifest for a rust-av

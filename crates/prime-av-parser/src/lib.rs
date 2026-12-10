@@ -7,11 +7,13 @@
 
 pub mod ast;
 pub mod av_schema;
+pub mod docker_av;
 mod error;
 mod parser;
 
 pub use ast::{AvFile, AvHeader, AvMetadata, TensorResult, TensorValue};
 pub use av_schema::{av_to_json, load_schema, validate_av_file};
+pub use docker_av::{DockerAvEnvelope, DockerAvError};
 pub use error::AvError;
 /// IANA registration is a separate operational step; the spec registers this string.
 pub const AV_MIME_TYPE: &str = "application/vnd.pirtm.av+json";

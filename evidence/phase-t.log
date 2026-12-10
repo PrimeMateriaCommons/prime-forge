@@ -1,6 +1,6 @@
 $ cargo test -q -p pirtm-attr -p prime-mir-lower
 exit_code: 0
-duration_seconds: 0.292
+duration_seconds: 2.575
 
 --- stdout ---
 
@@ -35,3 +35,23 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 --- stderr ---
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+ --> prime-av-parser/src/av_schema.rs:5:18
+  |
+5 | use jsonschema::{JSONSchema, ValidationError};
+  |                  ^^^^^^^^^^
+  |
+  = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+   --> prime-av-parser/src/av_schema.rs:148:32
+    |
+148 | pub fn load_schema() -> Result<JSONSchema, ValidatorError> {
+    |                                ^^^^^^^^^^
+
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+   --> prime-av-parser/src/av_schema.rs:155:50
+    |
+155 | pub fn validate_av_file(path: &PathBuf, schema: &JSONSchema) -> Result<(), ValidatorError> {
+    |                                                  ^^^^^^^^^^
+

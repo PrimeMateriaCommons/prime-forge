@@ -1,9 +1,29 @@
 $ cargo run -q -p prime-mir-lower --bin prime-sentinel-xtask
 exit_code: 0
-duration_seconds: 0.165
+duration_seconds: 2.014
 
 --- stdout ---
 
 --- stderr ---
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+ --> prime-av-parser/src/av_schema.rs:5:18
+  |
+5 | use jsonschema::{JSONSchema, ValidationError};
+  |                  ^^^^^^^^^^
+  |
+  = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+   --> prime-av-parser/src/av_schema.rs:148:32
+    |
+148 | pub fn load_schema() -> Result<JSONSchema, ValidatorError> {
+    |                                ^^^^^^^^^^
+
+warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
+   --> prime-av-parser/src/av_schema.rs:155:50
+    |
+155 | pub fn validate_av_file(path: &PathBuf, schema: &JSONSchema) -> Result<(), ValidatorError> {
+    |                                                  ^^^^^^^^^^
+
 L3a evidence: operator=G norm_1=1/2 gate=Accept contractive=true
 Sentinel Gate passed; evidence written to evidence/sentinel-gate.json
