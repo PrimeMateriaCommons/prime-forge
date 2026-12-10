@@ -246,7 +246,31 @@ impl Parser {
 
     fn parse_hash(&mut self) -> Result<String, AvError> {
         match self.peek() {
+            Token::Ident(algo) if algo == "sha256" => {
+                // κ-label form: `sha256:<64hex>` (ADR-0069 / ADR-0071)
+                self.next();
+                self.expect_colon()?;
+                match self.peek() {
+                    Token::Ident(hash) => {
+                        let hash = hash.clone();
+                        self.next();
+                        if hash.len() != 64 || !hash.chars().all(|c| c.is_ascii_hexdigit()) {
+                            return Err(AvError::InvalidHash {
+                                offset: self.offset(),
+                                got: hash,
+                            });
+                        }
+                        Ok(format!("sha256:{hash}"))
+                    }
+                    other => Err(AvError::UnexpectedToken {
+                        expected: "64-hex-digit hash".to_string(),
+                        found: format!("{other:?}"),
+                        offset: self.offset(),
+                    }),
+                }
+            }
             Token::Ident(s) => {
+                // Legacy raw-hex form (pre-ADR-0071), accepted leniently on input.
                 let hash = s.clone();
                 self.next();
                 if hash.len() != 64 || !hash.chars().all(|c| c.is_ascii_hexdigit()) {
@@ -258,7 +282,7 @@ impl Parser {
                 Ok(hash)
             }
             other => Err(AvError::UnexpectedToken {
-                expected: "64-hex-digit hash".to_string(),
+                expected: "κ-label `sha256:<64hex>` or 64-hex-digit hash".to_string(),
                 found: format!("{other:?}"),
                 offset: self.offset(),
             }),

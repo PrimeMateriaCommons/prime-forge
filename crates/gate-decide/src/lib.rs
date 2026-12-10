@@ -18,6 +18,9 @@
 //! - Does not establish provenance of declared thresholds (`rho`, `lipschitz_k`, `xi_norm`, `coherence_score`).
 //! - Does not replace TypeSafe AI's calibrated layer; it is the deterministic fallback beneath it.
 
+pub mod operator_atlas;
+pub use operator_atlas::{evaluate_csl_gate, OperatorSpec, DEFAULT_OPERATOR_ATLAS};
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GateDecision {
     Accept,

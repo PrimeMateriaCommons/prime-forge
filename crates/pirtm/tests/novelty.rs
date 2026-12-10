@@ -156,7 +156,16 @@ fn pirtm_av_has_explicit_content_hash_in_header() {
     assert_eq!(fields.len(), 6, "av header has 6 whitespace-separated fields");
     assert_eq!(fields[0], "av:");
     assert_eq!(fields[1], "PIRTM-AV");
-    assert_eq!(fields[3].len(), 64, "content_hash is 64 hex chars");
-    assert_eq!(fields[4].len(), 64, "holo_hash is 64 hex chars");
-    assert_eq!(fields[5].len(), 64, "source_hash is 64 hex chars");
+    assert!(
+        prime_av_parser::docker_av::is_valid_kappa_sha256(fields[3]),
+        "content_hash is sha256:<64hex> κ-label"
+    );
+    assert!(
+        prime_av_parser::docker_av::is_valid_kappa_sha256(fields[4]),
+        "holo_hash is sha256:<64hex> κ-label"
+    );
+    assert!(
+        prime_av_parser::docker_av::is_valid_kappa_sha256(fields[5]),
+        "source_hash is sha256:<64hex> κ-label"
+    );
 }

@@ -7,7 +7,7 @@ Single source-of-truth repository for the PRIME toolchain and autonomous applica
 
 PRIME combines its core toolchain, formal verification assets, and application fleet in one repository. The Rust integration now has L1 citation tooling (`#[lean_certified]` and `prime-cite-verify`) and L2 cone-sealing tooling (`prime-cone-seal`). These record and check claims; they do not prove that Rust implementations refine the cited Lean theorems.
 
-The latest fast harness run, recorded on 2026-12-02, is **PASS WITH SKIPS**: 8 of 10 gate suites passed, none failed, and Kani proofs and Criterion performance checks were skipped by the fast profile. The current-chain verdict is `Witnessed`, and machine usability is `ESTABLISHED` (G1–G5 satisfied). See the [latest detailed harness report](reports/TEST_REPORT_LATEST.md) and its [JSON data](reports/test_report_latest.json).
+The latest fast harness run, recorded on 2026-12-10, is **PASS WITH SKIPS**: 16 of 18 gate suites passed, none failed, and Kani proofs and Criterion performance checks were skipped by the fast profile.
 
 ## Current State
 
@@ -22,20 +22,28 @@ The latest fast harness run, recorded on 2026-12-02, is **PASS WITH SKIPS**: 8 o
 
 ### Latest Fast Test Results
 
-Report timestamp: `2026-11-29T22:07:27-05:00`. Overall status: **PASS WITH SKIPS** (8 passed, 0 failed, 2 skipped).
+Report timestamp: `2026-12-10T08:49:09-05:00`. Overall status: **PASS WITH SKIPS** (16 passed, 0 failed, 2 skipped).
 
 | Gate | Result | Summary |
 |---|---|---|
-| HG-01 — Cargo check and Clippy | PASS | Workspace check and Clippy completed successfully. |
-| HG-02 — Harness tests | PASS | 98 tests passed across 14 targets. |
-| HG-03 — Kani proofs | SKIPPED | Not run by the fast profile. |
-| HG-04 — Criterion performance | SKIPPED | Not run by the fast profile. |
-| HG-05 — Replay identity | PASS | 90 sampled cases; all seven codes covered; zero statement divergence. |
-| HG-06 — Documentation | PASS | Drift, executable samples, and relative-link checks passed. |
-| HG-07 — Gate self-tests | PASS | 8/8 self-test modules passed. |
-| HG-08 — CI topology | PASS | Six required checks validated. |
-| HG-09 — Template and app fleet | PASS | Template verification passed; 9/9 apps bound. |
-| HG-10 — Compliance and authorization | PASS | Runner exited successfully; 7/9 compliance suites reported passed. |
+| HG-01 — cargo check + clippy | PASS | `cd crates && cargo check --workspace --all-targets && cargo clippy ...` |
+| HG-02 — Harness tests | PASS | `cd crates && cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile -p pirtm -p av-scan -p av-compile -p av-gen -p av-sync` |
+| HG-03 — Kani proofs | NOISE | `bash scripts/run-kani-gate.sh` |
+| HG-04 — Criterion performance gate | NOISE | `bash scripts/run-performance-gate.sh` |
+| HG-05 — Replay identity | PASS | `bash scripts/run-replay-gate.sh` |
+| HG-06 — Documentation gate | PASS | `bash scripts/run-docs-gate.sh` |
+| HG-07 — Gate self-tests | PASS | `python3 <self-test modules> -v` |
+| HG-08 — CI topology | PASS | `python3 scripts/check_ci_topology.py` |
+| HG-09 — Template enforcement & fleet conformance | PASS | `cargo xtask verify-template && scan apps/*` |
+| HG-10 — Compliance verification & authorization | PASS | `python3 compliance/run_tests.py` |
+| HG-11 — Phase B axiom-delta | PASS | `cd crates && cargo run -p phase-b-audit` |
+| HG-12 — Phase C reject witness | PASS | `cd crates && cargo run -p sieve` |
+| HG-13 — Phase D cone audit | PASS | `cd crates && cargo run -p phase-d-audit` |
+| HG-14 — Phase E cross-pin re-check | PASS | `cd crates && cargo run -p phase-e-audit` |
+| HG-15 — S1 gate differential | PASS | `cd crates && cargo run -p prime-core --bin prime-s1-differential` |
+| HG-16 — S2/S3/S4 L3 preconditions | PASS | `cargo test -p rustc_codegen_pirtm` |
+| HG-17 — Phase T L3 implementation | PASS | `cargo test -p pirtm-attr -p prime-mir-lower` |
+| HG-18 — L3a sentinel-gate evidence | PASS | `cargo run -p prime-mir-lower --bin prime-sentinel-xtask` |
 
 ## Architecture & Layout
 
@@ -103,6 +111,8 @@ Commands can be invoked directly from anywhere in the monorepo via `cargo xtask 
 | **Compile Template** | `cargo xtask generate-template` | `just generate-template` | Compiles multiplicity invariant template to `dist/template/` |
 | **Verify Template**  | `cargo xtask verify-template` | `just verify-template` | Executes all 8 template acceptance suites |
 | **Package Template** | `cargo xtask pack-template` | `just pack-template` | Emits immutable template release archives (`.holo` and `.tgz`) |
+
+> Auto-generated section: regenerate with `python3 scripts/generate-readme.py` (reads `reports/PRIME_HARNESS_REPORT_LATEST.md`).
 
 ## Harness Gates
 

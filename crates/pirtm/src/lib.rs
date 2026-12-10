@@ -3,6 +3,7 @@ pub mod crmf;
 pub mod envelope;
 pub mod latex;
 pub mod registry;
+pub mod toolchain;
 pub mod verify;
 pub mod tensor;
 
