@@ -1,0 +1,8 @@
+av: PIRTM-AV 1 sha256:ffa29d9972b98355b712020e736abd46b1b9484b00628059c91208e2b4c98501 sha256:ffa29d9972b98355b712020e736abd46b1b9484b00628059c91208e2b4c98501 sha256:ffa29d9972b98355b712020e736abd46b1b9484b00628059c91208e2b4c98501
+tensors:
+  adapter_files: 307
+meta:
+  adapter: "pirtm_logic_layer"
+  build_toolchain: "pirtm-toolchain-0.1.0"
+  timestamp: "2026-12-09T00:26:00Z"
+end:

@@ -30,6 +30,8 @@ members = [
     "av-gen",
     "av-scan",
     "av-sync",
+    "av-cli",
+    "sqd",
 ]
 # rustc_codegen_pirtm pins its own nightly toolchain (ADR-0058 S3); it must not
 # be a workspace member or the workspace would resolve the stable channel.

@@ -1,0 +1,14 @@
+[package]
+name = "pirtm-recurrence-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Vectorized PIRTM Recurrence Dynamics and Contractivity Engine (ADR-0174 SG2)"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+pirtm-contractivity = { path = "../pirtm-contractivity" }
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

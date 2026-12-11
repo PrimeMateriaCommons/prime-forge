@@ -1,0 +1,18 @@
+{
+  "name": "multiplicity-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/Agency/*",
+    "packages/z-bit",
+    "packages/z-bit/dashboard",
+    "packages/multiplic",
+    "packages/PhaseMirror/*",
+    "packages/Foundry/circomlib",
+    "packages/Foundry",
+    "uor-foundry"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  }
+}

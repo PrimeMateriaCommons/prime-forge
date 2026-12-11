@@ -1,0 +1,76 @@
+name: ADR LexLean Driver Gate (ADR-0170)
+
+# Executes lake exe adrDriver as a unified single-step gate:
+# Gate 1: Out-of-process LexLean compilation under pinned compiler toolchain.
+# Gate 2: Lean 4 formal test harness checking 41 theorems, recomputing on-tree
+#         digests against attestation receipts, and exporting accepted ADRs.
+on:
+  push:
+    branches: [main, master, adr-0170-governance-grounding]
+    paths:
+      - "ADR/**"
+      - "lakefile.lean"
+      - "lean-toolchain"
+      - "scripts/verify_governance_gates.py"
+      - "state/receipts/**"
+      - ".github/workflows/adr-driver.yml"
+      - "packages/lexlean/examples/adr-governance/**"
+  pull_request:
+    branches: [main, master, adr-0170-governance-grounding]
+    paths:
+      - "ADR/**"
+      - "lakefile.lean"
+      - "lean-toolchain"
+      - "scripts/verify_governance_gates.py"
+      - "state/receipts/**"
+      - ".github/workflows/adr-driver.yml"
+      - "packages/lexlean/examples/adr-governance/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  adr-driver-gate:
+    name: lake exe adrDriver (Unified Gate 1 & 2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Rust toolchain (Cargo pre-installed)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install elan and Lean toolchain
+        run: |
+          set -euo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v4.0.6/elan-x86_64-unknown-linux-gnu.tar.gz \
+            -o /tmp/elan.tar.gz
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '[:space:]')"
+        env:
+          ELAN_NO_SELF_UPDATE: "1"
+
+      - name: Cache Lake build artifacts
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: adr-driver-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.lean') }}-${{ hashFiles('ADR/**/*.lean') }}
+          restore-keys: |
+            adr-driver-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.lean') }}-
+
+      - name: Build ADR library
+        run: lake build
+        env:
+          LEAN_ABORT_ON_PANIC: "1"
+
+      - name: Run lake exe adrDriver
+        run: lake exe adrDriver
+
+      - name: Verify Governance Gate 20 (LexLean Attestation Receipt)
+        run: python3 scripts/verify_governance_gates.py

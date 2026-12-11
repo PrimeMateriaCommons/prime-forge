@@ -1,4 +1,4 @@
-use gate_decide::{decide, GateDecision, ProgramCandidate};
+use gate_decide::{decide, parse_q_sqd, verify_alp_gate, GateDecision, ProgramCandidate};
 use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -88,6 +88,18 @@ fn main() -> ExitCode {
         }
     }
 
+    // ALP quantum gate: enforce the SQD q_sqd block when the manifest
+    // carries one (previously library-only). Manifests without a q_sqd
+    // block are unaffected. Breach ticks in unstable_array HALT with
+    // SILENCE_QUANTUM_NOISE; constants-parity and quote-shape failures
+    // carry their own SILENCE_* reasons from verify_alp_gate.
+    if let Some(q_sqd) = parse_q_sqd(&text) {
+        if let Err(reason) = verify_alp_gate(&q_sqd) {
+            eprintln!("HALT: {} q_sqd ALP gate: {}", c.id, reason);
+            return ExitCode::from(1);
+        }
+    }
+
     match decide(&c) {
         GateDecision::Accept => {
             println!("ACCEPT: {}", c.id);
@@ -107,7 +119,8 @@ fn main() -> ExitCode {
 //                  attestation-registry / MTPI checks.
 //   1 = HALT     — any HALT (contractivity violation, demarcation fault,
 //                  attestation registry fault, MTPI fault, attestation
-//                  digest mismatch, or missing manifest file). Three distinct
+//                  digest mismatch, q_sqd ALP violation when the manifest
+//                  carries a q_sqd block, or missing manifest file). Three distinct
 //                  failures share code 1; a caller that must distinguish them
 //                  reads stderr. Distinct codes (3 = schema mismatch,
 //                  4 = missing file) are reserved for a future caller needing

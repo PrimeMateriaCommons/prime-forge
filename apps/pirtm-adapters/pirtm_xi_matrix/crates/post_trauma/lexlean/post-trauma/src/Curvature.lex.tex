@@ -1,0 +1,69 @@
+\begin{lexlean}{Curvature}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{pt.titles@1.0.0}
+\importmodule{Core}
+\title{Post Trauma Physics}
+\begin{semanticmodule}
+definition{
+  name: absDiff,
+  parameters: [a : Nat, b : Nat],
+  result: Nat,
+  body: (if (a <=? b) then (prim subtract b a : Nat) else (prim subtract a b : Nat)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: kappaFin,
+  parameters: [loop : Nat, one : Nat],
+  result: Nat,
+  body: (absDiff loop one),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: curvatureWithin,
+  parameters: [loop : Nat, one : Nat],
+  result: Bool,
+  body: ((kappaFin loop one) <=? 50000),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: curvature_zero_when_equal,
+  parameters: [],
+  statement: ((kappaFin 1000000 1000000) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: curvature_positive_when_loop_above_one,
+  parameters: [],
+  statement: ((kappaFin 1000005 1000000) = 5),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: curvature_positive_when_loop_below_one,
+  parameters: [],
+  statement: ((kappaFin 999995 1000000) = 5),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: curvature_within_threshold,
+  parameters: [],
+  statement: ((curvatureWithin 1000005 1000000) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: curvature_above_threshold,
+  parameters: [],
+  statement: ((curvatureWithin 1050001 1000000) = false),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

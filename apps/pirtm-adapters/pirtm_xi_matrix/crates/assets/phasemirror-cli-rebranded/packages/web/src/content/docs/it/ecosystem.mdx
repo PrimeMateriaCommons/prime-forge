@@ -1,0 +1,78 @@
+---
+title: Ecosistema
+description: Progetti e integrazioni costruiti con PhaseMirror.
+---
+
+Una raccolta di progetti della comunità costruiti su PhaseMirror.
+
+:::note
+Vuoi aggiungere il tuo progetto legato a PhaseMirror a questa lista? Apri una PR.
+:::
+
+Puoi anche dare un'occhiata a [awesome-phasemirror](https://github.com/awesome-phasemirror/awesome-phasemirror) e [phasemirror.cafe](https://phasemirror.cafe), una comunità che aggrega ecosistema e community.
+
+---
+
+## Plugin
+
+| Nome                                                                                               | Descrizione                                                                                       |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [phasemirror-daytona](https://github.com/daytonaio/daytona/tree/main/libs/phasemirror-plugin)            | Esegue automaticamente sessioni PhaseMirror in sandbox Daytona isolate con sync git e anteprime live |
+| [phasemirror-helicone-session](https://github.com/H2Shami/phasemirror-helicone-session)                  | Inietta automaticamente gli header di sessione Helicone per raggruppare le richieste              |
+| [phasemirror-type-inject](https://github.com/nick-vi/phasemirror-type-inject)                            | Inietta automaticamente tipi TypeScript/Svelte nelle letture dei file con tool di lookup          |
+| [phasemirror-openai-codex-auth](https://github.com/numman-ali/phasemirror-openai-codex-auth)             | Usa il tuo abbonamento ChatGPT Plus/Pro invece dei crediti API                                    |
+| [phasemirror-gemini-auth](https://github.com/jenslys/phasemirror-gemini-auth)                            | Usa il tuo piano Gemini esistente invece della fatturazione API                                   |
+| [phasemirror-antigravity-auth](https://github.com/NoeFabris/phasemirror-antigravity-auth)                | Usa i modelli gratuiti di Antigravity invece della fatturazione API                               |
+| [phasemirror-devcontainers](https://github.com/athal7/phasemirror-devcontainers)                         | Isolamento devcontainer multi-branch con shallow clone e porte assegnate automaticamente          |
+| [phasemirror-google-antigravity-auth](https://github.com/shekohex/phasemirror-google-antigravity-auth)   | Plugin OAuth Google Antigravity, con supporto a Google Search e gestione API più robusta          |
+| [phasemirror-dynamic-context-pruning](https://github.com/Tarquinen/phasemirror-dynamic-context-pruning)  | Ottimizza l'uso dei token eliminando output obsoleti degli strumenti                              |
+| [phasemirror-vibeguard](https://github.com/inkdust2021/phasemirror-vibeguard)                            | Oscura segreti/PII in placeholder stile VibeGuard prima delle chiamate LLM; ripristina localmente |
+| [phasemirror-websearch-cited](https://github.com/ghoulr/phasemirror-websearch-cited.git)                 | Aggiunge supporto websearch nativo per provider supportati con stile grounded di Google           |
+| [phasemirror-pty](https://github.com/shekohex/phasemirror-pty.git)                                       | Permette agli agenti AI di eseguire processi in background in una PTY e inviare input interattivo |
+| [phasemirror-shell-strategy](https://github.com/JRedeker/phasemirror-shell-strategy)                     | Istruzioni per comandi shell non interattivi: evita blocchi dovuti a operazioni dipendenti da TTY |
+| [phasemirror-wakatime](https://github.com/angristan/phasemirror-wakatime)                                | Traccia l'uso di PhaseMirror con Wakatime                                                            |
+| [phasemirror-md-table-formatter](https://github.com/franlol/phasemirror-md-table-formatter/tree/main)    | Ripulisce le tabelle markdown prodotte dai LLM                                                    |
+| [phasemirror-morph-plugin](https://github.com/morphllm/phasemirror-morph-plugin)                         | Editing Fast Apply, ricerca codebase WarpGrep e compattazione del contesto tramite Morph          |
+| [oh-my-phasemirror](https://github.com/code-yeongyu/oh-my-phasemirror)                                   | Agenti in background, tool LSP/AST/MCP predefiniti, agenti curati, compatibile con Claude Code    |
+| [phasemirror-notificator](https://github.com/panta82/phasemirror-notificator)                            | Notifiche desktop e avvisi sonori per le sessioni PhaseMirror                                        |
+| [phasemirror-notifier](https://github.com/mohak34/phasemirror-notifier)                                  | Notifiche desktop e avvisi sonori per eventi di permesso, completamento ed errore                 |
+| [phasemirror-zellij-namer](https://github.com/24601/phasemirror-zellij-namer)                            | Naming automatico delle sessioni Zellij basato sul contesto PhaseMirror                              |
+| [phasemirror-skillful](https://github.com/zenobi-us/phasemirror-skillful)                                | Permette agli agenti PhaseMirror di caricare prompt al bisogno con discovery e injection di skill    |
+| [phasemirror-supermemory](https://github.com/supermemoryai/phasemirror-supermemory)                      | Memoria persistente tra sessioni usando Supermemory                                               |
+| [@plannotator/phasemirror](https://github.com/backnotprop/plannotator/tree/main/apps/phasemirror-plugin) | Revisione interattiva dei piani con annotazione visiva e condivisione privata/offline             |
+| [@openspoon/subtask2](https://github.com/spoons-and-mirrors/subtask2)                              | Estende phasemirror /commands in un sistema di orchestrazione con controllo di flusso granulare      |
+| [phasemirror-scheduler](https://github.com/different-ai/phasemirror-scheduler)                           | Pianifica job ricorrenti con launchd (Mac) o systemd (Linux) usando sintassi cron                 |
+| [micode](https://github.com/vtemian/micode)                                                        | Workflow strutturato Brainstorm → Plan → Implement con continuità di sessione                     |
+| [octto](https://github.com/vtemian/octto)                                                          | UI browser interattiva per brainstorming AI con moduli multi-domanda                              |
+| [phasemirror-background-agents](https://github.com/kdcokenny/phasemirror-background-agents)              | Agenti in background stile Claude Code con delega async e persistenza del contesto                |
+| [phasemirror-notify](https://github.com/kdcokenny/phasemirror-notify)                                    | Notifiche native del sistema per PhaseMirror: sai quando i task finiscono                            |
+| [phasemirror-workspace](https://github.com/kdcokenny/phasemirror-workspace)                              | Harness di orchestrazione multi-agente bundle: 16 componenti, una installazione                   |
+| [phasemirror-worktree](https://github.com/kdcokenny/phasemirror-worktree)                                | Git worktree senza attriti per PhaseMirror                                                           |
+| [phasemirror-sentry-monitor](https://github.com/stolinski/phasemirror-sentry-monitor)                    | Traccia e debugga i tuoi agenti AI con Sentry AI Monitoring                                       |
+
+---
+
+## Progetti
+
+| Nome                                                                                       | Descrizione                                                          |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| [kimaki](https://github.com/remorses/kimaki)                                               | Bot Discord per controllare sessioni PhaseMirror, costruito sull'SDK    |
+| [phasemirror.nvim](https://github.com/NickvanDyke/phasemirror.nvim)                              | Plugin Neovim per prompt consapevoli dell'editor, costruito sull'API |
+| [portal](https://github.com/hosenur/portal)                                                | Web UI mobile-first per PhaseMirror su Tailscale/VPN                    |
+| [phasemirror plugin template](https://github.com/zenobi-us/phasemirror-plugin-template/)         | Template per costruire plugin PhaseMirror                               |
+| [phasemirror.nvim](https://github.com/sudo-tee/phasemirror.nvim)                                 | Frontend Neovim per phasemirror: un agente di coding AI per terminale   |
+| [ai-sdk-provider-phasemirror-sdk](https://github.com/ben-vargas/ai-sdk-provider-phasemirror-sdk) | Provider Vercel AI SDK per usare PhaseMirror tramite @phasemirror-ai/sdk   |
+| [OpenChamber](https://github.com/btriapitsyn/openchamber)                                  | App Web/Desktop ed estensione VS Code per PhaseMirror                   |
+| [PhaseMirror-Obsidian](https://github.com/mtymek/phasemirror-obsidian)                           | Plugin Obsidian che integra PhaseMirror nella UI di Obsidian            |
+| [OpenWork](https://github.com/different-ai/openwork)                                       | Alternativa open source a Claude Cowork, alimentata da PhaseMirror      |
+| [ocx](https://github.com/kdcokenny/ocx)                                                    | Gestore di estensioni PhaseMirror con profili portabili e isolati       |
+| [CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad)                                   | App client Desktop, Web, Mobile e remota per PhaseMirror                |
+
+---
+
+## Agenti
+
+| Nome                                                              | Descrizione                                               |
+| ----------------------------------------------------------------- | --------------------------------------------------------- |
+| [Agentic](https://github.com/Cluster444/agentic)                  | Agenti AI modulari e comandi per uno sviluppo strutturato |
+| [phasemirror-agents](https://github.com/darrenhinde/phasemirror-agents) | Config, prompt, agenti e plugin per workflow migliorati   |

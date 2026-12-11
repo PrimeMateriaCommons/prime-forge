@@ -1,0 +1,248 @@
+\begin{lexlean}{WolframRule30Scaling}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: causalConeRadius,
+  parameters: [steps : Nat],
+  result: Nat,
+  body: steps,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: geometricUnwrappedRingSize,
+  parameters: [steps : Nat],
+  result: Nat,
+  body: ((prim multiply 2 steps : Nat) + 1),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isGeometricallyUnwrapped,
+  parameters: [ring_size : Nat, steps : Nat],
+  result: Bool,
+  body: ((geometricUnwrappedRingSize steps) <=? ring_size),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: dynamicalInvarianceThreshold,
+  parameters: [steps : Nat],
+  result: Nat,
+  body: (steps + 2),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: isDynamicallyInvariant,
+  parameters: [ring_size : Nat, steps : Nat],
+  result: Bool,
+  body: ((dynamicalInvarianceThreshold steps) <=? ring_size),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: actionMultisetCount1,
+  parameters: [],
+  result: Nat,
+  body: 9,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: actionMultisetCount2,
+  parameters: [],
+  result: Nat,
+  body: 7,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: actionMultisetCount3,
+  parameters: [],
+  result: Nat,
+  body: 4,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: totalTrajectoryCount,
+  parameters: [],
+  result: Nat,
+  body: 20,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: jcsFirstByteAscii,
+  parameters: [],
+  result: Nat,
+  body: 123,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: jcsLastByteAscii,
+  parameters: [],
+  result: Nat,
+  body: 125,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: sha256PrefixHigh,
+  parameters: [],
+  result: Nat,
+  body: 10,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: sha256PrefixLow,
+  parameters: [],
+  result: Nat,
+  body: 5,
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: causal_cone_radius_depth3_is_3,
+  parameters: [],
+  statement: ((causalConeRadius 3) = 3),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: geometric_ring_size_depth3_is_7,
+  parameters: [],
+  statement: ((geometricUnwrappedRingSize 3) = 7),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: ring_5_depth3_is_geometrically_wrapped,
+  parameters: [],
+  statement: ((isGeometricallyUnwrapped 5 3) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: ring_7_depth3_is_geometrically_unwrapped,
+  parameters: [],
+  statement: ((isGeometricallyUnwrapped 7 3) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: threshold_depth2_is_4,
+  parameters: [],
+  statement: ((dynamicalInvarianceThreshold 2) = 4),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: threshold_depth3_is_5,
+  parameters: [],
+  statement: ((dynamicalInvarianceThreshold 3) = 5),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: threshold_depth4_is_6,
+  parameters: [],
+  statement: ((dynamicalInvarianceThreshold 4) = 6),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: threshold_depth5_is_7,
+  parameters: [],
+  statement: ((dynamicalInvarianceThreshold 5) = 7),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: ring_5_depth3_is_dynamically_invariant,
+  parameters: [],
+  statement: ((isDynamicallyInvariant 5 3) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: ring_7_depth3_is_dynamically_invariant,
+  parameters: [],
+  statement: ((isDynamicallyInvariant 7 3) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: ring_5_depth4_breaks_dynamical_invariance,
+  parameters: [],
+  statement: ((isDynamicallyInvariant 5 4) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: ring_6_depth4_is_dynamically_invariant,
+  parameters: [],
+  statement: ((isDynamicallyInvariant 6 4) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: ring_7_depth4_is_dynamically_invariant,
+  parameters: [],
+  statement: ((isDynamicallyInvariant 7 4) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: action_multiset_sum_matches_trajectories,
+  parameters: [],
+  statement: (((actionMultisetCount1) + ((actionMultisetCount2) + (actionMultisetCount3))) = (totalTrajectoryCount)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: jcs_first_byte_is_open_brace,
+  parameters: [],
+  statement: ((jcsFirstByteAscii) = 123),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: jcs_last_byte_is_close_brace,
+  parameters: [],
+  statement: ((jcsLastByteAscii) = 125),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: sha256_prefix_high_is_ten,
+  parameters: [],
+  statement: ((sha256PrefixHigh) = 10),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: sha256_prefix_low_is_five,
+  parameters: [],
+  statement: ((sha256PrefixLow) = 5),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

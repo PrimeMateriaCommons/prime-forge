@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{deficit}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(load : Nat) (capacity : Nat) (drift : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{overflow}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(if (Nat.ble (load) (capacity)) then drift else ((LexLeanRuntime.subtract (load) (capacity) : Nat) + drift))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{drift2}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(a : Nat) (b : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{overflow}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(a + b)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{deficit\_within\_capacity\_is\_drift}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(deficit (100) (100) (7) = 7)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{deficit\_above\_capacity\_adds\_excess}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(deficit (120) (100) (5) = 25)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{deficit\_below\_capacity\_ignores\_excess}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(deficit (80) (100) (7) = 7)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{drift\_zero}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(drift2 (0) (0) = 0)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{drift\_additive}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(drift2 (3) (4) = 7)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

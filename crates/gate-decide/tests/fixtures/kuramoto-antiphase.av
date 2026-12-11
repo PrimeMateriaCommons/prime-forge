@@ -1,0 +1,24 @@
+av: KURAMOTO-AV 1 5e78d7f1f9429f8131ffbbda2ff7f1203c06910e644ebc134acee66d29ba968b 6d4700db02e552bd6d1f2f27747de1fc9e461c9b01749466d33e53cae0f91672 8873cae8cae77198aa4580a22f4e476e5929b3d7a7a710800d4568a653f663a2
+tensors:
+  final_phase1: 58926
+  final_phase2: 17376
+  witness_head: 257692331
+  coherence_final_scaled: 1747527
+  sync_breach_ticks: 149
+  omega1_milli_turn_units_per_second: 360000000
+  omega2_milli_turn_units_per_second: 720000000
+  coupling_milli_turn_units_per_second: 360000000
+q_sqd:
+  b: 50
+  lambda_scaled: 20000
+  unstable_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148]
+  tpm_quote: "kuramoto-telemetry-sha256:41e86df50076b2957822d9279111dc2daefb94c5008ad723ee4452cb36b5f7cc"
+meta:
+  source: "kuramoto-deterministic-core"
+  sync_envelope_units: 90000
+  steps: 200
+  trajectory_sha256: "41e86df50076b2957822d9279111dc2daefb94c5008ad723ee4452cb36b5f7cc"
+  content_hash_definition: "sha256(canonical telemetry lines t,p1,p2,sep,coh,inc1,inc2,witness,decision,breach)"
+  source_hash_definition: "sha256(concat of sorted src/**/*.lex.tex bytes)"
+  tpm_quote_source: "none-present; telemetry digest placeholder (no TPM hardware here)"
+end:

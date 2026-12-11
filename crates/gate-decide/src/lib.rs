@@ -135,3 +135,62 @@ pub fn decide(c: &ProgramCandidate) -> GateDecision {
         GateDecision::Halt(faults)
     }
 }
+
+// sqd constants validated via manifest-level values (B=50, lambda=2.0*1e4)
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct QSqdBlock {
+    pub b: u32,
+    pub lambda_scaled: u32,
+    pub unstable_array: Vec<u32>,
+    pub tpm_quote: String,
+}
+
+pub fn verify_alp_gate(q_sqd: &QSqdBlock) -> Result<(), String> {
+    if q_sqd.b != 50 || q_sqd.lambda_scaled != 20000 {
+        return Err("SILENCE_CONSTANTS_PARITY_MISMATCH".into());
+    }
+    if !q_sqd.unstable_array.is_empty() {
+        return Err("SILENCE_QUANTUM_NOISE".into());
+    }
+    if q_sqd.tpm_quote.is_empty() || q_sqd.tpm_quote == "synthetic" {
+        return Err("SILENCE_QUANTUM_HARDWARE_TAMPERED".into());
+    }
+    Ok(())
+}
+
+pub fn parse_q_sqd(text: &str) -> Option<QSqdBlock> {
+    // Minimal line-based parser for the q_sqd: block in an .av manifest.
+    let mut in_block = false;
+    let mut b = None;
+    let mut lambda = None;
+    let mut unstable: Vec<u32> = Vec::new();
+    let mut tpm = String::new();
+    for line in text.lines() {
+        let t = line.trim();
+        if t == "q_sqd:" { in_block = true; continue; }
+        if in_block {
+            if t.is_empty() || t == "end:" || t == "meta:" { break; }
+            if let Some(v) = t.strip_prefix("b:") {
+                b = v.trim().parse().ok();
+            } else if let Some(v) = t.strip_prefix("lambda_scaled:") {
+                lambda = v.trim().parse().ok();
+            } else if let Some(v) = t.strip_prefix("unstable_array:") {
+                let v = v.trim();
+                if v == "[]" { unstable.clear(); }
+                else {
+                    let inner = v.trim_start_matches('[').trim_end_matches(']');
+                    unstable = inner.split(',').filter_map(|s| s.trim().parse().ok()).collect();
+                }
+            } else if let Some(v) = t.strip_prefix("tpm_quote:") {
+                tpm = v.trim().trim_matches('"').to_string();
+            }
+        }
+    }
+    Some(QSqdBlock {
+        b: b?,
+        lambda_scaled: lambda?,
+        unstable_array: unstable,
+        tpm_quote: tpm,
+    })
+}

@@ -1,0 +1,76 @@
+\begin{lexlean}{TargetOracle}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{TargetSyntax}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: encodeNats,
+  parameters: [items : (List Nat)],
+  result: (List TargetSyntax::Value),
+  body: (match items
+    | List.nil => (nil TargetSyntax::Value)
+    | List.cons item rest => (cons (ctor TargetSyntax::Value.nat item) (encodeNats rest))),
+  recursive_argument: items
+}
+
+definition{
+  name: encodeInts,
+  parameters: [items : (List Int)],
+  result: (List TargetSyntax::Value),
+  body: (match items
+    | List.nil => (nil TargetSyntax::Value)
+    | List.cons item rest => (cons (ctor TargetSyntax::Value.int item) (encodeInts rest))),
+  recursive_argument: items
+}
+
+definition{
+  name: encodeI8s,
+  parameters: [items : (List Int8)],
+  result: (List TargetSyntax::Value),
+  body: (match items
+    | List.nil => (nil TargetSyntax::Value)
+    | List.cons item rest => (cons (ctor TargetSyntax::Value.i8 item) (encodeI8s rest))),
+  recursive_argument: items
+}
+
+definition{
+  name: encodeBools,
+  parameters: [items : (List Bool)],
+  result: (List TargetSyntax::Value),
+  body: (match items
+    | List.nil => (nil TargetSyntax::Value)
+    | List.cons item rest => (cons (ctor TargetSyntax::Value.bool item) (encodeBools rest))),
+  recursive_argument: items
+}
+
+definition{
+  name: encodeStrings,
+  parameters: [items : (List String)],
+  result: (List TargetSyntax::Value),
+  body: (match items
+    | List.nil => (nil TargetSyntax::Value)
+    | List.cons item rest => (cons (ctor TargetSyntax::Value.string item) (encodeStrings rest))),
+  recursive_argument: items
+}
+
+definition{
+  name: encodeNatStrings,
+  parameters: [items : (List (Nat * String))],
+  result: (List TargetSyntax::Value),
+  body: (match items
+    | List.nil => (nil TargetSyntax::Value)
+    | List.cons item rest => (cons (ctor TargetSyntax::Value.pair (ctor TargetSyntax::Value.nat (first item)) (ctor TargetSyntax::Value.string (second item))) (encodeNatStrings rest))),
+  recursive_argument: items
+}
+
+definition{
+  name: encodeAdjacency,
+  parameters: [items : (List (Nat * (List Nat)))],
+  result: (List TargetSyntax::Value),
+  body: (match items
+    | List.nil => (nil TargetSyntax::Value)
+    | List.cons item rest => (cons (ctor TargetSyntax::Value.pair (ctor TargetSyntax::Value.nat (first item)) (ctor TargetSyntax::Value.list (encodeNats (second item)))) (encodeAdjacency rest))),
+  recursive_argument: items
+}
+\end{semanticmodule}
+\end{lexlean}

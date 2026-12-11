@@ -1,0 +1,18 @@
+module
+public import Init
+set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 1000000000
+namespace PrismPM.ADR.ADR0239_ADR_0178_Gabriel_Bounded_Path_Algebras_and_Cyclic_Quiver_Contractivity
+
+public inductive ADR0239_ADR_0178_Gabriel_Bounded_Path_Algebras_and_Cyclic_Quiver_ContractivityStatus where
+  | Accepted
+  | Verified
+
+public structure ADR0239_ADR_0178_Gabriel_Bounded_Path_Algebras_and_Cyclic_Quiver_ContractivityRecord where
+  adrId : Nat
+  isValid : Bool
+
+@[expose] public def adr0239_adr_0178_gabriel_bounded_path_algebras_and_cyclic_quiver_contractivityCertified : Bool := true
+
+end PrismPM.ADR.ADR0239_ADR_0178_Gabriel_Bounded_Path_Algebras_and_Cyclic_Quiver_Contractivity

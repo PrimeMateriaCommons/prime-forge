@@ -137,6 +137,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "av-cli"
+version = "0.1.0"
+dependencies = [
+ "clap",
+]
+
+[[package]]
 name = "av-compile"
 version = "0.1.0"
 dependencies = [
@@ -946,6 +953,14 @@ dependencies = [
  "memchr",
  "pin-project-lite",
  "slab",
+]
+
+[[package]]
+name = "gate-decide"
+version = "0.1.0"
+dependencies = [
+ "sha2",
+ "sqd",
 ]
 
 [[package]]
@@ -2266,6 +2281,7 @@ dependencies = [
 name = "prime-av-parser"
 version = "0.1.0"
 dependencies = [
+ "gate-decide",
  "jsonschema 0.20.0",
  "serde",
  "serde_json",
@@ -2771,6 +2787,10 @@ dependencies = [
  "base64ct",
  "der",
 ]
+
+[[package]]
+name = "sqd"
+version = "0.1.0"
 
 [[package]]
 name = "stable_deref_trait"

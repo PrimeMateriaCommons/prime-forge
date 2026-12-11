@@ -57,7 +57,7 @@ pub fn av_to_json(input: &str) -> Result<Value, ValidatorError> {
             in_tensors = true;
             continue;
         }
-        if trimmed == "meta:" {
+        if trimmed == "meta:" || trimmed == "q_sqd:" {
             in_tensors = false;
             continue;
         }

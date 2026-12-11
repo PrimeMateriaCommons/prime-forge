@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{Contractive}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(c : Nat)}.\par
+\noindent Type: \texttt{Prop}.\par
+\noindent Definition: \texttt{(c <= 995000)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{contractiveCheck}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(c : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble (c) (995000))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{contractive\_check\_sound}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Parameters: \texttt{(c : Nat)}.\par
+\noindent Statement: \texttt{((contractiveCheck (c) = true) -> Contractive (c))}.\par
+\noindent Axiom policy: \texttt{exact [propext]}.\par
+\subsection*{\texttt{recoveryHalfLife}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{139}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{recoveryBudget}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{192}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{targetHealthy}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(e : Nat) (k : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{((Nat.ble (650000) (e)) \&\& (Nat.ble (k) (50000)))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{noCollapse}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(c : Nat) (e : Nat) (k : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(if contractiveCheck (c) then targetHealthy (e) (k) else false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{contractive\_at\_max}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(contractiveCheck (995000) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{contractive\_above\_max\_rejected}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(contractiveCheck (995001) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{recovery\_half\_life\_within\_budget}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(recoveryHalfLife <= recoveryBudget)}.\par
+\noindent Axiom policy: \texttt{exact [Quot.sound, propext]}.\par
+\subsection*{\texttt{no\_collapse\_accepts\_healthy}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(noCollapse (995000) (650000) (0) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{no\_collapse\_rejects\_low\_capacity}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(noCollapse (995000) (649999) (0) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{no\_collapse\_rejects\_high\_curvature}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(noCollapse (995000) (650000) (50001) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

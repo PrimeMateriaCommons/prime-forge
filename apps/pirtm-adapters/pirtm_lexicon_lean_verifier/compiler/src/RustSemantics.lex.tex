@@ -1,0 +1,1987 @@
+\begin{lexlean}{RustSemantics}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{TargetSyntax}
+\importmodule{TargetSemantics}
+\importmodule{RustSyntax}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: ROutcome,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: value, fields: [TargetSyntax::Value]},
+    {name: raise, fields: []},
+    {name: abort, fields: []},
+    {name: stuck, fields: []},
+    {name: exhausted, fields: []}
+  ]
+}
+
+inductive{
+  name: ROutcomes,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: values, fields: [(List TargetSyntax::Value)]},
+    {name: raise, fields: []},
+    {name: abort, fields: []},
+    {name: stuck, fields: []},
+    {name: exhausted, fields: []}
+  ]
+}
+
+definition{
+  name: kindNumber,
+  parameters: [kind : RustSyntax::IdentKind],
+  result: Nat,
+  body: (match kind
+    | RustSyntax::IdentKind.binding => 0
+    | RustSyntax::IdentKind.holder => 1
+    | RustSyntax::IdentKind.operand => 2
+    | RustSyntax::IdentKind.callee => 3
+    | RustSyntax::IdentKind.boxed => 4
+    | RustSyntax::IdentKind.part => 5
+    | RustSyntax::IdentKind.capture => 6
+    | RustSyntax::IdentKind.param => 7
+    | RustSyntax::IdentKind.function => 8)
+}
+
+definition{
+  name: sameIdent,
+  parameters: [ident : RustSyntax::Ident, other : RustSyntax::Ident],
+  result: Bool,
+  body: (match ident
+    | RustSyntax::Ident.generated kind index => (match other
+      | RustSyntax::Ident.generated otherKind otherIndex => (((kindNumber kind) =? (kindNumber otherKind)) && (index =? otherIndex))
+      | RustSyntax::Ident.exported ignored1 => false)
+    | RustSyntax::Ident.exported name => (match other
+      | RustSyntax::Ident.generated ignored2 ignored3 => false
+      | RustSyntax::Ident.exported otherName => (prim equal name otherName : Bool)))
+}
+
+definition{
+  name: lookup,
+  parameters: [
+    environment : (List (RustSyntax::Ident * TargetSyntax::Value)),
+    name : RustSyntax::Ident
+  ],
+  result: (Option TargetSyntax::Value),
+  body: (match environment
+    | List.nil => (ctor Option.none [TargetSyntax::Value])
+    | List.cons entry rest => (if (sameIdent (first entry) name) then (ctor Option.some [TargetSyntax::Value] (second entry)) else (lookup rest name))),
+  recursive_argument: environment
+}
+
+definition{
+  name: literal,
+  parameters: [written : RustSyntax::Lit],
+  result: (Option TargetSyntax::Value),
+  body: (match written
+    | RustSyntax::Lit.unit => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.unit))
+    | RustSyntax::Lit.bool flag => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.bool flag))
+    | RustSyntax::Lit.nat number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.nat number))
+    | RustSyntax::Lit.int number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.int number))
+    | RustSyntax::Lit.fixed kind number => (match kind
+      | TargetSyntax::IntKind.u8 => (match (prim checked_convert number : (Option UInt8))
+        | Option.none => (ctor Option.none [TargetSyntax::Value])
+        | Option.some scalar => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.u8 scalar)))
+      | TargetSyntax::IntKind.u16 => (match (prim checked_convert number : (Option UInt16))
+        | Option.none => (ctor Option.none [TargetSyntax::Value])
+        | Option.some scalar => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.u16 scalar)))
+      | TargetSyntax::IntKind.u32 => (match (prim checked_convert number : (Option UInt32))
+        | Option.none => (ctor Option.none [TargetSyntax::Value])
+        | Option.some scalar => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.u32 scalar)))
+      | TargetSyntax::IntKind.u64 => (match (prim checked_convert number : (Option UInt64))
+        | Option.none => (ctor Option.none [TargetSyntax::Value])
+        | Option.some scalar => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.u64 scalar)))
+      | TargetSyntax::IntKind.i8 => (match (prim checked_convert number : (Option Int8))
+        | Option.none => (ctor Option.none [TargetSyntax::Value])
+        | Option.some scalar => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.i8 scalar)))
+      | TargetSyntax::IntKind.i16 => (match (prim checked_convert number : (Option Int16))
+        | Option.none => (ctor Option.none [TargetSyntax::Value])
+        | Option.some scalar => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.i16 scalar)))
+      | TargetSyntax::IntKind.i32 => (match (prim checked_convert number : (Option Int32))
+        | Option.none => (ctor Option.none [TargetSyntax::Value])
+        | Option.some scalar => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.i32 scalar)))
+      | TargetSyntax::IntKind.i64 => (match (prim checked_convert number : (Option Int64))
+        | Option.none => (ctor Option.none [TargetSyntax::Value])
+        | Option.some scalar => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.i64 scalar))))
+    | RustSyntax::Lit.str text => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.string text))
+    | RustSyntax::Lit.bytes octets => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.bytes octets))
+    | RustSyntax::Lit.ordering order => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.ordering order))
+    | RustSyntax::Lit.overflow => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.unit))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: widened,
+  parameters: [value : TargetSyntax::Value],
+  result: (Option TargetSyntax::Value),
+  body: (match value
+    | TargetSyntax::Value.unit => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.bool ignored4 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.nat ignored5 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.int number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.int number))
+    | TargetSyntax::Value.u8 number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.u8 number))
+    | TargetSyntax::Value.u16 number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.u16 number))
+    | TargetSyntax::Value.u32 number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.u32 number))
+    | TargetSyntax::Value.u64 number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.u64 number))
+    | TargetSyntax::Value.i8 number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.i8 number))
+    | TargetSyntax::Value.i16 number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.i16 number))
+    | TargetSyntax::Value.i32 number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.i32 number))
+    | TargetSyntax::Value.i64 number => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.i64 number))
+    | TargetSyntax::Value.string ignored6 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.bytes ignored7 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.ordering ignored8 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.none => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.some ignored9 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.ok ignored10 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.error ignored11 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.list ignored12 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.pair ignored13 ignored14 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.adt ignored15 ignored16 => (ctor Option.none [TargetSyntax::Value])
+    | TargetSyntax::Value.closure ignored17 ignored18 => (ctor Option.none [TargetSyntax::Value]))
+}
+
+definition{
+  name: bindPattern,
+  parameters: [
+    pattern : RustSyntax::Pat,
+    value : TargetSyntax::Value,
+    environment : (List (RustSyntax::Ident * TargetSyntax::Value))
+  ],
+  result: (Option (List (RustSyntax::Ident * TargetSyntax::Value))),
+  body: (match pattern
+    | RustSyntax::Pat.wild => (ctor Option.some [(List (RustSyntax::Ident * TargetSyntax::Value))] environment)
+    | RustSyntax::Pat.bind name => (ctor Option.some [(List (RustSyntax::Ident * TargetSyntax::Value))] (cons (name, value) environment))
+    | RustSyntax::Pat.unit => (match value
+      | TargetSyntax::Value.unit => (ctor Option.some [(List (RustSyntax::Ident * TargetSyntax::Value))] environment)
+      | TargetSyntax::Value.bool ignored19 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.nat ignored20 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.int ignored21 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u8 ignored22 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u16 ignored23 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u32 ignored24 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u64 ignored25 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i8 ignored26 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i16 ignored27 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i32 ignored28 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i64 ignored29 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.string ignored30 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bytes ignored31 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ordering ignored32 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.none => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.some ignored33 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ok ignored34 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.error ignored35 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.list ignored36 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.pair ignored37 ignored38 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.adt ignored39 ignored40 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.closure ignored41 ignored42 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+    | RustSyntax::Pat.tuple patterns => (match value
+      | TargetSyntax::Value.unit => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bool ignored67 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.nat ignored68 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.int ignored69 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u8 ignored70 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u16 ignored71 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u32 ignored72 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u64 ignored73 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i8 ignored74 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i16 ignored75 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i32 ignored76 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i64 ignored77 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.string ignored78 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bytes ignored79 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ordering ignored80 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.none => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.some ignored81 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ok ignored82 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.error ignored83 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.list ignored84 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.pair left right => (bindPatterns patterns (cons left (cons right (nil TargetSyntax::Value))) environment)
+      | TargetSyntax::Value.adt ignored85 ignored86 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.closure ignored87 ignored88 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+    | RustSyntax::Pat.none => (match value
+      | TargetSyntax::Value.unit => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bool ignored43 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.nat ignored44 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.int ignored45 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u8 ignored46 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u16 ignored47 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u32 ignored48 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u64 ignored49 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i8 ignored50 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i16 ignored51 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i32 ignored52 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i64 ignored53 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.string ignored54 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bytes ignored55 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ordering ignored56 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.none => (ctor Option.some [(List (RustSyntax::Ident * TargetSyntax::Value))] environment)
+      | TargetSyntax::Value.some ignored57 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ok ignored58 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.error ignored59 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.list ignored60 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.pair ignored61 ignored62 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.adt ignored63 ignored64 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.closure ignored65 ignored66 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+    | RustSyntax::Pat.some inner => (match value
+      | TargetSyntax::Value.unit => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bool ignored134 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.nat ignored135 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.int ignored136 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u8 ignored137 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u16 ignored138 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u32 ignored139 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u64 ignored140 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i8 ignored141 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i16 ignored142 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i32 ignored143 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i64 ignored144 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.string ignored145 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bytes ignored146 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ordering ignored147 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.none => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.some held => (bindPattern inner held environment)
+      | TargetSyntax::Value.ok ignored148 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.error ignored149 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.list ignored150 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.pair ignored151 ignored152 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.adt ignored153 ignored154 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.closure ignored155 ignored156 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+    | RustSyntax::Pat.ok inner => (match value
+      | TargetSyntax::Value.unit => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bool ignored157 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.nat ignored158 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.int ignored159 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u8 ignored160 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u16 ignored161 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u32 ignored162 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u64 ignored163 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i8 ignored164 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i16 ignored165 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i32 ignored166 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i64 ignored167 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.string ignored168 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bytes ignored169 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ordering ignored170 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.none => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.some ignored171 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ok held => (bindPattern inner held environment)
+      | TargetSyntax::Value.error ignored172 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.list ignored173 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.pair ignored174 ignored175 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.adt ignored176 ignored177 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.closure ignored178 ignored179 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+    | RustSyntax::Pat.err inner => (match value
+      | TargetSyntax::Value.unit => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bool ignored180 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.nat ignored181 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.int ignored182 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u8 ignored183 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u16 ignored184 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u32 ignored185 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u64 ignored186 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i8 ignored187 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i16 ignored188 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i32 ignored189 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i64 ignored190 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.string ignored191 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bytes ignored192 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ordering ignored193 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.none => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.some ignored194 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ok ignored195 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.error held => (bindPattern inner held environment)
+      | TargetSyntax::Value.list ignored196 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.pair ignored197 ignored198 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.adt ignored199 ignored200 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.closure ignored201 ignored202 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+    | RustSyntax::Pat.ordering order => (match value
+      | TargetSyntax::Value.unit => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bool ignored89 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.nat ignored90 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.int ignored91 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u8 ignored92 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u16 ignored93 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u32 ignored94 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u64 ignored95 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i8 ignored96 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i16 ignored97 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i32 ignored98 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i64 ignored99 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.string ignored100 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bytes ignored101 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ordering found => (if (TargetSemantics::sameOrder order found) then (ctor Option.some [(List (RustSyntax::Ident * TargetSyntax::Value))] environment) else (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+      | TargetSyntax::Value.none => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.some ignored102 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ok ignored103 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.error ignored104 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.list ignored105 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.pair ignored106 ignored107 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.adt ignored108 ignored109 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.closure ignored110 ignored111 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+    | RustSyntax::Pat.adt ignoredAdt constructor patterns => (match value
+      | TargetSyntax::Value.unit => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bool ignored112 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.nat ignored113 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.int ignored114 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u8 ignored115 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u16 ignored116 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u32 ignored117 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.u64 ignored118 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i8 ignored119 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i16 ignored120 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i32 ignored121 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.i64 ignored122 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.string ignored123 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.bytes ignored124 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ordering ignored125 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.none => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.some ignored126 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.ok ignored127 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.error ignored128 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.list ignored129 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.pair ignored130 ignored131 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+      | TargetSyntax::Value.adt tag fields => (if (tag =? constructor) then (bindPatterns patterns fields environment) else (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+      | TargetSyntax::Value.closure ignored132 ignored133 => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))),
+  mutual: Patterns,
+  recursive_argument: pattern
+}
+
+definition{
+  name: bindPatterns,
+  parameters: [
+    patterns : (List RustSyntax::Pat),
+    values : (List TargetSyntax::Value),
+    environment : (List (RustSyntax::Ident * TargetSyntax::Value))
+  ],
+  result: (Option (List (RustSyntax::Ident * TargetSyntax::Value))),
+  body: (match patterns
+    | List.nil => (match values
+      | List.nil => (ctor Option.some [(List (RustSyntax::Ident * TargetSyntax::Value))] environment)
+      | List.cons extraValue extraValues => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]))
+    | List.cons pattern rest => match{
+      branches: [
+        {
+          body: (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))]),
+          binders: [],
+          constructor: List.nil
+        },
+        {
+          body: (match (bindPattern pattern var{name: first} environment)
+            | Option.none => (ctor Option.none [(List (RustSyntax::Ident * TargetSyntax::Value))])
+            | Option.some bound => (bindPatterns rest others bound)),
+          binders: [first, others],
+          constructor: List.cons
+        }
+      ],
+      scrutinee: values
+    }),
+  mutual: Patterns,
+  recursive_argument: patterns
+}
+
+definition{
+  name: constructValue,
+  parameters: [building : RustSyntax::Ctor, values : (List TargetSyntax::Value)],
+  result: (Option TargetSyntax::Value),
+  body: (match building
+    | RustSyntax::Ctor.none ignoredNone => (match values
+      | List.nil => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.none))
+      | List.cons extra extras => (ctor Option.none [TargetSyntax::Value]))
+    | RustSyntax::Ctor.some => (match values
+      | List.nil => (ctor Option.none [TargetSyntax::Value])
+      | List.cons operand rest203 => (match rest203
+        | List.nil => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.some operand))
+        | List.cons extra extras => (ctor Option.none [TargetSyntax::Value])))
+    | RustSyntax::Ctor.ok ignoredOk ignoredError => (match values
+      | List.nil => (ctor Option.none [TargetSyntax::Value])
+      | List.cons operand rest204 => (match rest204
+        | List.nil => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.ok operand))
+        | List.cons extra extras => (ctor Option.none [TargetSyntax::Value])))
+    | RustSyntax::Ctor.err ignoredOkType ignoredErrorType => (match values
+      | List.nil => (ctor Option.none [TargetSyntax::Value])
+      | List.cons operand rest205 => (match rest205
+        | List.nil => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.error operand))
+        | List.cons extra extras => (ctor Option.none [TargetSyntax::Value])))
+    | RustSyntax::Ctor.adt ignoredAdt tag => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.adt tag values))
+    | RustSyntax::Ctor.closure ignoredType function => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.closure function values))
+    | RustSyntax::Ctor.cons => (match values
+      | List.nil => (ctor Option.none [TargetSyntax::Value])
+      | List.cons head rest206 => (match rest206
+        | List.nil => (ctor Option.none [TargetSyntax::Value])
+        | List.cons tail extras => (match extras
+          | List.nil => (match tail
+            | TargetSyntax::Value.unit => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.bool ignored207 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.nat ignored208 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.int ignored209 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.u8 ignored210 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.u16 ignored211 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.u32 ignored212 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.u64 ignored213 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.i8 ignored214 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.i16 ignored215 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.i32 ignored216 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.i64 ignored217 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.string ignored218 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.bytes ignored219 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.ordering ignored220 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.none => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.some ignored221 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.ok ignored222 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.error ignored223 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.list items => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.list (cons head items)))
+            | TargetSyntax::Value.pair ignored224 ignored225 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.adt ignored226 ignored227 => (ctor Option.none [TargetSyntax::Value])
+            | TargetSyntax::Value.closure ignored228 ignored229 => (ctor Option.none [TargetSyntax::Value]))
+          | List.cons extra more => (ctor Option.none [TargetSyntax::Value]))))
+    | RustSyntax::Ctor.nil ignoredElement => (match values
+      | List.nil => (ctor Option.some [TargetSyntax::Value] (ctor TargetSyntax::Value.list (nil TargetSyntax::Value)))
+      | List.cons extra extras => (ctor Option.none [TargetSyntax::Value])))
+}
+
+definition{
+  name: itemPrimitive,
+  parameters: [item : RustSyntax::Item],
+  result: TargetSyntax::Prim,
+  body: (match item
+    | RustSyntax::Item.natAdd => (ctor TargetSyntax::Prim.natAdd)
+    | RustSyntax::Item.natSub => (ctor TargetSyntax::Prim.natSub)
+    | RustSyntax::Item.natMul => (ctor TargetSyntax::Prim.natMul)
+    | RustSyntax::Item.natQuot => (ctor TargetSyntax::Prim.natQuot)
+    | RustSyntax::Item.natRem => (ctor TargetSyntax::Prim.natRem)
+    | RustSyntax::Item.natEq => (ctor TargetSyntax::Prim.natEq)
+    | RustSyntax::Item.natLe => (ctor TargetSyntax::Prim.natLe)
+    | RustSyntax::Item.natLt => (ctor TargetSyntax::Prim.natLt)
+    | RustSyntax::Item.natSucc => (ctor TargetSyntax::Prim.natAdd)
+    | RustSyntax::Item.intAdd => (ctor TargetSyntax::Prim.intAdd)
+    | RustSyntax::Item.intSub => (ctor TargetSyntax::Prim.intSub)
+    | RustSyntax::Item.intMul => (ctor TargetSyntax::Prim.intMul)
+    | RustSyntax::Item.intNeg => (ctor TargetSyntax::Prim.intNeg)
+    | RustSyntax::Item.intQuot => (ctor TargetSyntax::Prim.intQuot)
+    | RustSyntax::Item.intRem => (ctor TargetSyntax::Prim.intRem)
+    | RustSyntax::Item.boolNot => (ctor TargetSyntax::Prim.boolNot)
+    | RustSyntax::Item.boolAnd => (ctor TargetSyntax::Prim.boolAnd)
+    | RustSyntax::Item.boolOr => (ctor TargetSyntax::Prim.boolOr)
+    | RustSyntax::Item.equal => (ctor TargetSyntax::Prim.equal)
+    | RustSyntax::Item.compare => (ctor TargetSyntax::Prim.compare)
+    | RustSyntax::Item.checkedAdd ignoredWidth => (ctor TargetSyntax::Prim.checkedAdd)
+    | RustSyntax::Item.checkedSub ignoredWidth => (ctor TargetSyntax::Prim.checkedSub)
+    | RustSyntax::Item.checkedMul ignoredWidth => (ctor TargetSyntax::Prim.checkedMul)
+    | RustSyntax::Item.checkedQuot ignoredWidth => (ctor TargetSyntax::Prim.checkedQuot)
+    | RustSyntax::Item.checkedNeg ignoredWidth => (ctor TargetSyntax::Prim.checkedNeg)
+    | RustSyntax::Item.bitAnd ignoredWidth => (ctor TargetSyntax::Prim.bitAnd)
+    | RustSyntax::Item.bitOr ignoredWidth => (ctor TargetSyntax::Prim.bitOr)
+    | RustSyntax::Item.bitXor ignoredWidth => (ctor TargetSyntax::Prim.bitXor)
+    | RustSyntax::Item.bitNot ignoredWidth => (ctor TargetSyntax::Prim.bitNot)
+    | RustSyntax::Item.shiftLeft ignoredWidth => (ctor TargetSyntax::Prim.shiftLeft)
+    | RustSyntax::Item.shiftRight ignoredWidth => (ctor TargetSyntax::Prim.shiftRight)
+    | RustSyntax::Item.convert target => (ctor TargetSyntax::Prim.convert target)
+    | RustSyntax::Item.appendList => (ctor TargetSyntax::Prim.append)
+    | RustSyntax::Item.appendBytes => (ctor TargetSyntax::Prim.append)
+    | RustSyntax::Item.lengthList => (ctor TargetSyntax::Prim.length)
+    | RustSyntax::Item.lengthBytes => (ctor TargetSyntax::Prim.length)
+    | RustSyntax::Item.lengthString => (ctor TargetSyntax::Prim.length)
+    | RustSyntax::Item.indexList => (ctor TargetSyntax::Prim.index)
+    | RustSyntax::Item.indexBytes => (ctor TargetSyntax::Prim.index)
+    | RustSyntax::Item.sliceList => (ctor TargetSyntax::Prim.slice)
+    | RustSyntax::Item.sliceBytes => (ctor TargetSyntax::Prim.slice)
+    | RustSyntax::Item.utf8Encode => (ctor TargetSyntax::Prim.utf8Encode)
+    | RustSyntax::Item.utf8Decode => (ctor TargetSyntax::Prim.utf8Decode)
+    | RustSyntax::Item.compareBytes => (ctor TargetSyntax::Prim.compareBytes)
+    | RustSyntax::Item.splitExact => (ctor TargetSyntax::Prim.splitExact)
+    | RustSyntax::Item.join => (ctor TargetSyntax::Prim.join)
+    | RustSyntax::Item.formatInt => (ctor TargetSyntax::Prim.formatDecimal)
+    | RustSyntax::Item.formatFixed ignoredFormat => (ctor TargetSyntax::Prim.formatDecimal)
+    | RustSyntax::Item.parseInt => (ctor TargetSyntax::Prim.parseDecimal (ctor TargetSyntax::Ty.int))
+    | RustSyntax::Item.parseFixed kind => (ctor TargetSyntax::Prim.parseDecimal (ctor TargetSyntax::Ty.fixed kind)))
+}
+
+definition{
+  name: itemFallible,
+  parameters: [item : RustSyntax::Item],
+  result: Bool,
+  body: (match item
+    | RustSyntax::Item.natAdd => true
+    | RustSyntax::Item.natSub => false
+    | RustSyntax::Item.natMul => true
+    | RustSyntax::Item.natQuot => false
+    | RustSyntax::Item.natRem => false
+    | RustSyntax::Item.natEq => false
+    | RustSyntax::Item.natLe => false
+    | RustSyntax::Item.natLt => false
+    | RustSyntax::Item.natSucc => true
+    | RustSyntax::Item.intAdd => true
+    | RustSyntax::Item.intSub => true
+    | RustSyntax::Item.intMul => true
+    | RustSyntax::Item.intNeg => true
+    | RustSyntax::Item.intQuot => true
+    | RustSyntax::Item.intRem => false
+    | RustSyntax::Item.boolNot => false
+    | RustSyntax::Item.boolAnd => false
+    | RustSyntax::Item.boolOr => false
+    | RustSyntax::Item.equal => false
+    | RustSyntax::Item.compare => false
+    | RustSyntax::Item.checkedAdd kind => false
+    | RustSyntax::Item.checkedSub kind => false
+    | RustSyntax::Item.checkedMul kind => false
+    | RustSyntax::Item.checkedQuot kind => false
+    | RustSyntax::Item.checkedNeg kind => false
+    | RustSyntax::Item.bitAnd kind => false
+    | RustSyntax::Item.bitOr kind => false
+    | RustSyntax::Item.bitXor kind => false
+    | RustSyntax::Item.bitNot kind => false
+    | RustSyntax::Item.shiftLeft kind => false
+    | RustSyntax::Item.shiftRight kind => false
+    | RustSyntax::Item.convert kind => false
+    | RustSyntax::Item.appendList => false
+    | RustSyntax::Item.appendBytes => false
+    | RustSyntax::Item.lengthList => false
+    | RustSyntax::Item.lengthBytes => false
+    | RustSyntax::Item.lengthString => false
+    | RustSyntax::Item.indexList => false
+    | RustSyntax::Item.indexBytes => false
+    | RustSyntax::Item.sliceList => false
+    | RustSyntax::Item.sliceBytes => false
+    | RustSyntax::Item.utf8Encode => false
+    | RustSyntax::Item.utf8Decode => false
+    | RustSyntax::Item.compareBytes => false
+    | RustSyntax::Item.splitExact => false
+    | RustSyntax::Item.join => false
+    | RustSyntax::Item.formatInt => false
+    | RustSyntax::Item.formatFixed kind => false
+    | RustSyntax::Item.parseInt => true
+    | RustSyntax::Item.parseFixed kind => false)
+}
+
+definition{
+  name: itemHeap,
+  parameters: [item : RustSyntax::Item],
+  result: Bool,
+  body: (match item
+    | RustSyntax::Item.natAdd => false
+    | RustSyntax::Item.natSub => false
+    | RustSyntax::Item.natMul => false
+    | RustSyntax::Item.natQuot => false
+    | RustSyntax::Item.natRem => false
+    | RustSyntax::Item.natEq => false
+    | RustSyntax::Item.natLe => false
+    | RustSyntax::Item.natLt => false
+    | RustSyntax::Item.natSucc => false
+    | RustSyntax::Item.intAdd => false
+    | RustSyntax::Item.intSub => false
+    | RustSyntax::Item.intMul => false
+    | RustSyntax::Item.intNeg => false
+    | RustSyntax::Item.intQuot => false
+    | RustSyntax::Item.intRem => false
+    | RustSyntax::Item.boolNot => false
+    | RustSyntax::Item.boolAnd => false
+    | RustSyntax::Item.boolOr => false
+    | RustSyntax::Item.equal => false
+    | RustSyntax::Item.compare => false
+    | RustSyntax::Item.checkedAdd kind => false
+    | RustSyntax::Item.checkedSub kind => false
+    | RustSyntax::Item.checkedMul kind => false
+    | RustSyntax::Item.checkedQuot kind => false
+    | RustSyntax::Item.checkedNeg kind => false
+    | RustSyntax::Item.bitAnd kind => false
+    | RustSyntax::Item.bitOr kind => false
+    | RustSyntax::Item.bitXor kind => false
+    | RustSyntax::Item.bitNot kind => false
+    | RustSyntax::Item.shiftLeft kind => false
+    | RustSyntax::Item.shiftRight kind => false
+    | RustSyntax::Item.convert kind => false
+    | RustSyntax::Item.appendList => true
+    | RustSyntax::Item.appendBytes => true
+    | RustSyntax::Item.lengthList => true
+    | RustSyntax::Item.lengthBytes => true
+    | RustSyntax::Item.lengthString => true
+    | RustSyntax::Item.indexList => true
+    | RustSyntax::Item.indexBytes => true
+    | RustSyntax::Item.sliceList => true
+    | RustSyntax::Item.sliceBytes => true
+    | RustSyntax::Item.utf8Encode => true
+    | RustSyntax::Item.utf8Decode => true
+    | RustSyntax::Item.compareBytes => true
+    | RustSyntax::Item.splitExact => true
+    | RustSyntax::Item.join => true
+    | RustSyntax::Item.formatInt => true
+    | RustSyntax::Item.formatFixed kind => true
+    | RustSyntax::Item.parseInt => true
+    | RustSyntax::Item.parseFixed kind => true)
+}
+
+definition{
+  name: itemOperands,
+  parameters: [item : RustSyntax::Item, values : (List TargetSyntax::Value)],
+  result: (List TargetSyntax::Value),
+  body: (match item
+    | RustSyntax::Item.natAdd => values
+    | RustSyntax::Item.natSub => values
+    | RustSyntax::Item.natMul => values
+    | RustSyntax::Item.natQuot => values
+    | RustSyntax::Item.natRem => values
+    | RustSyntax::Item.natEq => values
+    | RustSyntax::Item.natLe => values
+    | RustSyntax::Item.natLt => values
+    | RustSyntax::Item.natSucc => (match values
+      | List.nil => (cons (ctor TargetSyntax::Value.nat 1) (nil TargetSyntax::Value))
+      | List.cons head rest => (match rest
+        | List.nil => (cons head (cons (ctor TargetSyntax::Value.nat 1) (nil TargetSyntax::Value)))
+        | List.cons ignoredSecond ignoredMore => (prim append values (cons (ctor TargetSyntax::Value.nat 1) (nil TargetSyntax::Value)) : (List TargetSyntax::Value))))
+    | RustSyntax::Item.intAdd => values
+    | RustSyntax::Item.intSub => values
+    | RustSyntax::Item.intMul => values
+    | RustSyntax::Item.intNeg => values
+    | RustSyntax::Item.intQuot => values
+    | RustSyntax::Item.intRem => values
+    | RustSyntax::Item.boolNot => values
+    | RustSyntax::Item.boolAnd => values
+    | RustSyntax::Item.boolOr => values
+    | RustSyntax::Item.equal => values
+    | RustSyntax::Item.compare => values
+    | RustSyntax::Item.checkedAdd ignored230 => values
+    | RustSyntax::Item.checkedSub ignored231 => values
+    | RustSyntax::Item.checkedMul ignored232 => values
+    | RustSyntax::Item.checkedQuot ignored233 => values
+    | RustSyntax::Item.checkedNeg ignored234 => values
+    | RustSyntax::Item.bitAnd ignored235 => values
+    | RustSyntax::Item.bitOr ignored236 => values
+    | RustSyntax::Item.bitXor ignored237 => values
+    | RustSyntax::Item.bitNot ignored238 => values
+    | RustSyntax::Item.shiftLeft ignored239 => values
+    | RustSyntax::Item.shiftRight ignored240 => values
+    | RustSyntax::Item.convert ignored241 => values
+    | RustSyntax::Item.appendList => values
+    | RustSyntax::Item.appendBytes => values
+    | RustSyntax::Item.lengthList => values
+    | RustSyntax::Item.lengthBytes => values
+    | RustSyntax::Item.lengthString => values
+    | RustSyntax::Item.indexList => values
+    | RustSyntax::Item.indexBytes => values
+    | RustSyntax::Item.sliceList => values
+    | RustSyntax::Item.sliceBytes => values
+    | RustSyntax::Item.utf8Encode => values
+    | RustSyntax::Item.utf8Decode => values
+    | RustSyntax::Item.compareBytes => values
+    | RustSyntax::Item.splitExact => values
+    | RustSyntax::Item.join => values
+    | RustSyntax::Item.formatInt => values
+    | RustSyntax::Item.formatFixed ignored242 => values
+    | RustSyntax::Item.parseInt => values
+    | RustSyntax::Item.parseFixed ignored243 => values)
+}
+
+definition{
+  name: hasWidth,
+  parameters: [kind : TargetSyntax::IntKind, value : TargetSyntax::Value],
+  result: Bool,
+  body: (match kind
+    | TargetSyntax::IntKind.u8 => (match value
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored244 => false
+      | TargetSyntax::Value.nat ignored245 => false
+      | TargetSyntax::Value.int ignored246 => false
+      | TargetSyntax::Value.u8 ignoredScalar => true
+      | TargetSyntax::Value.u16 ignored247 => false
+      | TargetSyntax::Value.u32 ignored248 => false
+      | TargetSyntax::Value.u64 ignored249 => false
+      | TargetSyntax::Value.i8 ignored250 => false
+      | TargetSyntax::Value.i16 ignored251 => false
+      | TargetSyntax::Value.i32 ignored252 => false
+      | TargetSyntax::Value.i64 ignored253 => false
+      | TargetSyntax::Value.string ignored254 => false
+      | TargetSyntax::Value.bytes ignored255 => false
+      | TargetSyntax::Value.ordering ignored256 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored257 => false
+      | TargetSyntax::Value.ok ignored258 => false
+      | TargetSyntax::Value.error ignored259 => false
+      | TargetSyntax::Value.list ignored260 => false
+      | TargetSyntax::Value.pair ignored261 ignored262 => false
+      | TargetSyntax::Value.adt ignored263 ignored264 => false
+      | TargetSyntax::Value.closure ignored265 ignored266 => false)
+    | TargetSyntax::IntKind.u16 => (match value
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored267 => false
+      | TargetSyntax::Value.nat ignored268 => false
+      | TargetSyntax::Value.int ignored269 => false
+      | TargetSyntax::Value.u8 ignored270 => false
+      | TargetSyntax::Value.u16 ignoredScalar => true
+      | TargetSyntax::Value.u32 ignored271 => false
+      | TargetSyntax::Value.u64 ignored272 => false
+      | TargetSyntax::Value.i8 ignored273 => false
+      | TargetSyntax::Value.i16 ignored274 => false
+      | TargetSyntax::Value.i32 ignored275 => false
+      | TargetSyntax::Value.i64 ignored276 => false
+      | TargetSyntax::Value.string ignored277 => false
+      | TargetSyntax::Value.bytes ignored278 => false
+      | TargetSyntax::Value.ordering ignored279 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored280 => false
+      | TargetSyntax::Value.ok ignored281 => false
+      | TargetSyntax::Value.error ignored282 => false
+      | TargetSyntax::Value.list ignored283 => false
+      | TargetSyntax::Value.pair ignored284 ignored285 => false
+      | TargetSyntax::Value.adt ignored286 ignored287 => false
+      | TargetSyntax::Value.closure ignored288 ignored289 => false)
+    | TargetSyntax::IntKind.u32 => (match value
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored290 => false
+      | TargetSyntax::Value.nat ignored291 => false
+      | TargetSyntax::Value.int ignored292 => false
+      | TargetSyntax::Value.u8 ignored293 => false
+      | TargetSyntax::Value.u16 ignored294 => false
+      | TargetSyntax::Value.u32 ignoredScalar => true
+      | TargetSyntax::Value.u64 ignored295 => false
+      | TargetSyntax::Value.i8 ignored296 => false
+      | TargetSyntax::Value.i16 ignored297 => false
+      | TargetSyntax::Value.i32 ignored298 => false
+      | TargetSyntax::Value.i64 ignored299 => false
+      | TargetSyntax::Value.string ignored300 => false
+      | TargetSyntax::Value.bytes ignored301 => false
+      | TargetSyntax::Value.ordering ignored302 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored303 => false
+      | TargetSyntax::Value.ok ignored304 => false
+      | TargetSyntax::Value.error ignored305 => false
+      | TargetSyntax::Value.list ignored306 => false
+      | TargetSyntax::Value.pair ignored307 ignored308 => false
+      | TargetSyntax::Value.adt ignored309 ignored310 => false
+      | TargetSyntax::Value.closure ignored311 ignored312 => false)
+    | TargetSyntax::IntKind.u64 => (match value
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored313 => false
+      | TargetSyntax::Value.nat ignored314 => false
+      | TargetSyntax::Value.int ignored315 => false
+      | TargetSyntax::Value.u8 ignored316 => false
+      | TargetSyntax::Value.u16 ignored317 => false
+      | TargetSyntax::Value.u32 ignored318 => false
+      | TargetSyntax::Value.u64 ignoredScalar => true
+      | TargetSyntax::Value.i8 ignored319 => false
+      | TargetSyntax::Value.i16 ignored320 => false
+      | TargetSyntax::Value.i32 ignored321 => false
+      | TargetSyntax::Value.i64 ignored322 => false
+      | TargetSyntax::Value.string ignored323 => false
+      | TargetSyntax::Value.bytes ignored324 => false
+      | TargetSyntax::Value.ordering ignored325 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored326 => false
+      | TargetSyntax::Value.ok ignored327 => false
+      | TargetSyntax::Value.error ignored328 => false
+      | TargetSyntax::Value.list ignored329 => false
+      | TargetSyntax::Value.pair ignored330 ignored331 => false
+      | TargetSyntax::Value.adt ignored332 ignored333 => false
+      | TargetSyntax::Value.closure ignored334 ignored335 => false)
+    | TargetSyntax::IntKind.i8 => (match value
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored336 => false
+      | TargetSyntax::Value.nat ignored337 => false
+      | TargetSyntax::Value.int ignored338 => false
+      | TargetSyntax::Value.u8 ignored339 => false
+      | TargetSyntax::Value.u16 ignored340 => false
+      | TargetSyntax::Value.u32 ignored341 => false
+      | TargetSyntax::Value.u64 ignored342 => false
+      | TargetSyntax::Value.i8 ignoredScalar => true
+      | TargetSyntax::Value.i16 ignored343 => false
+      | TargetSyntax::Value.i32 ignored344 => false
+      | TargetSyntax::Value.i64 ignored345 => false
+      | TargetSyntax::Value.string ignored346 => false
+      | TargetSyntax::Value.bytes ignored347 => false
+      | TargetSyntax::Value.ordering ignored348 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored349 => false
+      | TargetSyntax::Value.ok ignored350 => false
+      | TargetSyntax::Value.error ignored351 => false
+      | TargetSyntax::Value.list ignored352 => false
+      | TargetSyntax::Value.pair ignored353 ignored354 => false
+      | TargetSyntax::Value.adt ignored355 ignored356 => false
+      | TargetSyntax::Value.closure ignored357 ignored358 => false)
+    | TargetSyntax::IntKind.i16 => (match value
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored359 => false
+      | TargetSyntax::Value.nat ignored360 => false
+      | TargetSyntax::Value.int ignored361 => false
+      | TargetSyntax::Value.u8 ignored362 => false
+      | TargetSyntax::Value.u16 ignored363 => false
+      | TargetSyntax::Value.u32 ignored364 => false
+      | TargetSyntax::Value.u64 ignored365 => false
+      | TargetSyntax::Value.i8 ignored366 => false
+      | TargetSyntax::Value.i16 ignoredScalar => true
+      | TargetSyntax::Value.i32 ignored367 => false
+      | TargetSyntax::Value.i64 ignored368 => false
+      | TargetSyntax::Value.string ignored369 => false
+      | TargetSyntax::Value.bytes ignored370 => false
+      | TargetSyntax::Value.ordering ignored371 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored372 => false
+      | TargetSyntax::Value.ok ignored373 => false
+      | TargetSyntax::Value.error ignored374 => false
+      | TargetSyntax::Value.list ignored375 => false
+      | TargetSyntax::Value.pair ignored376 ignored377 => false
+      | TargetSyntax::Value.adt ignored378 ignored379 => false
+      | TargetSyntax::Value.closure ignored380 ignored381 => false)
+    | TargetSyntax::IntKind.i32 => (match value
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored382 => false
+      | TargetSyntax::Value.nat ignored383 => false
+      | TargetSyntax::Value.int ignored384 => false
+      | TargetSyntax::Value.u8 ignored385 => false
+      | TargetSyntax::Value.u16 ignored386 => false
+      | TargetSyntax::Value.u32 ignored387 => false
+      | TargetSyntax::Value.u64 ignored388 => false
+      | TargetSyntax::Value.i8 ignored389 => false
+      | TargetSyntax::Value.i16 ignored390 => false
+      | TargetSyntax::Value.i32 ignoredScalar => true
+      | TargetSyntax::Value.i64 ignored391 => false
+      | TargetSyntax::Value.string ignored392 => false
+      | TargetSyntax::Value.bytes ignored393 => false
+      | TargetSyntax::Value.ordering ignored394 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored395 => false
+      | TargetSyntax::Value.ok ignored396 => false
+      | TargetSyntax::Value.error ignored397 => false
+      | TargetSyntax::Value.list ignored398 => false
+      | TargetSyntax::Value.pair ignored399 ignored400 => false
+      | TargetSyntax::Value.adt ignored401 ignored402 => false
+      | TargetSyntax::Value.closure ignored403 ignored404 => false)
+    | TargetSyntax::IntKind.i64 => (match value
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored405 => false
+      | TargetSyntax::Value.nat ignored406 => false
+      | TargetSyntax::Value.int ignored407 => false
+      | TargetSyntax::Value.u8 ignored408 => false
+      | TargetSyntax::Value.u16 ignored409 => false
+      | TargetSyntax::Value.u32 ignored410 => false
+      | TargetSyntax::Value.u64 ignored411 => false
+      | TargetSyntax::Value.i8 ignored412 => false
+      | TargetSyntax::Value.i16 ignored413 => false
+      | TargetSyntax::Value.i32 ignored414 => false
+      | TargetSyntax::Value.i64 ignoredScalar => true
+      | TargetSyntax::Value.string ignored415 => false
+      | TargetSyntax::Value.bytes ignored416 => false
+      | TargetSyntax::Value.ordering ignored417 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored418 => false
+      | TargetSyntax::Value.ok ignored419 => false
+      | TargetSyntax::Value.error ignored420 => false
+      | TargetSyntax::Value.list ignored421 => false
+      | TargetSyntax::Value.pair ignored422 ignored423 => false
+      | TargetSyntax::Value.adt ignored424 ignored425 => false
+      | TargetSyntax::Value.closure ignored426 ignored427 => false))
+}
+
+definition{
+  name: allWidth,
+  parameters: [kind : TargetSyntax::IntKind, values : (List TargetSyntax::Value)],
+  result: Bool,
+  body: (match values
+    | List.nil => true
+    | List.cons head rest => (if (hasWidth kind head) then (allWidth kind rest) else false)),
+  recursive_argument: values
+}
+
+definition{
+  name: itemWidth,
+  parameters: [item : RustSyntax::Item],
+  result: (Option TargetSyntax::IntKind),
+  body: (match item
+    | RustSyntax::Item.natAdd => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.natSub => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.natMul => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.natQuot => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.natRem => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.natEq => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.natLe => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.natLt => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.natSucc => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.intAdd => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.intSub => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.intMul => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.intNeg => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.intQuot => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.intRem => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.boolNot => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.boolAnd => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.boolOr => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.equal => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.compare => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.checkedAdd kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.checkedSub kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.checkedMul kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.checkedQuot kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.checkedNeg kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.bitAnd kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.bitOr kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.bitXor kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.bitNot kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.shiftLeft kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.shiftRight kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.convert kind => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.appendList => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.appendBytes => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.lengthList => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.lengthBytes => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.lengthString => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.indexList => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.indexBytes => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.sliceList => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.sliceBytes => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.utf8Encode => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.utf8Decode => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.compareBytes => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.splitExact => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.join => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.formatInt => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.formatFixed kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Item.parseInt => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Item.parseFixed kind => (ctor Option.none [TargetSyntax::IntKind]))
+}
+
+definition{
+  name: itemShifts,
+  parameters: [item : RustSyntax::Item],
+  result: Bool,
+  body: (match item
+    | RustSyntax::Item.natAdd => false
+    | RustSyntax::Item.natSub => false
+    | RustSyntax::Item.natMul => false
+    | RustSyntax::Item.natQuot => false
+    | RustSyntax::Item.natRem => false
+    | RustSyntax::Item.natEq => false
+    | RustSyntax::Item.natLe => false
+    | RustSyntax::Item.natLt => false
+    | RustSyntax::Item.natSucc => false
+    | RustSyntax::Item.intAdd => false
+    | RustSyntax::Item.intSub => false
+    | RustSyntax::Item.intMul => false
+    | RustSyntax::Item.intNeg => false
+    | RustSyntax::Item.intQuot => false
+    | RustSyntax::Item.intRem => false
+    | RustSyntax::Item.boolNot => false
+    | RustSyntax::Item.boolAnd => false
+    | RustSyntax::Item.boolOr => false
+    | RustSyntax::Item.equal => false
+    | RustSyntax::Item.compare => false
+    | RustSyntax::Item.checkedAdd kind => false
+    | RustSyntax::Item.checkedSub kind => false
+    | RustSyntax::Item.checkedMul kind => false
+    | RustSyntax::Item.checkedQuot kind => false
+    | RustSyntax::Item.checkedNeg kind => false
+    | RustSyntax::Item.bitAnd kind => false
+    | RustSyntax::Item.bitOr kind => false
+    | RustSyntax::Item.bitXor kind => false
+    | RustSyntax::Item.bitNot kind => false
+    | RustSyntax::Item.shiftLeft kind => true
+    | RustSyntax::Item.shiftRight kind => true
+    | RustSyntax::Item.convert kind => false
+    | RustSyntax::Item.appendList => false
+    | RustSyntax::Item.appendBytes => false
+    | RustSyntax::Item.lengthList => false
+    | RustSyntax::Item.lengthBytes => false
+    | RustSyntax::Item.lengthString => false
+    | RustSyntax::Item.indexList => false
+    | RustSyntax::Item.indexBytes => false
+    | RustSyntax::Item.sliceList => false
+    | RustSyntax::Item.sliceBytes => false
+    | RustSyntax::Item.utf8Encode => false
+    | RustSyntax::Item.utf8Decode => false
+    | RustSyntax::Item.compareBytes => false
+    | RustSyntax::Item.splitExact => false
+    | RustSyntax::Item.join => false
+    | RustSyntax::Item.formatInt => false
+    | RustSyntax::Item.formatFixed kind => false
+    | RustSyntax::Item.parseInt => false
+    | RustSyntax::Item.parseFixed kind => false)
+}
+
+definition{
+  name: isList,
+  parameters: [value : TargetSyntax::Value],
+  result: Bool,
+  body: (match value
+    | TargetSyntax::Value.unit => false
+    | TargetSyntax::Value.bool ignored428 => false
+    | TargetSyntax::Value.nat ignored429 => false
+    | TargetSyntax::Value.int ignored430 => false
+    | TargetSyntax::Value.u8 ignored431 => false
+    | TargetSyntax::Value.u16 ignored432 => false
+    | TargetSyntax::Value.u32 ignored433 => false
+    | TargetSyntax::Value.u64 ignored434 => false
+    | TargetSyntax::Value.i8 ignored435 => false
+    | TargetSyntax::Value.i16 ignored436 => false
+    | TargetSyntax::Value.i32 ignored437 => false
+    | TargetSyntax::Value.i64 ignored438 => false
+    | TargetSyntax::Value.string ignored439 => false
+    | TargetSyntax::Value.bytes ignored440 => false
+    | TargetSyntax::Value.ordering ignored441 => false
+    | TargetSyntax::Value.none => false
+    | TargetSyntax::Value.some ignored442 => false
+    | TargetSyntax::Value.ok ignored443 => false
+    | TargetSyntax::Value.error ignored444 => false
+    | TargetSyntax::Value.list ignoredContents => true
+    | TargetSyntax::Value.pair ignored445 ignored446 => false
+    | TargetSyntax::Value.adt ignored447 ignored448 => false
+    | TargetSyntax::Value.closure ignored449 ignored450 => false)
+}
+
+definition{
+  name: isBytes,
+  parameters: [value : TargetSyntax::Value],
+  result: Bool,
+  body: (match value
+    | TargetSyntax::Value.unit => false
+    | TargetSyntax::Value.bool ignored451 => false
+    | TargetSyntax::Value.nat ignored452 => false
+    | TargetSyntax::Value.int ignored453 => false
+    | TargetSyntax::Value.u8 ignored454 => false
+    | TargetSyntax::Value.u16 ignored455 => false
+    | TargetSyntax::Value.u32 ignored456 => false
+    | TargetSyntax::Value.u64 ignored457 => false
+    | TargetSyntax::Value.i8 ignored458 => false
+    | TargetSyntax::Value.i16 ignored459 => false
+    | TargetSyntax::Value.i32 ignored460 => false
+    | TargetSyntax::Value.i64 ignored461 => false
+    | TargetSyntax::Value.string ignored462 => false
+    | TargetSyntax::Value.bytes ignoredContents => true
+    | TargetSyntax::Value.ordering ignored463 => false
+    | TargetSyntax::Value.none => false
+    | TargetSyntax::Value.some ignored464 => false
+    | TargetSyntax::Value.ok ignored465 => false
+    | TargetSyntax::Value.error ignored466 => false
+    | TargetSyntax::Value.list ignored467 => false
+    | TargetSyntax::Value.pair ignored468 ignored469 => false
+    | TargetSyntax::Value.adt ignored470 ignored471 => false
+    | TargetSyntax::Value.closure ignored472 ignored473 => false)
+}
+
+definition{
+  name: isString,
+  parameters: [value : TargetSyntax::Value],
+  result: Bool,
+  body: (match value
+    | TargetSyntax::Value.unit => false
+    | TargetSyntax::Value.bool ignored474 => false
+    | TargetSyntax::Value.nat ignored475 => false
+    | TargetSyntax::Value.int ignored476 => false
+    | TargetSyntax::Value.u8 ignored477 => false
+    | TargetSyntax::Value.u16 ignored478 => false
+    | TargetSyntax::Value.u32 ignored479 => false
+    | TargetSyntax::Value.u64 ignored480 => false
+    | TargetSyntax::Value.i8 ignored481 => false
+    | TargetSyntax::Value.i16 ignored482 => false
+    | TargetSyntax::Value.i32 ignored483 => false
+    | TargetSyntax::Value.i64 ignored484 => false
+    | TargetSyntax::Value.string ignoredContents => true
+    | TargetSyntax::Value.bytes ignored485 => false
+    | TargetSyntax::Value.ordering ignored486 => false
+    | TargetSyntax::Value.none => false
+    | TargetSyntax::Value.some ignored487 => false
+    | TargetSyntax::Value.ok ignored488 => false
+    | TargetSyntax::Value.error ignored489 => false
+    | TargetSyntax::Value.list ignored490 => false
+    | TargetSyntax::Value.pair ignored491 ignored492 => false
+    | TargetSyntax::Value.adt ignored493 ignored494 => false
+    | TargetSyntax::Value.closure ignored495 ignored496 => false)
+}
+
+definition{
+  name: itemTakes,
+  parameters: [item : RustSyntax::Item, first : TargetSyntax::Value],
+  result: Bool,
+  body: (match item
+    | RustSyntax::Item.natAdd => true
+    | RustSyntax::Item.natSub => true
+    | RustSyntax::Item.natMul => true
+    | RustSyntax::Item.natQuot => true
+    | RustSyntax::Item.natRem => true
+    | RustSyntax::Item.natEq => true
+    | RustSyntax::Item.natLe => true
+    | RustSyntax::Item.natLt => true
+    | RustSyntax::Item.natSucc => true
+    | RustSyntax::Item.intAdd => true
+    | RustSyntax::Item.intSub => true
+    | RustSyntax::Item.intMul => true
+    | RustSyntax::Item.intNeg => true
+    | RustSyntax::Item.intQuot => true
+    | RustSyntax::Item.intRem => true
+    | RustSyntax::Item.boolNot => true
+    | RustSyntax::Item.boolAnd => true
+    | RustSyntax::Item.boolOr => true
+    | RustSyntax::Item.equal => true
+    | RustSyntax::Item.compare => true
+    | RustSyntax::Item.checkedAdd ignored497 => true
+    | RustSyntax::Item.checkedSub ignored498 => true
+    | RustSyntax::Item.checkedMul ignored499 => true
+    | RustSyntax::Item.checkedQuot ignored500 => true
+    | RustSyntax::Item.checkedNeg ignored501 => true
+    | RustSyntax::Item.bitAnd ignored502 => true
+    | RustSyntax::Item.bitOr ignored503 => true
+    | RustSyntax::Item.bitXor ignored504 => true
+    | RustSyntax::Item.bitNot ignored505 => true
+    | RustSyntax::Item.shiftLeft ignored506 => true
+    | RustSyntax::Item.shiftRight ignored507 => true
+    | RustSyntax::Item.convert ignored508 => true
+    | RustSyntax::Item.appendList => (isList var{name: first})
+    | RustSyntax::Item.appendBytes => (isBytes var{name: first})
+    | RustSyntax::Item.lengthList => (isList var{name: first})
+    | RustSyntax::Item.lengthBytes => (isBytes var{name: first})
+    | RustSyntax::Item.lengthString => (isString var{name: first})
+    | RustSyntax::Item.indexList => (isList var{name: first})
+    | RustSyntax::Item.indexBytes => (isBytes var{name: first})
+    | RustSyntax::Item.sliceList => (isList var{name: first})
+    | RustSyntax::Item.sliceBytes => (isBytes var{name: first})
+    | RustSyntax::Item.utf8Encode => true
+    | RustSyntax::Item.utf8Decode => true
+    | RustSyntax::Item.compareBytes => true
+    | RustSyntax::Item.splitExact => true
+    | RustSyntax::Item.join => true
+    | RustSyntax::Item.formatInt => true
+    | RustSyntax::Item.formatFixed ignored509 => true
+    | RustSyntax::Item.parseInt => true
+    | RustSyntax::Item.parseFixed ignored510 => true)
+}
+
+definition{
+  name: itemAccepts,
+  parameters: [item : RustSyntax::Item, values : (List TargetSyntax::Value)],
+  result: Bool,
+  body: (if match{
+    branches: [
+      {body: true, binders: [], constructor: List.nil},
+      {
+        body: (itemTakes item var{name: first}),
+        binders: [first, ignoredOthers],
+        constructor: List.cons
+      }
+    ],
+    scrutinee: values
+  } then (match (itemWidth item)
+    | Option.none => true
+    | Option.some kind => (if (itemShifts item) then (match values
+      | List.nil => false
+      | List.cons head ignoredRest => (hasWidth kind head)) else (allWidth kind values))) else false)
+}
+
+definition{
+  name: runItem,
+  parameters: [
+    profile : RustSyntax::Profile,
+    item : RustSyntax::Item,
+    values : (List TargetSyntax::Value)
+  ],
+  result: ROutcome,
+  body: (if (itemAccepts item values) then (match profile
+    | RustSyntax::Profile.core => (if (itemHeap item) then (ctor ROutcome.stuck) else (match (TargetSemantics::primitive (itemPrimitive item) (itemOperands item values))
+      | TargetSemantics::Outcome.value computed ignoredSteps => (if (itemFallible item) then (ctor ROutcome.value (ctor TargetSyntax::Value.ok computed)) else (ctor ROutcome.value computed))
+      | TargetSemantics::Outcome.overflow ignoredOverflow => (if (itemFallible item) then (ctor ROutcome.value (ctor TargetSyntax::Value.error (ctor TargetSyntax::Value.unit))) else (ctor ROutcome.abort))
+      | TargetSemantics::Outcome.stuck => (ctor ROutcome.stuck)
+      | TargetSemantics::Outcome.exhausted => (ctor ROutcome.stuck)))
+    | RustSyntax::Profile.std => (match (TargetSemantics::primitive (itemPrimitive item) (itemOperands item values))
+      | TargetSemantics::Outcome.value computed ignoredSteps => (if (itemFallible item) then (ctor ROutcome.value (ctor TargetSyntax::Value.ok computed)) else (ctor ROutcome.value computed))
+      | TargetSemantics::Outcome.overflow ignoredOverflow => (if (itemFallible item) then (ctor ROutcome.value (ctor TargetSyntax::Value.error (ctor TargetSyntax::Value.unit))) else (ctor ROutcome.abort))
+      | TargetSemantics::Outcome.stuck => (ctor ROutcome.stuck)
+      | TargetSemantics::Outcome.exhausted => (ctor ROutcome.stuck))) else (ctor ROutcome.stuck)),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: machinePrimitive,
+  parameters: [machine : RustSyntax::Machine],
+  result: TargetSyntax::Prim,
+  body: (match machine
+    | RustSyntax::Machine.checkedAdd ignoredWidth => (ctor TargetSyntax::Prim.checkedAdd)
+    | RustSyntax::Machine.checkedSub ignoredWidth => (ctor TargetSyntax::Prim.checkedSub)
+    | RustSyntax::Machine.checkedMul ignoredWidth => (ctor TargetSyntax::Prim.checkedMul)
+    | RustSyntax::Machine.checkedQuot ignoredWidth => (ctor TargetSyntax::Prim.checkedQuot)
+    | RustSyntax::Machine.checkedNeg ignoredWidth => (ctor TargetSyntax::Prim.checkedNeg)
+    | RustSyntax::Machine.checkedShl ignoredWidth => (ctor TargetSyntax::Prim.shiftLeft)
+    | RustSyntax::Machine.checkedShr ignoredWidth => (ctor TargetSyntax::Prim.shiftRight)
+    | RustSyntax::Machine.tryFrom target => (ctor TargetSyntax::Prim.convert target)
+    | RustSyntax::Machine.bitAnd ignoredWidth => (ctor TargetSyntax::Prim.bitAnd)
+    | RustSyntax::Machine.bitOr ignoredWidth => (ctor TargetSyntax::Prim.bitOr)
+    | RustSyntax::Machine.bitXor ignoredWidth => (ctor TargetSyntax::Prim.bitXor)
+    | RustSyntax::Machine.bitNot ignoredWidth => (ctor TargetSyntax::Prim.bitNot)
+    | RustSyntax::Machine.natEq => (ctor TargetSyntax::Prim.natEq)
+    | RustSyntax::Machine.natLe => (ctor TargetSyntax::Prim.natLe)
+    | RustSyntax::Machine.natLt => (ctor TargetSyntax::Prim.natLt)
+    | RustSyntax::Machine.natRem => (ctor TargetSyntax::Prim.natRem)
+    | RustSyntax::Machine.intRem => (ctor TargetSyntax::Prim.intRem)
+    | RustSyntax::Machine.checkedNatAdd => (ctor TargetSyntax::Prim.natAdd)
+    | RustSyntax::Machine.natSub => (ctor TargetSyntax::Prim.natSub)
+    | RustSyntax::Machine.checkedNatMul => (ctor TargetSyntax::Prim.natMul)
+    | RustSyntax::Machine.natQuot => (ctor TargetSyntax::Prim.natQuot)
+    | RustSyntax::Machine.checkedIntAdd => (ctor TargetSyntax::Prim.intAdd)
+    | RustSyntax::Machine.checkedIntSub => (ctor TargetSyntax::Prim.intSub)
+    | RustSyntax::Machine.checkedIntMul => (ctor TargetSyntax::Prim.intMul)
+    | RustSyntax::Machine.checkedIntNeg => (ctor TargetSyntax::Prim.intNeg)
+    | RustSyntax::Machine.checkedIntQuot => (ctor TargetSyntax::Prim.intQuot)
+    | RustSyntax::Machine.listLength => (ctor TargetSyntax::Prim.length)
+    | RustSyntax::Machine.listAppend => (ctor TargetSyntax::Prim.append)
+    | RustSyntax::Machine.listIndex => (ctor TargetSyntax::Prim.index)
+    | RustSyntax::Machine.listSlice => (ctor TargetSyntax::Prim.slice)
+    | RustSyntax::Machine.bytesAppend => (ctor TargetSyntax::Prim.append)
+    | RustSyntax::Machine.bytesLength => (ctor TargetSyntax::Prim.length)
+    | RustSyntax::Machine.stringLength => (ctor TargetSyntax::Prim.length)
+    | RustSyntax::Machine.bytesIndex => (ctor TargetSyntax::Prim.index)
+    | RustSyntax::Machine.bytesSlice => (ctor TargetSyntax::Prim.slice)
+    | RustSyntax::Machine.utf8Encode => (ctor TargetSyntax::Prim.utf8Encode)
+    | RustSyntax::Machine.utf8Decode => (ctor TargetSyntax::Prim.utf8Decode)
+    | RustSyntax::Machine.bytesCompare => (ctor TargetSyntax::Prim.compareBytes)
+    | RustSyntax::Machine.stringSplit => (ctor TargetSyntax::Prim.splitExact)
+    | RustSyntax::Machine.stringJoin => (ctor TargetSyntax::Prim.join))
+}
+
+definition{
+  name: machineWidth,
+  parameters: [machine : RustSyntax::Machine],
+  result: (Option TargetSyntax::IntKind),
+  body: (match machine
+    | RustSyntax::Machine.checkedAdd kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.checkedSub kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.checkedMul kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.checkedQuot kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.checkedNeg kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.checkedShl kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.checkedShr kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.tryFrom ignoredTarget => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.bitAnd kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.bitOr kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.bitXor kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.bitNot kind => (ctor Option.some [TargetSyntax::IntKind] kind)
+    | RustSyntax::Machine.natEq => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.natLe => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.natLt => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.natRem => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.intRem => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.checkedNatAdd => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.natSub => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.checkedNatMul => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.natQuot => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.checkedIntAdd => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.checkedIntSub => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.checkedIntMul => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.checkedIntNeg => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.checkedIntQuot => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.listLength => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.listAppend => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.listIndex => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.listSlice => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.bytesAppend => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.bytesLength => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.stringLength => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.bytesIndex => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.bytesSlice => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.utf8Encode => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.utf8Decode => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.bytesCompare => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.stringSplit => (ctor Option.none [TargetSyntax::IntKind])
+    | RustSyntax::Machine.stringJoin => (ctor Option.none [TargetSyntax::IntKind]))
+}
+
+definition{
+  name: machineShifts,
+  parameters: [machine : RustSyntax::Machine],
+  result: Bool,
+  body: (match machine
+    | RustSyntax::Machine.checkedAdd ignoredWidth => false
+    | RustSyntax::Machine.checkedSub ignoredWidth => false
+    | RustSyntax::Machine.checkedMul ignoredWidth => false
+    | RustSyntax::Machine.checkedQuot ignoredWidth => false
+    | RustSyntax::Machine.checkedNeg ignoredWidth => false
+    | RustSyntax::Machine.checkedShl ignoredWidth => true
+    | RustSyntax::Machine.checkedShr ignoredWidth => true
+    | RustSyntax::Machine.tryFrom ignoredTarget => false
+    | RustSyntax::Machine.bitAnd ignoredWidth => false
+    | RustSyntax::Machine.bitOr ignoredWidth => false
+    | RustSyntax::Machine.bitXor ignoredWidth => false
+    | RustSyntax::Machine.bitNot ignoredWidth => false
+    | RustSyntax::Machine.natEq => false
+    | RustSyntax::Machine.natLe => false
+    | RustSyntax::Machine.natLt => false
+    | RustSyntax::Machine.natRem => false
+    | RustSyntax::Machine.intRem => false
+    | RustSyntax::Machine.checkedNatAdd => false
+    | RustSyntax::Machine.natSub => false
+    | RustSyntax::Machine.checkedNatMul => false
+    | RustSyntax::Machine.natQuot => false
+    | RustSyntax::Machine.checkedIntAdd => false
+    | RustSyntax::Machine.checkedIntSub => false
+    | RustSyntax::Machine.checkedIntMul => false
+    | RustSyntax::Machine.checkedIntNeg => false
+    | RustSyntax::Machine.checkedIntQuot => false
+    | RustSyntax::Machine.listLength => false
+    | RustSyntax::Machine.listAppend => false
+    | RustSyntax::Machine.listIndex => false
+    | RustSyntax::Machine.listSlice => false
+    | RustSyntax::Machine.bytesAppend => false
+    | RustSyntax::Machine.bytesLength => false
+    | RustSyntax::Machine.stringLength => false
+    | RustSyntax::Machine.bytesIndex => false
+    | RustSyntax::Machine.bytesSlice => false
+    | RustSyntax::Machine.utf8Encode => false
+    | RustSyntax::Machine.utf8Decode => false
+    | RustSyntax::Machine.bytesCompare => false
+    | RustSyntax::Machine.stringSplit => false
+    | RustSyntax::Machine.stringJoin => false)
+}
+
+definition{
+  name: machineOptional,
+  parameters: [machine : RustSyntax::Machine],
+  result: Bool,
+  body: (match machine
+    | RustSyntax::Machine.checkedAdd ignoredWidth => false
+    | RustSyntax::Machine.checkedSub ignoredWidth => false
+    | RustSyntax::Machine.checkedMul ignoredWidth => false
+    | RustSyntax::Machine.checkedQuot ignoredWidth => false
+    | RustSyntax::Machine.checkedNeg ignoredWidth => false
+    | RustSyntax::Machine.checkedShl ignoredWidth => false
+    | RustSyntax::Machine.checkedShr ignoredWidth => false
+    | RustSyntax::Machine.tryFrom ignoredTarget => false
+    | RustSyntax::Machine.bitAnd ignoredWidth => false
+    | RustSyntax::Machine.bitOr ignoredWidth => false
+    | RustSyntax::Machine.bitXor ignoredWidth => false
+    | RustSyntax::Machine.bitNot ignoredWidth => false
+    | RustSyntax::Machine.natEq => false
+    | RustSyntax::Machine.natLe => false
+    | RustSyntax::Machine.natLt => false
+    | RustSyntax::Machine.natRem => false
+    | RustSyntax::Machine.intRem => false
+    | RustSyntax::Machine.checkedNatAdd => true
+    | RustSyntax::Machine.natSub => false
+    | RustSyntax::Machine.checkedNatMul => true
+    | RustSyntax::Machine.natQuot => false
+    | RustSyntax::Machine.checkedIntAdd => true
+    | RustSyntax::Machine.checkedIntSub => true
+    | RustSyntax::Machine.checkedIntMul => true
+    | RustSyntax::Machine.checkedIntNeg => true
+    | RustSyntax::Machine.checkedIntQuot => true
+    | RustSyntax::Machine.listLength => false
+    | RustSyntax::Machine.listAppend => false
+    | RustSyntax::Machine.listIndex => false
+    | RustSyntax::Machine.listSlice => false
+    | RustSyntax::Machine.bytesAppend => false
+    | RustSyntax::Machine.bytesLength => false
+    | RustSyntax::Machine.stringLength => false
+    | RustSyntax::Machine.bytesIndex => false
+    | RustSyntax::Machine.bytesSlice => false
+    | RustSyntax::Machine.utf8Encode => false
+    | RustSyntax::Machine.utf8Decode => false
+    | RustSyntax::Machine.bytesCompare => false
+    | RustSyntax::Machine.stringSplit => false
+    | RustSyntax::Machine.stringJoin => false)
+}
+
+definition{
+  name: machineAccepts,
+  parameters: [machine : RustSyntax::Machine, values : (List TargetSyntax::Value)],
+  result: Bool,
+  body: (match (machineWidth machine)
+    | Option.none => true
+    | Option.some kind => (if (machineShifts machine) then (match values
+      | List.nil => false
+      | List.cons head ignoredRest => (hasWidth kind head)) else (allWidth kind values)))
+}
+
+definition{
+  name: runMachine,
+  parameters: [machine : RustSyntax::Machine, values : (List TargetSyntax::Value)],
+  result: ROutcome,
+  body: (if (machineAccepts machine values) then (match (TargetSemantics::primitive (machinePrimitive machine) values)
+    | TargetSemantics::Outcome.value computed ignoredSteps => (if (machineOptional machine) then (ctor ROutcome.value (ctor TargetSyntax::Value.some computed)) else (ctor ROutcome.value computed))
+    | TargetSemantics::Outcome.overflow ignoredOverflow => (if (machineOptional machine) then (ctor ROutcome.value (ctor TargetSyntax::Value.none)) else (ctor ROutcome.abort))
+    | TargetSemantics::Outcome.stuck => (ctor ROutcome.stuck)
+    | TargetSemantics::Outcome.exhausted => (ctor ROutcome.stuck)) else (ctor ROutcome.stuck)),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: propagated,
+  parameters: [result : ROutcome],
+  result: ROutcome,
+  body: (match result
+    | ROutcome.value given => (match given
+      | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.bool ignored511 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.nat ignored512 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.int ignored513 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.u8 ignored514 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.u16 ignored515 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.u32 ignored516 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.u64 ignored517 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.i8 ignored518 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.i16 ignored519 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.i32 ignored520 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.i64 ignored521 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.string ignored522 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.bytes ignored523 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.ordering ignored524 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.some ignored525 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.ok inner => (ctor ROutcome.value inner)
+      | TargetSyntax::Value.error ignoredError => (ctor ROutcome.raise)
+      | TargetSyntax::Value.list ignored526 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.pair ignored527 ignored528 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.adt ignored529 ignored530 => (ctor ROutcome.stuck)
+      | TargetSyntax::Value.closure ignored531 ignored532 => (ctor ROutcome.stuck))
+    | ROutcome.raise => (ctor ROutcome.raise)
+    | ROutcome.abort => (ctor ROutcome.abort)
+    | ROutcome.stuck => (ctor ROutcome.stuck)
+    | ROutcome.exhausted => (ctor ROutcome.exhausted))
+}
+
+definition{
+  name: returned,
+  parameters: [result : ROutcome, propagate : Bool],
+  result: ROutcome,
+  body: (if propagate then (propagated result) else result)
+}
+
+definition{
+  name: dispatched,
+  parameters: [result : ROutcome, wrap : Bool],
+  result: ROutcome,
+  body: (if wrap then (match result
+    | ROutcome.value inner => (ctor ROutcome.value (ctor TargetSyntax::Value.ok inner))
+    | ROutcome.raise => (ctor ROutcome.raise)
+    | ROutcome.abort => (ctor ROutcome.abort)
+    | ROutcome.stuck => (ctor ROutcome.stuck)
+    | ROutcome.exhausted => (ctor ROutcome.exhausted)) else result)
+}
+
+definition{
+  name: findFunction,
+  parameters: [items : (List RustSyntax::ItemDef), wanted : RustSyntax::Ident],
+  result: (Option ((List RustSyntax::Parameter) * (RustSyntax::RustType * RustSyntax::Block))),
+  body: (match items
+    | List.nil => (ctor Option.none [((List RustSyntax::Parameter) * (RustSyntax::RustType * RustSyntax::Block))])
+    | List.cons item rest => (match item
+      | RustSyntax::ItemDef.enum ignored533 ignored534 => (findFunction rest wanted)
+      | RustSyntax::ItemDef.apply ignored535 ignored536 ignored537 ignored538 ignored539 => (findFunction rest wanted)
+      | RustSyntax::ItemDef.function name parameters result body => (if (sameIdent name wanted) then (ctor Option.some [((List RustSyntax::Parameter) * (RustSyntax::RustType * RustSyntax::Block))] (parameters, (result, body))) else (findFunction rest wanted)))),
+  recursive_argument: items
+}
+
+definition{
+  name: findArm,
+  parameters: [arms : (List RustSyntax::Dispatch), function : Nat, count : Nat],
+  result: (Option Bool),
+  body: (match arms
+    | List.nil => (ctor Option.none [Bool])
+    | List.cons arm rest => (if (((project arm function) =? function) && ((prim length (project arm captures) : Nat) =? count)) then (ctor Option.some [Bool] (project arm functionFallible)) else (findArm rest function count))),
+  recursive_argument: arms
+}
+
+definition{
+  name: findDispatch,
+  parameters: [items : (List RustSyntax::ItemDef), function : Nat, count : Nat],
+  result: (Option (Bool * Bool)),
+  body: (match items
+    | List.nil => (ctor Option.none [(Bool * Bool)])
+    | List.cons item rest => (match item
+      | RustSyntax::ItemDef.enum ignored540 ignored541 => (findDispatch rest function count)
+      | RustSyntax::ItemDef.apply ignoredFnType ignoredParameters ignoredResult fallible arms => (match (findArm arms function count)
+        | Option.none => (findDispatch rest function count)
+        | Option.some armFallible => (ctor Option.some [(Bool * Bool)] (fallible, armFallible)))
+      | RustSyntax::ItemDef.function ignored542 ignored543 ignored544 ignored545 => (findDispatch rest function count))),
+  recursive_argument: items
+}
+
+definition{
+  name: fallibleType,
+  parameters: [type : RustSyntax::RustType],
+  result: Bool,
+  body: (match type
+    | RustSyntax::RustType.unit => false
+    | RustSyntax::RustType.bool => false
+    | RustSyntax::RustType.nat => false
+    | RustSyntax::RustType.int => false
+    | RustSyntax::RustType.fixed ignored546 => false
+    | RustSyntax::RustType.ordering => false
+    | RustSyntax::RustType.str => false
+    | RustSyntax::RustType.bytes => false
+    | RustSyntax::RustType.option ignored547 => false
+    | RustSyntax::RustType.result ignored548 ignored549 => false
+    | RustSyntax::RustType.list ignored550 => false
+    | RustSyntax::RustType.pair ignored551 ignored552 => false
+    | RustSyntax::RustType.adt ignored553 => false
+    | RustSyntax::RustType.fn ignored554 => false
+    | RustSyntax::RustType.rc ignored555 => false
+    | RustSyntax::RustType.fallible ignoredInner => true
+    | RustSyntax::RustType.ref ignored556 => false
+    | RustSyntax::RustType.overflow => false
+    | RustSyntax::RustType.i128 => false
+    | RustSyntax::RustType.param ignoredParameter => false)
+}
+
+definition{
+  name: finished,
+  parameters: [result : ROutcome, fallible : Bool],
+  result: ROutcome,
+  body: (match result
+    | ROutcome.value computed => (ctor ROutcome.value computed)
+    | ROutcome.raise => (if fallible then (ctor ROutcome.value (ctor TargetSyntax::Value.error (ctor TargetSyntax::Value.unit))) else (ctor ROutcome.stuck))
+    | ROutcome.abort => (ctor ROutcome.abort)
+    | ROutcome.stuck => (ctor ROutcome.stuck)
+    | ROutcome.exhausted => (ctor ROutcome.exhausted))
+}
+
+definition{
+  name: patternsOf,
+  parameters: [parameters : (List RustSyntax::Parameter)],
+  result: (List RustSyntax::Pat),
+  body: match{
+    branches: [
+      {body: (nil RustSyntax::Pat), binders: [], constructor: List.nil},
+      {
+        body: (cons (project var{name: first} pattern) (patternsOf rest)),
+        binders: [first, rest],
+        constructor: List.cons
+      }
+    ],
+    scrutinee: parameters
+  },
+  recursive_argument: parameters
+}
+
+definition{
+  name: eval,
+  parameters: [
+    fuel : Nat,
+    crate : RustSyntax::Crate,
+    environment : (List (RustSyntax::Ident * TargetSyntax::Value)),
+    expression : RustSyntax::Expr
+  ],
+  result: ROutcome,
+  body: (match fuel
+    | Nat.zero => (ctor ROutcome.exhausted)
+    | Nat.succ remaining => (match expression
+      | RustSyntax::Expr.lit written => (match (literal written)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (ctor ROutcome.value found))
+      | RustSyntax::Expr.move name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (ctor ROutcome.value found))
+      | RustSyntax::Expr.clone name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (ctor ROutcome.value found))
+      | RustSyntax::Expr.copy name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (ctor ROutcome.value found))
+      | RustSyntax::Expr.deref name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (ctor ROutcome.value found))
+      | RustSyntax::Expr.not operand => (match (eval remaining crate environment operand)
+        | ROutcome.value negated => (match negated
+          | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bool flag => (ctor ROutcome.value (ctor TargetSyntax::Value.bool (not flag)))
+          | TargetSyntax::Value.nat ignored579 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.int ignored580 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u8 ignored581 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u16 ignored582 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u32 ignored583 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u64 ignored584 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i8 ignored585 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i16 ignored586 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i32 ignored587 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i64 ignored588 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.string ignored589 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bytes ignored590 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ordering ignored591 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.some ignored592 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ok ignored593 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.error ignored594 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.list ignored595 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.pair ignored596 ignored597 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.adt ignored598 ignored599 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.closure ignored600 ignored601 => (ctor ROutcome.stuck))
+        | ROutcome.raise => (ctor ROutcome.raise)
+        | ROutcome.abort => (ctor ROutcome.abort)
+        | ROutcome.stuck => (ctor ROutcome.stuck)
+        | ROutcome.exhausted => (ctor ROutcome.exhausted))
+      | RustSyntax::Expr.unbox name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (ctor ROutcome.value found))
+      | RustSyntax::Expr.box operand => (eval remaining crate environment operand)
+      | RustSyntax::Expr.call callee operands propagate => (match (evalList remaining crate environment operands)
+        | ROutcomes.values arguments => (returned (match callee
+          | RustSyntax::Callee.function index => (invoke remaining crate (ctor RustSyntax::Ident.generated (ctor RustSyntax::IdentKind.function) index) arguments)
+          | RustSyntax::Callee.runtime item => (runItem (project crate profile) item arguments)
+          | RustSyntax::Callee.machine primitive => (runMachine primitive arguments)) propagate)
+        | ROutcomes.raise => (ctor ROutcome.raise)
+        | ROutcomes.abort => (ctor ROutcome.abort)
+        | ROutcomes.stuck => (ctor ROutcome.stuck)
+        | ROutcomes.exhausted => (ctor ROutcome.exhausted))
+      | RustSyntax::Expr.apply holder operands propagate => (match (lookup environment holder)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some target => (match target
+          | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bool ignored557 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.nat ignored558 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.int ignored559 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u8 ignored560 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u16 ignored561 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u32 ignored562 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u64 ignored563 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i8 ignored564 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i16 ignored565 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i32 ignored566 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i64 ignored567 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.string ignored568 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bytes ignored569 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ordering ignored570 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.some ignored571 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ok ignored572 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.error ignored573 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.list ignored574 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.pair ignored575 ignored576 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.adt ignored577 ignored578 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.closure function captured => (match (evalList remaining crate environment operands)
+            | ROutcomes.values arguments => (match (findDispatch (project crate items) function (prim length captured : Nat))
+              | Option.none => (ctor ROutcome.stuck)
+              | Option.some dispatch => (returned (dispatched (invoke remaining crate (ctor RustSyntax::Ident.generated (ctor RustSyntax::IdentKind.function) function) (prim append captured arguments : (List TargetSyntax::Value))) ((first dispatch) && (not (second dispatch)))) propagate))
+            | ROutcomes.raise => (ctor ROutcome.raise)
+            | ROutcomes.abort => (ctor ROutcome.abort)
+            | ROutcomes.stuck => (ctor ROutcome.stuck)
+            | ROutcomes.exhausted => (ctor ROutcome.exhausted))))
+      | RustSyntax::Expr.construct constructor operands => (match (evalList remaining crate environment operands)
+        | ROutcomes.values arguments => (match (constructValue constructor arguments)
+          | Option.none => (ctor ROutcome.stuck)
+          | Option.some built => (ctor ROutcome.value built))
+        | ROutcomes.raise => (ctor ROutcome.raise)
+        | ROutcomes.abort => (ctor ROutcome.abort)
+        | ROutcomes.stuck => (ctor ROutcome.stuck)
+        | ROutcomes.exhausted => (ctor ROutcome.exhausted))
+      | RustSyntax::Expr.pair left right => (match (eval remaining crate environment left)
+        | ROutcome.value leftValue => (match (eval remaining crate environment right)
+          | ROutcome.value rightValue => (ctor ROutcome.value (ctor TargetSyntax::Value.pair leftValue rightValue))
+          | ROutcome.raise => (ctor ROutcome.raise)
+          | ROutcome.abort => (ctor ROutcome.abort)
+          | ROutcome.stuck => (ctor ROutcome.stuck)
+          | ROutcome.exhausted => (ctor ROutcome.exhausted))
+        | ROutcome.raise => (ctor ROutcome.raise)
+        | ROutcome.abort => (ctor ROutcome.abort)
+        | ROutcome.stuck => (ctor ROutcome.stuck)
+        | ROutcome.exhausted => (ctor ROutcome.exhausted))
+      | RustSyntax::Expr.cond condition thenBranch elseBranch => (match (eval remaining crate environment condition)
+        | ROutcome.value tested => (match tested
+          | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bool flag => (if flag then (evalBlock remaining crate environment thenBranch) else (evalBlock remaining crate environment elseBranch))
+          | TargetSyntax::Value.nat ignored602 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.int ignored603 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u8 ignored604 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u16 ignored605 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u32 ignored606 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u64 ignored607 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i8 ignored608 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i16 ignored609 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i32 ignored610 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i64 ignored611 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.string ignored612 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bytes ignored613 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ordering ignored614 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.some ignored615 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ok ignored616 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.error ignored617 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.list ignored618 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.pair ignored619 ignored620 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.adt ignored621 ignored622 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.closure ignored623 ignored624 => (ctor ROutcome.stuck))
+        | ROutcome.raise => (ctor ROutcome.raise)
+        | ROutcome.abort => (ctor ROutcome.abort)
+        | ROutcome.stuck => (ctor ROutcome.stuck)
+        | ROutcome.exhausted => (ctor ROutcome.exhausted))
+      | RustSyntax::Expr.matchOn scrutinee arms => (match (eval remaining crate environment scrutinee)
+        | ROutcome.value matched => (evalArms remaining crate environment matched arms)
+        | ROutcome.raise => (ctor ROutcome.raise)
+        | ROutcome.abort => (ctor ROutcome.abort)
+        | ROutcome.stuck => (ctor ROutcome.stuck)
+        | ROutcome.exhausted => (ctor ROutcome.exhausted))
+      | RustSyntax::Expr.block inner => (evalBlock remaining crate environment inner)
+      | RustSyntax::Expr.uncons name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (match found
+          | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bool ignored625 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.nat ignored626 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.int ignored627 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u8 ignored628 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u16 ignored629 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u32 ignored630 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u64 ignored631 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i8 ignored632 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i16 ignored633 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i32 ignored634 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i64 ignored635 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.string ignored636 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bytes ignored637 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ordering ignored638 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.some ignored639 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ok ignored640 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.error ignored641 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.list items => (match items
+            | List.nil => (ctor ROutcome.value (ctor TargetSyntax::Value.none))
+            | List.cons head tail => (ctor ROutcome.value (ctor TargetSyntax::Value.some (ctor TargetSyntax::Value.pair head (ctor TargetSyntax::Value.list tail)))))
+          | TargetSyntax::Value.pair ignored642 ignored643 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.adt ignored644 ignored645 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.closure ignored646 ignored647 => (ctor ROutcome.stuck)))
+      | RustSyntax::Expr.isZero name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (match found
+          | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bool ignored671 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.nat number => (ctor ROutcome.value (ctor TargetSyntax::Value.bool (number =? 0)))
+          | TargetSyntax::Value.int ignored672 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u8 ignored673 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u16 ignored674 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u32 ignored675 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u64 ignored676 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i8 ignored677 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i16 ignored678 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i32 ignored679 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i64 ignored680 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.string ignored681 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bytes ignored682 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ordering ignored683 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.some ignored684 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ok ignored685 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.error ignored686 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.list ignored687 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.pair ignored688 ignored689 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.adt ignored690 ignored691 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.closure ignored692 ignored693 => (ctor ROutcome.stuck)))
+      | RustSyntax::Expr.nonZero name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (match found
+          | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bool ignored694 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.nat number => (ctor ROutcome.value (ctor TargetSyntax::Value.bool (not (number =? 0))))
+          | TargetSyntax::Value.int ignored695 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u8 ignored696 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u16 ignored697 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u32 ignored698 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u64 ignored699 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i8 ignored700 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i16 ignored701 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i32 ignored702 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i64 ignored703 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.string ignored704 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bytes ignored705 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ordering ignored706 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.some ignored707 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ok ignored708 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.error ignored709 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.list ignored710 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.pair ignored711 ignored712 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.adt ignored713 ignored714 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.closure ignored715 ignored716 => (ctor ROutcome.stuck)))
+      | RustSyntax::Expr.predecessor name => (match (lookup environment name)
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some found => (match found
+          | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bool ignored648 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.nat number => (match number
+            | Nat.zero => (ctor ROutcome.stuck)
+            | Nat.succ below => (ctor ROutcome.value (ctor TargetSyntax::Value.nat below)))
+          | TargetSyntax::Value.int ignored649 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u8 ignored650 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u16 ignored651 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u32 ignored652 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u64 ignored653 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i8 ignored654 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i16 ignored655 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i32 ignored656 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i64 ignored657 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.string ignored658 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bytes ignored659 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ordering ignored660 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.some ignored661 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ok ignored662 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.error ignored663 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.list ignored664 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.pair ignored665 ignored666 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.adt ignored667 ignored668 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.closure ignored669 ignored670 => (ctor ROutcome.stuck)))
+      | RustSyntax::Expr.widen operand => (match (eval remaining crate environment operand)
+        | ROutcome.value narrow => (match (widened narrow)
+          | Option.none => (ctor ROutcome.stuck)
+          | Option.some wide => (ctor ROutcome.value wide))
+        | ROutcome.raise => (ctor ROutcome.raise)
+        | ROutcome.abort => (ctor ROutcome.abort)
+        | ROutcome.stuck => (ctor ROutcome.stuck)
+        | ROutcome.exhausted => (ctor ROutcome.exhausted))
+      | RustSyntax::Expr.succeed operand => (match (eval remaining crate environment operand)
+        | ROutcome.value succeeded => (ctor ROutcome.value (ctor TargetSyntax::Value.ok succeeded))
+        | ROutcome.raise => (ctor ROutcome.raise)
+        | ROutcome.abort => (ctor ROutcome.abort)
+        | ROutcome.stuck => (ctor ROutcome.stuck)
+        | ROutcome.exhausted => (ctor ROutcome.exhausted))
+      | RustSyntax::Expr.loop state body => (match (evalBlock remaining crate environment body)
+        | ROutcome.value step => (match step
+          | TargetSyntax::Value.unit => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bool ignoredStep1x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.nat ignoredStep2x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.int ignoredStep3x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u8 ignoredStep4x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u16 ignoredStep5x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u32 ignoredStep6x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.u64 ignoredStep7x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i8 ignoredStep8x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i16 ignoredStep9x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i32 ignoredStep10x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.i64 ignoredStep11x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.string ignoredStep12x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.bytes ignoredStep13x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ordering ignoredStep14x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.none => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.some ignoredStep16x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.list ignoredStep17x0 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.pair ignoredStep18x0 ignoredStep18x1 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.adt ignoredStep19x0 ignoredStep19x1 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.closure ignoredStep20x0 ignoredStep20x1 => (ctor ROutcome.stuck)
+          | TargetSyntax::Value.ok next => (eval remaining crate (cons (state, next) environment) (ctor RustSyntax::Expr.loop state body))
+          | TargetSyntax::Value.error done => (ctor ROutcome.value done))
+        | ROutcome.raise => (ctor ROutcome.raise)
+        | ROutcome.abort => (ctor ROutcome.abort)
+        | ROutcome.stuck => (ctor ROutcome.stuck)
+        | ROutcome.exhausted => (ctor ROutcome.exhausted)))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  mutual: Machine,
+  recursive_argument: fuel
+}
+
+definition{
+  name: evalList,
+  parameters: [
+    fuel : Nat,
+    crate : RustSyntax::Crate,
+    environment : (List (RustSyntax::Ident * TargetSyntax::Value)),
+    expressions : (List RustSyntax::Expr)
+  ],
+  result: ROutcomes,
+  body: (match fuel
+    | Nat.zero => (ctor ROutcomes.exhausted)
+    | Nat.succ remaining => (match expressions
+      | List.nil => (ctor ROutcomes.values (nil TargetSyntax::Value))
+      | List.cons head rest => (match (eval remaining crate environment head)
+        | ROutcome.value headValue => (match (evalList remaining crate environment rest)
+          | ROutcomes.values restValues => (ctor ROutcomes.values (cons headValue restValues))
+          | ROutcomes.raise => (ctor ROutcomes.raise)
+          | ROutcomes.abort => (ctor ROutcomes.abort)
+          | ROutcomes.stuck => (ctor ROutcomes.stuck)
+          | ROutcomes.exhausted => (ctor ROutcomes.exhausted))
+        | ROutcome.raise => (ctor ROutcomes.raise)
+        | ROutcome.abort => (ctor ROutcomes.abort)
+        | ROutcome.stuck => (ctor ROutcomes.stuck)
+        | ROutcome.exhausted => (ctor ROutcomes.exhausted)))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  mutual: Machine,
+  recursive_argument: fuel
+}
+
+definition{
+  name: evalBlock,
+  parameters: [
+    fuel : Nat,
+    crate : RustSyntax::Crate,
+    environment : (List (RustSyntax::Ident * TargetSyntax::Value)),
+    block : RustSyntax::Block
+  ],
+  result: ROutcome,
+  body: (match fuel
+    | Nat.zero => (ctor ROutcome.exhausted)
+    | Nat.succ remaining => (match block
+      | RustSyntax::Block.mk lets tail => (match lets
+        | List.nil => (eval remaining crate environment tail)
+        | List.cons binding rest => (match binding
+          | RustSyntax::Let.mk pattern ignoredType bound => (match (eval remaining crate environment bound)
+            | ROutcome.value boundValue => (match (bindPattern pattern boundValue environment)
+              | Option.none => (ctor ROutcome.stuck)
+              | Option.some extended => (evalBlock remaining crate extended (ctor RustSyntax::Block.mk rest tail)))
+            | ROutcome.raise => (ctor ROutcome.raise)
+            | ROutcome.abort => (ctor ROutcome.abort)
+            | ROutcome.stuck => (ctor ROutcome.stuck)
+            | ROutcome.exhausted => (ctor ROutcome.exhausted)))))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  mutual: Machine,
+  recursive_argument: fuel
+}
+
+definition{
+  name: evalArms,
+  parameters: [
+    fuel : Nat,
+    crate : RustSyntax::Crate,
+    environment : (List (RustSyntax::Ident * TargetSyntax::Value)),
+    scrutinee : TargetSyntax::Value,
+    arms : (List RustSyntax::Arm)
+  ],
+  result: ROutcome,
+  body: (match fuel
+    | Nat.zero => (ctor ROutcome.exhausted)
+    | Nat.succ remaining => match{
+      branches: [
+        {body: (ctor ROutcome.stuck), binders: [], constructor: List.nil},
+        {
+          body: (match var{name: first}
+            | RustSyntax::Arm.mk pattern body => (match (bindPattern pattern scrutinee environment)
+              | Option.none => (evalArms remaining crate environment scrutinee rest)
+              | Option.some extended => (evalBlock remaining crate extended body))),
+          binders: [first, rest],
+          constructor: List.cons
+        }
+      ],
+      scrutinee: arms
+    }),
+  axioms: [Classical.choice, Quot.sound, propext],
+  mutual: Machine,
+  recursive_argument: fuel
+}
+
+definition{
+  name: invoke,
+  parameters: [
+    fuel : Nat,
+    crate : RustSyntax::Crate,
+    callee : RustSyntax::Ident,
+    arguments : (List TargetSyntax::Value)
+  ],
+  result: ROutcome,
+  body: (match fuel
+    | Nat.zero => (ctor ROutcome.exhausted)
+    | Nat.succ remaining => (match (findFunction (project crate items) callee)
+      | Option.none => (ctor ROutcome.stuck)
+      | Option.some function => (match (bindPatterns (patternsOf (first function)) arguments (nil (RustSyntax::Ident * TargetSyntax::Value)))
+        | Option.none => (ctor ROutcome.stuck)
+        | Option.some bound => (finished (evalBlock remaining crate bound (second (second function))) (fallibleType (first (second function))))))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  mutual: Machine,
+  recursive_argument: fuel
+}
+
+definition{
+  name: runExport,
+  parameters: [
+    fuel : Nat,
+    crate : RustSyntax::Crate,
+    name : String,
+    arguments : (List TargetSyntax::Value)
+  ],
+  result: ROutcome,
+  body: (invoke fuel crate (ctor RustSyntax::Ident.exported name) arguments),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,293 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1em,rightskip=1em]{}%
+      \scriptsize CONTROL PLANE \quad|\quad SLIDE \insertframenumber/16 \quad|\quad FAIL-CLOSED INVARIANT
+    \end{beamercolorbox}}%
+}
+
+\title{\textbf{Governance as Physics}}
+\subtitle{A Machine-Checked Control Plane for Trauma, Capacity, and Post-Trauma Operations}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \begin{center}
+  \small
+  From abstract social physics to owned services, fail-closed gates, and auditable state
+  transitions.\\[0.5em]
+  \textbf{Proposal $\rightarrow$ Sense $\rightarrow$ Verify $\rightarrow$ Gate $\rightarrow$
+  Execute or Pause $\rightarrow$ Resolve $\rightarrow$ Learn}
+  \end{center}
+\end{frame}
+
+\begin{frame}{The Core Thesis: Governance as Physics}
+  \begin{itemize}
+    \item \textbf{Trauma} $=$ local gauge curvature $+$ non-contractive feedback $+$
+          $E(r,t)$ collapse.
+    \item \textbf{Governance} $=$ deterministic unbroken control loop with typed APIs, SLAs,
+          WORM logs, fail-closed behavior.
+    \item \textbf{Dignity} $=$ conserved invariant checked before execution, not after harm.
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{block}{Unmanaged deficits}
+    Unmanaged deficits induce systemic drift $\delta(t)$, elevated communication entropy
+    $N(N-1)/2$, and sudden operational collapse.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Problem: Uninstrumented Systems}
+  \small
+  \begin{tabular}{@{}p{0.44\textwidth}p{0.48\textwidth}@{}}
+    \toprule
+    \textbf{Traditional Governance} & \textbf{Control-Plane Governance}\\
+    \midrule
+    Policies written after incidents & Invariants checked before execution\\
+    Subjective vibe checks & Capacity cards, HRV, entropy, contraction proofs\\
+    Binary shutdown or none & Graded fail-closed ladder\\
+    Metrics gamed by individuals & Multi-source cross-validation $+$ ZK attestations\\
+    AI acts, then we audit & AI must emit proof witness before actuation\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Control Plane Architecture: Unbroken Loop}
+  \small
+  \begin{block}{Sensing}
+    $E(r,t)$ \quad|\quad Dignity L0 \quad|\quad Entropy \quad|\quad $\rho < 1.0$
+  \end{block}
+  \begin{block}{Verification}
+    Lean 4 / ZK Witness \quad|\quad G0--G5 Interlocks \quad|\quad Three-Way Viability
+  \end{block}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{PASS}
+        Execute $+$ ZK Receipt $+$ WORM Commit
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{FAIL}
+        Graded SIG\_GOV\_KILL Ladder
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \begin{center}
+    Soft Pause $\rightarrow$ Hard Stop $\rightarrow$ Dissonance Ops Ticket $\rightarrow$
+    Phase Mirror 5-Step Resolution
+  \end{center}
+  \begin{center}
+    \emph{One loop, many transition types. Pass $=$ execute $+$ proof. Fail $=$ graded pause,
+    not panic.}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Sensing Layer: Measure Before Decide}
+  \footnotesize
+  \begin{tabular}{@{}p{0.22\textwidth}p{0.36\textwidth}p{0.34\textwidth}@{}}
+    \toprule
+    \textbf{Signal} & \textbf{Measures} & \textbf{Operational Use}\\
+    \midrule
+    Capacity Card $E(r,t)$ & Self-report $+$ wearable HRV $+$ role load &
+    Team capacity floor, load scaling\\
+    Consent/Dignity L0 & Consent status, exit rights, voice, data sovereignty &
+    Atomic rollback if violated\\
+    Channel Entropy $N(N-1)/2$ & Communication load & Soft alert at 9 seats, hard at 12\\
+    Spectral Margin $\rho < 1.0$ & Contraction safety & Refuse non-contractive transitions\\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \begin{center}
+    Capacity aggregated at lower-quantile floor to protect the most exhausted member.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Verification and Policy-as-Code Gates}
+  \begin{itemize}
+    \item \textbf{Lean 4 / ZK proof witness:} state mutation carries machine-checked contraction
+          attestation.
+    \item \textbf{G0--G5 fail-closed interlocks:} each gate has policy ID and action on fail.
+    \item \textbf{Three-Way Viability:} dignity, community outcome, solvency.
+    \item \textbf{Biosemantic interlock:} AI actions gated by team-level $E(r,t)$.
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{block}{POL-L0-CONTRACTION-001}
+    Spectral radius $< 0.995$ $\rightarrow$ REJECT\_AND\_LOG on fail.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Fail Path: Graded SIG\_GOV\_KILL Ladder}
+  \footnotesize
+  \begin{tabular}{@{}p{0.19\textwidth}p{0.39\textwidth}p{0.36\textwidth}@{}}
+    \toprule
+    \textbf{State} & \textbf{Trigger} & \textbf{Response}\\
+    \midrule
+    Green & All invariants satisfied; $c < 1.0$, $E > 0.6$ & Normal operation\\
+    Yellow --- Soft Pause & Drift $\delta > 0.15\Xi$ or $E < 0.4$ &
+    Nonessential AI frozen; meetings shortened; 24h Dissonance Ops ticket\\
+    Red --- Hard Stop & Consent breach, treasury violation, or $c \geq 1.0$ &
+    Complete intake and disbursement freeze; state locked to WORM\\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \begin{center}
+    \textbf{Override:} 2-of-3 multi-signature from Cabinet Anchors $+$ mandatory public
+    post-mortem.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Implementation: 7-Phase Ladder}
+  \footnotesize
+  \begin{tabular}{@{}p{0.06\textwidth}p{0.26\textwidth}p{0.60\textwidth}@{}}
+    \toprule
+    \textbf{Phase} & \textbf{Milestone} & \textbf{Exit Criterion}\\
+    \midrule
+    1 & Invariants \& Consent & 100\% signed consent; zero unconsented data collection\\
+    2 & Capacity Sensing & 3 consecutive weeks of triad check-ins; zero privacy leaks\\
+    3 & Policy-as-Code & 100\% of deployments carry contraction attestation\\
+    4 & Dissonance Ops & 100\% of open items have owner, metric, horizon\\
+    5 & Fail-Closed Drills & SIG\_GOV\_KILL drill with zero data leakage\\
+    6 & AI Interlocks & AI halts when team $E(r,t) < 0.30$\\
+    7 & Federation \& Scale & Multi-node federation verified $\rho < 1.0$\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Metrics That Matter}
+  \begin{itemize}
+    \item $E(r,t)$ lower quantile $\geq 0.65$; critical $< 0.35$ \quad|\quad Recovery
+          half-life $< 48$h.
+    \item Spectral radius $\rho \leq 0.85$; hard limit $< 1.0$ \quad|\quad Contraction gate
+          pass rate $= 100\%$.
+    \item Dignity score $= 100\%$ \quad|\quad Phase Mirror closure SLA $\geq 95\%$;
+          recurrence $< 5\%$.
+    \item Audit proof coverage $= 100\%$ \quad|\quad WORM integrity sealed (SHA-256).
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{block}{Balance}
+    Balance across capacity, contraction, viability, topology, dissonance, audit prevents
+    $\delta(t)$ accumulation.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Core Invariant}
+  \begin{center}
+    \large
+    Governance is not an opinion, a policy document, or a moralizing check.\\[0.5em]
+    It is a machine-checked, fail-closed physical substrate that guarantees human dignity,
+    biological capacity, and mathematical lawfulness remain unviolated across every state
+    transition.\\[1em]
+    \textbf{Sense. Verify. Gate. Resolve. Audit. Protect $E(r,t)$ first.}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Owned Services Matrix (Excerpt)}
+  \begin{center}
+    \small
+    Capacity Engine \quad|\quad Contraction Gatekeeper \quad|\quad Interlock Manager\\
+    Dissonance Ops \quad|\quad Scheduler \quad|\quad Topology Engine\\
+    Viability Scorecard \quad|\quad Telemetry Vault \quad|\quad Dignity Invariant \quad|\quad
+    AI Interlock
+  \end{center}
+  \vspace{0.6em}
+  \begin{block}{Service contract}
+    Each service: Owner $+$ API $+$ SLA $+$ Fail-Closed behavior. Missing data $\rightarrow$
+    assume $E=0$, restrict load. No proof $\rightarrow$ REJ\_EXPANSION.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Control-Plane Dashboard}
+  \small
+  \begin{tabular}{@{}p{0.46\textwidth}p{0.46\textwidth}@{}}
+    \toprule
+    \textbf{Stability \& Drift} & \textbf{Team Capacity $E(r,t)$}\\
+    \midrule
+    Spectral Radius $\rho$: 0.72 [OK] & Min-Quantile $E(r,t)$: 0.68 [OK]\\
+    Systemic Drift $\delta(t)$: 0.00004 [OK] & Communication Entropy $S_{\text{comm}}$: 0.42\\
+    Contraction Violation Rate: 0.00\% & Active Operator Seats: 9 / 12\\
+    \midrule
+    \textbf{Dissonance Queue} & \textbf{Three-Way Viability}\\
+    \midrule
+    Open Tickets: 2 & Dignity: 100\%\\
+    High-Severity SLA: 18h Remaining & Community Outcome: 92\%\\
+    Last Resolution Proof: Hash\#8f2a\ldots & Treasury: \$1,850 / \$2,500 [PASS]\\
+    \midrule
+    \textbf{Active Interlocks} & \textbf{Audit \& Proof Coverage}\\
+    \midrule
+    SIG\_GOV\_KILL: Standby [Green] & ZK Proof Rate: 100\%\\
+    Biosemantic Interlock: Active & WORM Integrity: Sealed (SHA-256)\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Anti-Gaming and Privacy Preservation}
+  \begin{itemize}
+    \item \textbf{Zero-Knowledge Telemetry:} local ZK-SNARK; control plane sees only scalar
+          $[0,1]$.
+    \item \textbf{Non-Punitive Isolation:} capacity metrics isolated from performance,
+          compensation, hiring.
+    \item \textbf{Multi-Source Cross-Validation:} self-report $+$ workload indices (PRs,
+          meetings, queues).
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{center}
+    Protects the person and the integrity of the $E(r,t)$ signal.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Multi-Domain Control Plane}
+  \begin{center}
+    \small
+    Unified loop extends: Civic Ops \quad|\quad Legal \& Treasury \quad|\quad AI \&
+    Multi-Agent \quad|\quad Federation \quad|\quad Education \& Care
+  \end{center}
+  \vspace{0.6em}
+  \begin{block}{Invariant substrate}
+    Invariants unchanged: dignity, capacity $E(r,t)$, contraction $\rho < 1.0$, audit.
+    Transition type changes; substrate does not.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Fail-Closed Drills}
+  \begin{itemize}
+    \item \textbf{SIG\_GOV\_KILL Drill:} freeze within $<1$ block on unverified transition.
+    \item \textbf{Mitosis Simulation:} 13th seat forces daughter-node, treasury split, role
+          reassignment.
+    \item \textbf{Biosemantic Disruption:} $E(r,t) < 0.30$ $\rightarrow$ nonessential CI/CD and
+          AI enter hold.
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{center}
+    \emph{A fail-closed system that has never failed is a liability.}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Anticipated Questions}
+  \small
+  \begin{description}
+    \item[Is this surveillance?] No. Consented, local, ZK, non-punitive, lower-quantile
+          aggregation.
+    \item[Proof system fails?] Fail-closed. No witness $=$ no execution. Human review, not
+          bypass.
+    \item[Gaming?] Multi-source $+$ random audits $+$ non-punitive isolation $+$ ZK.
+    \item[Override?] 2-of-3 Cabinet Anchors $+$ public post-mortem.
+    \item[Scale?] Mitosis at 12; federation when $E < 0.35$; data-minimized cross-node
+          contracts.
+  \end{description}
+\end{frame}
+
+\end{document}

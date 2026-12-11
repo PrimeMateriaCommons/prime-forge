@@ -1,6 +1,6 @@
 $ cargo run -q -p prime-mir-lower --bin prime-sentinel-xtask
 exit_code: 0
-duration_seconds: 0.240
+duration_seconds: 4.384
 
 --- stdout ---
 
@@ -22,7 +22,7 @@ warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` 
 warning: use of deprecated type alias `jsonschema::JSONSchema`: Use `Validator` instead. This type will be removed in a future release.
    --> prime-av-parser/src/av_schema.rs:155:50
     |
-155 | pub fn validate_av_file(path: &PathBuf, schema: &JSONSchema) -> Result<...
+155 | pub fn validate_av_file(path: &PathBuf, schema: &JSONSchema) -> Result<(), ValidatorError> {
     |                                                  ^^^^^^^^^^
 
 L3a evidence: operator=G norm_1=1/2 gate=Accept contractive=true

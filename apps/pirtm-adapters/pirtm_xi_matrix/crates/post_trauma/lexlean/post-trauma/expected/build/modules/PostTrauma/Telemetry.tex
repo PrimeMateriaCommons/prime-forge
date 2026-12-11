@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{coverageOk}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(coverage : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble (70) (coverage))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{consentFresh}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(age : Nat) (tau : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.blt (age) (tau))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{capacityAggregate}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(n : Nat) (e : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(if (Nat.blt (n) (4)) then 0 else e)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{missingDataCapacity}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(coverage : Nat) (e : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(if coverageOk (coverage) then e else 0)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{small\_sample\_forces\_zero}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(capacityAggregate (3) (900000) = 0)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{four\_cards\_preserve\_value}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(capacityAggregate (4) (900000) = 900000)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{coverage\_below\_threshold\_forces\_zero}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(missingDataCapacity (69) (900000) = 0)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{coverage\_at\_threshold\_preserves\_value}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(missingDataCapacity (70) (900000) = 900000)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{fresh\_consent\_accepted}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(consentFresh (89) (90) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{stale\_consent\_rejected}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(consentFresh (90) (90) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for upgrading Vault Left Knob #02 (CRM) into a local-only, proof-carrying Sovereign CRM Workbench with a 9-widget visual Dashboard at Right Knob Position 1 (blending cyan, green, amber/orange with magenta and violet accents from the reference design), followed by Client Records (Pos 2), Consent Tombstones (Pos 3), and Communication Logs (Pos 4), backed by an append-only PWEH Merkle-DAG, ed25519 signature verification, hardware-driven actions, and Settings payload editing.",
+  "updatedAt":  "2026-12-10T18:48:25.155226973Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

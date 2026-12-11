@@ -1,0 +1,23 @@
+{
+  "adr_id": "ADR-PT-007",
+  "attestation_id": "dac7dcdcb5d336f2165305fd29dcccb81c3084274fe38e389c95d086f73237fb",
+  "axioms": [],
+  "build_id": "3fda880bdd43ad8317b91fde4148c0e36d5e2faabd8c8a86023bf158213d9c21",
+  "build_manifest_sha256": "40a3e372e5aadc4c5cf3830d0b0b9a87d40a5ce286dae9ba7ad44e8b2a882d4b",
+  "declaration_count": 10,
+  "module": "PostTrauma.Topology",
+  "olean_sha256": "29354b7eea8501e9641a460fc5aee4d6755e4763ef61a5e72640f7a54ff55600",
+  "receipt_id": "35459dd5a375fc35cdd3e9565567fecb1a925460783266be8f77097c98d2b104",
+  "signer": "PhaseMirror-FormalMethods-Engine",
+  "source_file": "src/Topology.lex.tex",
+  "source_sha256": "f098176779d24395a335669a0e14307917d9cc19b16c2e9d51adec5f80583cfd",
+  "status": "Verified",
+  "title": "Bounded Topology, Mitosis, and Federation",
+  "toolchain": {
+    "kani": "0.67.0",
+    "lean": "Lean (version 4.32.1, x86_64-unknown-linux-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
+    "lexlean": "0.3.0",
+    "lexlean_compiler_semantics": "974c98b59fc09a23c87bba2bd495f516ffbb7ae78085ea62b7e2580f6d01a290",
+    "rustc": "1.98.0"
+  }
+}

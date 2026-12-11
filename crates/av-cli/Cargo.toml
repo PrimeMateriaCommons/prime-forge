@@ -1,0 +1,13 @@
+[package]
+name = "av-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "av"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }

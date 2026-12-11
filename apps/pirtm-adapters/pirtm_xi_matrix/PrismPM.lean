@@ -1,0 +1,2 @@
+-- Lake package root for PrismPM. This file is required by lakefile.toml.
+-- All module content lives under lean/PrismPM/.

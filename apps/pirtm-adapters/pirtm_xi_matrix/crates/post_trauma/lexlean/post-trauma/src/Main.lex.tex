@@ -1,0 +1,90 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{pt.titles@1.0.0}
+\importmodule{Core}
+\importmodule{Deficit}
+\importmodule{Curvature}
+\importmodule{Contraction}
+\importmodule{Gates}
+\importmodule{Telemetry}
+\importmodule{Topology}
+\importmodule{AI}
+\importmodule{Treasury}
+\title{Post Trauma Physics}
+\begin{semanticmodule}
+definition{
+  name: healthyState,
+  parameters: [e : Nat, k : Nat],
+  result: Bool,
+  body: ((Core::healthyCapacityCheck e) && (Core::healthyCurvatureCheck k)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: productionGate,
+  parameters: [
+    proof_present : Bool,
+    identity_valid : Bool,
+    capacity_fresh : Bool,
+    contractive : Bool,
+    consent_current : Bool
+  ],
+  result: Gates::GateState,
+  body: (Gates::evaluateGate proof_present identity_valid capacity_fresh contractive consent_current),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: productionCapacity,
+  parameters: [coverage : Nat, e : Nat, n : Nat],
+  result: Nat,
+  body: (Telemetry::missingDataCapacity coverage (Telemetry::capacityAggregate n e)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: healthy_state_nominal,
+  parameters: [],
+  statement: ((healthyState 650000 0) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: healthy_state_rejects_low_capacity,
+  parameters: [],
+  statement: ((healthyState 649999 0) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: healthy_state_rejects_high_curvature,
+  parameters: [],
+  statement: ((healthyState 650000 50001) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: production_gate_accepts_complete_evidence,
+  parameters: [],
+  statement: ((productionGate true true true true true) = (ctor Gates::GateState.accepted)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: production_gate_rejects_missing_proof,
+  parameters: [],
+  statement: ((productionGate false true true true true) = (ctor Gates::GateState.rejected 1)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: production_capacity_small_sample_zero,
+  parameters: [],
+  statement: ((productionCapacity 70 900000 3) = 0),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

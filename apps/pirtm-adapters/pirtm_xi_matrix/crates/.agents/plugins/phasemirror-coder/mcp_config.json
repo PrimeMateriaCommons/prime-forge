@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "phase-mirror-mcp": {
+      "command": "/home/citizen/.local/bin/phase-mirror-mcp-server",
+      "args": []
+    },
+    "pirtm-mcp": {
+      "command": "/home/citizen/.local/bin/pirtm-mcp",
+      "args": [
+        "--transport",
+        "stdio"
+      ]
+    },
+    "github-local-mcp": {
+      "command": "python3",
+      "args": [
+        "/media/citizen/b361d448-7c51-413a-aa23-9515cb626930/home/citizen/Multiplicity/scripts/github_mcp_server.py"
+      ]
+    }
+  }
+}

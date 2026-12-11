@@ -1,0 +1,11 @@
+{
+  "name": "ΛV Sovereign Workstation",
+  "description": "Interactive 3D dark-slate retro-futuristic television fixed to the viewport with glitch art channel transitions, tactile right-side knobs, dimmers, buttons, and a raised ΛV emblem.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

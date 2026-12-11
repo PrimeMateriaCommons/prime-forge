@@ -51,6 +51,7 @@ name = "gate-decide"
 version = "0.1.0"
 dependencies = [
  "sha2",
+ "sqd",
 ]
 
 [[package]]
@@ -79,6 +80,10 @@ dependencies = [
  "cpufeatures",
  "digest",
 ]
+
+[[package]]
+name = "sqd"
+version = "0.1.0"
 
 [[package]]
 name = "typenum"

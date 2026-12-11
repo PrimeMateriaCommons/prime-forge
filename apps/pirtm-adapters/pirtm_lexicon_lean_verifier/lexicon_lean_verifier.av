@@ -1,0 +1,8 @@
+av: PIRTM-AV 1 sha256:c3e133908cca3cfd0f2a77e1d34dfde70690efb38e1dc2df5cf2b5c231039612 sha256:c3e133908cca3cfd0f2a77e1d34dfde70690efb38e1dc2df5cf2b5c231039612 sha256:c3e133908cca3cfd0f2a77e1d34dfde70690efb38e1dc2df5cf2b5c231039612
+tensors:
+  adapter_files: 11942
+meta:
+  adapter: "pirtm_lexicon_lean_verifier"
+  build_toolchain: "pirtm-toolchain-0.1.0"
+  timestamp: "2026-12-09T00:26:00Z"
+end:

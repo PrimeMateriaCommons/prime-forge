@@ -1,0 +1,26 @@
+{
+  "adr_id": "ADR-PT-003",
+  "attestation_id": "dac7dcdcb5d336f2165305fd29dcccb81c3084274fe38e389c95d086f73237fb",
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "build_id": "3fda880bdd43ad8317b91fde4148c0e36d5e2faabd8c8a86023bf158213d9c21",
+  "build_manifest_sha256": "40a3e372e5aadc4c5cf3830d0b0b9a87d40a5ce286dae9ba7ad44e8b2a882d4b",
+  "declaration_count": 13,
+  "module": "PostTrauma.Contraction",
+  "olean_sha256": "40442624fa6a103f896d4202926dd6dbddb83e41ddcca6dc6b58a00b7261d1fa",
+  "receipt_id": "5e5b6dc541118da4630c5f16c58d3cf484a89acf63fc61f46bd05f228df2fe3d",
+  "signer": "PhaseMirror-FormalMethods-Engine",
+  "source_file": "src/Contraction.lex.tex",
+  "source_sha256": "60d064dd5afd1fd679586c3b50e2f982db55aae2e92a5660b9ced3814df1a228",
+  "status": "Verified",
+  "title": "Health-Targeted Contraction and Recovery Certificate",
+  "toolchain": {
+    "kani": "0.67.0",
+    "lean": "Lean (version 4.32.1, x86_64-unknown-linux-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
+    "lexlean": "0.3.0",
+    "lexlean_compiler_semantics": "974c98b59fc09a23c87bba2bd495f516ffbb7ae78085ea62b7e2580f6d01a290",
+    "rustc": "1.98.0"
+  }
+}

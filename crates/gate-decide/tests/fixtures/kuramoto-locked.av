@@ -1,0 +1,24 @@
+av: KURAMOTO-AV 1 b9d32f9439ad4d1cef7ab3120377166c053d96a2cd2a62a69d78e0c44f98d5b3 6d4700db02e552bd6d1f2f27747de1fc9e461c9b01749466d33e53cae0f91672 8873cae8cae77198aa4580a22f4e476e5929b3d7a7a710800d4568a653f663a2
+tensors:
+  final_phase1: 170829
+  final_phase2: 202079
+  witness_head: 25849147
+  coherence_final_scaled: 1853892
+  sync_breach_ticks: 0
+  omega1_milli_turn_units_per_second: 360000000
+  omega2_milli_turn_units_per_second: 720000000
+  coupling_milli_turn_units_per_second: 360000000
+q_sqd:
+  b: 50
+  lambda_scaled: 20000
+  unstable_array: []
+  tpm_quote: "kuramoto-telemetry-sha256:d4c5ab9118d1d570bc5f8fe660e6c9735cf2b1faea2b8006810c9932b9ce600a"
+meta:
+  source: "kuramoto-deterministic-core"
+  sync_envelope_units: 90000
+  steps: 200
+  trajectory_sha256: "d4c5ab9118d1d570bc5f8fe660e6c9735cf2b1faea2b8006810c9932b9ce600a"
+  content_hash_definition: "sha256(canonical telemetry lines t,p1,p2,sep,coh,inc1,inc2,witness,decision,breach)"
+  source_hash_definition: "sha256(concat of sorted src/**/*.lex.tex bytes)"
+  tpm_quote_source: "none-present; telemetry digest placeholder (no TPM hardware here)"
+end:

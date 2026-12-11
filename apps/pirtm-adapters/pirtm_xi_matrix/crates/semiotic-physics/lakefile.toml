@@ -1,0 +1,6 @@
+name = "SemioticPhysics"
+version = "0.1.0"
+defaultTargets = ["SemioticPhysics"]
+
+[[lean_lib]]
+name = "SemioticPhysics"

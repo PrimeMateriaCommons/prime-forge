@@ -129,7 +129,7 @@ export async function createPrimeServer(config: PrimeServerConfig): Promise<Prim
         const validatorBin = process.env.AV_SCHEMA_VALIDATE
           ?? join(process.cwd(), '../prime-forge/crates/target/debug/av-schema-validate');
         try {
-          execFileSync(validatorBin, ['--csl', tmpPath], { stdio: 'pipe' });
+          execFileSync(validatorBin, ['--csl', '--quantum', tmpPath], { stdio: 'pipe' });
         } catch (err: unknown) {
           const msg = err && typeof err === 'object' && 'stderr' in err
             ? String((err as { stderr: Buffer }).stderr)
@@ -190,7 +190,7 @@ export async function createPrimeServer(config: PrimeServerConfig): Promise<Prim
           const validatorBin = process.env.AV_SCHEMA_VALIDATE
             ?? join(process.cwd(), '../prime-forge/crates/target/debug/av-schema-validate');
           try {
-            execFileSync(validatorBin, ['--csl', avPath], { stdio: 'pipe' });
+            execFileSync(validatorBin, ['--csl', '--quantum', avPath], { stdio: 'pipe' });
           } catch (err: unknown) {
             const msg = err && typeof err === 'object' && 'stderr' in err
               ? String((err as { stderr: Buffer }).stderr)
@@ -239,7 +239,7 @@ export async function createPrimeServer(config: PrimeServerConfig): Promise<Prim
           const validatorBin = process.env.AV_SCHEMA_VALIDATE
             ?? join(process.cwd(), '../prime-forge/crates/target/debug/av-schema-validate');
           try {
-            execFileSync(validatorBin, ['--csl', avPath], { stdio: 'pipe' });
+            execFileSync(validatorBin, ['--csl', '--quantum', avPath], { stdio: 'pipe' });
           } catch (err: unknown) {
             const msg = err && typeof err === 'object' && 'stderr' in err
               ? String((err as { stderr: Buffer }).stderr)
@@ -301,6 +301,16 @@ export async function createPrimeServer(config: PrimeServerConfig): Promise<Prim
         const artifact = resolver.resolve(targetDomain);
         if (!artifact) {
           return sendJson(res, 404, { error: `Unknown .av domain: ${targetDomain}` });
+        }
+        if (url.pathname === '/' && artifact.payload && typeof (artifact.payload as Record<string, unknown>).html === 'string') {
+          if (!artifact.coneVerified) {
+            res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+            res.end('Cone verification failed.');
+            return;
+          }
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.end((artifact.payload as Record<string, unknown>).html as string);
+          return;
         }
         return sendJson(res, 200, {
           domain: artifact.domain,

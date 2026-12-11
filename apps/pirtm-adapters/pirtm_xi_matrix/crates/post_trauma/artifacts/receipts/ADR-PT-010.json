@@ -1,0 +1,23 @@
+{
+  "adr_id": "ADR-PT-010",
+  "attestation_id": "dac7dcdcb5d336f2165305fd29dcccb81c3084274fe38e389c95d086f73237fb",
+  "axioms": [],
+  "build_id": "3fda880bdd43ad8317b91fde4148c0e36d5e2faabd8c8a86023bf158213d9c21",
+  "build_manifest_sha256": "40a3e372e5aadc4c5cf3830d0b0b9a87d40a5ce286dae9ba7ad44e8b2a882d4b",
+  "declaration_count": 9,
+  "module": "PostTrauma.Treasury",
+  "olean_sha256": "632b59747ede21426b3551599ac5c926e47732d1ca9da81e1a86f1fa073420b9",
+  "receipt_id": "986cf0529f32c6413728764fbf4b6232138790f97b5985672c2a46c1ebfa8fb4",
+  "signer": "PhaseMirror-FormalMethods-Engine",
+  "source_file": "src/Treasury.lex.tex",
+  "source_sha256": "2f8ea9b9b3bd20a94f19b1cd077261b15e9480dd1186458c0cf5af8f6466b9ed",
+  "status": "Verified",
+  "title": "Legal, Treasury, and Dignity Controls",
+  "toolchain": {
+    "kani": "0.67.0",
+    "lean": "Lean (version 4.32.1, x86_64-unknown-linux-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
+    "lexlean": "0.3.0",
+    "lexlean_compiler_semantics": "974c98b59fc09a23c87bba2bd495f516ffbb7ae78085ea62b7e2580f6d01a290",
+    "rustc": "1.98.0"
+  }
+}

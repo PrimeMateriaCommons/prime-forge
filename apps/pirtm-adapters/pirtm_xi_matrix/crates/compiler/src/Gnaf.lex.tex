@@ -1,0 +1,2491 @@
+\begin{lexlean}{Gnaf}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{TargetSyntax}
+\importmodule{TargetSemantics}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: ClaimClass,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: exact, fields: []},
+    {name: normalForm, fields: []},
+    {name: canonical, fields: []},
+    {name: representationMinimal, fields: []},
+    {name: comparisonTheorem, fields: []},
+    {name: profileDefinedComparison, fields: [String, String, String]},
+    {name: inputTotal, fields: []},
+    {name: globalOptimal, fields: []},
+    {name: argminComplete, fields: []},
+    {name: paretoOptimal, fields: []},
+    {name: frontierComplete, fields: []},
+    {name: pointwiseEnvelopeComplete, fields: []},
+    {name: queryFamilyAnswerComplete, fields: []},
+    {name: useCaseGlobalOptimal, fields: []},
+    {name: workloadArgminComplete, fields: []},
+    {name: workloadParetoOptimal, fields: []},
+    {name: workloadFrontierComplete, fields: []},
+    {name: familyOptimal, fields: []},
+    {name: competitiveBound, fields: []},
+    {name: competitiveOptimal, fields: []},
+    {name: asymptoticBound, fields: []},
+    {name: asymptoticOptimal, fields: []},
+    {name: useCaseClassComplete, fields: []},
+    {name: useCaseClassAnswerComplete, fields: []},
+    {name: maintainedUseCaseClass, fields: []},
+    {name: restrictedUniverseOptimal, fields: []},
+    {name: revisionPreserved, fields: []},
+    {name: bestKnown, fields: []},
+    {name: measuredBestAmongTested, fields: []},
+    {name: heuristicSelected, fields: []},
+    {name: instanceOptimal, fields: [Nat, Nat]}
+  ]
+}
+
+inductive{
+  name: ActionKind,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: observation, fields: []},
+    {name: preprocessing, fields: []},
+    {name: advice, fields: []},
+    {name: retainedState, fields: []},
+    {name: dispatch, fields: []},
+    {name: fallback, fields: []},
+    {name: communication, fields: []},
+    {name: randomness, fields: []},
+    {name: scheduling, fields: []},
+    {name: execution, fields: []}
+  ]
+}
+
+inductive{
+  name: Charge,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: steps, fields: []},
+    {name: constant, fields: [Nat]},
+    {name: free, fields: []},
+    {name: undeclared, fields: []}
+  ]
+}
+
+structure{
+  name: Action,
+  type_parameters: [],
+  parameters: [],
+  fields: [{name: kind, type: ActionKind}, {name: charge, type: Charge}]
+}
+
+inductive{
+  name: Boundary,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: complete, fields: []},
+    {name: preparedState, fields: []},
+    {name: preparedPlan, fields: []}
+  ]
+}
+
+inductive{
+  name: OperandSize,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: weighted, fields: []}, {name: unit, fields: []}]
+}
+
+structure{
+  name: Capacity,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: fuel, type: Nat},
+    {name: domain, type: Nat},
+    {name: systems, type: Nat},
+    {name: charge, type: Nat}
+  ]
+}
+
+structure{
+  name: Prepared,
+  type_parameters: [],
+  parameters: [],
+  fields: [{name: kind, type: ActionKind}, {name: artifact, type: String}]
+}
+
+structure{
+  name: Machine,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: fuel, type: Nat},
+    {name: capacity, type: Capacity},
+    {name: operandSize, type: OperandSize},
+    {name: actions, type: (List Action)},
+    {name: boundary, type: Boundary},
+    {name: prepared, type: (List Prepared)}
+  ]
+}
+
+inductive{
+  name: Selector,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: fixed, fields: [Nat]}, {name: dispatch, fields: [Nat, Nat, Nat]}]
+}
+
+structure{
+  name: Plan,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: function, type: TargetSyntax::Function},
+    {name: prepares, type: (List ActionKind)}
+  ]
+}
+
+structure{
+  name: Grammar,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: argument, type: TargetSyntax::Ty},
+    {name: result, type: TargetSyntax::Ty},
+    {name: plans, type: (List Plan)},
+    {name: thresholds, type: (List Nat)}
+  ]
+}
+
+inductive{
+  name: Carrier,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: grammar, fields: [Grammar]},
+    {name: internalPlans, fields: []},
+    {name: optimizerOutput, fields: []},
+    {name: discovered, fields: [(List Nat)]},
+    {name: cached, fields: []}
+  ]
+}
+
+inductive{
+  name: Completeness,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: grammarEquality, fields: []},
+    {name: missing, fields: []},
+    {name: citesUniverseId, fields: []},
+    {name: citesOptimizer, fields: []}
+  ]
+}
+
+inductive{
+  name: Scope,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: grammarUniverse, fields: []},
+    {name: calculusPrograms, fields: []},
+    {name: rustPrograms, fields: []}
+  ]
+}
+
+inductive{
+  name: Objective,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: scalar, fields: []}, {name: vector, fields: []}]
+}
+
+structure{
+  name: Request,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: reference, type: TargetSyntax::Program},
+    {name: domain, type: (List TargetSyntax::Value)},
+    {name: machine, type: Machine},
+    {name: carrier, type: Carrier},
+    {name: completeness, type: Completeness},
+    {name: universe, type: String},
+    {name: objective, type: Objective},
+    {name: claim, type: ClaimClass},
+    {name: scope, type: Scope}
+  ]
+}
+
+inductive{
+  name: Rejection,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: emptyDomain, fields: []},
+    {name: internalPlanUniverse, fields: []},
+    {name: optimizerDefinedUniverse, fields: []},
+    {name: discoveredUniverse, fields: []},
+    {name: cachedUniverse, fields: []},
+    {name: missingCompleteness, fields: []},
+    {name: selfReferentialCompleteness, fields: []},
+    {name: optimizerCompleteness, fields: []},
+    {name: beyondCapacity, fields: []},
+    {name: unitCostOperands, fields: []},
+    {name: duplicateAction, fields: [ActionKind]},
+    {name: unaccountedAction, fields: [ActionKind]},
+    {name: hiddenCost, fields: [ActionKind]},
+    {name: unrealizableAction, fields: [ActionKind]},
+    {name: unboundPreparation, fields: [ActionKind]},
+    {name: strayPreparedArtifact, fields: [ActionKind]},
+    {name: claimAlias, fields: []},
+    {name: scalarClaimOverPartialOrder, fields: []},
+    {name: vectorClaimOverTotalOrder, fields: []},
+    {name: uncoveredScope, fields: []},
+    {name: unsupportedClaim, fields: []}
+  ]
+}
+
+inductive{
+  name: Status,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: admitted, fields: [Nat, Nat]},
+    {name: inadmissible, fields: []},
+    {name: unresolved, fields: []}
+  ]
+}
+
+inductive{
+  name: Answer,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: rejected, fields: [Rejection]},
+    {name: argmin, fields: [(List Nat), Nat]},
+    {name: frontier, fields: [(List Nat)]},
+    {name: infeasible, fields: []},
+    {name: incomplete, fields: []}
+  ]
+}
+
+definition{
+  name: kindIndex,
+  parameters: [kind : ActionKind],
+  result: Nat,
+  body: (match kind
+    | ActionKind.observation => 0
+    | ActionKind.preprocessing => 1
+    | ActionKind.advice => 2
+    | ActionKind.retainedState => 3
+    | ActionKind.dispatch => 4
+    | ActionKind.fallback => 5
+    | ActionKind.communication => 6
+    | ActionKind.randomness => 7
+    | ActionKind.scheduling => 8
+    | ActionKind.execution => 9)
+}
+
+definition{
+  name: sameKind,
+  parameters: [left : ActionKind, right : ActionKind],
+  result: Bool,
+  body: ((kindIndex left) =? (kindIndex right))
+}
+
+definition{
+  name: performed,
+  parameters: [kind : ActionKind],
+  result: Bool,
+  body: (match kind
+    | ActionKind.observation => true
+    | ActionKind.preprocessing => false
+    | ActionKind.advice => false
+    | ActionKind.retainedState => false
+    | ActionKind.dispatch => true
+    | ActionKind.fallback => true
+    | ActionKind.communication => false
+    | ActionKind.randomness => false
+    | ActionKind.scheduling => false
+    | ActionKind.execution => true)
+}
+
+definition{
+  name: preparation,
+  parameters: [kind : ActionKind],
+  result: Bool,
+  body: (match kind
+    | ActionKind.observation => false
+    | ActionKind.preprocessing => true
+    | ActionKind.advice => true
+    | ActionKind.retainedState => true
+    | ActionKind.dispatch => false
+    | ActionKind.fallback => false
+    | ActionKind.communication => false
+    | ActionKind.randomness => false
+    | ActionKind.scheduling => false
+    | ActionKind.execution => false)
+}
+
+definition{
+  name: findAction,
+  parameters: [actions : (List Action), wanted : ActionKind],
+  result: (Option Charge),
+  body: (match actions
+    | List.nil => (ctor Option.none [Charge])
+    | List.cons action rest => (if (sameKind (project action kind) wanted) then (ctor Option.some [Charge] (project action charge)) else (findAction rest wanted))),
+  recursive_argument: actions
+}
+
+definition{
+  name: countKind,
+  parameters: [actions : (List Action), wanted : ActionKind],
+  result: Nat,
+  body: (match actions
+    | List.nil => 0
+    | List.cons action rest => ((if (sameKind (project action kind) wanted) then 1 else 0) + (countKind rest wanted))),
+  recursive_argument: actions
+}
+
+definition{
+  name: checkDistinct,
+  parameters: [actions : (List Action), all : (List Action)],
+  result: (Option Rejection),
+  body: (match actions
+    | List.nil => (ctor Option.none [Rejection])
+    | List.cons action rest => (if (1 <? (countKind all (project action kind))) then (ctor Option.some [Rejection] (ctor Rejection.duplicateAction (project action kind))) else (checkDistinct rest all))),
+  recursive_argument: actions
+}
+
+definition{
+  name: checkPerformed,
+  parameters: [machine : Machine, wanted : ActionKind],
+  result: (Option Rejection),
+  body: (match (findAction (project machine actions) wanted)
+    | Option.none => (ctor Option.some [Rejection] (ctor Rejection.unaccountedAction wanted))
+    | Option.some charge => (match charge
+      | Charge.steps => (ctor Option.none [Rejection])
+      | Charge.constant ignored1 => (ctor Option.some [Rejection] (ctor Rejection.hiddenCost wanted))
+      | Charge.free => (ctor Option.some [Rejection] (ctor Rejection.hiddenCost wanted))
+      | Charge.undeclared => (ctor Option.some [Rejection] (ctor Rejection.hiddenCost wanted))))
+}
+
+definition{
+  name: preparedFor,
+  parameters: [prepared : (List Prepared), kind : ActionKind],
+  result: Bool,
+  body: (match prepared
+    | List.nil => false
+    | List.cons artifact rest => ((sameKind (project artifact kind) kind) || (preparedFor rest kind))),
+  recursive_argument: prepared
+}
+
+definition{
+  name: checkDeclared,
+  parameters: [machine : Machine, action : Action],
+  result: (Option Rejection),
+  body: (let kind : ActionKind := (project action kind); (if (performed kind) then (ctor Option.none [Rejection]) else (if (preparation kind) then (match (project action charge)
+    | Charge.steps => (ctor Option.some [Rejection] (ctor Rejection.hiddenCost kind))
+    | Charge.constant amount => (if (amount =? 0) then (ctor Option.some [Rejection] (ctor Rejection.hiddenCost kind)) else (ctor Option.none [Rejection]))
+    | Charge.free => (match (project machine boundary)
+      | Boundary.complete => (ctor Option.some [Rejection] (ctor Rejection.unboundPreparation kind))
+      | Boundary.preparedState => (if (preparedFor (project machine prepared) kind) then (ctor Option.none [Rejection]) else (ctor Option.some [Rejection] (ctor Rejection.unboundPreparation kind)))
+      | Boundary.preparedPlan => (if (preparedFor (project machine prepared) kind) then (ctor Option.none [Rejection]) else (ctor Option.some [Rejection] (ctor Rejection.unboundPreparation kind))))
+    | Charge.undeclared => (ctor Option.some [Rejection] (ctor Rejection.hiddenCost kind))) else (ctor Option.some [Rejection] (ctor Rejection.unrealizableAction kind)))))
+}
+
+definition{
+  name: checkAllDeclared,
+  parameters: [machine : Machine, actions : (List Action)],
+  result: (Option Rejection),
+  body: (match actions
+    | List.nil => (ctor Option.none [Rejection])
+    | List.cons action rest => (match (checkDeclared machine action)
+      | Option.none => (checkAllDeclared machine rest)
+      | Option.some rejection => (ctor Option.some [Rejection] rejection))),
+  recursive_argument: actions
+}
+
+definition{
+  name: checkPrepared,
+  parameters: [machine : Machine, prepared : (List Prepared)],
+  result: (Option Rejection),
+  body: (match prepared
+    | List.nil => (ctor Option.none [Rejection])
+    | List.cons artifact rest => (match (findAction (project machine actions) (project artifact kind))
+      | Option.none => (ctor Option.some [Rejection] (ctor Rejection.strayPreparedArtifact (project artifact kind)))
+      | Option.some charge => (match charge
+        | Charge.steps => (ctor Option.some [Rejection] (ctor Rejection.strayPreparedArtifact (project artifact kind)))
+        | Charge.constant ignored2 => (ctor Option.some [Rejection] (ctor Rejection.strayPreparedArtifact (project artifact kind)))
+        | Charge.free => (checkPrepared machine rest)
+        | Charge.undeclared => (ctor Option.some [Rejection] (ctor Rejection.strayPreparedArtifact (project artifact kind)))))),
+  recursive_argument: prepared
+}
+
+definition{
+  name: unitCharge,
+  parameters: [actions : (List Action), kind : ActionKind],
+  result: Nat,
+  body: (match (findAction actions kind)
+    | Option.none => 0
+    | Option.some charge => (match charge
+      | Charge.steps => 0
+      | Charge.constant amount => amount
+      | Charge.free => 0
+      | Charge.undeclared => 0))
+}
+
+definition{
+  name: planCharge,
+  parameters: [actions : (List Action), kinds : (List ActionKind)],
+  result: Nat,
+  body: (match kinds
+    | List.nil => 0
+    | List.cons kind rest => ((unitCharge actions kind) + (planCharge actions rest))),
+  recursive_argument: kinds
+}
+
+definition{
+  name: checkKindsAccounted,
+  parameters: [actions : (List Action), kinds : (List ActionKind)],
+  result: (Option Rejection),
+  body: (match kinds
+    | List.nil => (ctor Option.none [Rejection])
+    | List.cons kind rest => (match (findAction actions kind)
+      | Option.none => (ctor Option.some [Rejection] (ctor Rejection.unaccountedAction kind))
+      | Option.some ignored3 => (checkKindsAccounted actions rest))),
+  recursive_argument: kinds
+}
+
+definition{
+  name: checkPlanPreparation,
+  parameters: [actions : (List Action), plans : (List Plan)],
+  result: (Option Rejection),
+  body: (match plans
+    | List.nil => (ctor Option.none [Rejection])
+    | List.cons plan rest => (match (checkKindsAccounted actions (project plan prepares))
+      | Option.none => (checkPlanPreparation actions rest)
+      | Option.some rejection => (ctor Option.some [Rejection] rejection))),
+  recursive_argument: plans
+}
+
+definition{
+  name: chargeBeyond,
+  parameters: [actions : (List Action), bound : Nat],
+  result: Bool,
+  body: (match actions
+    | List.nil => false
+    | List.cons action rest => ((match (project action charge)
+      | Charge.steps => false
+      | Charge.constant amount => (bound <? amount)
+      | Charge.free => false
+      | Charge.undeclared => false) || (chargeBeyond rest bound))),
+  recursive_argument: actions
+}
+
+definition{
+  name: appendAll,
+  type_parameters: [Item],
+  parameters: [front : (List 'Item), back : (List 'Item)],
+  result: (List 'Item),
+  body: (match front
+    | List.nil => back
+    | List.cons head rest => (cons head (appendAll ['Item] rest back))),
+  recursive_argument: front
+}
+
+definition{
+  name: range,
+  parameters: [count : Nat],
+  result: (List Nat),
+  body: (match count
+    | Nat.zero => (nil Nat)
+    | Nat.succ remaining => (appendAll [Nat] (range remaining) (cons remaining (nil Nat)))),
+  recursive_argument: count
+}
+
+definition{
+  name: natIn,
+  parameters: [item : Nat, items : (List Nat)],
+  result: Bool,
+  body: (match items
+    | List.nil => false
+    | List.cons head rest => ((item =? head) || (natIn item rest))),
+  recursive_argument: items
+}
+
+definition{
+  name: selectorEq,
+  parameters: [left : Selector, right : Selector],
+  result: Bool,
+  body: (match left
+    | Selector.fixed plan => (match right
+      | Selector.fixed other => (plan =? other)
+      | Selector.dispatch ignoredThreshold ignoredSmall ignoredLarge => false)
+    | Selector.dispatch threshold small large => (match right
+      | Selector.fixed ignoredPlan => false
+      | Selector.dispatch otherThreshold otherSmall otherLarge => ((threshold =? otherThreshold) && ((small =? otherSmall) && (large =? otherLarge)))))
+}
+
+definition{
+  name: selectorIn,
+  parameters: [selector : Selector, selectors : (List Selector)],
+  result: Bool,
+  body: (match selectors
+    | List.nil => false
+    | List.cons head rest => ((selectorEq selector head) || (selectorIn selector rest))),
+  recursive_argument: selectors
+}
+
+definition{
+  name: fixedOver,
+  parameters: [plans : (List Nat)],
+  result: (List Selector),
+  body: (match plans
+    | List.nil => (nil Selector)
+    | List.cons plan rest => (cons (ctor Selector.fixed plan) (fixedOver rest))),
+  recursive_argument: plans
+}
+
+definition{
+  name: dispatchOver,
+  parameters: [threshold : Nat, small : Nat, larges : (List Nat)],
+  result: (List Selector),
+  body: (match larges
+    | List.nil => (nil Selector)
+    | List.cons large rest => (cons (ctor Selector.dispatch threshold small large) (dispatchOver threshold small rest))),
+  recursive_argument: larges
+}
+
+definition{
+  name: dispatchSmalls,
+  parameters: [threshold : Nat, smalls : (List Nat), larges : (List Nat)],
+  result: (List Selector),
+  body: (match smalls
+    | List.nil => (nil Selector)
+    | List.cons small rest => (appendAll [Selector] (dispatchOver threshold small larges) (dispatchSmalls threshold rest larges))),
+  recursive_argument: smalls
+}
+
+definition{
+  name: dispatchThresholds,
+  parameters: [thresholds : (List Nat), plans : (List Nat)],
+  result: (List Selector),
+  body: (match thresholds
+    | List.nil => (nil Selector)
+    | List.cons threshold rest => (appendAll [Selector] (dispatchSmalls threshold plans plans) (dispatchThresholds rest plans))),
+  recursive_argument: thresholds
+}
+
+definition{
+  name: expand,
+  parameters: [grammar : Grammar],
+  result: (List Selector),
+  body: (let all : (List Nat) := (range (prim length (project grammar plans) : Nat)); (appendAll [Selector] (fixedOver all) (dispatchThresholds (project grammar thresholds) all)))
+}
+
+definition{
+  name: wellFormed,
+  parameters: [grammar : Grammar, selector : Selector],
+  result: Bool,
+  body: (let count : Nat := (prim length (project grammar plans) : Nat); (match selector
+    | Selector.fixed plan => (plan <? count)
+    | Selector.dispatch threshold small large => ((natIn threshold (project grammar thresholds)) && ((small <? count) && (large <? count)))))
+}
+
+theorem{
+  name: orAssociative,
+  parameters: [],
+  statement: (forall (a : Bool), (forall (b : Bool), (forall (c : Bool), (((a || b) || c) = (a || (b || c)))))),
+  proof: decide{}
+}
+
+theorem{
+  name: orFalse,
+  parameters: [],
+  statement: (forall (a : Bool), ((a || false) = a)),
+  proof: decide{}
+}
+
+theorem{
+  name: falseOr,
+  parameters: [],
+  statement: (forall (a : Bool), ((false || a) = a)),
+  proof: decide{}
+}
+
+theorem{
+  name: andFalse,
+  parameters: [],
+  statement: (forall (a : Bool), ((a && false) = false)),
+  proof: decide{}
+}
+
+theorem{
+  name: falseAnd,
+  parameters: [],
+  statement: (forall (a : Bool), ((false && a) = false)),
+  proof: decide{}
+}
+
+theorem{
+  name: andOverOr,
+  parameters: [],
+  statement: (forall (a : Bool), (forall (b : Bool), (forall (c : Bool), (((a && b) || (a && c)) = (a && (b || c)))))),
+  proof: decide{}
+}
+
+theorem{
+  name: orUnderAnd,
+  parameters: [],
+  statement: (forall (a : Bool), (forall (b : Bool), (forall (c : Bool), (((a && c) || (b && c)) = ((a || b) && c))))),
+  proof: decide{}
+}
+
+theorem{
+  name: bltNext,
+  parameters: [left : Nat, right : Nat],
+  statement: (((left + 1) <? (right + 1)) = (left <? right)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: beqNext,
+  parameters: [left : Nat, right : Nat],
+  statement: (((left + 1) =? (right + 1)) = (left =? right)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: bltSucc,
+  parameters: [item : Nat, bound : Nat],
+  statement: ((item <? (bound + 1)) = ((item <? bound) || (item =? bound))),
+  proof: induction{
+    branches: [
+      {
+        proof: cases{
+          branches: [
+            {proof: reflexivity{}, binders: [], constructor: zero},
+            {proof: reflexivity{}, binders: [smaller], constructor: succ}
+          ],
+          scrutinee: bound
+        },
+        binders: [],
+        constructor: zero
+      },
+      {
+        proof: cases{
+          branches: [
+            {proof: reflexivity{}, binders: [], constructor: zero},
+            {
+              proof: simplify{definitions: [beqNext, bltNext, hypothesis]},
+              binders: [smaller],
+              constructor: succ
+            }
+          ],
+          scrutinee: bound
+        },
+        binders: [previous, hypothesis],
+        constructor: succ
+      }
+    ],
+    generalizing: [bound],
+    scrutinee: item
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: natInAppend,
+  parameters: [item : Nat, front : (List Nat), back : (List Nat)],
+  statement: ((natIn item (appendAll [Nat] front back)) = ((natIn item front) || (natIn item back))),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: nil},
+      {
+        proof: simplify{definitions: [appendAll, hypothesis, natIn, orAssociative]},
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: front
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: selectorInAppend,
+  parameters: [selector : Selector, front : (List Selector), back : (List Selector)],
+  statement: ((selectorIn selector (appendAll [Selector] front back)) = ((selectorIn selector front) || (selectorIn selector back))),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: nil},
+      {
+        proof: simplify{definitions: [appendAll, hypothesis, orAssociative, selectorIn]},
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: front
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: natInRange,
+  parameters: [item : Nat, count : Nat],
+  statement: ((natIn item (range count)) = (item <? count)),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: zero},
+      {
+        proof: simplify{definitions: [bltSucc, hypothesis, natIn, natInAppend, orFalse, range]},
+        binders: [smaller, hypothesis],
+        constructor: succ
+      }
+    ],
+    scrutinee: count
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: fixedInFixed,
+  parameters: [plan : Nat, plans : (List Nat)],
+  statement: ((selectorIn (ctor Selector.fixed plan) (fixedOver plans)) = (natIn plan plans)),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: nil},
+      {
+        proof: simplify{definitions: [fixedOver, hypothesis, natIn, selectorEq, selectorIn]},
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: plans
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: dispatchInFixed,
+  parameters: [threshold : Nat, small : Nat, large : Nat, plans : (List Nat)],
+  statement: ((selectorIn (ctor Selector.dispatch threshold small large) (fixedOver plans)) = false),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: nil},
+      {
+        proof: simplify{definitions: [falseOr, fixedOver, hypothesis, selectorEq, selectorIn]},
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: plans
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: fixedInOver,
+  parameters: [plan : Nat, level : Nat, origin : Nat, larges : (List Nat)],
+  statement: ((selectorIn (ctor Selector.fixed plan) (dispatchOver level origin larges)) = false),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: nil},
+      {
+        proof: simplify{definitions: [dispatchOver, falseOr, hypothesis, selectorEq, selectorIn]},
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: larges
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: fixedInSmalls,
+  parameters: [plan : Nat, level : Nat, smalls : (List Nat), larges : (List Nat)],
+  statement: ((selectorIn (ctor Selector.fixed plan) (dispatchSmalls level smalls larges)) = false),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: nil},
+      {
+        proof: simplify{
+          definitions: [dispatchSmalls, falseOr, fixedInOver, hypothesis, selectorInAppend]
+        },
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: smalls
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: fixedInDispatch,
+  parameters: [plan : Nat, thresholds : (List Nat), plans : (List Nat)],
+  statement: ((selectorIn (ctor Selector.fixed plan) (dispatchThresholds thresholds plans)) = false),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: nil},
+      {
+        proof: simplify{
+          definitions: [dispatchThresholds, falseOr, fixedInSmalls, hypothesis, selectorInAppend]
+        },
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: thresholds
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: dispatchInOver,
+  parameters: [
+    threshold : Nat,
+    small : Nat,
+    large : Nat,
+    level : Nat,
+    origin : Nat,
+    larges : (List Nat)
+  ],
+  statement: ((selectorIn (ctor Selector.dispatch threshold small large) (dispatchOver level origin larges)) = ((threshold =? level) && ((small =? origin) && (natIn large larges)))),
+  proof: induction{
+    branches: [
+      {
+        proof: simplify{definitions: [andFalse, dispatchOver, natIn, selectorIn]},
+        binders: [],
+        constructor: nil
+      },
+      {
+        proof: simplify{
+          definitions: [andOverOr, dispatchOver, hypothesis, natIn, selectorEq, selectorIn]
+        },
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: larges
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: dispatchInSmalls,
+  parameters: [
+    threshold : Nat,
+    small : Nat,
+    large : Nat,
+    level : Nat,
+    smalls : (List Nat),
+    larges : (List Nat)
+  ],
+  statement: ((selectorIn (ctor Selector.dispatch threshold small large) (dispatchSmalls level smalls larges)) = ((threshold =? level) && ((natIn small smalls) && (natIn large larges)))),
+  proof: induction{
+    branches: [
+      {
+        proof: simplify{definitions: [andFalse, dispatchSmalls, falseAnd, natIn, selectorIn]},
+        binders: [],
+        constructor: nil
+      },
+      {
+        proof: simplify{
+          definitions: [
+            andOverOr,
+            dispatchInOver,
+            dispatchSmalls,
+            hypothesis,
+            natIn,
+            orUnderAnd,
+            selectorInAppend
+          ]
+        },
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: smalls
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: dispatchInThresholds,
+  parameters: [
+    threshold : Nat,
+    small : Nat,
+    large : Nat,
+    thresholds : (List Nat),
+    plans : (List Nat)
+  ],
+  statement: ((selectorIn (ctor Selector.dispatch threshold small large) (dispatchThresholds thresholds plans)) = ((natIn threshold thresholds) && ((natIn small plans) && (natIn large plans)))),
+  proof: induction{
+    branches: [
+      {proof: reflexivity{}, binders: [], constructor: nil},
+      {
+        proof: simplify{
+          definitions: [
+            dispatchInSmalls,
+            dispatchThresholds,
+            hypothesis,
+            natIn,
+            orUnderAnd,
+            selectorInAppend
+          ]
+        },
+        binders: [head, rest, hypothesis],
+        constructor: cons
+      }
+    ],
+    scrutinee: thresholds
+  },
+  axioms: [propext]
+}
+
+theorem{
+  name: expandComplete,
+  parameters: [grammar : Grammar, selector : Selector],
+  statement: ((selectorIn selector (expand grammar)) = (wellFormed grammar selector)),
+  proof: cases{
+    branches: [
+      {
+        proof: simplify{
+          definitions: [
+            expand,
+            fixedInDispatch,
+            fixedInFixed,
+            natInRange,
+            orFalse,
+            selectorInAppend,
+            wellFormed
+          ]
+        },
+        binders: [plan],
+        constructor: fixed
+      },
+      {
+        proof: simplify{
+          definitions: [
+            dispatchInFixed,
+            dispatchInThresholds,
+            expand,
+            falseOr,
+            natInRange,
+            selectorInAppend,
+            wellFormed
+          ]
+        },
+        binders: [threshold, small, large],
+        constructor: dispatch
+      }
+    ],
+    scrutinee: selector
+  },
+  axioms: [propext]
+}
+
+definition{
+  name: checkClaim,
+  parameters: [request : Request],
+  result: (Option Rejection),
+  body: (match (project request claim)
+    | ClaimClass.exact => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.normalForm => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.canonical => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.representationMinimal => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.comparisonTheorem => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.profileDefinedComparison ignored4 ignored5 ignored6 => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.inputTotal => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.globalOptimal => (match (project request objective)
+      | Objective.scalar => (ctor Option.none [Rejection])
+      | Objective.vector => (ctor Option.some [Rejection] (ctor Rejection.scalarClaimOverPartialOrder)))
+    | ClaimClass.argminComplete => (match (project request objective)
+      | Objective.scalar => (ctor Option.none [Rejection])
+      | Objective.vector => (ctor Option.some [Rejection] (ctor Rejection.scalarClaimOverPartialOrder)))
+    | ClaimClass.paretoOptimal => (match (project request objective)
+      | Objective.scalar => (ctor Option.some [Rejection] (ctor Rejection.vectorClaimOverTotalOrder))
+      | Objective.vector => (ctor Option.none [Rejection]))
+    | ClaimClass.frontierComplete => (match (project request objective)
+      | Objective.scalar => (ctor Option.some [Rejection] (ctor Rejection.vectorClaimOverTotalOrder))
+      | Objective.vector => (ctor Option.none [Rejection]))
+    | ClaimClass.pointwiseEnvelopeComplete => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.queryFamilyAnswerComplete => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.useCaseGlobalOptimal => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.workloadArgminComplete => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.workloadParetoOptimal => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.workloadFrontierComplete => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.familyOptimal => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.competitiveBound => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.competitiveOptimal => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.asymptoticBound => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.asymptoticOptimal => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.useCaseClassComplete => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.useCaseClassAnswerComplete => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.maintainedUseCaseClass => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.restrictedUniverseOptimal => (ctor Option.some [Rejection] (ctor Rejection.claimAlias))
+    | ClaimClass.revisionPreserved => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.bestKnown => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.measuredBestAmongTested => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.heuristicSelected => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim))
+    | ClaimClass.instanceOptimal ignored7 ignored8 => (ctor Option.some [Rejection] (ctor Rejection.unsupportedClaim)))
+}
+
+definition{
+  name: validate,
+  parameters: [request : Request],
+  result: (Option Rejection),
+  body: (match (match (project request domain)
+      | List.nil => (ctor Option.some [Rejection] (ctor Rejection.emptyDomain))
+      | List.cons ignored9 ignored10 => (ctor Option.none [Rejection]))
+    | Option.none => (match (match (project request carrier)
+        | Carrier.grammar ignored11 => (ctor Option.none [Rejection])
+        | Carrier.internalPlans => (ctor Option.some [Rejection] (ctor Rejection.internalPlanUniverse))
+        | Carrier.optimizerOutput => (ctor Option.some [Rejection] (ctor Rejection.optimizerDefinedUniverse))
+        | Carrier.discovered ignored12 => (ctor Option.some [Rejection] (ctor Rejection.discoveredUniverse))
+        | Carrier.cached => (ctor Option.some [Rejection] (ctor Rejection.cachedUniverse)))
+      | Option.none => (match (match (project request completeness)
+          | Completeness.grammarEquality => (ctor Option.none [Rejection])
+          | Completeness.missing => (ctor Option.some [Rejection] (ctor Rejection.missingCompleteness))
+          | Completeness.citesUniverseId => (ctor Option.some [Rejection] (ctor Rejection.selfReferentialCompleteness))
+          | Completeness.citesOptimizer => (ctor Option.some [Rejection] (ctor Rejection.optimizerCompleteness)))
+        | Option.none => (match (match (project request carrier)
+            | Carrier.grammar grammar => (if ((((project (project (project request machine) capacity) fuel) <? (project (project request machine) fuel)) || ((project (project (project request machine) capacity) domain) <? (prim length (project request domain) : Nat))) || (((project (project (project request machine) capacity) systems) <? (prim length (expand grammar) : Nat)) || (chargeBeyond (project (project request machine) actions) (project (project (project request machine) capacity) charge)))) then (ctor Option.some [Rejection] (ctor Rejection.beyondCapacity)) else (ctor Option.none [Rejection]))
+            | Carrier.internalPlans => (ctor Option.none [Rejection])
+            | Carrier.optimizerOutput => (ctor Option.none [Rejection])
+            | Carrier.discovered ignored13 => (ctor Option.none [Rejection])
+            | Carrier.cached => (ctor Option.none [Rejection]))
+          | Option.none => (match (match (project (project request machine) operandSize)
+              | OperandSize.weighted => (ctor Option.none [Rejection])
+              | OperandSize.unit => (ctor Option.some [Rejection] (ctor Rejection.unitCostOperands)))
+            | Option.none => (match (checkDistinct (project (project request machine) actions) (project (project request machine) actions))
+              | Option.none => (match (checkPerformed (project request machine) (ctor ActionKind.observation))
+                | Option.none => (match (checkPerformed (project request machine) (ctor ActionKind.dispatch))
+                  | Option.none => (match (checkPerformed (project request machine) (ctor ActionKind.fallback))
+                    | Option.none => (match (checkPerformed (project request machine) (ctor ActionKind.execution))
+                      | Option.none => (match (checkAllDeclared (project request machine) (project (project request machine) actions))
+                        | Option.none => (match (checkPrepared (project request machine) (project (project request machine) prepared))
+                          | Option.none => (match (match (project request carrier)
+                              | Carrier.grammar grammar => (checkPlanPreparation (project (project request machine) actions) (project grammar plans))
+                              | Carrier.internalPlans => (ctor Option.none [Rejection])
+                              | Carrier.optimizerOutput => (ctor Option.none [Rejection])
+                              | Carrier.discovered ignored14 => (ctor Option.none [Rejection])
+                              | Carrier.cached => (ctor Option.none [Rejection]))
+                            | Option.none => (match (checkClaim request)
+                              | Option.none => (match (match (project request scope)
+                                  | Scope.grammarUniverse => (ctor Option.none [Rejection])
+                                  | Scope.calculusPrograms => (ctor Option.some [Rejection] (ctor Rejection.uncoveredScope))
+                                  | Scope.rustPrograms => (ctor Option.some [Rejection] (ctor Rejection.uncoveredScope)))
+                                | Option.none => (ctor Option.none [Rejection])
+                                | Option.some rejection29 => (ctor Option.some [Rejection] rejection29))
+                              | Option.some rejection28 => (ctor Option.some [Rejection] rejection28))
+                            | Option.some rejection27 => (ctor Option.some [Rejection] rejection27))
+                          | Option.some rejection26 => (ctor Option.some [Rejection] rejection26))
+                        | Option.some rejection25 => (ctor Option.some [Rejection] rejection25))
+                      | Option.some rejection24 => (ctor Option.some [Rejection] rejection24))
+                    | Option.some rejection23 => (ctor Option.some [Rejection] rejection23))
+                  | Option.some rejection22 => (ctor Option.some [Rejection] rejection22))
+                | Option.some rejection21 => (ctor Option.some [Rejection] rejection21))
+              | Option.some rejection20 => (ctor Option.some [Rejection] rejection20))
+            | Option.some rejection19 => (ctor Option.some [Rejection] rejection19))
+          | Option.some rejection18 => (ctor Option.some [Rejection] rejection18))
+        | Option.some rejection17 => (ctor Option.some [Rejection] rejection17))
+      | Option.some rejection16 => (ctor Option.some [Rejection] rejection16))
+    | Option.some rejection15 => (ctor Option.some [Rejection] rejection15))
+}
+
+definition{
+  name: entryBody,
+  parameters: [selector : Selector],
+  result: TargetSyntax::Expr,
+  body: (match selector
+    | Selector.fixed plan => (ctor TargetSyntax::Expr.call (plan + 1) (cons (ctor TargetSyntax::Expr.var 0) (nil TargetSyntax::Expr)))
+    | Selector.dispatch threshold small large => (ctor TargetSyntax::Expr.cond (ctor TargetSyntax::Expr.prim (ctor TargetSyntax::Prim.natLt) (cons (ctor TargetSyntax::Expr.prim (ctor TargetSyntax::Prim.length) (cons (ctor TargetSyntax::Expr.var 0) (nil TargetSyntax::Expr))) (cons (ctor TargetSyntax::Expr.value (ctor TargetSyntax::Ty.nat) (ctor TargetSyntax::Value.nat threshold)) (nil TargetSyntax::Expr)))) (ctor TargetSyntax::Expr.call (small + 1) (cons (ctor TargetSyntax::Expr.var 0) (nil TargetSyntax::Expr))) (ctor TargetSyntax::Expr.call (large + 1) (cons (ctor TargetSyntax::Expr.var 0) (nil TargetSyntax::Expr)))))
+}
+
+definition{
+  name: planFunctions,
+  parameters: [plans : (List Plan)],
+  result: (List TargetSyntax::Function),
+  body: (match plans
+    | List.nil => (nil TargetSyntax::Function)
+    | List.cons plan rest => (cons (project plan function) (planFunctions rest))),
+  recursive_argument: plans
+}
+
+definition{
+  name: realize,
+  parameters: [grammar : Grammar, selector : Selector],
+  result: TargetSyntax::Program,
+  body: (record TargetSyntax::Program {adts := (nil TargetSyntax::Adt), functions := (cons (record TargetSyntax::Function {parameters := (cons 0 (nil Nat)), types := (cons (project grammar argument) (nil TargetSyntax::Ty)), result := (project grammar result), body := (entryBody selector)}) (planFunctions (project grammar plans)))})
+}
+
+definition{
+  name: valueEq,
+  parameters: [left : TargetSyntax::Value, right : TargetSyntax::Value],
+  result: Bool,
+  body: (match left
+    | TargetSyntax::Value.unit => (match right
+      | TargetSyntax::Value.unit => true
+      | TargetSyntax::Value.bool ignored30 => false
+      | TargetSyntax::Value.nat ignored31 => false
+      | TargetSyntax::Value.int ignored32 => false
+      | TargetSyntax::Value.u8 ignored33 => false
+      | TargetSyntax::Value.u16 ignored34 => false
+      | TargetSyntax::Value.u32 ignored35 => false
+      | TargetSyntax::Value.u64 ignored36 => false
+      | TargetSyntax::Value.i8 ignored37 => false
+      | TargetSyntax::Value.i16 ignored38 => false
+      | TargetSyntax::Value.i32 ignored39 => false
+      | TargetSyntax::Value.i64 ignored40 => false
+      | TargetSyntax::Value.string ignored41 => false
+      | TargetSyntax::Value.bytes ignored42 => false
+      | TargetSyntax::Value.ordering ignored43 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored44 => false
+      | TargetSyntax::Value.ok ignored45 => false
+      | TargetSyntax::Value.error ignored46 => false
+      | TargetSyntax::Value.list ignored47 => false
+      | TargetSyntax::Value.pair ignored48 ignored49 => false
+      | TargetSyntax::Value.adt ignored50 ignored51 => false
+      | TargetSyntax::Value.closure ignored52 ignored53 => false)
+    | TargetSyntax::Value.bool leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.nat ignored78 => false
+      | TargetSyntax::Value.int ignored79 => false
+      | TargetSyntax::Value.u8 ignored80 => false
+      | TargetSyntax::Value.u16 ignored81 => false
+      | TargetSyntax::Value.u32 ignored82 => false
+      | TargetSyntax::Value.u64 ignored83 => false
+      | TargetSyntax::Value.i8 ignored84 => false
+      | TargetSyntax::Value.i16 ignored85 => false
+      | TargetSyntax::Value.i32 ignored86 => false
+      | TargetSyntax::Value.i64 ignored87 => false
+      | TargetSyntax::Value.string ignored88 => false
+      | TargetSyntax::Value.bytes ignored89 => false
+      | TargetSyntax::Value.ordering ignored90 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored91 => false
+      | TargetSyntax::Value.ok ignored92 => false
+      | TargetSyntax::Value.error ignored93 => false
+      | TargetSyntax::Value.list ignored94 => false
+      | TargetSyntax::Value.pair ignored95 ignored96 => false
+      | TargetSyntax::Value.adt ignored97 ignored98 => false
+      | TargetSyntax::Value.closure ignored99 ignored100 => false)
+    | TargetSyntax::Value.nat leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored101 => false
+      | TargetSyntax::Value.nat rightItem => (leftItem =? rightItem)
+      | TargetSyntax::Value.int ignored102 => false
+      | TargetSyntax::Value.u8 ignored103 => false
+      | TargetSyntax::Value.u16 ignored104 => false
+      | TargetSyntax::Value.u32 ignored105 => false
+      | TargetSyntax::Value.u64 ignored106 => false
+      | TargetSyntax::Value.i8 ignored107 => false
+      | TargetSyntax::Value.i16 ignored108 => false
+      | TargetSyntax::Value.i32 ignored109 => false
+      | TargetSyntax::Value.i64 ignored110 => false
+      | TargetSyntax::Value.string ignored111 => false
+      | TargetSyntax::Value.bytes ignored112 => false
+      | TargetSyntax::Value.ordering ignored113 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored114 => false
+      | TargetSyntax::Value.ok ignored115 => false
+      | TargetSyntax::Value.error ignored116 => false
+      | TargetSyntax::Value.list ignored117 => false
+      | TargetSyntax::Value.pair ignored118 ignored119 => false
+      | TargetSyntax::Value.adt ignored120 ignored121 => false
+      | TargetSyntax::Value.closure ignored122 ignored123 => false)
+    | TargetSyntax::Value.int leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored170 => false
+      | TargetSyntax::Value.nat ignored171 => false
+      | TargetSyntax::Value.int rightItem => (TargetSemantics::sameOrder (TargetSemantics::orderInt leftItem rightItem) (ctor TargetSyntax::Order.same))
+      | TargetSyntax::Value.u8 ignored172 => false
+      | TargetSyntax::Value.u16 ignored173 => false
+      | TargetSyntax::Value.u32 ignored174 => false
+      | TargetSyntax::Value.u64 ignored175 => false
+      | TargetSyntax::Value.i8 ignored176 => false
+      | TargetSyntax::Value.i16 ignored177 => false
+      | TargetSyntax::Value.i32 ignored178 => false
+      | TargetSyntax::Value.i64 ignored179 => false
+      | TargetSyntax::Value.string ignored180 => false
+      | TargetSyntax::Value.bytes ignored181 => false
+      | TargetSyntax::Value.ordering ignored182 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored183 => false
+      | TargetSyntax::Value.ok ignored184 => false
+      | TargetSyntax::Value.error ignored185 => false
+      | TargetSyntax::Value.list ignored186 => false
+      | TargetSyntax::Value.pair ignored187 ignored188 => false
+      | TargetSyntax::Value.adt ignored189 ignored190 => false
+      | TargetSyntax::Value.closure ignored191 ignored192 => false)
+    | TargetSyntax::Value.u8 leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored374 => false
+      | TargetSyntax::Value.nat ignored375 => false
+      | TargetSyntax::Value.int ignored376 => false
+      | TargetSyntax::Value.u8 rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.u16 ignored377 => false
+      | TargetSyntax::Value.u32 ignored378 => false
+      | TargetSyntax::Value.u64 ignored379 => false
+      | TargetSyntax::Value.i8 ignored380 => false
+      | TargetSyntax::Value.i16 ignored381 => false
+      | TargetSyntax::Value.i32 ignored382 => false
+      | TargetSyntax::Value.i64 ignored383 => false
+      | TargetSyntax::Value.string ignored384 => false
+      | TargetSyntax::Value.bytes ignored385 => false
+      | TargetSyntax::Value.ordering ignored386 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored387 => false
+      | TargetSyntax::Value.ok ignored388 => false
+      | TargetSyntax::Value.error ignored389 => false
+      | TargetSyntax::Value.list ignored390 => false
+      | TargetSyntax::Value.pair ignored391 ignored392 => false
+      | TargetSyntax::Value.adt ignored393 ignored394 => false
+      | TargetSyntax::Value.closure ignored395 ignored396 => false)
+    | TargetSyntax::Value.u16 leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored397 => false
+      | TargetSyntax::Value.nat ignored398 => false
+      | TargetSyntax::Value.int ignored399 => false
+      | TargetSyntax::Value.u8 ignored400 => false
+      | TargetSyntax::Value.u16 rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.u32 ignored401 => false
+      | TargetSyntax::Value.u64 ignored402 => false
+      | TargetSyntax::Value.i8 ignored403 => false
+      | TargetSyntax::Value.i16 ignored404 => false
+      | TargetSyntax::Value.i32 ignored405 => false
+      | TargetSyntax::Value.i64 ignored406 => false
+      | TargetSyntax::Value.string ignored407 => false
+      | TargetSyntax::Value.bytes ignored408 => false
+      | TargetSyntax::Value.ordering ignored409 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored410 => false
+      | TargetSyntax::Value.ok ignored411 => false
+      | TargetSyntax::Value.error ignored412 => false
+      | TargetSyntax::Value.list ignored413 => false
+      | TargetSyntax::Value.pair ignored414 ignored415 => false
+      | TargetSyntax::Value.adt ignored416 ignored417 => false
+      | TargetSyntax::Value.closure ignored418 ignored419 => false)
+    | TargetSyntax::Value.u32 leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored420 => false
+      | TargetSyntax::Value.nat ignored421 => false
+      | TargetSyntax::Value.int ignored422 => false
+      | TargetSyntax::Value.u8 ignored423 => false
+      | TargetSyntax::Value.u16 ignored424 => false
+      | TargetSyntax::Value.u32 rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.u64 ignored425 => false
+      | TargetSyntax::Value.i8 ignored426 => false
+      | TargetSyntax::Value.i16 ignored427 => false
+      | TargetSyntax::Value.i32 ignored428 => false
+      | TargetSyntax::Value.i64 ignored429 => false
+      | TargetSyntax::Value.string ignored430 => false
+      | TargetSyntax::Value.bytes ignored431 => false
+      | TargetSyntax::Value.ordering ignored432 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored433 => false
+      | TargetSyntax::Value.ok ignored434 => false
+      | TargetSyntax::Value.error ignored435 => false
+      | TargetSyntax::Value.list ignored436 => false
+      | TargetSyntax::Value.pair ignored437 ignored438 => false
+      | TargetSyntax::Value.adt ignored439 ignored440 => false
+      | TargetSyntax::Value.closure ignored441 ignored442 => false)
+    | TargetSyntax::Value.u64 leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored443 => false
+      | TargetSyntax::Value.nat ignored444 => false
+      | TargetSyntax::Value.int ignored445 => false
+      | TargetSyntax::Value.u8 ignored446 => false
+      | TargetSyntax::Value.u16 ignored447 => false
+      | TargetSyntax::Value.u32 ignored448 => false
+      | TargetSyntax::Value.u64 rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.i8 ignored449 => false
+      | TargetSyntax::Value.i16 ignored450 => false
+      | TargetSyntax::Value.i32 ignored451 => false
+      | TargetSyntax::Value.i64 ignored452 => false
+      | TargetSyntax::Value.string ignored453 => false
+      | TargetSyntax::Value.bytes ignored454 => false
+      | TargetSyntax::Value.ordering ignored455 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored456 => false
+      | TargetSyntax::Value.ok ignored457 => false
+      | TargetSyntax::Value.error ignored458 => false
+      | TargetSyntax::Value.list ignored459 => false
+      | TargetSyntax::Value.pair ignored460 ignored461 => false
+      | TargetSyntax::Value.adt ignored462 ignored463 => false
+      | TargetSyntax::Value.closure ignored464 ignored465 => false)
+    | TargetSyntax::Value.i8 leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored466 => false
+      | TargetSyntax::Value.nat ignored467 => false
+      | TargetSyntax::Value.int ignored468 => false
+      | TargetSyntax::Value.u8 ignored469 => false
+      | TargetSyntax::Value.u16 ignored470 => false
+      | TargetSyntax::Value.u32 ignored471 => false
+      | TargetSyntax::Value.u64 ignored472 => false
+      | TargetSyntax::Value.i8 rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.i16 ignored473 => false
+      | TargetSyntax::Value.i32 ignored474 => false
+      | TargetSyntax::Value.i64 ignored475 => false
+      | TargetSyntax::Value.string ignored476 => false
+      | TargetSyntax::Value.bytes ignored477 => false
+      | TargetSyntax::Value.ordering ignored478 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored479 => false
+      | TargetSyntax::Value.ok ignored480 => false
+      | TargetSyntax::Value.error ignored481 => false
+      | TargetSyntax::Value.list ignored482 => false
+      | TargetSyntax::Value.pair ignored483 ignored484 => false
+      | TargetSyntax::Value.adt ignored485 ignored486 => false
+      | TargetSyntax::Value.closure ignored487 ignored488 => false)
+    | TargetSyntax::Value.i16 leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored489 => false
+      | TargetSyntax::Value.nat ignored490 => false
+      | TargetSyntax::Value.int ignored491 => false
+      | TargetSyntax::Value.u8 ignored492 => false
+      | TargetSyntax::Value.u16 ignored493 => false
+      | TargetSyntax::Value.u32 ignored494 => false
+      | TargetSyntax::Value.u64 ignored495 => false
+      | TargetSyntax::Value.i8 ignored496 => false
+      | TargetSyntax::Value.i16 rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.i32 ignored497 => false
+      | TargetSyntax::Value.i64 ignored498 => false
+      | TargetSyntax::Value.string ignored499 => false
+      | TargetSyntax::Value.bytes ignored500 => false
+      | TargetSyntax::Value.ordering ignored501 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored502 => false
+      | TargetSyntax::Value.ok ignored503 => false
+      | TargetSyntax::Value.error ignored504 => false
+      | TargetSyntax::Value.list ignored505 => false
+      | TargetSyntax::Value.pair ignored506 ignored507 => false
+      | TargetSyntax::Value.adt ignored508 ignored509 => false
+      | TargetSyntax::Value.closure ignored510 ignored511 => false)
+    | TargetSyntax::Value.i32 leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored512 => false
+      | TargetSyntax::Value.nat ignored513 => false
+      | TargetSyntax::Value.int ignored514 => false
+      | TargetSyntax::Value.u8 ignored515 => false
+      | TargetSyntax::Value.u16 ignored516 => false
+      | TargetSyntax::Value.u32 ignored517 => false
+      | TargetSyntax::Value.u64 ignored518 => false
+      | TargetSyntax::Value.i8 ignored519 => false
+      | TargetSyntax::Value.i16 ignored520 => false
+      | TargetSyntax::Value.i32 rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.i64 ignored521 => false
+      | TargetSyntax::Value.string ignored522 => false
+      | TargetSyntax::Value.bytes ignored523 => false
+      | TargetSyntax::Value.ordering ignored524 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored525 => false
+      | TargetSyntax::Value.ok ignored526 => false
+      | TargetSyntax::Value.error ignored527 => false
+      | TargetSyntax::Value.list ignored528 => false
+      | TargetSyntax::Value.pair ignored529 ignored530 => false
+      | TargetSyntax::Value.adt ignored531 ignored532 => false
+      | TargetSyntax::Value.closure ignored533 ignored534 => false)
+    | TargetSyntax::Value.i64 leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored535 => false
+      | TargetSyntax::Value.nat ignored536 => false
+      | TargetSyntax::Value.int ignored537 => false
+      | TargetSyntax::Value.u8 ignored538 => false
+      | TargetSyntax::Value.u16 ignored539 => false
+      | TargetSyntax::Value.u32 ignored540 => false
+      | TargetSyntax::Value.u64 ignored541 => false
+      | TargetSyntax::Value.i8 ignored542 => false
+      | TargetSyntax::Value.i16 ignored543 => false
+      | TargetSyntax::Value.i32 ignored544 => false
+      | TargetSyntax::Value.i64 rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.string ignored545 => false
+      | TargetSyntax::Value.bytes ignored546 => false
+      | TargetSyntax::Value.ordering ignored547 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored548 => false
+      | TargetSyntax::Value.ok ignored549 => false
+      | TargetSyntax::Value.error ignored550 => false
+      | TargetSyntax::Value.list ignored551 => false
+      | TargetSyntax::Value.pair ignored552 ignored553 => false
+      | TargetSyntax::Value.adt ignored554 ignored555 => false
+      | TargetSyntax::Value.closure ignored556 ignored557 => false)
+    | TargetSyntax::Value.string leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored124 => false
+      | TargetSyntax::Value.nat ignored125 => false
+      | TargetSyntax::Value.int ignored126 => false
+      | TargetSyntax::Value.u8 ignored127 => false
+      | TargetSyntax::Value.u16 ignored128 => false
+      | TargetSyntax::Value.u32 ignored129 => false
+      | TargetSyntax::Value.u64 ignored130 => false
+      | TargetSyntax::Value.i8 ignored131 => false
+      | TargetSyntax::Value.i16 ignored132 => false
+      | TargetSyntax::Value.i32 ignored133 => false
+      | TargetSyntax::Value.i64 ignored134 => false
+      | TargetSyntax::Value.string rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.bytes ignored135 => false
+      | TargetSyntax::Value.ordering ignored136 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored137 => false
+      | TargetSyntax::Value.ok ignored138 => false
+      | TargetSyntax::Value.error ignored139 => false
+      | TargetSyntax::Value.list ignored140 => false
+      | TargetSyntax::Value.pair ignored141 ignored142 => false
+      | TargetSyntax::Value.adt ignored143 ignored144 => false
+      | TargetSyntax::Value.closure ignored145 ignored146 => false)
+    | TargetSyntax::Value.bytes leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored147 => false
+      | TargetSyntax::Value.nat ignored148 => false
+      | TargetSyntax::Value.int ignored149 => false
+      | TargetSyntax::Value.u8 ignored150 => false
+      | TargetSyntax::Value.u16 ignored151 => false
+      | TargetSyntax::Value.u32 ignored152 => false
+      | TargetSyntax::Value.u64 ignored153 => false
+      | TargetSyntax::Value.i8 ignored154 => false
+      | TargetSyntax::Value.i16 ignored155 => false
+      | TargetSyntax::Value.i32 ignored156 => false
+      | TargetSyntax::Value.i64 ignored157 => false
+      | TargetSyntax::Value.string ignored158 => false
+      | TargetSyntax::Value.bytes rightItem => (prim equal leftItem rightItem : Bool)
+      | TargetSyntax::Value.ordering ignored159 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored160 => false
+      | TargetSyntax::Value.ok ignored161 => false
+      | TargetSyntax::Value.error ignored162 => false
+      | TargetSyntax::Value.list ignored163 => false
+      | TargetSyntax::Value.pair ignored164 ignored165 => false
+      | TargetSyntax::Value.adt ignored166 ignored167 => false
+      | TargetSyntax::Value.closure ignored168 ignored169 => false)
+    | TargetSyntax::Value.ordering leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored193 => false
+      | TargetSyntax::Value.nat ignored194 => false
+      | TargetSyntax::Value.int ignored195 => false
+      | TargetSyntax::Value.u8 ignored196 => false
+      | TargetSyntax::Value.u16 ignored197 => false
+      | TargetSyntax::Value.u32 ignored198 => false
+      | TargetSyntax::Value.u64 ignored199 => false
+      | TargetSyntax::Value.i8 ignored200 => false
+      | TargetSyntax::Value.i16 ignored201 => false
+      | TargetSyntax::Value.i32 ignored202 => false
+      | TargetSyntax::Value.i64 ignored203 => false
+      | TargetSyntax::Value.string ignored204 => false
+      | TargetSyntax::Value.bytes ignored205 => false
+      | TargetSyntax::Value.ordering rightItem => (TargetSemantics::sameOrder leftItem rightItem)
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored206 => false
+      | TargetSyntax::Value.ok ignored207 => false
+      | TargetSyntax::Value.error ignored208 => false
+      | TargetSyntax::Value.list ignored209 => false
+      | TargetSyntax::Value.pair ignored210 ignored211 => false
+      | TargetSyntax::Value.adt ignored212 ignored213 => false
+      | TargetSyntax::Value.closure ignored214 ignored215 => false)
+    | TargetSyntax::Value.none => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored54 => false
+      | TargetSyntax::Value.nat ignored55 => false
+      | TargetSyntax::Value.int ignored56 => false
+      | TargetSyntax::Value.u8 ignored57 => false
+      | TargetSyntax::Value.u16 ignored58 => false
+      | TargetSyntax::Value.u32 ignored59 => false
+      | TargetSyntax::Value.u64 ignored60 => false
+      | TargetSyntax::Value.i8 ignored61 => false
+      | TargetSyntax::Value.i16 ignored62 => false
+      | TargetSyntax::Value.i32 ignored63 => false
+      | TargetSyntax::Value.i64 ignored64 => false
+      | TargetSyntax::Value.string ignored65 => false
+      | TargetSyntax::Value.bytes ignored66 => false
+      | TargetSyntax::Value.ordering ignored67 => false
+      | TargetSyntax::Value.none => true
+      | TargetSyntax::Value.some ignored68 => false
+      | TargetSyntax::Value.ok ignored69 => false
+      | TargetSyntax::Value.error ignored70 => false
+      | TargetSyntax::Value.list ignored71 => false
+      | TargetSyntax::Value.pair ignored72 ignored73 => false
+      | TargetSyntax::Value.adt ignored74 ignored75 => false
+      | TargetSyntax::Value.closure ignored76 ignored77 => false)
+    | TargetSyntax::Value.some leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored216 => false
+      | TargetSyntax::Value.nat ignored217 => false
+      | TargetSyntax::Value.int ignored218 => false
+      | TargetSyntax::Value.u8 ignored219 => false
+      | TargetSyntax::Value.u16 ignored220 => false
+      | TargetSyntax::Value.u32 ignored221 => false
+      | TargetSyntax::Value.u64 ignored222 => false
+      | TargetSyntax::Value.i8 ignored223 => false
+      | TargetSyntax::Value.i16 ignored224 => false
+      | TargetSyntax::Value.i32 ignored225 => false
+      | TargetSyntax::Value.i64 ignored226 => false
+      | TargetSyntax::Value.string ignored227 => false
+      | TargetSyntax::Value.bytes ignored228 => false
+      | TargetSyntax::Value.ordering ignored229 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some rightItem => (valueEq leftItem rightItem)
+      | TargetSyntax::Value.ok ignored230 => false
+      | TargetSyntax::Value.error ignored231 => false
+      | TargetSyntax::Value.list ignored232 => false
+      | TargetSyntax::Value.pair ignored233 ignored234 => false
+      | TargetSyntax::Value.adt ignored235 ignored236 => false
+      | TargetSyntax::Value.closure ignored237 ignored238 => false)
+    | TargetSyntax::Value.ok leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored239 => false
+      | TargetSyntax::Value.nat ignored240 => false
+      | TargetSyntax::Value.int ignored241 => false
+      | TargetSyntax::Value.u8 ignored242 => false
+      | TargetSyntax::Value.u16 ignored243 => false
+      | TargetSyntax::Value.u32 ignored244 => false
+      | TargetSyntax::Value.u64 ignored245 => false
+      | TargetSyntax::Value.i8 ignored246 => false
+      | TargetSyntax::Value.i16 ignored247 => false
+      | TargetSyntax::Value.i32 ignored248 => false
+      | TargetSyntax::Value.i64 ignored249 => false
+      | TargetSyntax::Value.string ignored250 => false
+      | TargetSyntax::Value.bytes ignored251 => false
+      | TargetSyntax::Value.ordering ignored252 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored253 => false
+      | TargetSyntax::Value.ok rightItem => (valueEq leftItem rightItem)
+      | TargetSyntax::Value.error ignored254 => false
+      | TargetSyntax::Value.list ignored255 => false
+      | TargetSyntax::Value.pair ignored256 ignored257 => false
+      | TargetSyntax::Value.adt ignored258 ignored259 => false
+      | TargetSyntax::Value.closure ignored260 ignored261 => false)
+    | TargetSyntax::Value.error leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored262 => false
+      | TargetSyntax::Value.nat ignored263 => false
+      | TargetSyntax::Value.int ignored264 => false
+      | TargetSyntax::Value.u8 ignored265 => false
+      | TargetSyntax::Value.u16 ignored266 => false
+      | TargetSyntax::Value.u32 ignored267 => false
+      | TargetSyntax::Value.u64 ignored268 => false
+      | TargetSyntax::Value.i8 ignored269 => false
+      | TargetSyntax::Value.i16 ignored270 => false
+      | TargetSyntax::Value.i32 ignored271 => false
+      | TargetSyntax::Value.i64 ignored272 => false
+      | TargetSyntax::Value.string ignored273 => false
+      | TargetSyntax::Value.bytes ignored274 => false
+      | TargetSyntax::Value.ordering ignored275 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored276 => false
+      | TargetSyntax::Value.ok ignored277 => false
+      | TargetSyntax::Value.error rightItem => (valueEq leftItem rightItem)
+      | TargetSyntax::Value.list ignored278 => false
+      | TargetSyntax::Value.pair ignored279 ignored280 => false
+      | TargetSyntax::Value.adt ignored281 ignored282 => false
+      | TargetSyntax::Value.closure ignored283 ignored284 => false)
+    | TargetSyntax::Value.list leftItem => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored285 => false
+      | TargetSyntax::Value.nat ignored286 => false
+      | TargetSyntax::Value.int ignored287 => false
+      | TargetSyntax::Value.u8 ignored288 => false
+      | TargetSyntax::Value.u16 ignored289 => false
+      | TargetSyntax::Value.u32 ignored290 => false
+      | TargetSyntax::Value.u64 ignored291 => false
+      | TargetSyntax::Value.i8 ignored292 => false
+      | TargetSyntax::Value.i16 ignored293 => false
+      | TargetSyntax::Value.i32 ignored294 => false
+      | TargetSyntax::Value.i64 ignored295 => false
+      | TargetSyntax::Value.string ignored296 => false
+      | TargetSyntax::Value.bytes ignored297 => false
+      | TargetSyntax::Value.ordering ignored298 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored299 => false
+      | TargetSyntax::Value.ok ignored300 => false
+      | TargetSyntax::Value.error ignored301 => false
+      | TargetSyntax::Value.list rightItem => (valuesEq leftItem rightItem)
+      | TargetSyntax::Value.pair ignored302 ignored303 => false
+      | TargetSyntax::Value.adt ignored304 ignored305 => false
+      | TargetSyntax::Value.closure ignored306 ignored307 => false)
+    | TargetSyntax::Value.pair leftFirst leftSecond => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored308 => false
+      | TargetSyntax::Value.nat ignored309 => false
+      | TargetSyntax::Value.int ignored310 => false
+      | TargetSyntax::Value.u8 ignored311 => false
+      | TargetSyntax::Value.u16 ignored312 => false
+      | TargetSyntax::Value.u32 ignored313 => false
+      | TargetSyntax::Value.u64 ignored314 => false
+      | TargetSyntax::Value.i8 ignored315 => false
+      | TargetSyntax::Value.i16 ignored316 => false
+      | TargetSyntax::Value.i32 ignored317 => false
+      | TargetSyntax::Value.i64 ignored318 => false
+      | TargetSyntax::Value.string ignored319 => false
+      | TargetSyntax::Value.bytes ignored320 => false
+      | TargetSyntax::Value.ordering ignored321 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored322 => false
+      | TargetSyntax::Value.ok ignored323 => false
+      | TargetSyntax::Value.error ignored324 => false
+      | TargetSyntax::Value.list ignored325 => false
+      | TargetSyntax::Value.pair rightFirst rightSecond => ((valueEq leftFirst rightFirst) && (valueEq leftSecond rightSecond))
+      | TargetSyntax::Value.adt ignored326 ignored327 => false
+      | TargetSyntax::Value.closure ignored328 ignored329 => false)
+    | TargetSyntax::Value.adt leftTag leftFields => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored330 => false
+      | TargetSyntax::Value.nat ignored331 => false
+      | TargetSyntax::Value.int ignored332 => false
+      | TargetSyntax::Value.u8 ignored333 => false
+      | TargetSyntax::Value.u16 ignored334 => false
+      | TargetSyntax::Value.u32 ignored335 => false
+      | TargetSyntax::Value.u64 ignored336 => false
+      | TargetSyntax::Value.i8 ignored337 => false
+      | TargetSyntax::Value.i16 ignored338 => false
+      | TargetSyntax::Value.i32 ignored339 => false
+      | TargetSyntax::Value.i64 ignored340 => false
+      | TargetSyntax::Value.string ignored341 => false
+      | TargetSyntax::Value.bytes ignored342 => false
+      | TargetSyntax::Value.ordering ignored343 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored344 => false
+      | TargetSyntax::Value.ok ignored345 => false
+      | TargetSyntax::Value.error ignored346 => false
+      | TargetSyntax::Value.list ignored347 => false
+      | TargetSyntax::Value.pair ignored348 ignored349 => false
+      | TargetSyntax::Value.adt rightTag rightFields => ((leftTag =? rightTag) && (valuesEq leftFields rightFields))
+      | TargetSyntax::Value.closure ignored350 ignored351 => false)
+    | TargetSyntax::Value.closure leftFunction leftCaptures => (match right
+      | TargetSyntax::Value.unit => false
+      | TargetSyntax::Value.bool ignored352 => false
+      | TargetSyntax::Value.nat ignored353 => false
+      | TargetSyntax::Value.int ignored354 => false
+      | TargetSyntax::Value.u8 ignored355 => false
+      | TargetSyntax::Value.u16 ignored356 => false
+      | TargetSyntax::Value.u32 ignored357 => false
+      | TargetSyntax::Value.u64 ignored358 => false
+      | TargetSyntax::Value.i8 ignored359 => false
+      | TargetSyntax::Value.i16 ignored360 => false
+      | TargetSyntax::Value.i32 ignored361 => false
+      | TargetSyntax::Value.i64 ignored362 => false
+      | TargetSyntax::Value.string ignored363 => false
+      | TargetSyntax::Value.bytes ignored364 => false
+      | TargetSyntax::Value.ordering ignored365 => false
+      | TargetSyntax::Value.none => false
+      | TargetSyntax::Value.some ignored366 => false
+      | TargetSyntax::Value.ok ignored367 => false
+      | TargetSyntax::Value.error ignored368 => false
+      | TargetSyntax::Value.list ignored369 => false
+      | TargetSyntax::Value.pair ignored370 ignored371 => false
+      | TargetSyntax::Value.adt ignored372 ignored373 => false
+      | TargetSyntax::Value.closure rightFunction rightCaptures => ((leftFunction =? rightFunction) && (valuesEq leftCaptures rightCaptures)))),
+  mutual: ValueEquality,
+  recursive_argument: left
+}
+
+definition{
+  name: valuesEq,
+  parameters: [left : (List TargetSyntax::Value), right : (List TargetSyntax::Value)],
+  result: Bool,
+  body: (match left
+    | List.nil => (match right | List.nil => true | List.cons ignored558 ignored559 => false)
+    | List.cons leftHead leftTail => (match right
+      | List.nil => false
+      | List.cons rightHead rightTail => ((valueEq leftHead rightHead) && (valuesEq leftTail rightTail)))),
+  mutual: ValueEquality,
+  recursive_argument: left
+}
+
+definition{
+  name: exprSize,
+  parameters: [expression : TargetSyntax::Expr],
+  result: Nat,
+  body: (match expression
+    | TargetSyntax::Expr.value ignored560 ignored561 => 1
+    | TargetSyntax::Expr.var ignored562 => 1
+    | TargetSyntax::Expr.let ignored563 ignored564 bound body => (1 + ((exprSize bound) + (exprSize body)))
+    | TargetSyntax::Expr.cond condition thenBranch elseBranch => (1 + ((exprSize condition) + ((exprSize thenBranch) + (exprSize elseBranch))))
+    | TargetSyntax::Expr.match ignored565 scrutinee arms => (1 + ((exprSize scrutinee) + (armsSize arms)))
+    | TargetSyntax::Expr.build ignored566 ignored567 operands => (1 + (exprsSize operands))
+    | TargetSyntax::Expr.call function operands => (1 + (exprsSize operands))
+    | TargetSyntax::Expr.closure function operands => (1 + (exprsSize operands))
+    | TargetSyntax::Expr.apply target operands => (1 + ((exprSize target) + (exprsSize operands)))
+    | TargetSyntax::Expr.prim ignored568 operands => (1 + (exprsSize operands))
+    | TargetSyntax::Expr.first inner => (1 + (exprSize inner))
+    | TargetSyntax::Expr.second inner => (1 + (exprSize inner))
+    | TargetSyntax::Expr.field inner ignored569 => (1 + (exprSize inner))),
+  mutual: ExpressionSize,
+  recursive_argument: expression
+}
+
+definition{
+  name: exprsSize,
+  parameters: [expressions : (List TargetSyntax::Expr)],
+  result: Nat,
+  body: (match expressions
+    | List.nil => 0
+    | List.cons head rest => ((exprSize head) + (exprsSize rest))),
+  mutual: ExpressionSize,
+  recursive_argument: expressions
+}
+
+definition{
+  name: armsSize,
+  parameters: [arms : (List TargetSyntax::Arm)],
+  result: Nat,
+  body: (match arms | List.nil => 0 | List.cons head rest => ((armSize head) + (armsSize rest))),
+  mutual: ExpressionSize,
+  recursive_argument: arms
+}
+
+definition{
+  name: armSize,
+  parameters: [arm : TargetSyntax::Arm],
+  result: Nat,
+  body: (match arm | TargetSyntax::Arm.arm ignored570 ignored571 body => (1 + (exprSize body))),
+  mutual: ExpressionSize,
+  recursive_argument: arm
+}
+
+definition{
+  name: exprCallees,
+  parameters: [expression : TargetSyntax::Expr],
+  result: (List Nat),
+  body: (match expression
+    | TargetSyntax::Expr.value ignored572 ignored573 => (nil Nat)
+    | TargetSyntax::Expr.var ignored574 => (nil Nat)
+    | TargetSyntax::Expr.let ignored575 ignored576 bound body => (appendAll [Nat] (nil Nat) (appendAll [Nat] (exprCallees bound) (exprCallees body)))
+    | TargetSyntax::Expr.cond condition thenBranch elseBranch => (appendAll [Nat] (nil Nat) (appendAll [Nat] (exprCallees condition) (appendAll [Nat] (exprCallees thenBranch) (exprCallees elseBranch))))
+    | TargetSyntax::Expr.match ignored577 scrutinee arms => (appendAll [Nat] (nil Nat) (appendAll [Nat] (exprCallees scrutinee) (armsCallees arms)))
+    | TargetSyntax::Expr.build ignored578 ignored579 operands => (appendAll [Nat] (nil Nat) (exprsCallees operands))
+    | TargetSyntax::Expr.call function operands => (appendAll [Nat] (cons function (nil Nat)) (exprsCallees operands))
+    | TargetSyntax::Expr.closure function operands => (appendAll [Nat] (cons function (nil Nat)) (exprsCallees operands))
+    | TargetSyntax::Expr.apply target operands => (appendAll [Nat] (nil Nat) (appendAll [Nat] (exprCallees target) (exprsCallees operands)))
+    | TargetSyntax::Expr.prim ignored580 operands => (appendAll [Nat] (nil Nat) (exprsCallees operands))
+    | TargetSyntax::Expr.first inner => (appendAll [Nat] (nil Nat) (exprCallees inner))
+    | TargetSyntax::Expr.second inner => (appendAll [Nat] (nil Nat) (exprCallees inner))
+    | TargetSyntax::Expr.field inner ignored581 => (appendAll [Nat] (nil Nat) (exprCallees inner))),
+  mutual: ExpressionCallees,
+  recursive_argument: expression
+}
+
+definition{
+  name: exprsCallees,
+  parameters: [expressions : (List TargetSyntax::Expr)],
+  result: (List Nat),
+  body: (match expressions
+    | List.nil => (nil Nat)
+    | List.cons head rest => (appendAll [Nat] (exprCallees head) (exprsCallees rest))),
+  mutual: ExpressionCallees,
+  recursive_argument: expressions
+}
+
+definition{
+  name: armsCallees,
+  parameters: [arms : (List TargetSyntax::Arm)],
+  result: (List Nat),
+  body: (match arms
+    | List.nil => (nil Nat)
+    | List.cons head rest => (appendAll [Nat] (armCallees head) (armsCallees rest))),
+  mutual: ExpressionCallees,
+  recursive_argument: arms
+}
+
+definition{
+  name: armCallees,
+  parameters: [arm : TargetSyntax::Arm],
+  result: (List Nat),
+  body: (match arm
+    | TargetSyntax::Arm.arm ignored582 ignored583 body => (appendAll [Nat] (nil Nat) (exprCallees body))),
+  mutual: ExpressionCallees,
+  recursive_argument: arm
+}
+
+definition{
+  name: functionAt,
+  parameters: [items : (List TargetSyntax::Function), index : Nat],
+  result: (Option TargetSyntax::Function),
+  body: (match items
+    | List.nil => (ctor Option.none [TargetSyntax::Function])
+    | List.cons head rest => (match index
+      | Nat.zero => (ctor Option.some [TargetSyntax::Function] head)
+      | Nat.succ remaining => (functionAt rest remaining))),
+  recursive_argument: items
+}
+
+definition{
+  name: planAt,
+  parameters: [items : (List Plan), index : Nat],
+  result: (Option Plan),
+  body: (match items
+    | List.nil => (ctor Option.none [Plan])
+    | List.cons head rest => (match index
+      | Nat.zero => (ctor Option.some [Plan] head)
+      | Nat.succ remaining => (planAt rest remaining))),
+  recursive_argument: items
+}
+
+definition{
+  name: calleesOf,
+  parameters: [functions : (List TargetSyntax::Function), known : (List Nat)],
+  result: (List Nat),
+  body: (match known
+    | List.nil => (nil Nat)
+    | List.cons index rest => (appendAll [Nat] (match (functionAt functions index)
+      | Option.none => (nil Nat)
+      | Option.some function => (exprCallees (project function body))) (calleesOf functions rest))),
+  recursive_argument: known
+}
+
+definition{
+  name: addNew,
+  parameters: [known : (List Nat), found : (List Nat)],
+  result: (List Nat),
+  body: (match found
+    | List.nil => known
+    | List.cons index rest => (if (natIn index known) then (addNew known rest) else (addNew (appendAll [Nat] known (cons index (nil Nat))) rest))),
+  recursive_argument: found
+}
+
+definition{
+  name: closeOver,
+  parameters: [rounds : Nat, functions : (List TargetSyntax::Function), known : (List Nat)],
+  result: (List Nat),
+  body: (match rounds
+    | Nat.zero => known
+    | Nat.succ remaining => (closeOver remaining functions (addNew known (calleesOf functions known)))),
+  recursive_argument: rounds
+}
+
+definition{
+  name: reachable,
+  parameters: [functions : (List TargetSyntax::Function)],
+  result: (List Nat),
+  body: (closeOver (prim length functions : Nat) functions (cons 0 (nil Nat)))
+}
+
+definition{
+  name: reachableSize,
+  parameters: [functions : (List TargetSyntax::Function), indices : (List Nat)],
+  result: Nat,
+  body: (match indices
+    | List.nil => 0
+    | List.cons index rest => ((match (functionAt functions index)
+      | Option.none => 0
+      | Option.some function => (exprSize (project function body))) + (reachableSize functions rest))),
+  recursive_argument: indices
+}
+
+definition{
+  name: reachableCharge,
+  parameters: [actions : (List Action), plans : (List Plan), indices : (List Nat)],
+  result: Nat,
+  body: (match indices
+    | List.nil => 0
+    | List.cons index rest => ((match index
+      | Nat.zero => 0
+      | Nat.succ remaining => (match (planAt plans remaining)
+        | Option.none => 0
+        | Option.some plan => (planCharge actions (project plan prepares)))) + (reachableCharge actions plans rest))),
+  recursive_argument: indices
+}
+
+definition{
+  name: weaklyBelow,
+  parameters: [left : (List Nat), right : (List Nat)],
+  result: Bool,
+  body: (match left
+    | List.nil => (match right | List.nil => true | List.cons ignoredHead ignoredRest => false)
+    | List.cons leftHead leftRest => (match right
+      | List.nil => false
+      | List.cons rightHead rightRest => ((leftHead <=? rightHead) && (weaklyBelow leftRest rightRest)))),
+  recursive_argument: left
+}
+
+definition{
+  name: dominates,
+  parameters: [left : (List Nat), right : (List Nat)],
+  result: Bool,
+  body: ((weaklyBelow left right) && (not (weaklyBelow right left)))
+}
+
+definition{
+  name: dominatedIn,
+  type_parameters: [Id],
+  parameters: [cost : (List Nat), rows : (List ('Id * (List Nat)))],
+  result: Bool,
+  body: (match rows
+    | List.nil => false
+    | List.cons row rest => ((dominates (second row) cost) || (dominatedIn ['Id] cost rest))),
+  recursive_argument: rows
+}
+
+definition{
+  name: frontierFrom,
+  type_parameters: [Id],
+  parameters: [candidates : (List ('Id * (List Nat))), rows : (List ('Id * (List Nat)))],
+  result: (List 'Id),
+  body: (match candidates
+    | List.nil => (nil 'Id)
+    | List.cons row rest => (if (dominatedIn ['Id] (second row) rows) then (frontierFrom ['Id] rest rows) else (cons (first row) (frontierFrom ['Id] rest rows)))),
+  recursive_argument: candidates
+}
+
+definition{
+  name: frontier,
+  type_parameters: [Id],
+  parameters: [rows : (List ('Id * (List Nat)))],
+  result: (List 'Id),
+  body: (frontierFrom ['Id] rows rows)
+}
+
+definition{
+  name: scalarMinimum,
+  type_parameters: [Id],
+  parameters: [rows : (List ('Id * Nat)), best : Nat],
+  result: Nat,
+  body: (match rows
+    | List.nil => best
+    | List.cons row rest => (scalarMinimum ['Id] rest (if ((second row) <? best) then (second row) else best))),
+  recursive_argument: rows
+}
+
+definition{
+  name: attaining,
+  type_parameters: [Id],
+  parameters: [rows : (List ('Id * Nat)), value : Nat],
+  result: (List 'Id),
+  body: (match rows
+    | List.nil => (nil 'Id)
+    | List.cons row rest => (if ((second row) =? value) then (cons (first row) (attaining ['Id] rest value)) else (attaining ['Id] rest value))),
+  recursive_argument: rows
+}
+
+definition{
+  name: argmin,
+  type_parameters: [Id],
+  parameters: [rows : (List ('Id * Nat))],
+  result: (Option ((List 'Id) * Nat)),
+  body: (match rows
+    | List.nil => (ctor Option.none [((List 'Id) * Nat)])
+    | List.cons head ignoredRest => (let best : Nat := (scalarMinimum ['Id] rows (second head)); (ctor Option.some [((List 'Id) * Nat)] ((attaining ['Id] rows best), best))))
+}
+
+definition{
+  name: anyBy,
+  type_parameters: [Id],
+  parameters: [same : (Fn ('Id 'Id) Bool), item : 'Id, items : (List 'Id)],
+  result: Bool,
+  body: (match items
+    | List.nil => false
+    | List.cons head rest => ((apply same item head) || (anyBy ['Id] same item rest))),
+  recursive_argument: items
+}
+
+definition{
+  name: allIn,
+  type_parameters: [Id],
+  parameters: [same : (Fn ('Id 'Id) Bool), items : (List 'Id), others : (List 'Id)],
+  result: Bool,
+  body: (match items
+    | List.nil => true
+    | List.cons head rest => ((anyBy ['Id] same head others) && (allIn ['Id] same rest others))),
+  recursive_argument: items
+}
+
+definition{
+  name: sameIdsBy,
+  type_parameters: [Id],
+  parameters: [same : (Fn ('Id 'Id) Bool), left : (List 'Id), right : (List 'Id)],
+  result: Bool,
+  body: ((allIn ['Id] same left right) && (allIn ['Id] same right left))
+}
+
+definition{
+  name: certifiesArgmin,
+  type_parameters: [Id],
+  parameters: [
+    same : (Fn ('Id 'Id) Bool),
+    rows : (List ('Id * Nat)),
+    claimed : (List 'Id),
+    cost : Nat
+  ],
+  result: Bool,
+  body: (match (argmin ['Id] rows)
+    | Option.none => false
+    | Option.some found => (((second found) =? cost) && (sameIdsBy ['Id] same (first found) claimed)))
+}
+
+definition{
+  name: certifiesFrontier,
+  type_parameters: [Id],
+  parameters: [same : (Fn ('Id 'Id) Bool), rows : (List ('Id * (List Nat))), claimed : (List 'Id)],
+  result: Bool,
+  body: (sameIdsBy ['Id] same (frontier ['Id] rows) claimed)
+}
+
+definition{
+  name: vectorEq,
+  parameters: [left : (List Nat), right : (List Nat)],
+  result: Bool,
+  body: ((weaklyBelow left right) && (weaklyBelow right left))
+}
+
+definition{
+  name: attains,
+  type_parameters: [Id],
+  parameters: [rows : (List ('Id * (List Nat))), cost : (List Nat)],
+  result: Bool,
+  body: (match rows
+    | List.nil => false
+    | List.cons row rest => ((vectorEq (second row) cost) || (attains ['Id] rest cost))),
+  recursive_argument: rows
+}
+
+definition{
+  name: pointwiseMinimum,
+  parameters: [left : (List Nat), right : (List Nat)],
+  result: (List Nat),
+  body: (match left
+    | List.nil => (nil Nat)
+    | List.cons leftHead leftRest => (match right
+      | List.nil => (nil Nat)
+      | List.cons rightHead rightRest => (cons (if (rightHead <? leftHead) then rightHead else leftHead) (pointwiseMinimum leftRest rightRest)))),
+  recursive_argument: left
+}
+
+definition{
+  name: minimumFrom,
+  type_parameters: [Id],
+  parameters: [rows : (List ('Id * (List Nat))), minimum : (List Nat)],
+  result: (List Nat),
+  body: (match rows
+    | List.nil => minimum
+    | List.cons row rest => (minimumFrom ['Id] rest (pointwiseMinimum minimum (second row)))),
+  recursive_argument: rows
+}
+
+definition{
+  name: componentwiseMinimum,
+  type_parameters: [Id],
+  parameters: [rows : (List ('Id * (List Nat)))],
+  result: (List Nat),
+  body: (match rows
+    | List.nil => (nil Nat)
+    | List.cons head ignoredRest => (minimumFrom ['Id] rows (second head)))
+}
+
+definition{
+  name: natSame,
+  parameters: [left : Nat, right : Nat],
+  result: Bool,
+  body: (left =? right)
+}
+
+definition{
+  name: statusOn,
+  parameters: [
+    system : TargetSyntax::Program,
+    reference : TargetSyntax::Program,
+    fuel : Nat,
+    domain : (List TargetSyntax::Value)
+  ],
+  result: Status,
+  body: (match domain
+    | List.nil => (ctor Status.admitted 0 0)
+    | List.cons argument rest => (match (TargetSemantics::run fuel system 0 (cons argument (nil TargetSyntax::Value)))
+      | TargetSemantics::Outcome.value produced steps => (match (TargetSemantics::run fuel reference 0 (cons argument (nil TargetSyntax::Value)))
+        | TargetSemantics::Outcome.value expected ignored584 => (if (valueEq produced expected) then (match (statusOn system reference fuel rest)
+          | Status.admitted restSteps size => (ctor Status.admitted (steps + restSteps) size)
+          | Status.inadmissible => (ctor Status.inadmissible)
+          | Status.unresolved => (ctor Status.unresolved)) else (ctor Status.inadmissible))
+        | TargetSemantics::Outcome.overflow ignored585 => (ctor Status.unresolved)
+        | TargetSemantics::Outcome.stuck => (ctor Status.unresolved)
+        | TargetSemantics::Outcome.exhausted => (ctor Status.unresolved))
+      | TargetSemantics::Outcome.overflow ignored586 => (ctor Status.inadmissible)
+      | TargetSemantics::Outcome.stuck => (ctor Status.inadmissible)
+      | TargetSemantics::Outcome.exhausted => (ctor Status.unresolved))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  recursive_argument: domain
+}
+
+definition{
+  name: status,
+  parameters: [request : Request, grammar : Grammar, selector : Selector],
+  result: Status,
+  body: (let system : TargetSyntax::Program := (realize grammar selector); (let indices : (List Nat) := (reachable (project system functions)); (match (statusOn system (project request reference) (project (project request machine) fuel) (project request domain))
+    | Status.admitted steps ignored587 => (ctor Status.admitted (steps + (prim multiply (prim length (project request domain) : Nat) (reachableCharge (project (project request machine) actions) (project grammar plans) indices) : Nat)) (reachableSize (project system functions) indices))
+    | Status.inadmissible => (ctor Status.inadmissible)
+    | Status.unresolved => (ctor Status.unresolved)))),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: statuses,
+  parameters: [request : Request, grammar : Grammar, selectors : (List Selector), next : Nat],
+  result: (List (Nat * Status)),
+  body: (match selectors
+    | List.nil => (nil (Nat * Status))
+    | List.cons selector rest => (cons (next, (status request grammar selector)) (statuses request grammar rest (next + 1)))),
+  axioms: [Classical.choice, Quot.sound, propext],
+  recursive_argument: selectors
+}
+
+definition{
+  name: anyUnresolved,
+  parameters: [entries : (List (Nat * Status))],
+  result: Bool,
+  body: (match entries
+    | List.nil => false
+    | List.cons entry rest => (match (second entry)
+      | Status.unresolved => true
+      | Status.admitted ignored600 ignored601 => (anyUnresolved rest)
+      | Status.inadmissible => (anyUnresolved rest))),
+  recursive_argument: entries
+}
+
+definition{
+  name: admittedRows,
+  parameters: [entries : (List (Nat * Status))],
+  result: (List (Nat * (List Nat))),
+  body: (match entries
+    | List.nil => (nil (Nat * (List Nat)))
+    | List.cons entry rest => (match (second entry)
+      | Status.admitted steps size => (cons ((first entry), (cons steps (cons size (nil Nat)))) (admittedRows rest))
+      | Status.inadmissible => (admittedRows rest)
+      | Status.unresolved => (admittedRows rest))),
+  recursive_argument: entries
+}
+
+definition{
+  name: scalarRows,
+  parameters: [rows : (List (Nat * (List Nat)))],
+  result: (List (Nat * Nat)),
+  body: (match rows
+    | List.nil => (nil (Nat * Nat))
+    | List.cons row rest => (cons ((first row), (match (second row)
+      | List.nil => 0
+      | List.cons steps ignored602 => steps)) (scalarRows rest))),
+  recursive_argument: rows
+}
+
+definition{
+  name: evaluate,
+  parameters: [request : Request, grammar : Grammar],
+  result: Answer,
+  body: (let entries : (List (Nat * Status)) := (statuses request grammar (expand grammar) 0); (if (anyUnresolved entries) then (ctor Answer.incomplete) else (let rows : (List (Nat * (List Nat))) := (admittedRows entries); (match (project request objective)
+    | Objective.scalar => (match (argmin [Nat] (scalarRows rows))
+      | Option.none => (ctor Answer.infeasible)
+      | Option.some found => (ctor Answer.argmin (first found) (second found)))
+    | Objective.vector => (match rows
+      | List.nil => (ctor Answer.infeasible)
+      | List.cons ignored594 ignored595 => (ctor Answer.frontier (frontier [Nat] rows))))))),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: answer,
+  parameters: [request : Request],
+  result: Answer,
+  body: (match (validate request)
+    | Option.none => (match (project request carrier)
+      | Carrier.grammar grammar => (evaluate request grammar)
+      | Carrier.internalPlans => (ctor Answer.incomplete)
+      | Carrier.optimizerOutput => (ctor Answer.incomplete)
+      | Carrier.discovered ignored596 => (ctor Answer.incomplete)
+      | Carrier.cached => (ctor Answer.incomplete))
+    | Option.some rejection => (ctor Answer.rejected rejection)),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: certifies,
+  parameters: [request : Request, claimed : Answer],
+  result: Bool,
+  body: (match (answer request)
+    | Answer.rejected ignored593 => false
+    | Answer.argmin members steps => (match claimed
+      | Answer.rejected ignored588 => false
+      | Answer.argmin claimedMembers claimedSteps => ((steps =? claimedSteps) && (sameIdsBy [Nat] (ref natSame) members claimedMembers))
+      | Answer.frontier ignored589 => false
+      | Answer.infeasible => false
+      | Answer.incomplete => false)
+    | Answer.frontier members => (match claimed
+      | Answer.rejected ignored590 => false
+      | Answer.argmin ignored591 ignored592 => false
+      | Answer.frontier claimedMembers => (sameIdsBy [Nat] (ref natSame) members claimedMembers)
+      | Answer.infeasible => false
+      | Answer.incomplete => false)
+    | Answer.infeasible => false
+    | Answer.incomplete => false),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: minimaAttained,
+  parameters: [request : Request],
+  result: Bool,
+  body: (match (project request carrier)
+    | Carrier.grammar grammar => (let rows : (List (Nat * (List Nat))) := (admittedRows (statuses request grammar (expand grammar) 0)); (attains [Nat] rows (componentwiseMinimum [Nat] rows)))
+    | Carrier.internalPlans => false
+    | Carrier.optimizerOutput => false
+    | Carrier.discovered ignored597 => false
+    | Carrier.cached => false),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: universeOf,
+  parameters: [request : Request],
+  result: (List Selector),
+  body: (match (project request carrier)
+    | Carrier.grammar grammar => (expand grammar)
+    | Carrier.internalPlans => (nil Selector)
+    | Carrier.optimizerOutput => (nil Selector)
+    | Carrier.discovered ignored598 => (nil Selector)
+    | Carrier.cached => (nil Selector))
+}
+
+definition{
+  name: statusesOf,
+  parameters: [request : Request],
+  result: (List (Nat * Status)),
+  body: (match (project request carrier)
+    | Carrier.grammar grammar => (statuses request grammar (expand grammar) 0)
+    | Carrier.internalPlans => (nil (Nat * Status))
+    | Carrier.optimizerOutput => (nil (Nat * Status))
+    | Carrier.discovered ignored599 => (nil (Nat * Status))
+    | Carrier.cached => (nil (Nat * Status))),
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: extendWalk,
+  parameters: [operations : (List (Nat * (Nat * (Nat * Nat)))), walk : ((List Nat) * (Nat * Nat))],
+  result: (List ((List Nat) * (Nat * Nat))),
+  body: (match operations
+    | List.nil => (nil ((List Nat) * (Nat * Nat)))
+    | List.cons operation rest => (if ((first (second operation)) =? (first (second walk))) then (cons ((appendAll [Nat] (first walk) (cons (first operation) (nil Nat))), ((first (second (second operation))), ((second (second walk)) + (second (second (second operation)))))) (extendWalk rest walk)) else (extendWalk rest walk))),
+  recursive_argument: operations
+}
+
+definition{
+  name: extendAll,
+  parameters: [
+    operations : (List (Nat * (Nat * (Nat * Nat)))),
+    walks : (List ((List Nat) * (Nat * Nat)))
+  ],
+  result: (List ((List Nat) * (Nat * Nat))),
+  body: (match walks
+    | List.nil => (nil ((List Nat) * (Nat * Nat)))
+    | List.cons walk rest => (appendAll [((List Nat) * (Nat * Nat))] (extendWalk operations walk) (extendAll operations rest))),
+  recursive_argument: walks
+}
+
+definition{
+  name: arrivals,
+  parameters: [target : Nat, walks : (List ((List Nat) * (Nat * Nat)))],
+  result: (List ((List Nat) * Nat)),
+  body: (match walks
+    | List.nil => (nil ((List Nat) * Nat))
+    | List.cons walk rest => (if ((first (second walk)) =? target) then (cons ((first walk), (second (second walk))) (arrivals target rest)) else (arrivals target rest))),
+  recursive_argument: walks
+}
+
+definition{
+  name: compositions,
+  parameters: [
+    depth : Nat,
+    operations : (List (Nat * (Nat * (Nat * Nat)))),
+    target : Nat,
+    layer : (List ((List Nat) * (Nat * Nat)))
+  ],
+  result: (List ((List Nat) * Nat)),
+  body: (match depth
+    | Nat.zero => (nil ((List Nat) * Nat))
+    | Nat.succ remaining => (appendAll [((List Nat) * Nat)] (arrivals target layer) (compositions remaining operations target (extendAll operations layer)))),
+  recursive_argument: depth
+}
+
+definition{
+  name: rewriteOnce,
+  parameters: [rules : (List (Nat * Nat)), item : Nat],
+  result: (Option Nat),
+  body: (match rules
+    | List.nil => (ctor Option.none [Nat])
+    | List.cons rule rest => (if ((first rule) =? item) then (ctor Option.some [Nat] (second rule)) else (rewriteOnce rest item))),
+  recursive_argument: rules
+}
+
+definition{
+  name: normalize,
+  parameters: [fuel : Nat, rules : (List (Nat * Nat)), item : Nat],
+  result: Nat,
+  body: (match fuel
+    | Nat.zero => item
+    | Nat.succ remaining => (match (rewriteOnce rules item)
+      | Option.none => item
+      | Option.some next => (normalize remaining rules next))),
+  recursive_argument: fuel
+}
+
+definition{
+  name: hiddenBitCost,
+  parameters: [system : Nat, hidden : Nat],
+  result: Nat,
+  body: (if (system =? hidden) then 0 else 10)
+}
+
+definition{
+  name: environmentRows,
+  parameters: [hidden : Nat],
+  result: (List (Nat * Nat)),
+  body: (cons (0, (hiddenBitCost 0 hidden)) (cons (1, (hiddenBitCost 1 hidden)) (nil (Nat * Nat))))
+}
+
+definition{
+  name: worstCase,
+  parameters: [system : Nat],
+  result: Nat,
+  body: (let atZero : Nat := (hiddenBitCost system 0); (let atOne : Nat := (hiddenBitCost system 1); (if (atZero <? atOne) then atOne else atZero)))
+}
+
+definition{
+  name: uniformRows,
+  parameters: [],
+  result: (List (Nat * Nat)),
+  body: (cons (0, (worstCase 0)) (cons (1, (worstCase 1)) (nil (Nat * Nat))))
+}
+
+definition{
+  name: fairExpectation,
+  parameters: [hidden : Nat],
+  result: Nat,
+  body: (prim quotient ((hiddenBitCost 0 hidden) + (hiddenBitCost 1 hidden)) 2 0 : Nat)
+}
+
+theorem{
+  name: vec01Optimum,
+  parameters: [],
+  statement: ((argmin [(List Nat)] (compositions 4 (cons (0, (0, (1, 2))) (cons (1, (1, (2, 3))) (cons (2, (0, (2, 6))) (nil (Nat * (Nat * (Nat * Nat))))))) 2 (cons ((nil Nat), (0, 0)) (nil ((List Nat) * (Nat * Nat)))))) = (ctor Option.some [((List (List Nat)) * Nat)] ((cons (cons 0 (cons 1 (nil Nat))) (nil (List Nat))), 5))),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec01Extension,
+  parameters: [],
+  statement: ((argmin [(List Nat)] (compositions 5 (cons (0, (0, (1, 2))) (cons (1, (1, (2, 3))) (cons (2, (0, (2, 6))) (cons (3, (0, (2, 4))) (nil (Nat * (Nat * (Nat * Nat)))))))) 2 (cons ((nil Nat), (0, 0)) (nil ((List Nat) * (Nat * Nat)))))) = (ctor Option.some [((List (List Nat)) * Nat)] ((cons (cons 3 (nil Nat)) (nil (List Nat))), 4))),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec01CertificateHolds,
+  parameters: [],
+  statement: ((certifiesArgmin [(List Nat)] (ref vectorEq) (compositions 4 (cons (0, (0, (1, 2))) (cons (1, (1, (2, 3))) (cons (2, (0, (2, 6))) (nil (Nat * (Nat * (Nat * Nat))))))) 2 (cons ((nil Nat), (0, 0)) (nil ((List Nat) * (Nat * Nat))))) (cons (cons 0 (cons 1 (nil Nat))) (nil (List Nat))) 5) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec01CertificateInvalidated,
+  parameters: [],
+  statement: ((certifiesArgmin [(List Nat)] (ref vectorEq) (compositions 5 (cons (0, (0, (1, 2))) (cons (1, (1, (2, 3))) (cons (2, (0, (2, 6))) (cons (3, (0, (2, 4))) (nil (Nat * (Nat * (Nat * Nat)))))))) 2 (cons ((nil Nat), (0, 0)) (nil ((List Nat) * (Nat * Nat))))) (cons (cons 0 (cons 1 (nil Nat))) (nil (List Nat))) 5) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec02Frontier,
+  parameters: [],
+  statement: ((frontier [Nat] (cons (0, (cons 1 (cons 3 (nil Nat)))) (cons (1, (cons 2 (cons 2 (nil Nat)))) (cons (2, (cons 3 (cons 1 (nil Nat)))) (cons (3, (cons 3 (cons 3 (nil Nat)))) (nil (Nat * (List Nat)))))))) = (cons 0 (cons 1 (cons 2 (nil Nat))))),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: rej29FrontierOmission,
+  parameters: [],
+  statement: ((certifiesFrontier [Nat] (ref natSame) (cons (0, (cons 1 (cons 3 (nil Nat)))) (cons (1, (cons 2 (cons 2 (nil Nat)))) (cons (2, (cons 3 (cons 1 (nil Nat)))) (cons (3, (cons 3 (cons 3 (nil Nat)))) (nil (Nat * (List Nat))))))) (cons 0 (cons 1 (nil Nat)))) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: rej14ComponentwiseMinima,
+  parameters: [],
+  statement: ((componentwiseMinimum [Nat] (cons (0, (cons 1 (cons 3 (nil Nat)))) (cons (1, (cons 2 (cons 2 (nil Nat)))) (cons (2, (cons 3 (cons 1 (nil Nat)))) (cons (3, (cons 3 (cons 3 (nil Nat)))) (nil (Nat * (List Nat)))))))) = (cons 1 (cons 1 (nil Nat)))),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: rej14MinimaUnattained,
+  parameters: [],
+  statement: ((attains [Nat] (cons (0, (cons 1 (cons 3 (nil Nat)))) (cons (1, (cons 2 (cons 2 (nil Nat)))) (cons (2, (cons 3 (cons 1 (nil Nat)))) (cons (3, (cons 3 (cons 3 (nil Nat)))) (nil (Nat * (List Nat))))))) (componentwiseMinimum [Nat] (cons (0, (cons 1 (cons 3 (nil Nat)))) (cons (1, (cons 2 (cons 2 (nil Nat)))) (cons (2, (cons 3 (cons 1 (nil Nat)))) (cons (3, (cons 3 (cons 3 (nil Nat)))) (nil (Nat * (List Nat))))))))) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec04NormalFormIsB,
+  parameters: [],
+  statement: ((normalize 10 (cons (0, 1) (nil (Nat * Nat))) 0) = 1),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec04GlobalMinimumIsC,
+  parameters: [],
+  statement: ((argmin [Nat] (cons (0, 2) (cons (1, 1) (cons (2, 0) (nil (Nat * Nat)))))) = (ctor Option.some [((List Nat) * Nat)] ((cons 2 (nil Nat)), 0))),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec04NormalFormRefused,
+  parameters: [],
+  statement: ((certifiesArgmin [Nat] (ref natSame) (cons (0, 2) (cons (1, 1) (cons (2, 0) (nil (Nat * Nat))))) (cons (normalize 10 (cons (0, 1) (nil (Nat * Nat))) 0) (nil Nat)) 1) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec17EnvelopeAtZero,
+  parameters: [],
+  statement: ((argmin [Nat] (environmentRows 0)) = (ctor Option.some [((List Nat) * Nat)] ((cons 0 (nil Nat)), 0))),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec17EnvelopeAtOne,
+  parameters: [],
+  statement: ((argmin [Nat] (environmentRows 1)) = (ctor Option.some [((List Nat) * Nat)] ((cons 1 (nil Nat)), 0))),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec17UniformWorstCase,
+  parameters: [],
+  statement: ((argmin [Nat] (uniformRows)) = (ctor Option.some [((List Nat) * Nat)] ((cons 0 (cons 1 (nil Nat))), 10))),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec17FairExpectationAtZero,
+  parameters: [],
+  statement: ((fairExpectation 0) = 5),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec17FairExpectationAtOne,
+  parameters: [],
+  statement: ((fairExpectation 1) = 5),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vec17PointwiseValueRefused,
+  parameters: [],
+  statement: ((certifiesArgmin [Nat] (ref natSame) (uniformRows) (cons 0 (nil Nat)) 0) = false),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

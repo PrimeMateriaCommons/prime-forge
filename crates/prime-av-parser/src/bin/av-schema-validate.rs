@@ -17,9 +17,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let semantic = args.iter().any(|a| a == "--semantic");
     let csl = args.iter().any(|a| a == "--csl");
+    let quantum = args.iter().any(|a| a == "--quantum");
     let files: Vec<&String> = args[1..]
         .iter()
-        .filter(|a| *a != "--semantic" && *a != "--csl")
+        .filter(|a| *a != "--semantic" && *a != "--csl" && *a != "--quantum")
         .collect();
 
     let schema = load_schema()?;
@@ -41,6 +42,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         eprintln!("✗ {} (csl): {}", path.display(), e);
                         failed += 1;
                         continue;
+                    }
+                }
+                if quantum {
+                    let raw = std::fs::read_to_string(&path).unwrap_or_default();
+                    match gate_decide::parse_q_sqd(&raw) {
+                        Some(q_sqd) => {
+                            if let Err(e) = gate_decide::verify_alp_gate(&q_sqd) {
+                                eprintln!("✗ {} (quantum): {}", path.display(), e);
+                                failed += 1;
+                                continue;
+                            }
+                        }
+                        None => {
+                            eprintln!("✗ {} (quantum): MISSING_Q_SQD", path.display());
+                            failed += 1;
+                            continue;
+                        }
                     }
                 }
                 println!("✓ {}", path.display());

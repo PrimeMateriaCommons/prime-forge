@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=PhaseMirror
+Exec=/opt/PhaseMirror/ai.phasemirror.desktop %U
+Terminal=false
+Type=Application
+Icon=ai.phasemirror.desktop
+StartupWMClass=ai.phasemirror.desktop
+NoDisplay=true
+Comment=Open source AI coding agent
+Categories=Development;

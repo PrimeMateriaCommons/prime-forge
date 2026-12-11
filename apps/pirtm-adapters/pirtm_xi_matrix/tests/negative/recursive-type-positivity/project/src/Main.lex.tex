@@ -1,0 +1,14 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+structure{name: Box, type_parameters: [Item], parameters: [], fields: [{name: item, type: 'Item}]}
+
+inductive{
+  name: Bad,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: stop, fields: []}, {name: wrap, fields: [(Box Bad)]}]
+}
+\end{semanticmodule}
+\end{lexlean}

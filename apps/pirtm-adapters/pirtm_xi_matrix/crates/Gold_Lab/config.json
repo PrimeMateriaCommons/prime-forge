@@ -1,0 +1,8 @@
+{
+  "title": "GoldWorm v6 — SHD-CCP Byte-Level Cube Agent",
+  "description": "Train and benchmark GoldWorm v6 with SHD-CCP cube routing (101 slabs, 180x180).",
+  "tags": ["shd-ccp", "goldworm", "cube-agent"],
+  "sdk": "static",
+  "region": "us",
+  "app": "index.html"
+}

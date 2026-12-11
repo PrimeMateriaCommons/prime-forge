@@ -1,0 +1,181 @@
+\begin{lexlean}{CulturalMath}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: babylonianBase60Remainder,
+  parameters: [val : Nat],
+  result: Nat,
+  body: (prim remainder val 60 0 : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: babylonianStep,
+  parameters: [s : Nat, x : Nat],
+  result: Nat,
+  body: (let div_term : Nat := (prim quotient s x 0 : Nat); (prim quotient (x + div_term) 2 0 : Nat)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: vedicSquareEndingIn5,
+  parameters: [n : Nat],
+  result: Nat,
+  body: ((prim multiply (prim multiply n (n + 1) : Nat) 100 : Nat) + 25),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: vedicFractionalStep,
+  parameters: [mt : Nat, a : Nat, b : Nat],
+  result: Nat,
+  body: (prim quotient (prim multiply mt a : Nat) b 0 : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: crtFeedback,
+  parameters: [l : Nat, alpha : Nat, n : Nat],
+  result: Nat,
+  body: ((prim multiply alpha n : Nat) + (prim remainder l n 0 : Nat)),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: aboriginalMarriage,
+  parameters: [skin : Nat],
+  result: Nat,
+  body: (if (skin =? 0) then 4 else (if (skin =? 1) then 5 else (if (skin =? 2) then 6 else (if (skin =? 3) then 7 else (if (skin =? 4) then 0 else (if (skin =? 5) then 1 else (if (skin =? 6) then 2 else 3))))))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: aboriginalDescent,
+  parameters: [skin : Nat],
+  result: Nat,
+  body: (if (skin =? 0) then 3 else (if (skin =? 1) then 2 else (if (skin =? 2) then 0 else (if (skin =? 3) then 1 else (if (skin =? 4) then 6 else (if (skin =? 5) then 7 else (if (skin =? 6) then 5 else 4))))))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: aboriginalMarriageMarriage,
+  parameters: [skin : Nat],
+  result: Nat,
+  body: (aboriginalMarriage (aboriginalMarriage skin)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: aboriginalDescent4,
+  parameters: [skin : Nat],
+  result: Nat,
+  body: (aboriginalDescent (aboriginalDescent (aboriginalDescent (aboriginalDescent skin)))),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: aboriginalCommutatorML,
+  parameters: [skin : Nat],
+  result: Nat,
+  body: (aboriginalMarriage (aboriginalDescent skin)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: aboriginalCommutatorLM,
+  parameters: [skin : Nat],
+  result: Nat,
+  body: (aboriginalDescent (aboriginalMarriage skin)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: babylonian_base60_invariance,
+  parameters: [],
+  statement: ((babylonianBase60Remainder 125) = 5),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: babylonian_step_four,
+  parameters: [],
+  statement: ((babylonianStep 4 1) = 2),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vedic_square_35,
+  parameters: [],
+  statement: ((vedicSquareEndingIn5 3) = 1225),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: vedic_contractive_step,
+  parameters: [],
+  statement: ((vedicFractionalStep 100 3 4) = 75),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: crt_feedback_eval,
+  parameters: [],
+  statement: ((crtFeedback 14 3 5) = 19),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: aboriginal_involution_0,
+  parameters: [],
+  statement: ((aboriginalMarriageMarriage 0) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: aboriginal_involution_3,
+  parameters: [],
+  statement: ((aboriginalMarriageMarriage 3) = 3),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: aboriginal_order4_0,
+  parameters: [],
+  statement: ((aboriginalDescent4 0) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: aboriginal_order4_5,
+  parameters: [],
+  statement: ((aboriginalDescent4 5) = 5),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: aboriginal_commutator_ml_0,
+  parameters: [],
+  statement: ((aboriginalCommutatorML 0) = 7),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: aboriginal_commutator_lm_0,
+  parameters: [],
+  statement: ((aboriginalCommutatorLM 0) = 6),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

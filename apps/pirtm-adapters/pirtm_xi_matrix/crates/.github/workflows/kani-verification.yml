@@ -1,0 +1,101 @@
+name: Kani Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  kani-verify:
+    name: Run Kani proof harnesses
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Kani
+        run: |
+          cargo install kani --version 0.6.0 --locked || true
+          cargo kani --version
+
+      - name: Parse verification index
+        id: index
+        run: |
+          # Extract harness names from VERIFICATION_INDEX.md
+          NAMES=$(grep -oP '`\Kproof_[a-z_]+(?=`)' crates/alp-rs/VERIFICATION_INDEX.md | sort -u)
+          echo "harnesses=$NAMES" >> $GITHUB_OUTPUT
+          echo "Found harnesses: $NAMES"
+
+      - name: Parse source for harnesses
+        id: source
+        run: |
+          # Extract all #[kani::proof] function names from the source
+          SRC=$(grep -roP '#\[kani::proof\]\s*\n\s*fn \K\w+' crates/alp-rs/src/ | sort -u)
+          echo "source_harnesses=$SRC" >> $GITHUB_OUTPUT
+          echo "Source harnesses: $SRC"
+
+      - name: Check index covers source
+        run: |
+          INDEX="${{ steps.index.outputs.harnesses }}"
+          SRC="${{ steps.source.outputs.source_harnesses }}"
+          for h in $SRC; do
+            if ! echo "$INDEX" | grep -q "$h"; then
+              echo "::error::Harness $h is in source but missing from VERIFICATION_INDEX.md"
+              exit 1
+            fi
+          done
+          echo "All source harnesses are indexed."
+
+      - name: Check source covers index
+        run: |
+          INDEX="${{ steps.index.outputs.harnesses }}"
+          SRC="${{ steps.source.outputs.source_harnesses }}"
+          for h in $INDEX; do
+            if ! echo "$SRC" | grep -q "$h"; then
+              echo "::error::Harness $h is in VERIFICATION_INDEX.md but missing from source"
+              exit 1
+            fi
+          done
+          echo "All indexed harnesses are present in source."
+
+      - name: Run active Kani harnesses
+        run: |
+          cd crates/alp-rs
+          # Run each active harness individually so failures are isolated
+          FAILED=0
+          for harness in $(grep -oP '`\Kproof_[a-z_]+(?=`)' VERIFICATION_INDEX.md); do
+            # Skip feature-gated harnesses in the default build
+            if grep -q "FEATURE-GATED" <<< "$(grep -A1 "$harness" VERIFICATION_INDEX.md)"; then
+              echo "Skipping feature-gated harness: $harness"
+              continue
+            fi
+            echo "Running harness: $harness"
+            if ! cargo kani --harness "$harness" 2>&1; then
+              echo "::error::Kani harness $harness failed"
+              FAILED=1
+            fi
+          done
+          if [ $FAILED -ne 0 ]; then
+            echo "::error::One or more Kani harnesses failed"
+            exit 1
+          fi
+          echo "All active Kani harnesses passed."
+
+      - name: Verify refusals coverage
+        run: |
+          cd crates/alp-rs
+          # Check that every CnlError variant is documented in refusals.md
+          for variant in EmptyPolicy MissingHeader UnknownDirective MalformedNumber NonFinite; do
+            if ! grep -q "$variant" refusals.md; then
+              echo "::error::CnlError::$variant is missing from refusals.md"
+              exit 1
+            fi
+          done
+          # Check that every EvalError variant is documented
+          for variant in ContradictoryPolicy InvalidPolicy; do
+            if ! grep -q "$variant" refusals.md; then
+              echo "::error::EvalError::$variant is missing from refusals.md"
+              exit 1
+            fi
+          done
+          echo "All diagnostic codes are documented in refusals.md."

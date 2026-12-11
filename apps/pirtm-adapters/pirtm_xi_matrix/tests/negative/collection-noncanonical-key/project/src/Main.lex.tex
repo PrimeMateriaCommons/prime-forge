@@ -1,0 +1,16 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+definition{
+  name: table,
+  parameters: [],
+  result: (Map Nat Bool),
+  body: map_literal{
+    entries: [{key: nat{value: "01"}, value: true}, {key: 2, value: false}],
+    key: Nat,
+    value: Bool
+  }
+}
+\end{semanticmodule}
+\end{lexlean}

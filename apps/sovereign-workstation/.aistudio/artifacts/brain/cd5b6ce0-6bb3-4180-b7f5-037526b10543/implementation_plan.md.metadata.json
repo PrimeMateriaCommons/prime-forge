@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for fixing vertical dimmer dragging, activating default-view rotary knobs with Position 0 down as the Welcome Intro and Positions 1-6 as CRT video broadcast decks (Document Library, Privacy Policy, Terms of Service, Disclaimer, About Us, Contact & Community), mapping the Right Knob to the Document Library, and defaulting the dimmers to Page Scroll and Zoom In.",
+  "updatedAt":  "2026-12-09T22:25:33.288607395Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

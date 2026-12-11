@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{scale}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{1000000}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{one}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{1000000}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{eMin}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{650000}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{eFloor}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{1000}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{kappaMax}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{50000}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{cMax}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{995000}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{floorCapacity}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(e : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(if (Nat.blt (e) (1000)) then 1000 else e)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{HealthyCapacity}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(e : Nat)}.\par
+\noindent Type: \texttt{Prop}.\par
+\noindent Definition: \texttt{(650000 <= e)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{healthyCapacityCheck}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(e : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble (650000) (e))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{healthy\_capacity\_check\_sound}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Parameters: \texttt{(e : Nat)}.\par
+\noindent Statement: \texttt{((healthyCapacityCheck (e) = true) -> HealthyCapacity (e))}.\par
+\noindent Axiom policy: \texttt{exact [propext]}.\par
+\subsection*{\texttt{HealthyCurvature}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(k : Nat)}.\par
+\noindent Type: \texttt{Prop}.\par
+\noindent Definition: \texttt{(k <= 50000)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{healthyCurvatureCheck}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(k : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble (k) (50000))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{healthy\_curvature\_check\_sound}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Parameters: \texttt{(k : Nat)}.\par
+\noindent Statement: \texttt{((healthyCurvatureCheck (k) = true) -> HealthyCurvature (k))}.\par
+\noindent Axiom policy: \texttt{exact [propext]}.\par
+\subsection*{\texttt{weightedComponent}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(x : Nat) (e : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{overflow}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.quotient ((LexLeanRuntime.multiply (x) (1000000) : Nat)) (floorCapacity (e)) (0) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{channelCount}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(n : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{overflow}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.quotient ((LexLeanRuntime.multiply (n) ((LexLeanRuntime.subtract (n) (1) : Nat)) : Nat)) (2) (0) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{seatCap}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(n : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble (n) (12))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{scale\_is\_one\_million}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(scale = 1000000)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{e\_min\_is\_healthy}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(healthyCapacityCheck (650000) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{e\_below\_min\_is\_unhealthy}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(healthyCapacityCheck (649999) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{curvature\_at\_max\_is\_healthy}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(healthyCurvatureCheck (50000) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{curvature\_above\_max\_is\_unhealthy}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(healthyCurvatureCheck (50001) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{channel\_count\_twelve}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(channelCount (12) = 66)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{seat\_cap\_twelve}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(seatCap (12) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{seat\_cap\_thirteen}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(seatCap (13) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{weighted\_component\_floor\_protects\_zero}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(weightedComponent (1) (0) = 1000)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

@@ -1,0 +1,60 @@
+\begin{lexlean}{PolicyProjector}
+\useglossary{lexlean.std.nat@1.2.0}
+\title{Natural number addition}
+\begin{semanticmodule}
+inductive{
+  name: ProjectionOutcome,
+  type_parameters: [],
+  parameters: [],
+  constructors: [{name: committed, fields: [Nat, Nat]}, {name: budgetExhausted, fields: [Nat, Nat]}]
+}
+
+definition{
+  name: degradationPenalty,
+  parameters: [gamma : Nat, eta : Nat],
+  result: Nat,
+  body: (prim multiply gamma eta : Nat),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: effectiveMargin,
+  parameters: [base_margin : Nat, degradation : Nat],
+  result: Nat,
+  body: (if (base_margin <? degradation) then 0 else (prim subtract base_margin degradation : Nat)),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: evaluateProjection,
+  parameters: [curr_eta : Nat, max_eta : Nat, gamma : Nat, is_comm : Bool, delta_eta : Nat],
+  result: ProjectionOutcome,
+  body: (if is_comm then (ctor ProjectionOutcome.committed curr_eta 0) else (let next_eta : Nat := (curr_eta + delta_eta); (if (next_eta <=? max_eta) then (ctor ProjectionOutcome.committed next_eta (degradationPenalty gamma next_eta)) else (ctor ProjectionOutcome.budgetExhausted next_eta max_eta)))),
+  executable: true,
+  production: {effects: [overflow], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: commutative_step_zero_degradation,
+  parameters: [],
+  statement: ((evaluateProjection 10 50 2 true 5) = (ctor ProjectionOutcome.committed 10 0)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: non_commutative_step_within_budget,
+  parameters: [],
+  statement: ((evaluateProjection 10 50 2 false 5) = (ctor ProjectionOutcome.committed 15 30)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: budget_exhaustion_fails_closed,
+  parameters: [],
+  statement: ((evaluateProjection 48 50 2 false 5) = (ctor ProjectionOutcome.budgetExhausted 53 50)),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{Witness}}
+\noindent Kind: \texttt{inductive}.\par
+\noindent Constructor \texttt{none}: \texttt{()}.\par
+\noindent Constructor \texttt{lean}: \texttt{(Nat)}.\par
+\noindent Constructor \texttt{kani}: \texttt{(Nat)}.\par
+\noindent Constructor \texttt{zkpcc}: \texttt{(Nat)}.\par
+\noindent Constructor \texttt{human}: \texttt{(Nat)}.\par
+\subsection*{\texttt{witnessValid}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(w : Witness)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(match w with | Witness.none => false | Witness.lean \_ => true | Witness.kani \_ => true | Witness.zkpcc \_ => true | Witness.human \_ => true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{submit}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(w : Witness)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{witnessValid (w)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{jsrBreaker}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(rho : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble (950000) (rho))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{pauseAI}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(e : Nat)}.\par
+\noindent Execution: executable, non-escaping closures only.\par
+\noindent Production root for targets \texttt{rust-core, rust-std}; admitted effects: \texttt{none}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.blt (e) (300000))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{ai\_action\_requires\_witness}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(submit (Witness.none) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{lean\_witness\_accepted}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(submit (Witness.lean (1)) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{kani\_witness\_accepted}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(submit (Witness.kani (2)) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{jsr\_breaker\_trips\_at\_threshold}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(jsrBreaker (950000) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{jsr\_breaker\_below\_threshold}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(jsrBreaker (949999) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{low\_capacity\_pauses\_ai}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(pauseAI (299999) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{capacity\_floor\_does\_not\_pause\_ai}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(pauseAI (300000) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

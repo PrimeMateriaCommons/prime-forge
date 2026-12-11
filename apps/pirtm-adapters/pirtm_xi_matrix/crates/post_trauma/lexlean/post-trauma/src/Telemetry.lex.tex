@@ -1,0 +1,85 @@
+\begin{lexlean}{Telemetry}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{pt.titles@1.0.0}
+\importmodule{Core}
+\title{Post Trauma Physics}
+\begin{semanticmodule}
+definition{
+  name: coverageOk,
+  parameters: [coverage : Nat],
+  result: Bool,
+  body: (70 <=? coverage),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: consentFresh,
+  parameters: [age : Nat, tau : Nat],
+  result: Bool,
+  body: (age <? tau),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: capacityAggregate,
+  parameters: [n : Nat, e : Nat],
+  result: Nat,
+  body: (if (n <? 4) then 0 else e),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+definition{
+  name: missingDataCapacity,
+  parameters: [coverage : Nat, e : Nat],
+  result: Nat,
+  body: (if (coverageOk coverage) then e else 0),
+  executable: true,
+  production: {effects: [], targets: [rust-core, rust-std]}
+}
+
+theorem{
+  name: small_sample_forces_zero,
+  parameters: [],
+  statement: ((capacityAggregate 3 900000) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: four_cards_preserve_value,
+  parameters: [],
+  statement: ((capacityAggregate 4 900000) = 900000),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: coverage_below_threshold_forces_zero,
+  parameters: [],
+  statement: ((missingDataCapacity 69 900000) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: coverage_at_threshold_preserves_value,
+  parameters: [],
+  statement: ((missingDataCapacity 70 900000) = 900000),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: fresh_consent_accepted,
+  parameters: [],
+  statement: ((consentFresh 89 90) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: stale_consent_rejected,
+  parameters: [],
+  statement: ((consentFresh 90 90) = false),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}
