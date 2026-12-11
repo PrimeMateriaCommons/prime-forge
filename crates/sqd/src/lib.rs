@@ -60,6 +60,7 @@ mod kani_proofs {
     /// Corresponds to lean/SQD.lean: governance_invariant
     /// Proves: alp_gate_accepts(env) = true implies unstable_array is empty
     #[kani::proof]
+    #[kani::unwind(9)]
     fn governance_invariant() {
         let len: usize = any();
         kani::assume(len <= 8);

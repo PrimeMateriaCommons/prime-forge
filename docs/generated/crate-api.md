@@ -484,6 +484,7 @@ This inventory is a drift surface, not a proof that each item is correct.
 | `phase7-federation` | `package` | `artifact_id` |
 | `phase7-federation` | `package` | `artifact_ids` |
 | `phase7-federation` | `package` | `artifact_license` |
+| `phase7-federation` | `package` | `assert_canonical_corpus_shape` |
 | `phase7-federation` | `package` | `assumption` |
 | `phase7-federation` | `package` | `attestation` |
 | `phase7-federation` | `package` | `attestation_digest` |
@@ -557,6 +558,7 @@ This inventory is a drift surface, not a proof that each item is correct.
 | `phase7-federation` | `package` | `source_license` |
 | `phase7-federation` | `package` | `stale_pin_used` |
 | `phase7-federation` | `package` | `status` |
+| `phase7-federation` | `package` | `to_canonical_json` |
 | `phase7-federation` | `package` | `transparency` |
 | `phase7-federation` | `package` | `treated_as_kernel_proof` |
 | `phase7-federation` | `package` | `value` |

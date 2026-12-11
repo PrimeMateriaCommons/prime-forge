@@ -33,7 +33,7 @@
       },
       "propertyNames": {
         "type": "string",
-        "pattern": "^[^\\ud800-\\udfff]*$"
+        "pattern": "^[\\u0000-\\uD7FF\\uE000-\\uFFFF]*$"
       }
     },
     "content": {
@@ -60,7 +60,7 @@
       },
       "propertyNames": {
         "type": "string",
-        "pattern": "^[^\\ud800-\\udfff]*$"
+        "pattern": "^[\\u0000-\\uD7FF\\uE000-\\uFFFF]*$"
       }
     },
     "source": {
@@ -77,7 +77,7 @@
       },
       "propertyNames": {
         "type": "string",
-        "pattern": "^[^\\ud800-\\udfff]*$"
+        "pattern": "^[\\u0000-\\uD7FF\\uE000-\\uFFFF]*$"
       }
     },
     "attestation": {
@@ -95,7 +95,7 @@
       },
       "propertyNames": {
         "type": "string",
-        "pattern": "^[^\\ud800-\\udfff]*$"
+        "pattern": "^[\\u0000-\\uD7FF\\uE000-\\uFFFF]*$"
       }
     }
   },
@@ -168,6 +168,6 @@
   ],
   "propertyNames": {
     "type": "string",
-    "pattern": "^[^\\ud800-\\udfff]*$"
+    "pattern": "^[\\u0000-\\uD7FF\\uE000-\\uFFFF]*$"
   }
 }

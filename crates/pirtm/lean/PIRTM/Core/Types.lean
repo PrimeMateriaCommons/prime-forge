@@ -1,82 +1,61 @@
-/-- PIRTM Core Type Definitions -/
-/- Extracted from Rust source via Aeneas/Charon -/
+/-!
+Core data model used by the PIRTM Lean verification package.
+These declarations are a specification model, not generated Rust bindings.
+-/
 
 namespace PIRTM.Core
 
-/-- Signed exponent for prime generator words -/
-inductive SignedExp
-  | pos (n : ℕ)
-  | neg (n : ℕ)
+inductive SignedExp where
+  | pos (n : Nat)
+  | neg (n : Nat)
+  deriving Repr, DecidableEq
 
-/- Prime generator element in the free-group operator word -/
 structure PrimeGen where
-  idTag : ℕ
-  prime : ℕ
-  exp   : SignedExp
+  idTag : Nat
+  prime : Nat
+  exp : SignedExp
+  deriving Repr, DecidableEq
 
-/- Fixpoint binder kind: least fixpoint (μ) or greatest fixpoint (ν) -/
-inductive FixpointKind
+inductive FixpointKind where
   | mu
   | nu
+  deriving Repr, DecidableEq
 
-/- Binary operation kinds supported in the core algebraic tier -/
-inductive BinOpKind
+inductive BinOpKind where
   | add
   | mul
+  | pair
+  deriving Repr, DecidableEq
 
-/- Lipschitz contractivity witness associated with an Unroll node -/
 structure LipschitzWitness where
-  constant : ℚ
+  constant : Rat
   proofTag : String
+  deriving Repr, DecidableEq
 
-/- Generic proof witness attached to tensor nodes -/
 structure Witness where
-  tag     : String
+  tag : String
   payload : String
+  deriving Repr, DecidableEq
 
-/- The core PIRTM expression AST -/
-inductive PirtmExpr
-  | freeVar (name : String) (prime : ℕ)
-  | boundVar (index : ℕ)
-  | num (value : ℚ)
-  | scale (coefficient : ℚ) (expr : PirtmExpr)
+inductive PirtmExpr where
+  | freeVar (name : String) (prime : Nat)
+  | boundVar (index : Nat)
+  | num (value : Rat)
+  | scale (coefficient : Rat) (expr : PirtmExpr)
   | binaryOp (op : BinOpKind) (left : PirtmExpr) (right : PirtmExpr)
   | operatorWord (gens : List PrimeGen)
-  | unroll (kind : FixpointKind) (steps : ℕ) (seed : ℚ) (lip : ℚ) (body : PirtmExpr) (witness : Option LipschitzWitness)
-  | tensorNode (operator : String) (prime : ℕ) (subs : List PirtmExpr) (sups : List PirtmExpr) (body : PirtmExpr) (witness : Option Witness)
+  | unroll (kind : FixpointKind) (steps : Nat) (seed : Rat) (lip : Rat)
+      (body : PirtmExpr) (witness : Option LipschitzWitness)
+  | tensorNode (operator : String) (prime : Nat) (subs : List PirtmExpr)
+      (sups : List PirtmExpr) (body : PirtmExpr) (witness : Option Witness)
+  deriving Repr
 
-/- Dynamic first-occurrence prime registry -/
 structure PrimeRegistry where
-  nameToPrime : List (String × ℕ)
-  nextPrimeCandidate : ℕ
+  nameToPrime : List (String × Nat)
+  nextPrimeCandidate : Nat
+  deriving Repr, DecidableEq
 
 def emptyRegistry : PrimeRegistry :=
   { nameToPrime := [], nextPrimeCandidate := 19 }
-
-def isPrime (n : ℕ) : Bool :=
-  if n < 2 then false else
-  if n == 2 || n == 3 then true else
-  if n % 2 == 0 || n % 3 == 0 then false else
-    (List.range (Int.sqrt n + 1)).all fun i =>
-      i ≥ 5 → (n % i ≠ 0) ∧ (n % (i + 2) ≠ 0)
-
-def nextPrime (n : ℕ) : ℕ :=
-  let rec loop (candidate : ℕ) : ℕ :=
-    if isPrime candidate then candidate else loop (candidate + 1)
-  loop (n + 1)
-
-def resolve (reg : PrimeRegistry) (name : String) : PrimeRegistry × ℕ :=
-  match reg.nameToPrime.find (fun p => p.1 = name) with
-  | some ⟨prime, _⟩ => (reg, prime)
-  | none =>
-    let assigned := reg.nextPrimeCandidate
-    let newNext := nextPrime assigned
-    ({ nameToPrime := (name, assigned) :: reg.nameToPrime, nextPrimeCandidate := newNext }, assigned)
-
-def entries (reg : PrimeRegistry) : List (String × ℕ) :=
-  reg.nameToPrime.reverse
-
-def len (reg : PrimeRegistry) : ℕ :=
-  reg.nameToPrime.length
 
 end PIRTM.Core

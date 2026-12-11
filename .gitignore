@@ -63,7 +63,10 @@ apps/**/target/
 # Toolchain build artifacts
 /toolchain/**/target/**
 
-# Phase‑mirror generated packages (large model files)
+# Phase-mirror package checkout is not a configured submodule.
+/apps/phase-mirror/packages/
+
+# Phase-mirror generated packages (large model files)
 /apps/phase-mirror/packages/**/crates/**/models/**
 
 # Any large binary blobs in docs LFS (if present)

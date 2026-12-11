@@ -669,7 +669,7 @@ fn install() -> Result<InstallReport, Box<dyn std::error::Error>> {
             "gate-decide",
         ])
         .output();
-    let mut gate_bin_src = root.join("crates/gate-decide/target/debug/gate-decide");
+    let mut gate_bin_src = root.join("crates/target/debug/gate-decide");
     if cfg!(target_os = "windows") {
         gate_bin_src = gate_bin_src.with_extension("exe");
     }

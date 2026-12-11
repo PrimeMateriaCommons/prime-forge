@@ -76,7 +76,7 @@ jobs:
           workspaces: crates -> crates/target
 
       - name: Build pirtm binary
-        run: cargo build --manifest-path crates/pirtm/Cargo.toml --bin pirtm
+        run: cargo build --manifest-path crates/Cargo.toml -p gate-decide -p pirtm
 
       - name: Scaffold project with pirtm init
         run: |

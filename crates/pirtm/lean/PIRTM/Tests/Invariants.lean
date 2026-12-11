@@ -1,32 +1,29 @@
-/-- PIRTM Invariant Tests -/
-/- Compilation tests to verify all invariants are well-formed -/
+import PIRTM.Invariants.WitnessBijection
+import PIRTM.Invariants.EnvelopeIntegrity
+import PIRTM.Invariants.SignatureValidity
+import PIRTM.Invariants.ContractivityBound
 
 namespace PIRTM.Tests
 
-open PIRTM.Invariants.WitnessBijection
-open PIRTM.Invariants.EnvelopeIntegrity
-open PIRTM.Invariants.SignatureValidity
-open PIRTM.Invariants.ContractivityBound
+open PIRTM.Invariants
 
-/- Test that all theorems are well-typed and compile -/
-def test_witness_bijection : True := by
-  have h := pirtm_witness_bijection
-  trivial
+theorem witness_bijection_compiles :
+    Bijective witnessToTypeImage :=
+  pirtm_witness_bijection
 
-def test_envelope_integrity : True := by
-  have h := pirtm_envelope_integrity
-  trivial
+theorem envelope_integrity_compiles :
+    ∀ env : Envelope, verifyEnvelope env = true →
+      env.modelDigest = PIRTM.Core.modeledSeal env.expr env.primeRegistry :=
+  pirtm_envelope_integrity
 
-def test_signature_validity : True := by
-  have h := pirtm_signature_validity
-  trivial
+theorem signature_validity_compiles :
+    ∀ sig : Signature, ∀ messageModel : String,
+      verifySignatureModel sig messageModel = some expectedPublicKey →
+      sig.recoveredPublicKey = expectedPublicKey :=
+  pirtm_signature_validity
 
-def test_contractivity_bound : True := by
-  have h := pirtm_contractivity_bound
-  trivial
-
-def test_general_contractivity : True := by
-  have h := pirtm_general_contractivity
-  trivial
+theorem contractivity_compiles :
+    spectralNorm1 pirtmTransitionMatrix < MATRIX_SCALE :=
+  pirtm_contractivity_bound
 
 end PIRTM.Tests

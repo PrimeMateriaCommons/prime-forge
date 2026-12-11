@@ -1,42 +1,32 @@
-/-- PIRTM Invariant: Envelope Integrity (INV-022b) -/
-/- ∀ (env : Envelope), verify_envelope env = true → env.payload_hash = sha256 env.payload -/
-/- NIST Controls: SI-7, CM-8 -/
+import PIRTM.Core.Expr
 
 namespace PIRTM.Invariants
 
 open PIRTM.Core
-open PIRTM.Core.Expr
 
-/- Envelope structure with integrity verification -/
 structure Envelope where
-  version        : String
-  sourceDigest   : String
-  primeRegistry  : PrimeRegistry
-  expr           : PirtmExpr
-  crmfDigest     : String
+  version : String
+  sourceDigest : String
+  primeRegistry : PrimeRegistry
+  expr : PirtmExpr
+  modelDigest : String
 
-/- Verify envelope integrity: crmfDigest matches computed seal -/
 def verifyEnvelope (env : Envelope) : Bool :=
-  env.crmfDigest = sealHex env.expr env.primeRegistry
+  env.modelDigest == modeledSeal env.expr env.primeRegistry
 
-/- Compute source digest from source text -/
-def computeSourceDigest (sourceText : String) : String :=
-  "sha256(" ++ sourceText ++ ")"
+def computeSourceModel (sourceText : String) : String :=
+  "model-source(" ++ sourceText ++ ")"
 
-/- Main integrity theorem: if envelope verifies, its crmfDigest equals the SHA-256 of canonical bytes -/
 theorem pirtm_envelope_integrity :
-  ∀ (env : Envelope), verifyEnvelope env = true → env.crmfDigest = sealHex env.expr env.primeRegistry := by
+    ∀ env : Envelope, verifyEnvelope env = true →
+      env.modelDigest = modeledSeal env.expr env.primeRegistry := by
   intro env h
-  simp [verifyEnvelope] at h ⊢
-  <;> aesop
+  simpa [verifyEnvelope] using h
 
-/- Corollary: envelope integrity implies payload hash matches computed seal -/
-theorem pirtm_envelope_payload_hash :
-  ∀ (env : Envelope), verifyEnvelope env = true → env.crmfDigest = "sha256(" ++ canonicalJson env.expr env.primeRegistry ++ ")" := by
+theorem pirtm_envelope_payload_integrity :
+    ∀ env : Envelope, verifyEnvelope env = true →
+      env.modelDigest = "model-seal(" ++ canonicalModelText env.expr env.primeRegistry ++ ")" := by
   intro env h
-  have h₁ : env.crmfDigest = sealHex env.expr env.primeRegistry := pirtm_envelope_integrity env h
-  rw [h₁]
-  simp [sealHex, seal]
-  <;> aesop
+  simpa [modeledSeal] using pirtm_envelope_integrity env h
 
 end PIRTM.Invariants

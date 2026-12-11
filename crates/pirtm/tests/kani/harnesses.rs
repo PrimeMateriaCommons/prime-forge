@@ -266,21 +266,6 @@ fn verify_tensor_node() {
     assert!(envelope.verify_integrity(), "Tensor envelope must verify");
 }
 
-/// Configuration for Kani verification
-#[cfg(kani)]
-#[kani::proof]
-#[kani::unwind(32)]
-fn verify_all_operations() {
-    // Run all individual verifications in sequence
-    verify_witness_construction();
-    verify_prime_registry_determinism();
-    verify_crmf_seal_stability();
-    verify_envelope_integrity_detection();
-    verify_binary_operations();
-    verify_fixpoint_unroll();
-    verify_tensor_node();
-}
-
 #[cfg(test)]
 mod kani_stub_tests {
     use super::*;

@@ -144,7 +144,7 @@ fn decode_hex<const N: usize>(hex: &str, label: &str) -> Result<[u8; N], G1Appro
     }
 
     let mut bytes = [0; N];
-    for (index, pair) in hex.as_bytes().chunks_exact(2).enumerate() {
+    for (index, pair) in hex.as_bytes().as_chunks::<2>().0.iter().enumerate() {
         let pair = std::str::from_utf8(pair)
             .map_err(|_| G1ApprovalError(format!("{label} contains invalid hexadecimal")))?;
         bytes[index] = u8::from_str_radix(pair, 16)

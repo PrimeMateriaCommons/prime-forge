@@ -18,7 +18,12 @@ jobs:
       - name: Setup Lean 4 Toolchain
         uses: leanprover/lean-action@v1
         with:
-          lean-version: "leanprover/lean4:v4.6.0"
+          lake-package-directory: toolchain/lexlean/compiler
+          auto-config: true
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
 
       - name: Setup Rust Toolchain
         uses: actions-rs/toolchain@v1

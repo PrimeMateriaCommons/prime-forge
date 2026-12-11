@@ -175,16 +175,18 @@ enum Commands {
     /// Generate PIRTM verification evidence bundle from Lean 4 and Kani outputs
     #[command(name = "pirtm-evidence", hide = true)]
     GeneratePirtmEvidence {
-        #[arg(long, help = "Path to Lean build JSON output (from lake build --json)")]
+        #[arg(long, help = "Path to normalized Lean build evidence JSON")]
         lean_output: PathBuf,
-        #[arg(long, help = "Path to Kani JSON output (from cargo kani --json)")]
+        #[arg(long, help = "Path to normalized Kani verification evidence JSON")]
         kani_output: PathBuf,
         #[arg(long, help = "Git SHA for provenance")]
         git_sha: String,
-        #[arg(long, help = "Output path for OSCAL evidence bundle")]
+        #[arg(long, help = "Output path for PIRTM evidence bundle")]
         out: PathBuf,
+        #[arg(long, help = "Output path for OSCAL Assessment Results")]
+        oscal_out: PathBuf,
     },
-    /// Validate PIRTM evidence bundle against schema
+    /// Validate PIRTM evidence bundle
     #[command(name = "validate-pirtm-evidence", hide = true)]
     ValidatePirtmEvidence {
         #[arg(help = "Path to PIRTM evidence JSON file")]
@@ -197,6 +199,12 @@ enum Commands {
         evidence_path: PathBuf,
         #[arg(long, help = "Git SHA")]
         git_sha: String,
+        #[arg(long, help = "Path to Cedar CLI authorization decision output")]
+        cedar_decision: PathBuf,
+        #[arg(long, help = "Path to the evaluated Cedar policy")]
+        policy: PathBuf,
+        #[arg(long, help = "Path to the spine ledger")]
+        spine_ledger: PathBuf,
         #[arg(long, help = "Output path for gate decision")]
         out: PathBuf,
     },
@@ -613,14 +621,40 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::InspectPcrate { pcrate_path, json } => {
             execute_inspect_pcrate(&pcrate_path, json)?;
         }
-        Commands::GeneratePirtmEvidence { lean_output, kani_output, git_sha, out } => {
-            execute_generate_pirtm_evidence(&lean_output, &kani_output, &git_sha, &out)?;
+        Commands::GeneratePirtmEvidence {
+            lean_output,
+            kani_output,
+            git_sha,
+            out,
+            oscal_out,
+        } => {
+            execute_generate_pirtm_evidence(
+                &lean_output,
+                &kani_output,
+                &git_sha,
+                &out,
+                &oscal_out,
+            )?;
         }
         Commands::ValidatePirtmEvidence { evidence_path } => {
             execute_validate_pirtm_evidence(&evidence_path)?;
         }
-        Commands::CreatePirtmGateDecision { evidence_path, git_sha, out } => {
-            execute_create_pirtm_gate_decision(&evidence_path, &git_sha, &out)?;
+        Commands::CreatePirtmGateDecision {
+            evidence_path,
+            git_sha,
+            cedar_decision,
+            policy,
+            spine_ledger,
+            out,
+        } => {
+            execute_create_pirtm_gate_decision(
+                &evidence_path,
+                &git_sha,
+                &cedar_decision,
+                &policy,
+                &spine_ledger,
+                &out,
+            )?;
         }
     }
 
@@ -737,117 +771,193 @@ fn execute_generate_pirtm_evidence(
     kani_output: &Path,
     git_sha: &str,
     out: &Path,
+    oscal_out: &Path,
 ) -> Result<(), Box<dyn std::error::Error>> {
     println!("\x1b[1;36m==> [cargo-oscal] Generating PIRTM Evidence Bundle\x1b[0m");
-    
-    let lean_report = if lean_output.exists() {
-        let content = fs::read_to_string(lean_output)?;
-        Some(oscal_engine::pirtm_evidence::parse_lean_build_output(&content)?)
-    } else {
-        None
-    };
-    
-    let kani_report = if kani_output.exists() {
-        let content = fs::read_to_string(kani_output)?;
-        Some(oscal_engine::pirtm_evidence::parse_kani_output(&content)?)
-    } else {
-        None
-    };
-    
-    // Create default toolchains map
+    let lean_content = fs::read_to_string(lean_output)?;
+    let kani_content = fs::read_to_string(kani_output)?;
+    let lean_report = oscal_engine::pirtm_evidence::parse_lean_build_output(&lean_content)?;
+    let kani_report = oscal_engine::pirtm_evidence::parse_kani_output(&kani_content)?;
+
+    let rustc_version = std::process::Command::new("rustc")
+        .arg("--version")
+        .output()?;
+    if !rustc_version.status.success() {
+        return Err("rustc --version failed while recording toolchain provenance".into());
+    }
     let mut toolchains = std::collections::BTreeMap::new();
-    toolchains.insert("rustc".to_string(), env!("CARGO_PKG_VERSION").to_string());
-    toolchains.insert("lean".to_string(), "4.14.0-rc2".to_string());
-    toolchains.insert("lake".to_string(), "5.0.0".to_string());
-    toolchains.insert("kani".to_string(), "0.68.0".to_string());
-    
+    toolchains.insert(
+        "rustc".to_string(),
+        String::from_utf8(rustc_version.stdout)?.trim().to_string(),
+    );
+    toolchains.insert("lean".to_string(), lean_report.lean_version.clone());
+    toolchains.insert("lake".to_string(), lean_report.lake_version.clone());
+    toolchains.insert("kani".to_string(), kani_report.version.clone());
+
     let evidence = oscal_engine::pirtm_evidence::generate_pirtm_evidence(
-        lean_report.as_ref().unwrap_or(&oscal_engine::pirtm_evidence::LeanBuildOutput {
-            version: "1.0.0".to_string(),
-            lean_version: "4.14.0-rc2".to_string(),
-            lake_version: "5.0.0".to_string(),
-            modules: vec![],
-            theorems: vec![],
-            sorry_count: if lean_report.is_some() { 0 } else { 999 },
-            build_time_ms: 0,
-            success: lean_report.is_some(),
-        }),
-        kani_report.as_ref().unwrap_or(&oscal_engine::pirtm_evidence::KaniOutput {
-            version: "0.68.0".to_string(),
-            harnesses: vec![],
-            total_harnesses: 0,
-            passed_harnesses: 0,
-            failed_harnesses: 999,
-            verification_time_ms: 0,
-            bound: 32,
-        }),
+        &lean_report,
+        &kani_report,
         git_sha,
         toolchains,
-    );
-    
-    if let Some(parent) = out.parent() {
+        &std::env::current_dir()?,
+    )?;
+    let validation = oscal_engine::pirtm_evidence::validate_pirtm_evidence(&evidence)?;
+    if !validation.overall_passed {
+        return Err(format!(
+            "PIRTM evidence failed validation: {}",
+            validation.errors.join("; ")
+        )
+        .into());
+    }
+    let oscal = oscal_engine::pirtm_evidence::pirtm_evidence_to_oscal(&evidence)?;
+    oscal_engine::validate_assessment_results(&oscal).map_err(|errors| {
+        format!(
+            "OSCAL Assessment Results validation failed: {}",
+            errors.join("; ")
+        )
+    })?;
+
+    if let Some(parent) = out.parent().filter(|parent| !parent.as_os_str().is_empty()) {
         fs::create_dir_all(parent)?;
     }
-    fs::write(out, serde_json::to_string_pretty(&evidence)?)?;
-    
-    println!("\x1b[1;32m[PASS] PIRTM evidence bundle written to '{}'\x1b[0m", out.display());
+    if let Some(parent) = oscal_out
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+    {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(out, serde_json::to_vec_pretty(&evidence)?)?;
+    fs::write(oscal_out, serde_json::to_vec_pretty(&oscal)?)?;
+
+    println!(
+        "\x1b[1;32m[PASS] PIRTM evidence bundle written to '{}'\x1b[0m",
+        out.display()
+    );
+    println!(
+        "\x1b[1;32m[PASS] OSCAL Assessment Results written to '{}'\x1b[0m",
+        oscal_out.display()
+    );
     Ok(())
 }
 
-fn execute_validate_pirtm_evidence(
-    evidence_path: &Path,
-) -> Result<(), Box<dyn std::error::Error>> {
-    println!("\x1b[1;36m==> [cargo-oscal] Validating PIRTM Evidence Bundle: {}\x1b[0m", evidence_path.display());
-    
+fn execute_validate_pirtm_evidence(evidence_path: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    println!(
+        "\x1b[1;36m==> [cargo-oscal] Validating PIRTM Evidence Bundle: {}\x1b[0m",
+        evidence_path.display()
+    );
+
     if !evidence_path.exists() {
-        eprintln!("\x1b[1;31merror: Evidence file not found at {}\x1b[0m", evidence_path.display());
+        eprintln!(
+            "\x1b[1;31merror: Evidence file not found at {}\x1b[0m",
+            evidence_path.display()
+        );
         std::process::exit(1);
     }
-    
+
     let content = fs::read_to_string(evidence_path)?;
-    let evidence: oscal_engine::pirtm_evidence::PirtmEvidenceBundle = serde_json::from_str(&content)?;
-    
+    let evidence: oscal_engine::pirtm_evidence::PirtmEvidenceBundle =
+        serde_json::from_str(&content)?;
+
     let validation_result = oscal_engine::pirtm_evidence::validate_pirtm_evidence(&evidence)?;
-    
-    println!("\x1b[1;32m[PASS] Evidence validation succeeded!\x1b[0m");
-    println!("  * Lean verification:  {}", if validation_result.lean_passed { "PASS" } else { "FAIL" });
-    println!("  * Kani verification:  {}", if validation_result.kani_passed { "PASS" } else { "FAIL" });
-    println!("  * Git SHA match:      {}", if validation_result.git_sha_match { "PASS" } else { "FAIL" });
-    println!("  * Overall:            {}", if validation_result.overall_passed { "PASS" } else { "FAIL" });
-    
+
+    println!(
+        "  * Lean verification:  {}",
+        if validation_result.lean_passed {
+            "PASS"
+        } else {
+            "FAIL"
+        }
+    );
+    println!(
+        "  * Kani verification:  {}",
+        if validation_result.kani_passed {
+            "PASS"
+        } else {
+            "FAIL"
+        }
+    );
+    println!(
+        "  * Git SHA format:     {}",
+        if validation_result.git_sha_valid {
+            "PASS"
+        } else {
+            "FAIL"
+        }
+    );
+    println!(
+        "  * Overall:            {}",
+        if validation_result.overall_passed {
+            "PASS"
+        } else {
+            "FAIL"
+        }
+    );
+
     if !validation_result.overall_passed {
-        std::process::exit(1);
+        return Err(format!(
+            "Evidence validation failed: {}",
+            validation_result.errors.join("; ")
+        )
+        .into());
     }
+    println!("\x1b[1;32m[PASS] Evidence validation succeeded!\x1b[0m");
     Ok(())
 }
 
 fn execute_create_pirtm_gate_decision(
     evidence_path: &Path,
     git_sha: &str,
+    cedar_decision_path: &Path,
+    policy_path: &Path,
+    spine_ledger_path: &Path,
     out: &Path,
 ) -> Result<(), Box<dyn std::error::Error>> {
     println!("\x1b[1;36m==> [cargo-oscal] Creating PIRTM Gate Decision\x1b[0m");
-    
-    if !evidence_path.exists() {
-        eprintln!("\x1b[1;31merror: Evidence file not found at {}\x1b[0m", evidence_path.display());
-        std::process::exit(1);
-    }
-    
-    let content = fs::read_to_string(evidence_path)?;
-    let evidence: oscal_engine::pirtm_evidence::PirtmEvidenceBundle = serde_json::from_str(&content)?;
-    
-    let gate_decision = oscal_engine::pirtm_evidence::create_gate_decision(&evidence, git_sha)?;
-    
-    if let Some(parent) = out.parent() {
+
+    let evidence_bytes = fs::read(evidence_path)?;
+    let content = std::str::from_utf8(&evidence_bytes)?;
+    let evidence: oscal_engine::pirtm_evidence::PirtmEvidenceBundle =
+        serde_json::from_str(&content)?;
+    let cedar_output = fs::read_to_string(cedar_decision_path)?;
+    let cedar_decision = match cedar_output.trim() {
+        "ALLOW" => "Allow",
+        "DENY" => "Deny",
+        other => return Err(format!("Unexpected Cedar decision output: {other:?}").into()),
+    };
+    let policy_bytes = fs::read(policy_path)?;
+    let spine_ledger_bytes = fs::read(spine_ledger_path)?;
+
+    let gate_decision = oscal_engine::pirtm_evidence::create_gate_decision(
+        &evidence,
+        git_sha,
+        cedar_decision,
+        &evidence_bytes,
+        &policy_bytes,
+        &spine_ledger_bytes,
+    )?;
+
+    if let Some(parent) = out.parent().filter(|parent| !parent.as_os_str().is_empty()) {
         fs::create_dir_all(parent)?;
     }
     fs::write(out, serde_json::to_string_pretty(&gate_decision)?)?;
-    
-    println!("\x1b[1;32m[PASS] Gate decision written to '{}'\x1b[0m", out.display());
+
+    println!(
+        "[{}] Gate decision written to '{}'",
+        gate_decision.disposition,
+        out.display()
+    );
     println!("  * Disposition: {}", gate_decision.disposition);
-    println!("  * Spine hash:  {}", &gate_decision.spine_ledger_hash[..16.min(gate_decision.spine_ledger_hash.len())]);
-    println!("  * Policy SHA:  {}", &gate_decision.gate_policy_sha256[..16.min(gate_decision.gate_policy_sha256.len())]);
-    
+    println!(
+        "  * Spine hash:  {}",
+        &gate_decision.spine_ledger_hash[..16.min(gate_decision.spine_ledger_hash.len())]
+    );
+    println!(
+        "  * Policy SHA:  {}",
+        &gate_decision.gate_policy_sha256[..16.min(gate_decision.gate_policy_sha256.len())]
+    );
+    if gate_decision.disposition != "AUTHORIZED" {
+        return Err("PIRTM gate denied authorization".into());
+    }
     Ok(())
 }
 
