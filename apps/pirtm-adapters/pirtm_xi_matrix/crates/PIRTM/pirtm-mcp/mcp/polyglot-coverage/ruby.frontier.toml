@@ -1,0 +1,5 @@
+# Python adapter coverage register for PIRTM MCP polyglot residual.
+language = "ruby"
+modeled = ["def", "if/else", "for", "while", "return", "int", "str", "list", "dict", "print"]
+declared = ["comprehensions (approximated to loops)", "exceptions (approximated to Result)", "generators (approximated to state machines)"]
+refused = ["async/await", "metaclasses", "eval/exec", "C extensions", "decorators with side effects"]

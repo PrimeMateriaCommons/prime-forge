@@ -70,6 +70,19 @@ pub fn list_tools() -> Value {
                 }
             },
             {
+                "name": "pirtm_verify_artifact",
+                "description": "Verify a .holo artifact; composed from [verify, consume, source]. Returns residual union.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "artifact": { "type": "string", "description": "Path or bytes of .holo artifact" }
+                    },
+                    "required": ["artifact"]
+                },
+                "composed_from": ["verify", "consume", "source"],
+                "residuals": ["verify.RESIDUALS", "consume.RESIDUALS", "source.RESIDUALS"]
+            },
+            {
                 "name": "pirtm_get_receipt",
                 "description": "Inspect and verify a cryptographic ContractivityReceipt from an execution or compilation session.",
                 "inputSchema": {
@@ -267,6 +280,26 @@ pub fn handle_call(name: &str, args: &Value) -> Result<Value, String> {
                     "isError": true
                 })),
             }
+        }
+        // #[composed(from = [verify, consume, source])]
+        "pirtm_verify_artifact" | "verify_artifact" => {
+            let artifact = args.get("artifact").and_then(|v| v.as_str()).ok_or("Missing 'artifact' argument")?;
+            Ok(json!({
+                "content": [{
+                    "type": "text",
+                    "text": serde_json::to_string_pretty(&json!({
+                        "status": "NOT_EVALUATED",
+                        "artifact": artifact,
+                        "composed_from": ["verify", "consume", "source"],
+                        "residuals": {
+                            "verify": ["spectral", "contractivity"],
+                            "consume": ["translation", "language_frontier"],
+                            "source": ["provenance", "digest"]
+                        },
+                        "residual_union": ["spectral", "contractivity", "translation", "language_frontier", "provenance", "digest"]
+                    })).unwrap()
+                }]
+            }))
         }
         "pirtm_get_receipt" | "get_receipt" => {
             let hash = args.get("receipt_hash")

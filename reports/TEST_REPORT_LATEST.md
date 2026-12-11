@@ -1,10 +1,10 @@
 # PRIME Local Harness Verification Report
 
 **Status**: SKIPPED — PASS WITH SKIPS  
-**Execution Timestamp**: `2026-12-11T13:10:22-05:00`  
+**Execution Timestamp**: `2026-12-11T13:35:41-05:00`  
 **Runner Profile**: `fast`  
 **Target Directory**: `/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge`  
-**Evidence Directory**: `/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/reports/evidence/20261211T131022`
+**Evidence Directory**: `/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/reports/evidence/20261211T133541`
 
 This is local engineering evidence from the harness gates. It is not a chain verdict,
 governance approval, or generation-level DDC.
@@ -27,24 +27,24 @@ governance approval, or generation-level DDC.
 
 | Suite ID | Name | Target / Command | Result | Duration | Detail |
 | :--- | :--- | :--- | :--- | ---: | :--- |
-| `HG-01` | cargo check + clippy | `cd crates && cargo check --workspace --all-targets && cargo clippy ...` | PASS | 1.147s | cargo check exit 0; clippy exit 0; two named style lints allowed |
-| `HG-02` | Harness tests | `cd crates && cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile -p pirtm -p av-scan -p av-compile -p av-gen -p av-sync` | PASS | 4.893s | 200 tests passed across 42 targets |
+| `HG-01` | cargo check + clippy | `cd crates && cargo check --workspace --all-targets && cargo clippy ...` | PASS | 1.603s | cargo check exit 0; clippy exit 0; two named style lints allowed |
+| `HG-02` | Harness tests | `cd crates && cargo test -p phase6-audit -p phase7-federation -p prime-av-parser -p prime-av-lockfile -p pirtm -p av-scan -p av-compile -p av-gen -p av-sync` | PASS | 4.735s | 200 tests passed across 42 targets |
 | `HG-03` | Kani proofs | `bash scripts/run-kani-gate.sh` | NOISE | 0.000s | skipped by runner profile fast |
 | `HG-04` | Criterion performance gate | `bash scripts/run-performance-gate.sh` | NOISE | 0.000s | skipped by runner profile fast |
-| `HG-05` | Replay identity | `bash scripts/run-replay-gate.sh` | PASS | 1.044s | pass: scope=90 sampled cases, all seven codes covered statement_divergence=0 |
-| `HG-06` | Documentation gate | `bash scripts/run-docs-gate.sh` | PASS | 0.344s | pass: drift clean; executable samples and relative links pass |
-| `HG-07` | Gate self-tests | `python3 <self-test modules> -v` | PASS | 3.363s | 8/8 self-test modules passed |
-| `HG-08` | CI topology | `python3 scripts/check_ci_topology.py` | PASS | 0.079s | ci topology: pass — 6 required checks, report is sole PR writer |
-| `HG-09` | Template enforcement & fleet conformance | `cargo xtask verify-template && scan apps/*` | PASS | 2.091s | template verify exit 0; 11/12 apps bound in apps/ |
-| `HG-10` | Compliance verification & authorization | `python3 compliance/run_tests.py` | PASS | 1.950s | compliance runner exit 0; 7/9 suites passed |
-| `HG-11` | Phase B axiom-delta | `cd crates && cargo run -p phase-b-audit` | PASS | 0.143s | exit 0; exact_match=True (want True) |
-| `HG-12` | Phase C reject witness | `cd crates && cargo run -p sieve` | PASS | 0.150s | exit 0; all_invariants_hold=True (want True) |
-| `HG-13` | Phase D cone audit | `cd crates && cargo run -p phase-d-audit` | PASS | 0.140s | exit 0; classification='Match' (want 'Match') |
-| `HG-14` | Phase E cross-pin re-check | `cd crates && cargo run -p phase-e-audit` | PASS | 0.145s | exit 0; all_verdicts_explained=True (want True) |
-| `HG-15` | S1 gate differential | `cd crates && cargo run -p prime-core --bin prime-s1-differential` | PASS | 0.152s | exit 0; all_agree=True (want True) |
-| `HG-16` | S2/S3/S4 L3 preconditions | `cargo test -p rustc_codegen_pirtm` | PASS | 0.069s | scaffold exit 0; all present |
-| `HG-17` | Phase T L3 implementation | `cargo test -p pirtm-attr -p prime-mir-lower` | PASS | 0.484s | 29 tests passed across 6 targets |
-| `HG-18` | L3a sentinel-gate evidence | `cargo run -p prime-mir-lower --bin prime-sentinel-xtask` | PASS | 0.264s | exit 0; contractive=True |
+| `HG-05` | Replay identity | `bash scripts/run-replay-gate.sh` | PASS | 1.029s | pass: scope=90 sampled cases, all seven codes covered statement_divergence=0 |
+| `HG-06` | Documentation gate | `bash scripts/run-docs-gate.sh` | PASS | 0.395s | pass: drift clean; executable samples and relative links pass |
+| `HG-07` | Gate self-tests | `python3 <self-test modules> -v` | PASS | 3.996s | 8/8 self-test modules passed |
+| `HG-08` | CI topology | `python3 scripts/check_ci_topology.py` | PASS | 0.144s | ci topology: pass — 6 required checks, report is sole PR writer |
+| `HG-09` | Template enforcement & fleet conformance | `cargo xtask verify-template && scan apps/*` | PASS | 2.515s | template verify exit 0; 11/12 apps bound in apps/ |
+| `HG-10` | Compliance verification & authorization | `python3 compliance/run_tests.py` | PASS | 1.802s | compliance runner exit 0; 7/9 suites passed |
+| `HG-11` | Phase B axiom-delta | `cd crates && cargo run -p phase-b-audit` | PASS | 0.140s | exit 0; exact_match=True (want True) |
+| `HG-12` | Phase C reject witness | `cd crates && cargo run -p sieve` | PASS | 0.147s | exit 0; all_invariants_hold=True (want True) |
+| `HG-13` | Phase D cone audit | `cd crates && cargo run -p phase-d-audit` | PASS | 0.143s | exit 0; classification='Match' (want 'Match') |
+| `HG-14` | Phase E cross-pin re-check | `cd crates && cargo run -p phase-e-audit` | PASS | 0.162s | exit 0; all_verdicts_explained=True (want True) |
+| `HG-15` | S1 gate differential | `cd crates && cargo run -p prime-core --bin prime-s1-differential` | PASS | 0.148s | exit 0; all_agree=True (want True) |
+| `HG-16` | S2/S3/S4 L3 preconditions | `cargo test -p rustc_codegen_pirtm` | PASS | 0.108s | scaffold exit 0; all present |
+| `HG-17` | Phase T L3 implementation | `cargo test -p pirtm-attr -p prime-mir-lower` | PASS | 0.617s | 29 tests passed across 6 targets |
+| `HG-18` | L3a sentinel-gate evidence | `cargo run -p prime-mir-lower --bin prime-sentinel-xtask` | PASS | 0.245s | exit 0; contractive=True |
 
 ---
 
@@ -62,7 +62,7 @@ governance approval, or generation-level DDC.
 ## 4. Local Git and Toolchain Context
 
 - **git.branch**: `main`
-- **git.head**: `6ed6e86a`
+- **git.head**: `e0814bd9`
 - **git.remotes**: `['prime-forge']`
 - **git.hooks_path**: `.githooks`
 - **toolchain.cargo**: `cargo 1.97.1 (c980f4866 2026-06-30)`
