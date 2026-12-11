@@ -1,6 +1,6 @@
 $ cargo test -q
 exit_code: 0
-duration_seconds: 0.075
+duration_seconds: 0.073
 
 --- stdout ---
 

@@ -5,7 +5,7 @@ set -euo pipefail
 # Usage: ./scripts/certify-crate.sh <path_to_crate>
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CRATE_PATH="${1:-${REPO_ROOT}/legacy/prime-core}"
+CRATE_PATH="${1:-${REPO_ROOT}/crates/prime-core}"
 
 # Support relative or absolute crate path
 if [[ "$CRATE_PATH" != /* ]]; then
