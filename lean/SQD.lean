@@ -1,4 +1,12 @@
 -- No imports needed. Lean 4 Std has List, Nat, Int, Bool.
+--
+-- STATUS (2026-12-11): SKELETON — compiles-with-sorries, NOT established
+-- theorems and NOT an executed proof. 4 substantive obligations are
+-- `sorry` (c_sqd_injectivity, q_sqd_feasibility, union_bound_error,
+-- governance_invariant); the fifth statement (boundary_consistency) is
+-- an implication into True proved by `trivial` — a tautology, not a
+-- proof obligation. Substantive established: 0 of 4. Do not cite this
+-- file as proof; the Rust crates are implemented and tested separately.
 
 namespace SQD
 

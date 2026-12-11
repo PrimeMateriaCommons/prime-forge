@@ -19,6 +19,10 @@ fn differential_fuzz_boundary_consistency() {
 
         let d_k = distance_to_boundary(x_k);
         let guard_band = (LAMBDA_GUARD * se_k) / SCALE;
+        // NOTE: `lean_expected` is the Rust formula recomputed inline; no
+        // Lean executes in this test (lean/SQD.lean proofs are `sorry`).
+        // This is a Rust formula-consistency fuzz, not a Lean differential:
+        // Lean<->Rust correspondence for sqd is unestablished.
         let lean_expected = d_k < guard_band;
 
         assert_eq!(

@@ -17,6 +17,17 @@
 //! - Does not check live on-chain revocation; relies on caller-supplied snapshot.
 //! - Does not establish provenance of declared thresholds (`rho`, `lipschitz_k`, `xi_norm`, `coherence_score`).
 //! - Does not replace TypeSafe AI's calibrated layer; it is the deterministic fallback beneath it.
+//!
+//! # CSL vs ALP split (enforcement points, verified 2026-12-11)
+//! - `decide()` below is the CSL/contractivity path only (rho, demarcation,
+//!   attestation shape, MTPI). It never calls `verify_alp_gate`.
+//! - `verify_alp_gate` is the separate quantum enforcement point
+//!   (constants parity, `unstable_array`, quote shape).
+//! - The CLI (`main.rs`) enforces ALP iff the manifest carries a parseable
+//!   `q_sqd:` block; manifests without one take the `decide()` path only.
+//! - `av-cli check --quantum` forwards `--quantum` to an external
+//!   `av-schema-validate` binary; that binary is not in this tree or on
+//!   PATH (checked 2026-12-11), so the verified local surface is this crate.
 
 pub mod operator_atlas;
 pub use operator_atlas::{evaluate_csl_gate, OperatorSpec, DEFAULT_OPERATOR_ATLAS};
@@ -146,6 +157,10 @@ pub struct QSqdBlock {
     pub tpm_quote: String,
 }
 
+/// ALP quantum enforcement point (separate from `decide()`).
+/// `tpm_quote` is a SHAPE check only (non-empty, != "synthetic"): no TPM
+/// verification is performed here; a digest placeholder satisfies the
+/// shape check, and hardware attestation is NOT established by this gate.
 pub fn verify_alp_gate(q_sqd: &QSqdBlock) -> Result<(), String> {
     if q_sqd.b != 50 || q_sqd.lambda_scaled != 20000 {
         return Err("SILENCE_CONSTANTS_PARITY_MISMATCH".into());

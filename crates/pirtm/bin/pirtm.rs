@@ -206,7 +206,11 @@ fn check_pirtm_lock(repo_root: &Path) -> DoctorItem {
 fn check_gate_decide() -> DoctorItem {
     // gate-decide is installed into ~/.pirtm/bin/gate-decide by `pirtm install`.
     // Fall back to the in-workspace build artifact when not installed yet.
-    let home_bin = pirtm_home().join("bin").join("gate-decide");
+    let home_bin = pirtm_home().join("bin").join(if cfg!(target_os = "windows") {
+        "gate-decide.exe"
+    } else {
+        "gate-decide"
+    });
     if home_bin.exists() {
         return DoctorItem {
             name: "gate-decide".into(),
@@ -655,9 +659,25 @@ fn install() -> Result<InstallReport, Box<dyn std::error::Error>> {
         }),
     }
 
-    // gate-decide binary — build into ~/.pirtm/bin/
-    let gate_bin_src = root.join("crates/gate-decide/target/debug/gate-decide");
-    let gate_bin_dst = pirtm_home.join("bin").join("gate-decide");
+    // gate-decide binary — build it when pirtm install is run from a clean checkout.
+    let _gate_build = std::process::Command::new("cargo")
+        .args([
+            "build",
+            "--manifest-path",
+            root.join("crates/gate-decide/Cargo.toml").to_str().unwrap(),
+            "--bin",
+            "gate-decide",
+        ])
+        .output();
+    let mut gate_bin_src = root.join("crates/gate-decide/target/debug/gate-decide");
+    if cfg!(target_os = "windows") {
+        gate_bin_src = gate_bin_src.with_extension("exe");
+    }
+    let gate_bin_dst = pirtm_home.join("bin").join(if cfg!(target_os = "windows") {
+        "gate-decide.exe"
+    } else {
+        "gate-decide"
+    });
     if gate_bin_src.exists() {
         match std::fs::copy(&gate_bin_src, &gate_bin_dst) {
             Ok(_) => items.push(InstallItem {

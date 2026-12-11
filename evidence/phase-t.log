@@ -1,6 +1,6 @@
 $ cargo test -q -p pirtm-attr -p prime-mir-lower
 exit_code: 0
-duration_seconds: 5.166
+duration_seconds: 2.727
 
 --- stdout ---
 

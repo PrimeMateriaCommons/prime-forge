@@ -73,6 +73,9 @@ jobs:
     name: cargo check + clippy
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: crates
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -95,6 +98,9 @@ jobs:
     name: cargo test
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: crates
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

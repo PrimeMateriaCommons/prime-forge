@@ -1,6 +1,6 @@
 {
-  "timestamp": "20261211T040651",
-  "iso_time": "2026-12-11T04:06:51.936711",
+  "timestamp": "20261211T095007",
+  "iso_time": "2026-12-11T09:50:07.439336",
   "target_directory": "/run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/compliance",
   "toolchain": {
     "pinned_toolchain": "leanprover/lean4:v4.32.2",
@@ -37,7 +37,7 @@
       "target": "cargo, lean, lake, lexlean, prismpm",
       "invariant": "INV-0039a",
       "status": "PASS",
-      "duration": 0.23224633501376957
+      "duration": 0.2621917410288006
     },
     {
       "id": "TS-02",
@@ -45,7 +45,7 @@
       "target": "lexlean lock --check (in app/)",
       "invariant": "INV-0039b",
       "status": "PASS",
-      "duration": 0.7689397039939649
+      "duration": 0.8428775499924086
     },
     {
       "id": "TS-03",
@@ -53,7 +53,7 @@
       "target": "lexlean check (in app/)",
       "invariant": "INV-0039c",
       "status": "PASS",
-      "duration": 0.7184516770066693
+      "duration": 0.797116236994043
     },
     {
       "id": "TS-04",
@@ -77,7 +77,7 @@
       "target": "xtask check-model && xtask audit-limits",
       "invariant": "INV-0039f,g",
       "status": "PASS",
-      "duration": 0.04311380401486531
+      "duration": 0.04337137099355459
     },
     {
       "id": "TS-07",
@@ -85,7 +85,7 @@
       "target": "xtask audit-deferral && xtask audit-dependency-updates",
       "invariant": "INV-0039g",
       "status": "PASS",
-      "duration": 0.04768956097541377
+      "duration": 0.043694926018361
     },
     {
       "id": "TS-08",
@@ -93,7 +93,7 @@
       "target": "cargo test --workspace",
       "invariant": "INV-0039h",
       "status": "PASS",
-      "duration": 0.039931665000040084
+      "duration": 0.04339644400170073
     },
     {
       "id": "TS-09",
@@ -101,7 +101,7 @@
       "target": "cargo test -p cargo-oscal -- test_d7",
       "invariant": "INV-0039i",
       "status": "PASS",
-      "duration": 0.042329643038101494
+      "duration": 0.040929096983745694
     }
   ],
   "summary": {

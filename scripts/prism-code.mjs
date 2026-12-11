@@ -9,7 +9,19 @@
  * the replay gate expects.
  */
 import { readFileSync } from 'node:fs';
-import { blake3Hex } from '../compliance/try/vendor/prism-code/src/blake3.mjs';
+import { pathToFileURL } from 'node:url';
+import { existsSync } from 'node:fs';
+
+const blake3Modules = [
+  new URL('../compliance/try/vendor/prism-code/src/blake3.mjs', import.meta.url),
+  new URL('../toolchain/prismpm/sdk/npm/prism-code/src/blake3.mjs', import.meta.url),
+];
+const blake3Module = blake3Modules.find((url) => existsSync(url));
+if (!blake3Module) {
+  console.error('prism-code: no BLAKE3 implementation found');
+  process.exit(1);
+}
+const { blake3Hex } = await import(pathToFileURL(blake3Module.pathname).href);
 
 const args = process.argv.slice(2);
 const cmd = args[0];

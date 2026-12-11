@@ -40,6 +40,6 @@ jobs:
       - name: Make Certification Script Executable
         run: chmod +x scripts/certify-crate.sh
 
-      - name: Pass 1-4: Run Certification Pipeline on Legacy Crates
+      - name: "Pass 1-4: Run Certification Pipeline on Legacy Crates"
         run: |
           ./scripts/certify-crate.sh legacy/prime-core

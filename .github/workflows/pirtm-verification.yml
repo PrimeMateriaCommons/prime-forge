@@ -38,16 +38,16 @@ jobs:
           toolchain: ${{ env.RUST_VERSION }}
           components: rust-src
       
-      - name: Install Charon and Aeneas
+      - name: Install Charon
         run: |
-          cargo install charon --locked --version 0.3.0
-          cargo install aeneas --locked --version 0.3.0
+          git clone --depth 1 https://github.com/AeneasVerif/charon.git /tmp/charon
+          make -C /tmp/charon build-charon-rust
+          echo "/tmp/charon/bin" >> "$GITHUB_PATH"
       
       - name: Extract PIRTM to Lean 4
         run: |
           cd crates/pirtm
-          charon extract --output lean/ .
-          aeneas translate lean/ --output lean/PIRTM
+          charon cargo --preset=aeneas
       
       - name: Verify extraction output
         run: |

@@ -1,6 +1,6 @@
 $ python3 <six self-test modules> -v
 exit_code: 0
-duration_seconds: 3.969
+duration_seconds: 3.599
 
 --- stdout ---
 
@@ -20,7 +20,7 @@ test_shared_runner_threshold_change_is_configuration_error (__main__.GateTests.t
 test_slowdown_beyond_threshold_exits_one_and_names_benchmark (__main__.GateTests.test_slowdown_beyond_threshold_exits_one_and_names_benchmark) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.259s
+Ran 5 tests in 0.288s
 
 OK
 
@@ -30,7 +30,7 @@ test_selector_precedence_corruption_is_named_and_fails (__main__.ReplayIdentityT
 test_wrong_holo_digest_fails_and_names_both_values (__main__.ReplayIdentityTests.test_wrong_holo_digest_fails_and_names_both_values) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.576s
+Ran 4 tests in 0.685s
 
 OK
 
@@ -39,7 +39,7 @@ test_planted_undocumented_symbol_fails_drift_and_is_named (__main__.DocGateTests
 test_removed_function_sample_fails_and_names_block (__main__.DocGateTests.test_removed_function_sample_fails_and_names_block) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.425s
+Ran 3 tests in 0.455s
 
 OK
 
@@ -49,7 +49,7 @@ test_later_push_updates_existing_comment_and_names_failure (__main__.ReportTests
 test_missing_failing_item_fails_generation (__main__.ReportTests.test_missing_failing_item_fails_generation) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.333s
+Ran 4 tests in 0.393s
 
 OK
 
@@ -59,7 +59,7 @@ test_removing_docs_from_graph_fails (__main__.TopologyTests.test_removing_docs_f
 test_writing_pr_from_fast_job_fails (__main__.TopologyTests.test_writing_pr_from_fast_job_fails) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.406s
+Ran 4 tests in 0.429s
 
 OK
 
@@ -69,7 +69,7 @@ test_passing_run_generates_markdown_json_and_sticky_report (__main__.LocalReport
 test_planted_failure_is_not_reported_as_pass (__main__.LocalReportTests.test_planted_failure_is_not_reported_as_pass) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.261s
+Ran 4 tests in 0.291s
 
 OK
 
@@ -80,7 +80,7 @@ test_package_outside_prime_stops (__main__.FreezeTests.test_package_outside_prim
 test_template_rendering_fills_observed_fields_only (__main__.FreezeTests.test_template_rendering_fills_observed_fields_only) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.253s
+Ran 5 tests in 0.297s
 
 OK
 
