@@ -100,12 +100,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+fn user_home_dir_from(home: Option<PathBuf>, user_profile: Option<PathBuf>) -> Option<PathBuf> {
+    home.or(user_profile)
+}
+
+fn user_home_dir() -> Option<PathBuf> {
+    user_home_dir_from(
+        std::env::var_os("HOME").map(PathBuf::from),
+        std::env::var_os("USERPROFILE").map(PathBuf::from),
+    )
+}
+
 /// Returns `~/.pirtm/` (or `%USERPROFILE%\.pirtm\` on Windows), where `pirtm install` places the toolchain.
 fn pirtm_home() -> PathBuf {
-    let home = std::env::var("HOME")
-        .or_else(|_| std::env::var("USERPROFILE"))
-        .unwrap_or_default();
-    PathBuf::from(home).join(".pirtm")
+    user_home_dir().unwrap_or_default().join(".pirtm")
 }
 
 /// Pulls a digest-pinned OCI toolchain image declared in a `docker.av` envelope (Milestone 1.5, ADR-0158).
@@ -559,7 +567,7 @@ fn install() -> Result<InstallReport, Box<dyn std::error::Error>> {
     let root = find_workspace_root(
         exe.parent().unwrap_or(&std::env::current_dir().unwrap()),
     );
-    let home = PathBuf::from(std::env::var("HOME").map_err(|_| "HOME not set")?);
+    let home = user_home_dir().ok_or("HOME or USERPROFILE not set")?;
     let pirtm_home = home.join(".pirtm");
     fs::create_dir_all(pirtm_home.join("bin"))?;
     fs::create_dir_all(pirtm_home.join("lean"))?;
@@ -865,6 +873,12 @@ mod tests {
     }
 
     static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+    #[test]
+    fn user_home_dir_falls_back_to_userprofile() {
+        let profile = PathBuf::from("C:/Users/runneradmin");
+        assert_eq!(user_home_dir_from(None, Some(profile.clone())), Some(profile));
+    }
 
     #[test]
     fn check_lean_pin_fail_when_files_missing() {

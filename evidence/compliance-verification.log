@@ -1,6 +1,6 @@
 $ python3 /run/media/multiplic/AGI/prismagi/mount/PIRTM/prime-forge/compliance/run_tests.py --profile fast
 exit_code: 0
-duration_seconds: 2.019
+duration_seconds: 1.950
 
 --- stdout ---
 [1m[96m======================================================================[0m

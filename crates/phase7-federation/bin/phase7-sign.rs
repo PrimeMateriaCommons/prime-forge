@@ -62,7 +62,7 @@ fn decode_hex_32(hex_str: &str) -> Result<[u8; 32], String> {
         return Err("Secret key must be 64 hexadecimal characters (32 bytes)".to_string());
     }
     let mut bytes = [0u8; 32];
-    for (i, chunk) in s.as_bytes().chunks_exact(2).enumerate() {
+    for (i, chunk) in s.as_bytes().as_chunks::<2>().0.iter().enumerate() {
         let pair = std::str::from_utf8(chunk).map_err(|e| e.to_string())?;
         bytes[i] = u8::from_str_radix(pair, 16).map_err(|e| e.to_string())?;
     }
