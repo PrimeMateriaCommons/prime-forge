@@ -385,8 +385,89 @@ impl FederationPackage {
 }
 
 pub fn compute_digest<T: Serialize>(value: &T) -> String {
-    let bytes = serde_json::to_vec(value).expect("package values serialize");
+    let bytes = to_canonical_json(value);
     digest_bytes(&bytes)
+}
+
+/// RFC 8785 (JSON Canonicalization Scheme) style canonical serialization:
+/// object keys sorted lexicographically, compact separators, no whitespace.
+pub fn to_canonical_json<T: Serialize>(value: &T) -> Vec<u8> {
+    let v = serde_json::to_value(value).expect("package values serialize");
+    assert_canonical_corpus_shape(&v);
+    let mut buf = Vec::new();
+    write_canonical(&v, &mut buf);
+    buf
+}
+
+/// Guard: RFC 8785 conformance for this implementation is bounded to the corpus's
+/// syntactic properties — no astral-plane (non-BMP) object keys and no JSON
+/// numbers with a fractional or exponent component that would exercise ECMA-262
+/// number serialization edge cases. Fails loudly before digest divergence rather
+/// than silently producing a non-conformant digest.
+pub fn assert_canonical_corpus_shape(value: &serde_json::Value) {
+    use serde_json::Value;
+    match value {
+        Value::Object(map) => {
+            for (k, v) in map {
+                assert!(
+                    k.chars().all(|c| (c as u32) < 0x10000),
+                    "non-BMP object key is outside the canonicalization bound: {k:?}"
+                );
+                assert_canonical_corpus_shape(v);
+            }
+        }
+        Value::Array(arr) => {
+            for v in arr {
+                assert_canonical_corpus_shape(v);
+            }
+        }
+        Value::Number(n) => {
+            let s = n.to_string();
+            assert!(
+                !s.contains('.') && !s.contains('e') && !s.contains('E'),
+                "float/exponent number is outside the canonicalization bound: {s}"
+            );
+        }
+        _ => {}
+    }
+}
+
+fn write_canonical(value: &serde_json::Value, out: &mut Vec<u8>) {
+    use serde_json::Value;
+    match value {
+        Value::Null => out.extend_from_slice(b"null"),
+        Value::Bool(b) => out.extend_from_slice(if *b { b"true" } else { b"false" }),
+        Value::Number(n) => out.extend_from_slice(n.to_string().as_bytes()),
+        Value::String(s) => {
+            let escaped = serde_json::to_string(s).expect("string serializes");
+            out.extend_from_slice(escaped.as_bytes());
+        }
+        Value::Array(arr) => {
+            out.push(b'[');
+            for (i, item) in arr.iter().enumerate() {
+                if i > 0 {
+                    out.push(b',');
+                }
+                write_canonical(item, out);
+            }
+            out.push(b']');
+        }
+        Value::Object(map) => {
+            out.push(b'{');
+            let mut keys: Vec<&String> = map.keys().collect();
+            keys.sort();
+            for (i, key) in keys.iter().enumerate() {
+                if i > 0 {
+                    out.push(b',');
+                }
+                let escaped = serde_json::to_string(key).expect("key serializes");
+                out.extend_from_slice(escaped.as_bytes());
+                out.push(b':');
+                write_canonical(map.get(*key).expect("key present"), out);
+            }
+            out.push(b'}');
+        }
+    }
 }
 
 pub fn digest_bytes(bytes: &[u8]) -> String {

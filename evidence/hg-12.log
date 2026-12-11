@@ -1,6 +1,6 @@
 $ cargo run -q -p sieve
 exit_code: 0
-duration_seconds: 0.230
+duration_seconds: 0.141
 
 --- stdout ---
 

@@ -1,63 +1,132 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://pirtm.example/schemas/av.lock.schema.json",
-  "title": "av.lock — generated, content-addressed lockfile for .av content layer",
+  "title": "av.lock \u2014 generated, content-addressed lockfile for .av content layer",
   "type": "object",
-  "required": ["lock", "content", "source"],
+  "required": [
+    "lock",
+    "content",
+    "source"
+  ],
   "additionalProperties": false,
   "properties": {
     "lock": {
       "type": "object",
-      "required": ["state", "lockfile_version"],
+      "required": [
+        "state",
+        "lockfile_version"
+      ],
       "additionalProperties": false,
       "properties": {
-        "state": { "type": "string", "enum": ["pre-build", "post-build", "stale"] },
-        "lockfile_version": { "type": "integer", "const": 2 }
+        "state": {
+          "type": "string",
+          "enum": [
+            "pre-build",
+            "post-build",
+            "stale"
+          ]
+        },
+        "lockfile_version": {
+          "type": "integer",
+          "const": 2
+        }
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[^\\ud800-\\udfff]*$"
       }
     },
     "content": {
       "type": "object",
-      "required": ["name", "version", "source"],
+      "required": [
+        "name",
+        "version",
+        "source"
+      ],
       "additionalProperties": false,
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-        "source": { "type": "string", "minLength": 1 }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[^\\ud800-\\udfff]*$"
       }
     },
     "source": {
       "type": "object",
-      "required": ["manifest_hash"],
+      "required": [
+        "manifest_hash"
+      ],
       "additionalProperties": false,
       "properties": {
-        "manifest_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        "manifest_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[^\\ud800-\\udfff]*$"
       }
     },
     "attestation": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "content_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-        "holo_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "holo_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[^\\ud800-\\udfff]*$"
       }
     }
   },
-  "$comment": "attestation.content_hash is the SHA-256 of the .av payload bytes (content address / destination); content.source (and .av source_hash) is the origin pin; attestation.holo_hash is the pinned .holo proof hash.",
+  "$comment": "attestation.content_hash is the SHA-256 of the .av payload bytes (content address / destination); content.source (and .av source_hash) is the origin pin; attestation.holo_hash is the pinned .holo proof hash. Canonicalization bound (RFC 8785-style, corpus-limited): object property names are restricted to BMP characters (U+0000..U+FFFF); numbers are restricted to integers (no fractional or exponent components). These bounds match compute_digest's assert_canonical_corpus_shape guard so av.lock content never exercises the unimplemented ECMA-262 number-serialization or UTF-16 key-ordering edge cases. Cross-language conformance is not established.",
   "allOf": [
     {
       "if": {
         "properties": {
           "lock": {
-            "properties": { "state": { "const": "pre-build" } },
-            "required": ["state"]
+            "properties": {
+              "state": {
+                "const": "pre-build"
+              }
+            },
+            "required": [
+              "state"
+            ]
           }
         },
-        "required": ["lock"]
+        "required": [
+          "lock"
+        ]
       },
       "then": {
         "properties": {
           "attestation": {
-            "not": { "required": ["content_hash"] }
+            "not": {
+              "required": [
+                "content_hash"
+              ]
+            }
           }
         },
         "errorMessage": "attestation.content_hash forbidden in pre-build state"
@@ -67,21 +136,38 @@
       "if": {
         "properties": {
           "lock": {
-            "properties": { "state": { "const": "post-build" } },
-            "required": ["state"]
+            "properties": {
+              "state": {
+                "const": "post-build"
+              }
+            },
+            "required": [
+              "state"
+            ]
           }
         },
-        "required": ["lock"]
+        "required": [
+          "lock"
+        ]
       },
       "then": {
-        "required": ["attestation"],
+        "required": [
+          "attestation"
+        ],
         "properties": {
           "attestation": {
-            "required": ["content_hash", "holo_hash"]
+            "required": [
+              "content_hash",
+              "holo_hash"
+            ]
           }
         },
         "errorMessage": "attestation.content_hash and attestation.holo_hash required in post-build state"
       }
     }
-  ]
+  ],
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^[^\\ud800-\\udfff]*$"
+  }
 }
