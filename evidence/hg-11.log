@@ -1,6 +1,6 @@
 $ cargo run -q -p phase-b-audit
 exit_code: 0
-duration_seconds: 0.134
+duration_seconds: 0.138
 
 --- stdout ---
 
